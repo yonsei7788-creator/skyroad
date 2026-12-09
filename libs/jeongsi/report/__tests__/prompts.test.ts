@@ -87,12 +87,10 @@ describe("buildScoreAnalysisPrompt", () => {
     expect(prompt).toContain("계산을 마친 확정값");
 
     // Assert: 수치가 주어진 자리수 그대로 들어간다
-    expect(prompt).toContain(
-      "| 수학 | 미적분 | 138 | 97 | - | - | 1순위 | +3.3 |"
-    );
+    expect(prompt).toContain("| 수학 | 미적분 | 138 | 97 | - | - | 1순위 |");
     // 응시자 중 위치는 백분위 정의로 정해진 값을 그대로 싣는다
     expect(prompt).toContain("상위 약 4%");
-    expect(prompt).toContain("| 영어 | - | - | 89 | - | 2 | 4순위 | -4.7 |");
+    expect(prompt).toContain("| 영어 | - | - | 89 | - | 2 | 4순위 |");
     expect(prompt).toContain("국어, 수학, 탐구 평균 백분위: 93.7");
     expect(prompt).toContain("국어, 수학, 탐구 표준점수 합: 403");
     expect(prompt).toContain("코드가 판정한 강점 영역: 수학");
@@ -138,7 +136,7 @@ describe("buildScoreAnalysisPrompt", () => {
     // Assert
     expect(prompt).toContain("## 서술 관점: 입시 컨설턴트");
     expect(prompt).toContain(
-      "합격 가능성과 기준컷 격차는 PART 3과 PART 5가 다룹니다"
+      "합격 가능성과 기준컷 격차는 PART 2와 PART 4가 다룹니다"
     );
     expect(prompt).toContain("반영방식은 반영비율 기준으로 말합니다");
   });

@@ -106,10 +106,9 @@ describe("judgeScoreOverall", () => {
     const facts = judgeScoreOverall(context, 94.8, 401);
 
     // Assert
-    expect(facts[1].meaning).toContain("7.5점으로 커");
-    expect(facts[1].value).toBe(
-      "수학 백분위 98점(평균 대비 +3.8점), 탐구 백분위 90.5점(평균 대비 -3.7점)"
-    );
+    expect(facts[1].meaning).toContain("강점과 약점이 뚜렷한 구조");
+    expect(facts[1].value).toBe("수학 백분위 98점, 탐구 백분위 90.5점");
+    expect(facts[1].sentence).not.toContain("평균 대비");
     expect(facts[2].value).toBe("수학 비중이 높고 탐구 비중이 낮은 대학");
   });
 
@@ -129,7 +128,7 @@ describe("judgeScoreOverall", () => {
     const facts = judgeScoreOverall(narrow, 98.2, 413);
 
     // Assert
-    expect(facts[1].meaning).toContain("1.5점으로 작아");
+    expect(facts[1].meaning).toContain("차이가 크지 않은 고른 구조");
     expect(facts[2].meaning).toContain("격차로 먼저 좁히고");
   });
 

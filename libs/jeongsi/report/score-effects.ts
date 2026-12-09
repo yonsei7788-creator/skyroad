@@ -79,6 +79,7 @@ export const buildScoreBreakdown = (
   return {
     areas,
     englishVsFirstGrade,
+    englishAdjustment: round3(conversion.englishAdjustment),
     historyAdjustment: round3(conversion.historyAdjustment),
     bonusAdjustment: round3(conversion.bonusAdjustment),
     convertedScore: evaluation.convertedScore,
@@ -364,7 +365,7 @@ export const composeMatchOverall = (
     );
   }
   sentences.push(
-    "이 득실은 기준컷 대비 차이(PART 3)와 함께 보고, 기준컷 대비 차이가 비슷한 대학 사이에서 고르는 기준으로 쓰는 편이 합리적입니다."
+    "이 득실은 기준컷 대비 차이(PART 2)와 함께 보고, 기준컷 대비 차이가 비슷한 대학 사이에서 고르는 기준으로 쓰는 편이 합리적입니다."
   );
   return sentences.join(" ");
 };

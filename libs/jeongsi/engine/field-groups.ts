@@ -471,3 +471,81 @@ export const expandableCategories = (targetCategory: string): Set<string> => {
     ...FIELD_GROUPS[NEUTRAL_GROUP],
   ]);
 };
+
+// ─── 대분류 (입력 폼 1단계, 희망 범위 "다른 전공도") ───
+
+/** 학생이 먼저 고르는 대분류. 계열그룹을 학생 어휘로 묶는다 */
+export type MajorField =
+  | "공학"
+  | "자연"
+  | "인문"
+  | "사회"
+  | "상경"
+  | "메디컬"
+  | "보건"
+  | "교육"
+  | "예체능"
+  | "자유전공";
+
+export const MAJOR_FIELD_GROUPS: Record<MajorField, readonly FieldGroupName[]> =
+  {
+    공학: ["컴퓨터·IT", "전기전자", "기계·건설"],
+    자연: ["수리·자연", "화학·생명"],
+    인문: ["인문"],
+    사회: ["사회"],
+    상경: ["경상"],
+    메디컬: ["의약"],
+    보건: ["보건"],
+    교육: ["교육"],
+    예체능: ["예체능·디자인"],
+    자유전공: ["계열무관"],
+  };
+
+export const MAJOR_FIELDS = Object.keys(MAJOR_FIELD_GROUPS) as MajorField[];
+
+/** 대분류만 고른 희망 계열의 target 문자열. 분류명("상경", "자유전공")과 겹치지 않게 접미사를 단다 */
+const MAJOR_FIELD_TARGET_SUFFIX = " 계열 전체";
+
+export const toMajorFieldTarget = (major: MajorField): string =>
+  `${major}${MAJOR_FIELD_TARGET_SUFFIX}`;
+
+/** "공학 계열 전체" → "공학". 대분류 target 이 아니면 null */
+export const parseMajorFieldTarget = (target: string): MajorField | null => {
+  if (!target.endsWith(MAJOR_FIELD_TARGET_SUFFIX)) return null;
+  const name = target.slice(0, -MAJOR_FIELD_TARGET_SUFFIX.length);
+  return MAJOR_FIELDS.find((major) => major === name) ?? null;
+};
+
+/** category 가 속한 대분류. 매핑에 없으면 null */
+export const findMajorField = (category: string): MajorField | null => {
+  const group = findFieldGroup(category);
+  if (!group) return null;
+  return (
+    MAJOR_FIELDS.find((major) => MAJOR_FIELD_GROUPS[major].includes(group)) ??
+    null
+  );
+};
+
+export const categoriesOfMajorField = (major: MajorField): Set<string> =>
+  new Set(MAJOR_FIELD_GROUPS[major].flatMap((group) => FIELD_GROUPS[group]));
+
+/**
+ * 희망 범위 "같은 대분류의 다른 전공도"로 넓힐 때 볼 category.
+ * 의약·면허 트랙(보건·교육)은 관련 전공 범위(expandableCategories)를 넘지 않는다.
+ */
+export const majorFieldCategories = (targetCategory: string): Set<string> => {
+  const group = findFieldGroup(targetCategory);
+  const major = findMajorField(targetCategory);
+  if (
+    !group ||
+    !major ||
+    group === MEDICAL_GROUP ||
+    LICENSE_TRACK_GROUPS.includes(group)
+  ) {
+    return expandableCategories(targetCategory);
+  }
+  return new Set([
+    ...categoriesOfMajorField(major),
+    ...FIELD_GROUPS[NEUTRAL_GROUP],
+  ]);
+};

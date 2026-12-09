@@ -171,3 +171,39 @@ export const diagnoseScore = (score: SuneungScore): ScoreDiagnosis => {
     weaknesses: pickWeaknesses(scored),
   };
 };
+
+/** 대학 반영 방식별 평균 백분위 (표기용) */
+export interface PercentileAverages {
+  /** 국·수·탐 두 과목 평균 */
+  koreanMathInquiry2: number;
+  /** 국·수·탐 상위 한 과목 */
+  koreanMathInquiry1: number;
+  /** 국·수·탐(상위 한 과목) 중 상위 두 영역 */
+  topTwoAreas: number;
+}
+
+/**
+ * 반영 방식별 평균 백분위. 탐구 한 과목만 반영하거나 상위 영역만 반영하는
+ * 대학이 있어 한 가지 평균으로는 위치를 다 보이지 못한다.
+ */
+export const calcPercentileAverages = (
+  score: SuneungScore
+): PercentileAverages => {
+  const inquiryBest = Math.max(
+    score.inquiry1.percentile,
+    score.inquiry2.percentile
+  );
+  const areas = [score.korean.percentile, score.math.percentile, inquiryBest];
+  const [first, second] = [...areas].sort((a, b) => b - a);
+  return {
+    koreanMathInquiry2: roundTo3(
+      average([
+        score.korean.percentile,
+        score.math.percentile,
+        average([score.inquiry1.percentile, score.inquiry2.percentile]),
+      ])
+    ),
+    koreanMathInquiry1: roundTo3(average(areas)),
+    topTwoAreas: roundTo3(average([first, second])),
+  };
+};

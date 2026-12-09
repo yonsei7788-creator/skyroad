@@ -1168,13 +1168,6 @@ const lowestPercentile = (score: SuneungScore): number =>
     score.inquiry2.percentile
   );
 
-const WITH_PARTICLE: Record<string, string> = {
-  국어: "와",
-  수학: "과",
-  영어: "와",
-  탐구: "와",
-};
-
 export const judgeScoreOverall = (
   context: StudentContext,
   averagePercentile: number,
@@ -1199,16 +1192,10 @@ export const judgeScoreOverall = (
   const wide = spread >= WIDE_SPREAD;
   const strength = context.strengths[0] ?? ranked[0]?.area;
   const weakness = context.weaknesses[0] ?? ranked[ranked.length - 1]?.area;
-  const deviationOf = (area: ScoreArea) => {
-    const deviation = context.rows.find(
-      (item) => item.area === area
-    )?.deviation;
-    return deviation === null || deviation === undefined
-      ? "-"
-      : `${deviation > 0 ? "+" : ""}${formatNumber(deviation)}점`;
-  };
+  // 평균 대비 편차, 영역 간 차이 점수는 싣지 않는다 — 지원 판단에 쓰이지 않는 숫자다
+  // (컨설턴트 피드백 2026-12-09). 영역마다 백분위만 인용한다.
   const describe = (area: ScoreArea) =>
-    `${AREA_LABEL[area]} 백분위 ${percentileOf(context, area) ?? "-"}점(평균 대비 ${deviationOf(area)})`;
+    `${AREA_LABEL[area]} 백분위 ${percentileOf(context, area) ?? "-"}점`;
   const averageValue = `국어, 수학, 탐구 평균 백분위 ${formatNumber(averagePercentile)}점, 표준점수 합 ${formatNumber(totalStandardScore)}점`;
   const lowest = lowestPercentile(context.score);
   const englishGrade = context.score.english.grade;
@@ -1219,17 +1206,16 @@ export const judgeScoreOverall = (
     meaning: levelMeaning,
     sentence: `${averageValue}으로, ${levelMeaning}`,
   };
-  const spreadTail = wide
-    ? `${formatNumber(spread)}점으로 커, 강점과 약점이 뚜렷한 구조입니다.`
-    : `${formatNumber(spread)}점으로 작아, 강점과 약점의 차이가 크지 않은 고른 구조입니다.`;
-  const spreadMeaning = `영역 간 백분위 차이가 ${spreadTail}`;
+  const spreadMeaning = wide
+    ? "강점과 약점이 뚜렷한 구조입니다."
+    : "강점과 약점의 차이가 크지 않은 고른 구조입니다.";
   if (!strength || !weakness || strength === weakness) {
     return [
       first,
       {
-        value: `영역 간 백분위 차이 ${formatNumber(spread)}점`,
+        value: ranked.map((row) => describe(row.area)).join(", "),
         meaning: spreadMeaning,
-        sentence: `국어, 수학, 탐구의 백분위 차이가 ${spreadTail}`,
+        sentence: `${ranked.map((row) => describe(row.area)).join(", ")}으로, ${spreadMeaning}`,
       },
       {
         value: "기준컷 대비 격차",
@@ -1245,7 +1231,7 @@ export const judgeScoreOverall = (
     {
       value: `${describe(strength)}, ${describe(weakness)}`,
       meaning: `강점은 ${AREA_LABEL[strength]}, 약점은 ${AREA_LABEL[weakness]}이며, ${spreadMeaning}`,
-      sentence: `강점인 ${AREA_LABEL[strength]}(평균 대비 ${deviationOf(strength)})${WITH_PARTICLE[AREA_LABEL[strength]]} 약점인 ${AREA_LABEL[weakness]}(평균 대비 ${deviationOf(weakness)})의 백분위 차이가 ${spreadTail}`,
+      sentence: `강점은 ${describe(strength)}, 약점은 ${describe(weakness)}으로, ${spreadMeaning}`,
     },
     // 영역 차이가 작으면 3문장도 같은 방향(격차가 먼저, 반영비율은 보조)으로
     // 맺는다. 차이가 작다고 판정한 뒤 "반영비율로 좁히라"고 맺어 어긋났다(실측).

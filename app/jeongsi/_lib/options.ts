@@ -15,6 +15,7 @@ import type {
   SocialInquirySubject,
   StudentGender,
   SuneungGrade,
+  TargetScope,
 } from "@/libs/jeongsi/types";
 
 /** 수능 응시연도. 현재는 2026년(2027학년도 정시) 단일 */
@@ -78,12 +79,26 @@ export const RISK_APPETITE_OPTIONS = [
   "공격",
 ] as const satisfies readonly RiskAppetite[];
 
+/** 희망 범위 — 후보가 모자랄 때 어디까지 넓혀도 되는지 */
+export const TARGET_SCOPE_OPTIONS = [
+  "exact",
+  "related",
+  "broad",
+] as const satisfies readonly TargetScope[];
+
 /** 지원 성향별 설명. 선택 버튼 아래 보조 문구로 사용 */
 export const RISK_APPETITE_DESCRIPTION: Record<RiskAppetite, string> = {
   안정: "합격 확률을 최우선으로 조합합니다.",
   균형: "안정과 상향을 고르게 섞습니다.",
   공격: "상향 지원 비중을 높게 잡습니다.",
 };
+
+/**
+ * 다군 특성 안내. 값은 admission-plans-2027.json 의 2026 경쟁률·충원율 중앙값
+ * (2026-12-09 집계). shortcut: 하드코딩, 데이터 갱신 시 다시 집계해 고칠 것.
+ */
+export const GROUP_DA_NOTE =
+  "다군은 모집단위가 가·나군의 절반 수준이고 경쟁률이 높습니다(2026 경쟁률 중앙값 다군 8.2 대 1, 가·나군 약 6 대 1). 가·나군 합격자가 빠져나가 추가합격도 많습니다(충원율 중앙값 다군 117%, 가·나군 약 63%).";
 
 // ─── 점수 입력 범위 ───
 
@@ -94,6 +109,16 @@ export const MAX_MAIN_STANDARD_SCORE = 150;
 export const MAX_INQUIRY_STANDARD_SCORE = 100;
 
 export const MAX_PERCENTILE = 100;
+
+/** 원점수 만점 (선택 입력). 국어·수학은 공통 + 선택과목 */
+export const MAX_RAW_SCORE = {
+  koreanCommon: 76,
+  koreanElective: 24,
+  mathCommon: 74,
+  mathElective: 26,
+  english: 100,
+  inquiry: 50,
+} as const;
 
 /** 수능 등급 1~9. 영어·한국사 선택지와 검증이 공유하는 단일 출처 */
 export const SUNEUNG_GRADE_OPTIONS = [

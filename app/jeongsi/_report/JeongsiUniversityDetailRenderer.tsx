@@ -329,6 +329,17 @@ const DetailProfile = ({ item, index }: DetailProfileProps) => {
             {item.university}{" "}
             <span className={styles.profileDept}>{item.department}</span>
           </h3>
+          {item.admissionsUrl && (
+            <a
+              className={styles.profileLink}
+              href={item.admissionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              입학처 바로가기
+              {item.guidePages && ` · 2027 정시 모집요강 ${item.guidePages}`}
+            </a>
+          )}
         </div>
         <div className={styles.profilePills}>
           <JeongsiGroupChip group={item.group} />

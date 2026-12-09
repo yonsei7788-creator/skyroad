@@ -61,16 +61,29 @@ export interface ScoredSubject {
   percentile: number;
 }
 
+/**
+ * 가채점 원점수 (공통 + 선택과목). 성적표에 없어 선택 입력이며,
+ * 리포트 표기에만 쓰고 계산에는 쓰지 않는다.
+ */
+export interface RawScoreSplit {
+  common: number;
+  elective: number;
+}
+
 export interface KoreanScore extends ScoredSubject {
   elective: KoreanElective;
+  raw?: RawScoreSplit;
 }
 
 export interface MathScore extends ScoredSubject {
   elective: MathElective;
+  raw?: RawScoreSplit;
 }
 
 export interface InquiryScore extends ScoredSubject {
   subject: InquirySubject;
+  /** 가채점 원점수 (선택 입력, 표기 전용) */
+  rawScore?: number;
 }
 
 /** 수능 성적 원본 입력 */
@@ -78,7 +91,8 @@ export interface SuneungScore {
   examYear: ExamYear;
   korean: KoreanScore;
   math: MathScore;
-  english: { grade: SuneungGrade };
+  /** rawScore: 가채점 원점수 (선택 입력, 표기 전용) */
+  english: { grade: SuneungGrade; rawScore?: number };
   inquiry1: InquiryScore;
   inquiry2: InquiryScore;
   history: { grade: SuneungGrade };
@@ -90,12 +104,22 @@ export type PreferredRegion = "서울" | "수도권" | "전국";
 /** 지원 성향 */
 export type RiskAppetite = "안정" | "균형" | "공격";
 
+/**
+ * 희망 학과에서 얼마나 넓혀도 되는지 (후보가 모자랄 때만 넓힌다).
+ * - exact: 희망 학과와 같은 분류만
+ * - related: 같은 계열그룹의 관련 전공까지 (예: 기계공학 → 자동차·건축)
+ * - broad: 같은 대분류의 다른 전공까지 (예: 기계공학 → 공학 전체)
+ */
+export type TargetScope = "exact" | "related" | "broad";
+
 /** 희망 조건 */
 export interface JeongsiPreference {
   /** 희망 학과명 또는 계열명 (DEPARTMENT_CATEGORY_MAP 으로 정규화) */
   target: string;
-  /** target 이 개별 학과인지 계열 단위인지 */
+  /** target 이 개별 학과인지 계열 단위인지. 대분류 전체("공학 계열 전체")도 field 다 */
   targetKind: "department" | "field";
+  /** 희망 범위. 이 필드가 생기기 전 입력에는 없고, 없으면 related 로 본다 */
+  scope?: TargetScope;
   /** 예전 입력에만 있다. 분석에 쓰지 않는다(사용자 결정 2026-11-15) */
   region?: PreferredRegion;
   risk: RiskAppetite;
@@ -305,6 +329,10 @@ export interface JeongsiAdmissionPlan {
    * "학생부 10% · 학생부 출결 10%", "학교폭력 조치사항 감점". 없으면 생략.
    */
   selectionNote?: string;
+  /** 대학(캠퍼스) 입학처 주소. 원본 universities.json 값 */
+  admissionsUrl?: string;
+  /** 이 모집단위가 실린 2027 정시 모집요강 쪽 (예: "p.18~19"). 출처가 다르면 없다 */
+  guidePages?: string;
   /**
    * 가중합 산출식 대학의 공시 가중치 표기 (예: "국100·수120·탐80").
    * 이런 대학의 formula.ratios 는 엔진이 계수에서 역산한 배점 비중이라
@@ -596,6 +624,8 @@ export interface ExcludedUnit {
   category: string;
   group: AdmissionGroup;
   reason: NotComparedReason;
+  /** 공개된 국·수·탐(2과목 평균) 백분위 70% 컷. 있으면 백분위 참고 비교에 쓴다 */
+  percentileCuts?: { year: ResultYear; cut70: number }[];
 }
 
 /** 희망 학과와 같은 분류인데 비교하지 못한 모집단위 */
@@ -643,6 +673,27 @@ export interface NotListedEntry {
   ineligibleReason?: string;
 }
 
+/**
+ * 희망 학과와 같은 분류인데 환산점수 입결은 없고 백분위 입결만 있는 모집단위 (참고용).
+ * 구분 구간은 환산점수 입결로 실측한 값이라 이 곳에는 구분·가능성을 매기지 않고,
+ * 원서 조합에도 넣지 않는다. 컷과 같은 기준의 내 백분위와 차이만 싣는다.
+ */
+export interface PercentileReferenceEntry {
+  unitKey: string;
+  /** 캠퍼스가 있으면 "대학(캠퍼스)" */
+  university: string;
+  department: string;
+  group: AdmissionGroup;
+  /** 컷과 같은 기준으로 본 내 백분위 */
+  studentValue: number;
+  /** 기준컷 (백분위) */
+  referenceCut: number;
+  /** 내 백분위 − 기준컷 (백분위점) */
+  gap: number;
+  /** 가장 최근 학년도의 실제 70% 컷 */
+  latestCut: { year: ResultYear; cut: number } | null;
+}
+
 /** 엔진 전체 산출물. 이 값이 AI 프롬프트의 입력이 된다. */
 export interface JeongsiAnalysis {
   input: JeongsiInput;
@@ -674,4 +725,6 @@ export interface JeongsiAnalysis {
   notListed?: NotListedEntry[];
   /** 희망 학과와 같은 분류인데 같은 기준으로 비교하지 못한 곳 */
   notCompared?: NotComparedEntry[];
+  /** 백분위 입결만 있어 참고로 싣는 곳 (이 필드가 생기기 전 분석에는 없다) */
+  percentileReference?: PercentileReferenceEntry[];
 }

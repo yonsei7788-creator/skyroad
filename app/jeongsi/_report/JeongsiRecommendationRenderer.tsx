@@ -161,7 +161,14 @@ export const JeongsiRecommendationRenderer = ({
   data,
   partNumber,
 }: JeongsiRecommendationRendererProps) => {
-  const { groups, notices, overallComment, notListed, notCompared } = data;
+  const {
+    groups,
+    notices,
+    overallComment,
+    notListed,
+    notCompared,
+    percentileReference,
+  } = data;
 
   const orderedGroups = TIER_ORDER.map((tier) =>
     groups.find((group) => group.tier === tier)
@@ -272,6 +279,39 @@ export const JeongsiRecommendationRenderer = ({
           </Fragment>
         );
       })}
+
+      {/* 환산점수 입결이 없어 구분 판정 없이 백분위 차이만 보이는 곳 */}
+      {percentileReference && percentileReference.length > 0 && (
+        <div className={styles.explainPanel}>
+          <span className={styles.explainPanelTitle}>
+            백분위 입결로만 비교한 곳 (참고)
+          </span>
+          <p className={styles.notComparedReason}>
+            환산점수 입결이 공개되지 않아, 공개된 백분위 70% 컷으로 만든
+            기준컷(2025년, 2026년 가중평균)과 같은 기준의 내 백분위를
+            비교했습니다. 영어와 대학별 반영비율이 빠진 값이라 상향, 적정, 안정
+            구분은 매기지 않았고, 원서 조합에도 넣지 않았습니다. 지원을
+            검토한다면 모집요강의 환산식으로 다시 확인하세요.
+          </p>
+          <div className={styles.ruledList}>
+            {percentileReference.map((row) => (
+              <div key={row.unitKey} className={styles.notListedRow}>
+                <span className={styles.notListedName}>
+                  <b>{row.university}</b> {row.department} ({row.group}군)
+                </span>
+                <span className={styles.notListedReason}>
+                  내 백분위 {row.studentValue.toFixed(1)} / 기준컷{" "}
+                  {row.referenceCut.toFixed(1)} / 차이{" "}
+                  {row.gap >= 0 ? "+" : "−"}
+                  {Math.abs(row.gap).toFixed(1)}
+                  {row.latestCut &&
+                    ` (${row.latestCut.year} 70% 컷 ${row.latestCut.cut})`}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* 같은 분류인데 목록에 없는 곳과 비교하지 못한 곳. "왜 이 대학은 없나"에 답한다 */}
       {notListed && notListed.length > 0 && (

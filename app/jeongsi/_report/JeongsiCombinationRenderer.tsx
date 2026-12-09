@@ -137,6 +137,10 @@ export const JeongsiCombinationRenderer = ({
         </div>
       )}
 
+      {data.emptyGroupNote && (
+        <p className={styles.recommendedNote}>{data.emptyGroupNote}</p>
+      )}
+
       {/* Block 3: 대표 조합 — 왜 이 세 곳인지 (코드가 계산한 값으로 작성) */}
       {recommended && (
         <div className={styles.recommendedBox}>

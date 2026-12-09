@@ -45,7 +45,7 @@ const collectViews = (content: JeongsiReportContent): UnitView[] => {
   sectionOf(content, "jeongsiUniversityMatch")?.items.forEach((item) => {
     if (!item.unitKey) return;
     views.push({
-      page: "PART 2",
+      page: "PART 1",
       unitKey: item.unitKey,
       university: item.university,
       department: item.department,
@@ -58,7 +58,7 @@ const collectViews = (content: JeongsiReportContent): UnitView[] => {
     group.items.forEach((item) => {
       if (!item.judgement) return;
       views.push({
-        page: "PART 3",
+        page: "PART 2",
         unitKey: item.judgement.unitKey,
         university: item.university,
         department: item.department,
@@ -75,7 +75,7 @@ const collectViews = (content: JeongsiReportContent): UnitView[] => {
       combination.slots.forEach((slot) => {
         if (!slot.unitKey) return;
         views.push({
-          page: `PART 4 「${combination.label}」`,
+          page: `PART 3 「${combination.label}」`,
           unitKey: slot.unitKey,
           university: slot.university,
           department: slot.department,
@@ -89,7 +89,7 @@ const collectViews = (content: JeongsiReportContent): UnitView[] => {
   sectionOf(content, "jeongsiUniversityDetail")?.items.forEach((item) => {
     if (!item.judgement) return;
     views.push({
-      page: "PART 5",
+      page: "PART 4",
       unitKey: item.judgement.unitKey,
       university: item.university,
       department: item.department,
@@ -124,7 +124,7 @@ export const findReportInconsistencies = (
   const views = collectViews(content);
   const part3 = new Map(
     views
-      .filter((view) => view.page === "PART 3")
+      .filter((view) => view.page === "PART 2")
       .map((view) => [view.unitKey, view])
   );
 
@@ -133,14 +133,14 @@ export const findReportInconsistencies = (
       (group) => group.items
     ) ?? [];
   if (recommendationItems.some((item) => !item.judgement)) {
-    problems.push("PART 3 항목에 판정 근거(judgement)가 없음");
+    problems.push("PART 2 항목에 판정 근거(judgement)가 없음");
   }
 
   for (const view of views) {
-    if (view.page === "PART 3") continue;
+    if (view.page === "PART 2") continue;
     const base = part3.get(view.unitKey);
     if (!base) {
-      problems.push(`${view.page} ${labelOf(view)}: PART 3 추천 목록에 없음`);
+      problems.push(`${view.page} ${labelOf(view)}: PART 2 추천 목록에 없음`);
       continue;
     }
     if (
@@ -149,17 +149,17 @@ export const findReportInconsistencies = (
       view.group !== base.group
     ) {
       problems.push(
-        `${view.page} ${labelOf(view)}: PART 3 표기 ${labelOf(base)} 와 다름`
+        `${view.page} ${labelOf(view)}: PART 2 표기 ${labelOf(base)} 와 다름`
       );
     }
     if (view.tier !== undefined && view.tier !== base.tier) {
       problems.push(
-        `${view.page} ${labelOf(view)}: 구분 ${view.tier} ≠ PART 3 ${base.tier}`
+        `${view.page} ${labelOf(view)}: 구분 ${view.tier} ≠ PART 2 ${base.tier}`
       );
     }
     if (view.chance !== undefined && view.chance !== base.chance) {
       problems.push(
-        `${view.page} ${labelOf(view)}: 합격 가능성 ${view.chance} ≠ PART 3 ${base.chance}`
+        `${view.page} ${labelOf(view)}: 합격 가능성 ${view.chance} ≠ PART 2 ${base.chance}`
       );
     }
     if (
@@ -168,18 +168,18 @@ export const findReportInconsistencies = (
       !sameJudgement(view.judgement, base.judgement)
     ) {
       problems.push(
-        `${view.page} ${labelOf(view)}: 판정 근거 수치가 PART 3 과 다름`
+        `${view.page} ${labelOf(view)}: 판정 근거 수치가 PART 2 와 다름`
       );
     }
   }
 
   // PART 5 는 PART 3 목록 전체를 다룬다
   const part5Keys = new Set(
-    views.filter((view) => view.page === "PART 5").map((view) => view.unitKey)
+    views.filter((view) => view.page === "PART 4").map((view) => view.unitKey)
   );
   for (const [unitKey, view] of part3) {
     if (!part5Keys.has(unitKey)) {
-      problems.push(`PART 3 ${labelOf(view)}: PART 5 상세가 없음`);
+      problems.push(`PART 2 ${labelOf(view)}: PART 4 상세가 없음`);
     }
   }
 
@@ -189,12 +189,12 @@ export const findReportInconsistencies = (
     (combination) => combination.recommended
   ).length;
   if (combinations.length > 0 && recommendedCount !== 1) {
-    problems.push(`PART 4 대표 조합이 ${recommendedCount}개`);
+    problems.push(`PART 3 대표 조합이 ${recommendedCount}개`);
   }
   for (const combination of combinations) {
     const groups = combination.slots.map((slot) => slot.group);
     if (new Set(groups).size !== groups.length) {
-      problems.push(`PART 4 「${combination.label}」: 같은 군에 원서 두 장`);
+      problems.push(`PART 3 「${combination.label}」: 같은 군에 원서 두 장`);
     }
   }
 

@@ -8,6 +8,8 @@
     "region": "서울",
     "group": "다",
     "quota": 20,
+    "admissionsUrl": "https://enter.konkuk.ac.kr",
+    "guidePages": "p.17",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -170,6 +172,8 @@
     "region": "서울",
     "group": "다",
     "quota": 13,
+    "admissionsUrl": "https://enter.konkuk.ac.kr",
+    "guidePages": "p.17",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -332,6 +336,8 @@
     "region": "서울",
     "group": "가",
     "quota": 27,
+    "admissionsUrl": "https://enter.konkuk.ac.kr",
+    "guidePages": "p.17",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -500,6 +506,8 @@
         "competitionRate": 11.67
       }
     ],
+    "admissionsUrl": "https://enter.konkuk.ac.kr",
+    "guidePages": "p.18",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -662,6 +670,8 @@
     "region": "서울",
     "group": "다",
     "quota": 23,
+    "admissionsUrl": "https://enter.konkuk.ac.kr",
+    "guidePages": "p.18",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -824,6 +834,8 @@
     "region": "서울",
     "group": "나",
     "quota": 14,
+    "admissionsUrl": "https://enter.konkuk.ac.kr",
+    "guidePages": "p.18",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -989,6 +1001,8 @@
     "quota": 11,
     "suneungWeight": 95,
     "selectionNote": "학생부 5% · 학생부(교과) 5%, 출결 감점",
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -1061,6 +1075,8 @@
         "additionalPassRate": 236.4
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -1133,6 +1149,8 @@
         "additionalPassRate": 104
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -1205,6 +1223,8 @@
         "additionalPassRate": 118.2
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -1277,6 +1297,8 @@
         "additionalPassRate": 161.9
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -1348,6 +1370,8 @@
         "additionalPassRate": 68.8
       }
     ],
+    "admissionsUrl": "https://iphak.khu.ac.kr",
+    "guidePages": "p.16",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 600,
@@ -1522,6 +1546,8 @@
         "additionalPassRate": 56.8
       }
     ],
+    "admissionsUrl": "https://iphak.khu.ac.kr",
+    "guidePages": "p.16",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 600,
@@ -1696,6 +1722,8 @@
         "additionalPassRate": 12.5
       }
     ],
+    "admissionsUrl": "https://iphak.khu.ac.kr",
+    "guidePages": "p.16",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 600,
@@ -1870,6 +1898,8 @@
         "additionalPassRate": 15.4
       }
     ],
+    "admissionsUrl": "https://iphak.khu.ac.kr",
+    "guidePages": "p.16",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 600,
@@ -2044,6 +2074,8 @@
         "additionalPassRate": 20.5
       }
     ],
+    "admissionsUrl": "https://iphak.khu.ac.kr",
+    "guidePages": "p.17",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 600,
@@ -2225,6 +2257,8 @@
         "additionalPassRate": 55
       }
     ],
+    "admissionsUrl": "https://iphak.khu.ac.kr",
+    "guidePages": "p.17",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 600,
@@ -2394,6 +2428,8 @@
     "region": "서울",
     "group": "가",
     "quota": 21,
+    "admissionsUrl": "https://oku.korea.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수100·탐80(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -2558,6 +2594,8 @@
     "region": "서울",
     "group": "가",
     "quota": 20,
+    "admissionsUrl": "https://oku.korea.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수100·탐80(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -2729,6 +2767,8 @@
         "additionalPassRate": 120
       }
     ],
+    "admissionsUrl": "https://iphak.kw.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -2915,6 +2955,8 @@
         "additionalPassRate": 70
       }
     ],
+    "admissionsUrl": "https://iphak.kw.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -3101,6 +3143,8 @@
         "additionalPassRate": 113.6
       }
     ],
+    "admissionsUrl": "https://iphak.kw.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -3287,6 +3331,8 @@
         "additionalPassRate": 91.7
       }
     ],
+    "admissionsUrl": "https://iphak.kw.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -3473,6 +3519,8 @@
         "additionalPassRate": 87.5
       }
     ],
+    "admissionsUrl": "https://iphak.kw.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -3659,6 +3707,8 @@
         "additionalPassRate": 90.9
       }
     ],
+    "admissionsUrl": "https://iphak.kw.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -3845,6 +3895,8 @@
         "additionalPassRate": 50
       }
     ],
+    "admissionsUrl": "https://iphak.kw.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -4031,6 +4083,8 @@
         "additionalPassRate": 75
       }
     ],
+    "admissionsUrl": "https://iphak.kw.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -4217,6 +4271,8 @@
         "additionalPassRate": 66.7
       }
     ],
+    "admissionsUrl": "https://admission.kookmin.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -4290,6 +4346,8 @@
         "competitionRate": 10.33
       }
     ],
+    "admissionsUrl": "https://admission.kookmin.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -4361,6 +4419,8 @@
         "additionalPassRate": 140
       }
     ],
+    "admissionsUrl": "https://admission.kookmin.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -4435,6 +4495,8 @@
         "competitionRate": 16.33
       }
     ],
+    "admissionsUrl": "https://admission.kookmin.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -4511,6 +4573,8 @@
     "region": "서울",
     "group": "다",
     "quota": 9,
+    "admissionsUrl": "https://admission.kookmin.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -4594,6 +4658,8 @@
         "additionalPassRate": 85.7
       }
     ],
+    "admissionsUrl": "https://admission.kookmin.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -4681,6 +4747,8 @@
         "competitionRate": 10.5
       }
     ],
+    "admissionsUrl": "https://admission.kookmin.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -4757,6 +4825,8 @@
     "region": "서울",
     "group": "다",
     "quota": 5,
+    "admissionsUrl": "https://admission.kookmin.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -4828,6 +4898,8 @@
         "additionalPassRate": 140
       }
     ],
+    "admissionsUrl": "https://admission.kookmin.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -4916,6 +4988,8 @@
         "additionalPassRate": 209.1
       }
     ],
+    "admissionsUrl": "https://admission.kookmin.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -5005,6 +5079,8 @@
         "additionalPassRate": 237.5
       }
     ],
+    "admissionsUrl": "https://ipsi.dongguk.edu",
+    "guidePages": "p.8~9",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -5187,6 +5263,8 @@
         "additionalPassRate": 66.7
       }
     ],
+    "admissionsUrl": "https://ipsi.dongguk.edu",
+    "guidePages": "p.8~9",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -5379,6 +5457,8 @@
         "additionalPassRate": 40
       }
     ],
+    "admissionsUrl": "https://ipsi.dongguk.edu",
+    "guidePages": "p.8~9",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -5570,6 +5650,8 @@
         "additionalPassRate": 71.2
       }
     ],
+    "admissionsUrl": "https://ipsi.dongguk.edu",
+    "guidePages": "p.8~9",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -5761,6 +5843,8 @@
         "additionalPassRate": 81.2
       }
     ],
+    "admissionsUrl": "https://ipsi.dongguk.edu",
+    "guidePages": "p.8~9",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -5952,6 +6036,8 @@
         "additionalPassRate": 100
       }
     ],
+    "admissionsUrl": "https://ipsi.dongguk.edu",
+    "guidePages": "p.8~9",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -6140,6 +6226,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "학생부 10% · 학생부평가(정성 종합평가: 학업역량·진로탐구역량) 10%(100점)",
+    "admissionsUrl": "https://ipsi.dongguk.edu",
+    "guidePages": "p.8~9",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -6319,6 +6407,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "학생부 10% · 학생부평가(정성 종합평가: 학업역량·진로탐구역량) 10%(100점)",
+    "admissionsUrl": "https://ipsi.dongguk.edu",
+    "guidePages": "p.8~9",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -6498,6 +6588,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "학생부 10% · 학생부평가(정성 종합평가: 학업역량·진로탐구역량) 10%(100점)",
+    "admissionsUrl": "https://ipsi.dongguk.edu",
+    "guidePages": "p.8~9",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -6677,6 +6769,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "학생부 10% · 학생부평가(정성 종합평가: 학업역량·진로탐구역량) 10%(100점)",
+    "admissionsUrl": "https://ipsi.dongguk.edu",
+    "guidePages": "p.8~9",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -6870,6 +6964,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "학생부 10% · 학생부평가(정성 종합평가: 학업역량·진로탐구역량) 10%(100점)",
+    "admissionsUrl": "https://ipsi.dongguk.edu",
+    "guidePages": "p.8~9",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -7051,6 +7147,8 @@
         "additionalPassRate": 55.7
       }
     ],
+    "admissionsUrl": "https://iphak.mju.ac.kr",
+    "guidePages": "p.6~7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -7126,6 +7224,8 @@
         "additionalPassRate": 36.5
       }
     ],
+    "admissionsUrl": "https://iphak.mju.ac.kr",
+    "guidePages": "p.6~7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -7201,6 +7301,8 @@
         "additionalPassRate": 47.2
       }
     ],
+    "admissionsUrl": "https://iphak.mju.ac.kr",
+    "guidePages": "p.6~7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -7276,6 +7378,8 @@
         "additionalPassRate": 52.2
       }
     ],
+    "admissionsUrl": "https://iphak.mju.ac.kr",
+    "guidePages": "p.6~7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -7351,6 +7455,8 @@
         "additionalPassRate": 106.9
       }
     ],
+    "admissionsUrl": "https://iphak.mju.ac.kr",
+    "guidePages": "p.6~7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -7426,6 +7532,8 @@
         "additionalPassRate": 134.6
       }
     ],
+    "admissionsUrl": "https://iphak.mju.ac.kr",
+    "guidePages": "p.6~7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -7504,6 +7612,8 @@
         "additionalPassRate": 187.5
       }
     ],
+    "admissionsUrl": "https://admission.smu.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -7592,6 +7702,8 @@
         "additionalPassRate": 158.8
       }
     ],
+    "admissionsUrl": "https://admission.smu.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -7680,6 +7792,8 @@
         "additionalPassRate": 190.9
       }
     ],
+    "admissionsUrl": "https://admission.smu.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -7768,6 +7882,8 @@
         "additionalPassRate": 171
       }
     ],
+    "admissionsUrl": "https://admission.smu.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -7856,6 +7972,8 @@
         "additionalPassRate": 155.6
       }
     ],
+    "admissionsUrl": "https://admission.smu.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -7944,6 +8062,8 @@
         "additionalPassRate": 155.6
       }
     ],
+    "admissionsUrl": "https://admission.smu.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -8032,6 +8152,8 @@
         "additionalPassRate": 200
       }
     ],
+    "admissionsUrl": "https://admission.smu.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -8120,6 +8242,8 @@
         "additionalPassRate": 190.9
       }
     ],
+    "admissionsUrl": "https://admission.smu.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -8208,6 +8332,8 @@
         "additionalPassRate": 127.3
       }
     ],
+    "admissionsUrl": "https://admission.smu.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -8296,6 +8422,8 @@
         "additionalPassRate": 142.9
       }
     ],
+    "admissionsUrl": "https://admission.smu.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -8384,6 +8512,8 @@
         "additionalPassRate": 128.6
       }
     ],
+    "admissionsUrl": "https://admission.smu.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -8460,6 +8590,8 @@
     "region": "서울",
     "group": "가",
     "quota": 11,
+    "admissionsUrl": "https://admission.swu.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 400,
@@ -8541,6 +8673,8 @@
         "additionalPassRate": 300
       }
     ],
+    "admissionsUrl": "https://ipsi.sejong.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -8713,6 +8847,8 @@
         "additionalPassRate": 150
       }
     ],
+    "admissionsUrl": "https://ipsi.sejong.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -8885,6 +9021,8 @@
         "additionalPassRate": 150
       }
     ],
+    "admissionsUrl": "https://ipsi.sejong.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -9056,6 +9194,8 @@
         "competitionRate": 15
       }
     ],
+    "admissionsUrl": "https://ipsi.sejong.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -9228,6 +9368,8 @@
         "additionalPassRate": 233.3
       }
     ],
+    "admissionsUrl": "https://ipsi.sejong.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -9399,6 +9541,8 @@
         "competitionRate": 12.5
       }
     ],
+    "admissionsUrl": "https://ipsi.sejong.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -9571,6 +9715,8 @@
         "additionalPassRate": 75
       }
     ],
+    "admissionsUrl": "https://ipsi.sejong.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -9743,6 +9889,8 @@
         "additionalPassRate": 100
       }
     ],
+    "admissionsUrl": "https://ipsi.sejong.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -9928,6 +10076,8 @@
         "competitionRate": 19
       }
     ],
+    "admissionsUrl": "https://ipsi.sejong.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -10114,6 +10264,8 @@
         "additionalPassRate": 150
       }
     ],
+    "admissionsUrl": "https://ipsi.sejong.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -10299,6 +10451,8 @@
         "competitionRate": 11
       }
     ],
+    "admissionsUrl": "https://ipsi.sejong.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -10485,6 +10639,8 @@
         "additionalPassRate": 125
       }
     ],
+    "admissionsUrl": "https://ipsi.sejong.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -10676,6 +10832,8 @@
         "additionalPassRate": 83.3
       }
     ],
+    "admissionsUrl": "https://ipsi.sejong.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -10867,6 +11025,8 @@
         "additionalPassRate": 118.2
       }
     ],
+    "admissionsUrl": "https://ipsi.sejong.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -11052,6 +11212,8 @@
         "competitionRate": 13
       }
     ],
+    "admissionsUrl": "https://ipsi.sejong.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -11237,6 +11399,8 @@
         "competitionRate": 10.5
       }
     ],
+    "admissionsUrl": "https://ipsi.sejong.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -11423,6 +11587,8 @@
         "additionalPassRate": 200
       }
     ],
+    "admissionsUrl": "https://ipsi.sejong.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -11608,6 +11774,8 @@
         "competitionRate": 14
       }
     ],
+    "admissionsUrl": "https://ipsi.sejong.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -11793,6 +11961,8 @@
         "competitionRate": 11.5
       }
     ],
+    "admissionsUrl": "https://ipsi.sejong.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -11986,6 +12156,8 @@
     ],
     "suneungWeight": 95,
     "selectionNote": "학생부 5% · 학교생활기록부 50점(교과 등급·성취도 점수, 출결 감점)",
+    "admissionsUrl": "https://admission.yonsei.ac.kr",
+    "guidePages": "p.6~7",
     "statedRatios": "국100·수100·영100·탐50(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -12167,6 +12339,8 @@
     ],
     "suneungWeight": 95,
     "selectionNote": "학생부 5% · 학교생활기록부 50점(교과 등급·성취도 점수, 출결 감점)",
+    "admissionsUrl": "https://admission.yonsei.ac.kr",
+    "guidePages": "p.6~7",
     "statedRatios": "국100·수150·영100·탐150(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -12352,6 +12526,8 @@
     ],
     "suneungWeight": 95,
     "selectionNote": "학생부 5% · 학교생활기록부 50점(교과 등급·성취도 점수, 출결 감점)",
+    "admissionsUrl": "https://admission.yonsei.ac.kr",
+    "guidePages": "p.6~7",
     "statedRatios": "국100·수150·영100·탐150(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -12525,6 +12701,8 @@
     "quota": 20,
     "suneungWeight": 95,
     "selectionNote": "학생부 5% · 학교생활기록부 50점(교과 등급·성취도 점수, 출결 감점)",
+    "admissionsUrl": "https://admission.yonsei.ac.kr",
+    "guidePages": "p.6~7",
     "statedRatios": "국100·수150·영100·탐150(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -12698,6 +12876,8 @@
     "quota": 23,
     "suneungWeight": 95,
     "selectionNote": "학생부 5% · 학교생활기록부 50점(교과 등급·성취도 점수, 출결 감점)",
+    "admissionsUrl": "https://admission.yonsei.ac.kr",
+    "guidePages": "p.6~7",
     "statedRatios": "국100·수150·영100·탐150(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -12883,6 +13063,8 @@
     ],
     "suneungWeight": 95,
     "selectionNote": "학생부 5% · 학교생활기록부 50점(교과 등급·성취도 점수, 출결 감점)",
+    "admissionsUrl": "https://admission.yonsei.ac.kr",
+    "guidePages": "p.6~7",
     "statedRatios": "국100·수100·영100·탐50(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -13064,6 +13246,8 @@
     ],
     "suneungWeight": 95,
     "selectionNote": "학생부 5% · 학교생활기록부 50점(교과 등급·성취도 점수, 출결 감점)",
+    "admissionsUrl": "https://admission.yonsei.ac.kr",
+    "guidePages": "p.6~7",
     "statedRatios": "국100·수100·영100·탐50(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -13245,6 +13429,8 @@
     ],
     "suneungWeight": 95,
     "selectionNote": "학생부 5% · 학교생활기록부 50점(교과 등급·성취도 점수, 출결 감점)",
+    "admissionsUrl": "https://admission.yonsei.ac.kr",
+    "guidePages": "p.6~7",
     "statedRatios": "국100·수100·영100·탐50(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -13426,6 +13612,8 @@
     ],
     "suneungWeight": 85,
     "selectionNote": "기타 15% · 실기(기본 운동능력) 100 + 면접 50",
+    "admissionsUrl": "https://admission.yonsei.ac.kr",
+    "guidePages": "p.6~7",
     "statedRatios": "국100·수100·영100·탐50(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -13604,6 +13792,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "학생부 5% · 기타 5% · 1단계(수능900+학생부50, 3배수) → 2단계 면접 50 추가",
+    "admissionsUrl": "https://admission.yonsei.ac.kr",
+    "guidePages": "p.6~7",
     "statedRatios": "국100·수100·영100·탐50(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -13782,6 +13972,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "학생부 10% · 비교과(출결) 10%(미인정 결석 일수 환산)",
+    "admissionsUrl": "https://admission.cau.ac.kr",
+    "guidePages": "p.15~17",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -13961,6 +14153,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "학생부 10% · 비교과(출결) 10%(미인정 결석 일수 환산)",
+    "admissionsUrl": "https://admission.cau.ac.kr",
+    "guidePages": "p.15~17",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -14140,6 +14334,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "학생부 10% · 비교과(출결) 10%(미인정 결석 일수 환산)",
+    "admissionsUrl": "https://admission.cau.ac.kr",
+    "guidePages": "p.15~17",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -14319,6 +14515,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "학생부 10% · 비교과(출결) 10%(미인정 결석 일수 환산)",
+    "admissionsUrl": "https://admission.cau.ac.kr",
+    "guidePages": "p.15~17",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -14495,6 +14693,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "학생부 10% · 비교과(출결) 10%(미인정 결석 일수 환산)",
+    "admissionsUrl": "https://admission.cau.ac.kr",
+    "guidePages": "p.15~17",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -14678,6 +14878,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "학생부 10% · 비교과(출결) 10%(미인정 결석 일수 환산)",
+    "admissionsUrl": "https://admission.cau.ac.kr",
+    "guidePages": "p.15~17",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -14861,6 +15063,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "학생부 10% · 비교과(출결) 10%(미인정 결석 일수 환산)",
+    "admissionsUrl": "https://admission.cau.ac.kr",
+    "guidePages": "p.15~17",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -15043,6 +15247,8 @@
       }
     ],
     "selectionNote": "학교폭력 조치사항 감점(4~7호 100~400점, 8~9호 불합격)",
+    "admissionsUrl": "https://enter.hansung.ac.kr",
+    "guidePages": "p.3",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -15122,6 +15328,8 @@
       }
     ],
     "selectionNote": "학교폭력 조치사항 감점(4~7호 100~400점, 8~9호 불합격)",
+    "admissionsUrl": "https://enter.hansung.ac.kr",
+    "guidePages": "p.3",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -15207,6 +15415,8 @@
       }
     ],
     "selectionNote": "학교폭력 8·9호 10% 감점",
+    "admissionsUrl": "https://ipsi.catholic.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -15295,6 +15505,8 @@
       }
     ],
     "selectionNote": "학교폭력 8·9호 10% 감점",
+    "admissionsUrl": "https://ipsi.catholic.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -15380,6 +15592,8 @@
         "additionalPassRate": 138.3
       }
     ],
+    "admissionsUrl": "https://admission.kangnam.ac.kr",
+    "guidePages": "p.12",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -15463,6 +15677,8 @@
         "additionalPassRate": 111.6
       }
     ],
+    "admissionsUrl": "https://admission.kangnam.ac.kr",
+    "guidePages": "p.12",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -15546,6 +15762,8 @@
         "additionalPassRate": 104.9
       }
     ],
+    "admissionsUrl": "https://admission.kangnam.ac.kr",
+    "guidePages": "p.12",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -15629,6 +15847,8 @@
         "additionalPassRate": 52.1
       }
     ],
+    "admissionsUrl": "https://admission.kangnam.ac.kr",
+    "guidePages": "p.12",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -15702,6 +15922,8 @@
     "quota": 20,
     "suneungWeight": 95,
     "selectionNote": "학생부 5% · 학생부(교과) 5%, 출결 감점",
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -15773,6 +15995,8 @@
         "additionalPassRate": 111.4
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -15843,6 +16067,8 @@
         "additionalPassRate": 68.8
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -15914,6 +16140,8 @@
         "additionalPassRate": 109.5
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -15985,6 +16213,8 @@
         "additionalPassRate": 90
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -16056,6 +16286,8 @@
         "additionalPassRate": 80
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -16127,6 +16359,8 @@
         "additionalPassRate": 130
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -16198,6 +16432,8 @@
         "additionalPassRate": 170
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -16269,6 +16505,8 @@
         "additionalPassRate": 86.3
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -16340,6 +16578,8 @@
         "additionalPassRate": 42.9
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -16411,6 +16651,8 @@
         "additionalPassRate": 73.1
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -16482,6 +16724,8 @@
         "additionalPassRate": 60
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -16553,6 +16797,8 @@
         "additionalPassRate": 103.6
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -16624,6 +16870,8 @@
         "additionalPassRate": 70.6
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -16694,6 +16942,8 @@
         "additionalPassRate": 98.7
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -16765,6 +17015,8 @@
         "additionalPassRate": 81.8
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -16836,6 +17088,8 @@
         "additionalPassRate": 77.5
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -16907,6 +17161,8 @@
         "additionalPassRate": 140
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -16978,6 +17234,8 @@
         "additionalPassRate": 85
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -17049,6 +17307,8 @@
         "additionalPassRate": 125
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -17120,6 +17380,8 @@
         "additionalPassRate": 125
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -17191,6 +17453,8 @@
         "additionalPassRate": 88.9
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -17262,6 +17526,8 @@
         "additionalPassRate": 87.5
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -17333,6 +17599,8 @@
         "additionalPassRate": 51.7
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -17404,6 +17672,8 @@
         "additionalPassRate": 136.4
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -17475,6 +17745,8 @@
         "additionalPassRate": 137.5
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -17546,6 +17818,8 @@
         "additionalPassRate": 64.3
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -17616,6 +17890,8 @@
         "additionalPassRate": 92.9
       }
     ],
+    "admissionsUrl": "https://enter.kyonggi.ac.kr",
+    "guidePages": "p.3~4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -17687,6 +17963,8 @@
         "additionalPassRate": 135.3
       }
     ],
+    "admissionsUrl": "https://ipsi.dankook.ac.kr",
+    "guidePages": "p.26~27",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -17775,6 +18053,8 @@
         "additionalPassRate": 123.5
       }
     ],
+    "admissionsUrl": "https://ipsi.dankook.ac.kr",
+    "guidePages": "p.26~27",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -17863,6 +18143,8 @@
         "additionalPassRate": 161.5
       }
     ],
+    "admissionsUrl": "https://ipsi.dankook.ac.kr",
+    "guidePages": "p.26~27",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -17951,6 +18233,8 @@
         "additionalPassRate": 83.3
       }
     ],
+    "admissionsUrl": "https://ipsi.dankook.ac.kr",
+    "guidePages": "p.26~27",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -18039,6 +18323,8 @@
         "additionalPassRate": 109.1
       }
     ],
+    "admissionsUrl": "https://ipsi.dankook.ac.kr",
+    "guidePages": "p.26~27",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -18127,6 +18413,8 @@
         "additionalPassRate": 70
       }
     ],
+    "admissionsUrl": "https://ipsi.dankook.ac.kr",
+    "guidePages": "p.26~27",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -18215,6 +18503,8 @@
         "additionalPassRate": 60
       }
     ],
+    "admissionsUrl": "https://ipsi.dankook.ac.kr",
+    "guidePages": "p.26~27",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -18298,6 +18588,8 @@
         "additionalPassRate": 94.7
       }
     ],
+    "admissionsUrl": "https://ipsi.dankook.ac.kr",
+    "guidePages": "p.26~27",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -18386,6 +18678,8 @@
         "additionalPassRate": 122.2
       }
     ],
+    "admissionsUrl": "https://ipsi.dankook.ac.kr",
+    "guidePages": "p.26~27",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -18474,6 +18768,8 @@
         "additionalPassRate": 208.3
       }
     ],
+    "admissionsUrl": "https://ipsi.dankook.ac.kr",
+    "guidePages": "p.26~27",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -18563,6 +18859,8 @@
         "additionalPassRate": 106.8
       }
     ],
+    "admissionsUrl": "https://iphak.mju.ac.kr",
+    "guidePages": "p.6~7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -18644,6 +18942,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "학생부 10% · 비교과(출결) 10%(미인정 결석 일수 환산)",
+    "admissionsUrl": "https://admission.cau.ac.kr",
+    "guidePages": "p.15~17",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -18823,6 +19123,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "학생부 10% · 비교과(출결) 10%(미인정 결석 일수 환산)",
+    "admissionsUrl": "https://admission.cau.ac.kr",
+    "guidePages": "p.15~17",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -19007,6 +19309,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "학생부 10% · 비교과(출결) 10%(미인정 결석 일수 환산)",
+    "admissionsUrl": "https://admission.cau.ac.kr",
+    "guidePages": "p.15~17",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -19177,6 +19481,8 @@
     "region": "수도권",
     "group": "다",
     "quota": 3,
+    "admissionsUrl": "https://ipsi.dyu.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -19249,6 +19555,8 @@
     "region": "수도권",
     "group": "다",
     "quota": 1,
+    "admissionsUrl": "https://ipsi.dyu.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -19331,6 +19639,8 @@
         "competitionRate": 6.9
       }
     ],
+    "admissionsUrl": "https://ipsi.sungkyul.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -19416,6 +19726,8 @@
         "competitionRate": 6.9
       }
     ],
+    "admissionsUrl": "https://ipsi.sungkyul.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -19501,6 +19813,8 @@
         "competitionRate": 14.7
       }
     ],
+    "admissionsUrl": "https://ipsi.sungkyul.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -19586,6 +19900,8 @@
         "competitionRate": 7.6
       }
     ],
+    "admissionsUrl": "https://ipsi.sungkyul.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -19671,6 +19987,8 @@
         "competitionRate": 8.2
       }
     ],
+    "admissionsUrl": "https://ipsi.sungkyul.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -19756,6 +20074,8 @@
         "competitionRate": 10.1
       }
     ],
+    "admissionsUrl": "https://ipsi.sungkyul.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -19841,6 +20161,8 @@
         "competitionRate": 6.7
       }
     ],
+    "admissionsUrl": "https://ipsi.sungkyul.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -19926,6 +20248,8 @@
         "competitionRate": 5.9
       }
     ],
+    "admissionsUrl": "https://ipsi.sungkyul.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -20006,6 +20330,8 @@
         "competitionRate": 10.1
       }
     ],
+    "admissionsUrl": "https://ipsi.sungkyul.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -20089,6 +20415,8 @@
         "additionalPassRate": 50
       }
     ],
+    "admissionsUrl": "https://ipsi.suwon.ac.kr",
+    "guidePages": "p.16",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -20173,6 +20501,8 @@
     "region": "수도권",
     "group": "나",
     "quota": 9,
+    "admissionsUrl": "https://ipsi.suwon.ac.kr",
+    "guidePages": "p.16",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -20264,6 +20594,8 @@
         "additionalPassRate": 60
       }
     ],
+    "admissionsUrl": "https://ipsi.suwon.ac.kr",
+    "guidePages": "p.16",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -20360,6 +20692,8 @@
         "additionalPassRate": 58.3
       }
     ],
+    "admissionsUrl": "https://ipsi.suwon.ac.kr",
+    "guidePages": "p.16",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -20456,6 +20790,8 @@
         "additionalPassRate": 43.6
       }
     ],
+    "admissionsUrl": "https://ipsi.suwon.ac.kr",
+    "guidePages": "p.17",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -20552,6 +20888,8 @@
         "additionalPassRate": 40
       }
     ],
+    "admissionsUrl": "https://ipsi.suwon.ac.kr",
+    "guidePages": "p.17",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -20636,6 +20974,8 @@
     "region": "수도권",
     "group": "다",
     "quota": 31,
+    "admissionsUrl": "https://ipsi.cha.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -20724,6 +21064,8 @@
         "additionalPassRate": 91.7
       }
     ],
+    "admissionsUrl": "https://ipsi.tukorea.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 500,
@@ -20807,6 +21149,8 @@
         "additionalPassRate": 93.8
       }
     ],
+    "admissionsUrl": "https://ipsi.tukorea.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 500,
@@ -20885,6 +21229,8 @@
         "additionalPassRate": 100
       }
     ],
+    "admissionsUrl": "https://ipsi.tukorea.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 500,
@@ -20963,6 +21309,8 @@
         "additionalPassRate": 57.1
       }
     ],
+    "admissionsUrl": "https://ipsi.tukorea.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 500,
@@ -21034,6 +21382,8 @@
     "region": "지방",
     "group": "가",
     "quota": 2,
+    "admissionsUrl": "https://ipsi.ut.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -21108,6 +21458,8 @@
     "region": "지방",
     "group": "다",
     "quota": 2,
+    "admissionsUrl": "https://ipsi.ut.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -21182,6 +21534,8 @@
     "region": "지방",
     "group": "다",
     "quota": 1,
+    "admissionsUrl": "https://ipsi.ut.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -21256,6 +21610,8 @@
     "region": "지방",
     "group": "다",
     "quota": 1,
+    "admissionsUrl": "https://ipsi.ut.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -21336,6 +21692,8 @@
         "additionalPassRate": 150.7
       }
     ],
+    "admissionsUrl": "https://ipsi.kornu.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -21413,6 +21771,8 @@
         "competitionRate": 6
       }
     ],
+    "admissionsUrl": "https://ipsi.kornu.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -21484,6 +21844,8 @@
     "region": "지방",
     "group": "다",
     "quota": 1,
+    "admissionsUrl": "https://ipsi.nsu.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -21556,6 +21918,8 @@
     "region": "지방",
     "group": "나",
     "quota": 1,
+    "admissionsUrl": "https://ipsi.nsu.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -21628,6 +21992,8 @@
     "region": "지방",
     "group": "다",
     "quota": 1,
+    "admissionsUrl": "https://ipsi.nsu.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -21713,6 +22079,8 @@
         "additionalPassRate": 58.3
       }
     ],
+    "admissionsUrl": "https://ipsi.dankook.ac.kr",
+    "guidePages": "p.26",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -21797,6 +22165,8 @@
         "additionalPassRate": 84.6
       }
     ],
+    "admissionsUrl": "https://ipsi.dankook.ac.kr",
+    "guidePages": "p.26",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -21881,6 +22251,8 @@
         "additionalPassRate": 53.8
       }
     ],
+    "admissionsUrl": "https://ipsi.dankook.ac.kr",
+    "guidePages": "p.26",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -21965,6 +22337,8 @@
         "additionalPassRate": 94.7
       }
     ],
+    "admissionsUrl": "https://ipsi.dankook.ac.kr",
+    "guidePages": "p.26",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -22049,6 +22423,8 @@
         "additionalPassRate": 40
       }
     ],
+    "admissionsUrl": "https://ipsi.dankook.ac.kr",
+    "guidePages": "p.26",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -22133,6 +22509,8 @@
         "additionalPassRate": 21.4
       }
     ],
+    "admissionsUrl": "https://ipsi.dankook.ac.kr",
+    "guidePages": "p.26",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -22217,6 +22595,8 @@
         "additionalPassRate": 15.8
       }
     ],
+    "admissionsUrl": "https://ipsi.dankook.ac.kr",
+    "guidePages": "p.26",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -22301,6 +22681,8 @@
         "additionalPassRate": 38.5
       }
     ],
+    "admissionsUrl": "https://ipsi.dankook.ac.kr",
+    "guidePages": "p.26",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -22385,6 +22767,8 @@
         "additionalPassRate": 25
       }
     ],
+    "admissionsUrl": "https://ipsi.dankook.ac.kr",
+    "guidePages": "p.26",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -22469,6 +22853,8 @@
         "additionalPassRate": 50
       }
     ],
+    "admissionsUrl": "https://ipsi.dankook.ac.kr",
+    "guidePages": "p.26",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -22553,6 +22939,8 @@
         "additionalPassRate": 63.2
       }
     ],
+    "admissionsUrl": "https://ipsi.dankook.ac.kr",
+    "guidePages": "p.26",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -22636,6 +23024,8 @@
         "additionalPassRate": 137.5
       }
     ],
+    "admissionsUrl": "https://ipsi.dju.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -22712,6 +23102,8 @@
     "region": "지방",
     "group": "나",
     "quota": 4,
+    "admissionsUrl": "https://ipsi.bu.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -22783,6 +23175,8 @@
     "region": "지방",
     "group": "가",
     "quota": 2,
+    "admissionsUrl": "https://ipsi.bu.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -22867,6 +23261,8 @@
         "additionalPassRate": 30.4
       }
     ],
+    "admissionsUrl": "https://admission.smu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -22956,6 +23352,8 @@
         "additionalPassRate": 57.1
       }
     ],
+    "admissionsUrl": "https://admission.smu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -23045,6 +23443,8 @@
         "additionalPassRate": 88.2
       }
     ],
+    "admissionsUrl": "https://admission.smu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -23134,6 +23534,8 @@
         "additionalPassRate": 58.3
       }
     ],
+    "admissionsUrl": "https://admission.smu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -23223,6 +23625,8 @@
         "additionalPassRate": 33.3
       }
     ],
+    "admissionsUrl": "https://admission.smu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -23312,6 +23716,8 @@
         "additionalPassRate": 42.9
       }
     ],
+    "admissionsUrl": "https://admission.smu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -23401,6 +23807,8 @@
         "additionalPassRate": 33.3
       }
     ],
+    "admissionsUrl": "https://admission.smu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -23490,6 +23898,8 @@
         "additionalPassRate": 28.6
       }
     ],
+    "admissionsUrl": "https://admission.smu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -23579,6 +23989,8 @@
         "additionalPassRate": 11.1
       }
     ],
+    "admissionsUrl": "https://admission.smu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -23668,6 +24080,8 @@
         "additionalPassRate": 30.8
       }
     ],
+    "admissionsUrl": "https://admission.smu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -23757,6 +24171,8 @@
         "additionalPassRate": 42.9
       }
     ],
+    "admissionsUrl": "https://admission.smu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -23846,6 +24262,8 @@
         "additionalPassRate": 41.7
       }
     ],
+    "admissionsUrl": "https://admission.smu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -23935,6 +24353,8 @@
         "additionalPassRate": 57.4
       }
     ],
+    "admissionsUrl": "https://admission.smu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -24023,6 +24443,8 @@
         "additionalPassRate": 142.9
       }
     ],
+    "admissionsUrl": "https://ipsi.woosuk.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 400,
@@ -24105,6 +24527,8 @@
         "competitionRate": 14
       }
     ],
+    "admissionsUrl": "https://ipsi.wsu.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 200,
@@ -24188,6 +24612,8 @@
         "competitionRate": 19.67
       }
     ],
+    "admissionsUrl": "https://ipsi.wsu.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 200,
@@ -24271,6 +24697,8 @@
         "competitionRate": 10.67
       }
     ],
+    "admissionsUrl": "https://ipsi.wsu.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 200,
@@ -24354,6 +24782,8 @@
         "competitionRate": 10
       }
     ],
+    "admissionsUrl": "https://ipsi.wsu.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 200,
@@ -24438,6 +24868,8 @@
         "additionalPassRate": 144.4
       }
     ],
+    "admissionsUrl": "https://ipsi.u1.ac.kr",
+    "guidePages": "p.3",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -24525,6 +24957,8 @@
         "additionalPassRate": 143.8
       }
     ],
+    "admissionsUrl": "https://ipsi.u1.ac.kr",
+    "guidePages": "p.3",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -24612,6 +25046,8 @@
         "additionalPassRate": 188.9
       }
     ],
+    "admissionsUrl": "https://ipsi.u1.ac.kr",
+    "guidePages": "p.3",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -24699,6 +25135,8 @@
         "additionalPassRate": 223.5
       }
     ],
+    "admissionsUrl": "https://ipsi.u1.ac.kr",
+    "guidePages": "p.3",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -24786,6 +25224,8 @@
         "additionalPassRate": 283.3
       }
     ],
+    "admissionsUrl": "https://ipsi.u1.ac.kr",
+    "guidePages": "p.3",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -24873,6 +25313,8 @@
         "additionalPassRate": 433.3
       }
     ],
+    "admissionsUrl": "https://ipsi.u1.ac.kr",
+    "guidePages": "p.3",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -24959,6 +25401,8 @@
         "additionalPassRate": 220
       }
     ],
+    "admissionsUrl": "https://ipsi.u1.ac.kr",
+    "guidePages": "p.3",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -25045,6 +25489,8 @@
         "additionalPassRate": 141.7
       }
     ],
+    "admissionsUrl": "https://ipsi.u1.ac.kr",
+    "guidePages": "p.3",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -25131,6 +25577,8 @@
         "additionalPassRate": 123.8
       }
     ],
+    "admissionsUrl": "https://ipsi.u1.ac.kr",
+    "guidePages": "p.3",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -25218,6 +25666,8 @@
         "additionalPassRate": 135.7
       }
     ],
+    "admissionsUrl": "https://ipsi.u1.ac.kr",
+    "guidePages": "p.3",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -25306,6 +25756,8 @@
         "additionalPassRate": 193.8
       }
     ],
+    "admissionsUrl": "https://ipsi.u1.ac.kr",
+    "guidePages": "p.3",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -25394,6 +25846,8 @@
         "additionalPassRate": 208.3
       }
     ],
+    "admissionsUrl": "https://ipsi.u1.ac.kr",
+    "guidePages": "p.3",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -25482,6 +25936,8 @@
         "additionalPassRate": 117.4
       }
     ],
+    "admissionsUrl": "https://ipsi.u1.ac.kr",
+    "guidePages": "p.3",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -25570,6 +26026,8 @@
         "additionalPassRate": 126.3
       }
     ],
+    "admissionsUrl": "https://ipsi.u1.ac.kr",
+    "guidePages": "p.3",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -25658,6 +26116,8 @@
         "additionalPassRate": 258.1
       }
     ],
+    "admissionsUrl": "https://ipsi.u1.ac.kr",
+    "guidePages": "p.3",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -25745,6 +26205,8 @@
         "additionalPassRate": 187.5
       }
     ],
+    "admissionsUrl": "https://ipsi.u1.ac.kr",
+    "guidePages": "p.3",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -25833,6 +26295,8 @@
         "additionalPassRate": 233.3
       }
     ],
+    "admissionsUrl": "https://ipsi.u1.ac.kr",
+    "guidePages": "p.3",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -25920,6 +26384,8 @@
         "additionalPassRate": 163.6
       }
     ],
+    "admissionsUrl": "https://ipsi.u1.ac.kr",
+    "guidePages": "p.3",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -26008,6 +26474,8 @@
         "additionalPassRate": 127.3
       }
     ],
+    "admissionsUrl": "https://ipsi.u1.ac.kr",
+    "guidePages": "p.3",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -26096,6 +26564,8 @@
         "additionalPassRate": 151.6
       }
     ],
+    "admissionsUrl": "https://ipsi.u1.ac.kr",
+    "guidePages": "p.3",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -26183,6 +26653,8 @@
         "additionalPassRate": 107.7
       }
     ],
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -26264,6 +26736,8 @@
         "additionalPassRate": 93.8
       }
     ],
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -26345,6 +26819,8 @@
         "additionalPassRate": 25
       }
     ],
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -26426,6 +26902,8 @@
         "additionalPassRate": 58.3
       }
     ],
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -26507,6 +26985,8 @@
         "additionalPassRate": 112.5
       }
     ],
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -26588,6 +27068,8 @@
         "additionalPassRate": 71.4
       }
     ],
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -26669,6 +27151,8 @@
         "additionalPassRate": 47.1
       }
     ],
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -26750,6 +27234,8 @@
         "additionalPassRate": 50
       }
     ],
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -26819,6 +27305,8 @@
     "region": "지방",
     "group": "가",
     "quota": 4,
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -26878,6 +27366,8 @@
     "region": "지방",
     "group": "가",
     "quota": 4,
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -26947,6 +27437,8 @@
     "region": "지방",
     "group": "가",
     "quota": 4,
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -27016,6 +27508,8 @@
     "region": "지방",
     "group": "가",
     "quota": 4,
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -27085,6 +27579,8 @@
     "region": "지방",
     "group": "가",
     "quota": 4,
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -27154,6 +27650,8 @@
     "region": "지방",
     "group": "가",
     "quota": 4,
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.8",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -27235,6 +27733,8 @@
         "additionalPassRate": 16.7
       }
     ],
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.9",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -27316,6 +27816,8 @@
         "additionalPassRate": 21.4
       }
     ],
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.9",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -27397,6 +27899,8 @@
         "additionalPassRate": 57.9
       }
     ],
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.9",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -27478,6 +27982,8 @@
         "additionalPassRate": 28.6
       }
     ],
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.9",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -27547,6 +28053,8 @@
     "region": "지방",
     "group": "나",
     "quota": 12,
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.10",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -27606,6 +28114,8 @@
     "region": "지방",
     "group": "가",
     "quota": 8,
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.10",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -27665,6 +28175,8 @@
     "region": "지방",
     "group": "나",
     "quota": 10,
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.10",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -27724,6 +28236,8 @@
     "region": "지방",
     "group": "가",
     "quota": 2,
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.10",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -27783,6 +28297,8 @@
     "region": "지방",
     "group": "나",
     "quota": 12,
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.10",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -27852,6 +28368,8 @@
     "region": "지방",
     "group": "가",
     "quota": 3,
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.10",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -27921,6 +28439,8 @@
     "region": "지방",
     "group": "가",
     "quota": 2,
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.10",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -27990,6 +28510,8 @@
     "region": "지방",
     "group": "나",
     "quota": 11,
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.10",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -28059,6 +28581,8 @@
     "region": "지방",
     "group": "가",
     "quota": 16,
+    "admissionsUrl": "https://ipsi.cnu.ac.kr",
+    "guidePages": "p.10",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 300,
@@ -28139,6 +28663,8 @@
         "additionalPassRate": 150
       }
     ],
+    "admissionsUrl": "https://admission.knue.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 400,
@@ -28198,6 +28724,8 @@
     "region": "지방",
     "group": "다",
     "quota": 6,
+    "admissionsUrl": "https://www.koreatech.ac.kr/ipsi",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -28268,6 +28796,8 @@
         "competitionRate": 9
       }
     ],
+    "admissionsUrl": "https://ipsi.hanbat.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 500,
@@ -28350,6 +28880,8 @@
         "competitionRate": 17.67
       }
     ],
+    "admissionsUrl": "https://ipsi.hanbat.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 500,
@@ -28433,6 +28965,8 @@
         "additionalPassRate": 33.3
       }
     ],
+    "admissionsUrl": "https://ipsi.pknu.ac.kr",
+    "guidePages": "p.10",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -28502,6 +29036,8 @@
         "competitionRate": 9.67
       }
     ],
+    "admissionsUrl": "https://ipsi.pknu.ac.kr",
+    "guidePages": "p.10",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -28561,6 +29097,8 @@
     "region": "지방",
     "group": "가",
     "quota": 18,
+    "admissionsUrl": "https://go.pusan.ac.kr",
+    "guidePages": "p.10",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -28738,6 +29276,8 @@
         "additionalPassRate": 20.1
       }
     ],
+    "admissionsUrl": "https://www.cue.ac.kr/enter",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 800,
@@ -28809,6 +29349,8 @@
         "additionalPassRate": 28.6
       }
     ],
+    "admissionsUrl": "https://ipsi.kmou.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 800,
@@ -28876,6 +29418,8 @@
     "region": "지방",
     "group": "가",
     "quota": 5,
+    "admissionsUrl": "https://ipsi.kmou.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 800,
@@ -28947,6 +29491,8 @@
         "additionalPassRate": 71.4
       }
     ],
+    "admissionsUrl": "https://ipsi.kmou.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 800,
@@ -29032,6 +29578,8 @@
         "additionalPassRate": 83.3
       }
     ],
+    "admissionsUrl": "https://ipsi.kmou.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 800,
@@ -29117,6 +29665,8 @@
         "additionalPassRate": 111.1
       }
     ],
+    "admissionsUrl": "https://ipsi.kmou.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 800,
@@ -29202,6 +29752,8 @@
         "additionalPassRate": 150
       }
     ],
+    "admissionsUrl": "https://ipsi.kmou.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 800,
@@ -29287,6 +29839,8 @@
         "additionalPassRate": 120
       }
     ],
+    "admissionsUrl": "https://ipsi.kmou.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 800,
@@ -29372,6 +29926,8 @@
         "additionalPassRate": 57.1
       }
     ],
+    "admissionsUrl": "https://ipsi.kmou.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 800,
@@ -29457,6 +30013,8 @@
         "additionalPassRate": 150
       }
     ],
+    "admissionsUrl": "https://ipsi.kmou.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 800,
@@ -29530,6 +30088,8 @@
     "region": "지방",
     "group": "다",
     "quota": 2,
+    "admissionsUrl": "https://ipsi.ikw.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 600,
@@ -29613,6 +30173,8 @@
         "competitionRate": 4.1
       }
     ],
+    "admissionsUrl": "https://ipsi.ikw.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 600,
@@ -29699,6 +30261,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "학생부 10%",
+    "admissionsUrl": "https://ibsi.kiu.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 360,
@@ -29778,6 +30342,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "학생부 10%",
+    "admissionsUrl": "https://ibsi.kiu.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 360,
@@ -29871,6 +30437,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "학생부 10%",
+    "admissionsUrl": "https://ibsi.kiu.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 360,
@@ -29964,6 +30532,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "학생부 10%",
+    "admissionsUrl": "https://ibsi.kiu.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 360,
@@ -30057,6 +30627,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "학생부 10%",
+    "admissionsUrl": "https://ipsi.gimcheon.ac.kr",
+    "guidePages": "p.3",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 900,
@@ -30139,6 +30711,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "학생부 10%",
+    "admissionsUrl": "https://ipsi.gimcheon.ac.kr",
+    "guidePages": "p.3",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 900,
@@ -30220,6 +30794,8 @@
         "additionalPassRate": 96
       }
     ],
+    "admissionsUrl": "https://ipsi.kumoh.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -30317,6 +30893,8 @@
         "additionalPassRate": 45.5
       }
     ],
+    "admissionsUrl": "https://ipsi.kumoh.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -30414,6 +30992,8 @@
         "additionalPassRate": 66.7
       }
     ],
+    "admissionsUrl": "https://ipsi.kumoh.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -30511,6 +31091,8 @@
         "additionalPassRate": 50
       }
     ],
+    "admissionsUrl": "https://ipsi.kumoh.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -30596,6 +31178,8 @@
     "region": "지방",
     "group": "가",
     "quota": 5,
+    "admissionsUrl": "https://ipsi.kumoh.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -30681,6 +31265,8 @@
     "region": "지방",
     "group": "가",
     "quota": 17,
+    "admissionsUrl": "https://ipsi.kumoh.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -30766,6 +31352,8 @@
     "region": "지방",
     "group": "가",
     "quota": 8,
+    "admissionsUrl": "https://ipsi.kumoh.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -30863,6 +31451,8 @@
         "additionalPassRate": 78.6
       }
     ],
+    "admissionsUrl": "https://ipsi.kumoh.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -30960,6 +31550,8 @@
         "additionalPassRate": 72.2
       }
     ],
+    "admissionsUrl": "https://ipsi.kumoh.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -31057,6 +31649,8 @@
         "additionalPassRate": 63.2
       }
     ],
+    "admissionsUrl": "https://ipsi.kumoh.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -31154,6 +31748,8 @@
         "additionalPassRate": 66.7
       }
     ],
+    "admissionsUrl": "https://ipsi.kumoh.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -31239,6 +31835,8 @@
     "region": "지방",
     "group": "나",
     "quota": 3,
+    "admissionsUrl": "https://ipsi.kumoh.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -31324,6 +31922,8 @@
     "region": "지방",
     "group": "나",
     "quota": 4,
+    "admissionsUrl": "https://ipsi.kumoh.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -31421,6 +32021,8 @@
         "additionalPassRate": 77.1
       }
     ],
+    "admissionsUrl": "https://ipsi.kumoh.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 100,
@@ -31506,6 +32108,8 @@
     "region": "지방",
     "group": "나",
     "quota": 1,
+    "admissionsUrl": "https://ipsi.gknu.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -31591,6 +32195,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "학생부 10% · 학생부 출결 10%",
+    "admissionsUrl": "https://ipsi.daegu.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 900,
@@ -31666,6 +32272,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "학생부 10% · 학생부 출결 10%",
+    "admissionsUrl": "https://ipsi.daegu.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 900,
@@ -31746,6 +32354,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "학생부 10% · 학생부 출결 10%",
+    "admissionsUrl": "https://ipsi.daegu.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 900,
@@ -31812,6 +32422,8 @@
     "region": "지방",
     "group": "나",
     "quota": 3,
+    "admissionsUrl": "https://www.gokmu.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 400,
@@ -31883,6 +32495,8 @@
         "additionalPassRate": 20
       }
     ],
+    "admissionsUrl": "https://www.gokmu.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 400,
@@ -31961,6 +32575,8 @@
         "additionalPassRate": 33.3
       }
     ],
+    "admissionsUrl": "https://www.gokmu.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 400,
@@ -32039,6 +32655,8 @@
         "additionalPassRate": 60
       }
     ],
+    "admissionsUrl": "https://www.gokmu.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 400,
@@ -32117,6 +32735,8 @@
         "additionalPassRate": 200
       }
     ],
+    "admissionsUrl": "https://www.gokmu.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 400,
@@ -32195,6 +32815,8 @@
         "additionalPassRate": 50
       }
     ],
+    "admissionsUrl": "https://www.gokmu.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 400,
@@ -32273,6 +32895,8 @@
         "additionalPassRate": 75
       }
     ],
+    "admissionsUrl": "https://www.gokmu.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 400,
@@ -32351,6 +32975,8 @@
         "additionalPassRate": 180
       }
     ],
+    "admissionsUrl": "https://www.gokmu.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 400,
@@ -32429,6 +33055,8 @@
         "additionalPassRate": 175
       }
     ],
+    "admissionsUrl": "https://www.gokmu.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 400,
@@ -32507,6 +33135,8 @@
         "additionalPassRate": 75
       }
     ],
+    "admissionsUrl": "https://www.gokmu.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 400,
@@ -32585,6 +33215,8 @@
         "additionalPassRate": 85.7
       }
     ],
+    "admissionsUrl": "https://www.gokmu.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 400,
@@ -32663,6 +33295,8 @@
         "additionalPassRate": 20
       }
     ],
+    "admissionsUrl": "https://www.gokmu.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 400,
@@ -32741,6 +33375,8 @@
         "additionalPassRate": 175
       }
     ],
+    "admissionsUrl": "https://www.gokmu.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 400,
@@ -32819,6 +33455,8 @@
         "additionalPassRate": 100
       }
     ],
+    "admissionsUrl": "https://www.gokmu.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 400,
@@ -32891,6 +33529,8 @@
         "competitionRate": 8.7
       }
     ],
+    "admissionsUrl": "https://enter.yu.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 800,
@@ -32950,6 +33590,8 @@
     "region": "지방",
     "group": "다",
     "quota": 8,
+    "admissionsUrl": "https://enter.yu.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 800,
@@ -33038,6 +33680,8 @@
         "competitionRate": 8
       }
     ],
+    "admissionsUrl": "https://enter.yu.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 800,
@@ -33122,6 +33766,8 @@
         "additionalPassRate": 100
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국150·수100·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -33297,6 +33943,8 @@
         "additionalPassRate": 66.7
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국150·수100·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -33472,6 +34120,8 @@
         "additionalPassRate": 66.7
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국150·수100·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -33647,6 +34297,8 @@
         "additionalPassRate": 61.5
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -33829,6 +34481,8 @@
         "additionalPassRate": 25
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -34011,6 +34665,8 @@
         "additionalPassRate": 37.5
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -34193,6 +34849,8 @@
         "additionalPassRate": 150
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -34375,6 +35033,8 @@
         "additionalPassRate": 50
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -34557,6 +35217,8 @@
         "additionalPassRate": 27.3
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -34739,6 +35401,8 @@
         "additionalPassRate": 14.3
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -34921,6 +35585,8 @@
         "additionalPassRate": 50
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -35103,6 +35769,8 @@
         "additionalPassRate": 41.7
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -35285,6 +35953,8 @@
         "additionalPassRate": 25
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -35467,6 +36137,8 @@
         "additionalPassRate": 100
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -35649,6 +36321,8 @@
         "additionalPassRate": 71.4
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -35827,6 +36501,8 @@
         "additionalPassRate": 57.1
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -36009,6 +36685,8 @@
         "additionalPassRate": 57.1
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -36191,6 +36869,8 @@
         "additionalPassRate": 100
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -36373,6 +37053,8 @@
         "additionalPassRate": 75
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -36555,6 +37237,8 @@
         "additionalPassRate": 66.7
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -36737,6 +37421,8 @@
         "additionalPassRate": 68.8
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -36919,6 +37605,8 @@
         "additionalPassRate": 100
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -37090,6 +37778,8 @@
     "region": "지방",
     "group": "나",
     "quota": 5,
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -37272,6 +37962,8 @@
         "additionalPassRate": 81
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -37454,6 +38146,8 @@
         "additionalPassRate": 42.9
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -37636,6 +38330,8 @@
         "additionalPassRate": 83.3
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -37818,6 +38514,8 @@
         "additionalPassRate": 25
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -38000,6 +38698,8 @@
         "additionalPassRate": 55.6
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -38182,6 +38882,8 @@
         "additionalPassRate": 66.7
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국150·수100·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -38356,6 +39058,8 @@
         "competitionRate": 10.5
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국150·수100·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -38531,6 +39235,8 @@
         "additionalPassRate": 75
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -38712,6 +39418,8 @@
         "competitionRate": 12.3
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -38893,6 +39601,8 @@
         "competitionRate": 9
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -39075,6 +39785,8 @@
         "additionalPassRate": 48.1
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국100·수150·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -39258,6 +39970,8 @@
         "additionalPassRate": 160
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국125·수125·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -39441,6 +40155,8 @@
         "additionalPassRate": 118.2
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국125·수125·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -39624,6 +40340,8 @@
         "additionalPassRate": 140
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국125·수125·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -39807,6 +40525,8 @@
         "additionalPassRate": 66.7
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국125·수125·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -39990,6 +40710,8 @@
         "additionalPassRate": 50
       }
     ],
+    "admissionsUrl": "https://ipsi1.knu.ac.kr",
+    "guidePages": "p.5",
     "statedRatios": "국125·수125·영100·탐100(탐구 과목별 합)",
     "areaSharesEstimated": true,
     "formula": {
@@ -40161,6 +40883,8 @@
     "region": "지방",
     "group": "다",
     "quota": 1,
+    "admissionsUrl": "https://www.kunsan.ac.kr",
+    "guidePages": "p.38",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -40220,6 +40944,8 @@
     "region": "지방",
     "group": "다",
     "quota": 1,
+    "admissionsUrl": "https://www.kunsan.ac.kr",
+    "guidePages": "p.38",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -40291,6 +41017,8 @@
         "additionalPassRate": 150
       }
     ],
+    "admissionsUrl": "https://ipsi.mokpo.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -40372,6 +41100,8 @@
         "additionalPassRate": 50
       }
     ],
+    "admissionsUrl": "https://ipsi.mokpo.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -40453,6 +41183,8 @@
         "additionalPassRate": 200
       }
     ],
+    "admissionsUrl": "https://ipsi.mokpo.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -40534,6 +41266,8 @@
         "additionalPassRate": 150
       }
     ],
+    "admissionsUrl": "https://ipsi.mokpo.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -40615,6 +41349,8 @@
         "additionalPassRate": 200
       }
     ],
+    "admissionsUrl": "https://ipsi.mokpo.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -40696,6 +41432,8 @@
         "additionalPassRate": 100
       }
     ],
+    "admissionsUrl": "https://ipsi.mokpo.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -40776,6 +41514,8 @@
         "competitionRate": 11
       }
     ],
+    "admissionsUrl": "https://ipsi.mokpo.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -40869,6 +41609,8 @@
         "additionalPassRate": 66.7
       }
     ],
+    "admissionsUrl": "https://ipsi.mokpo.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -40962,6 +41704,8 @@
         "additionalPassRate": 112.5
       }
     ],
+    "admissionsUrl": "https://ipsi.mokpo.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -41055,6 +41799,8 @@
     "region": "지방",
     "group": "다",
     "quota": 9,
+    "admissionsUrl": "https://ipsi.mokpo.ac.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -41148,6 +41894,8 @@
         "additionalPassRate": 68.4
       }
     ],
+    "admissionsUrl": "https://enter.jbnu.ac.kr",
+    "guidePages": "p.9",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 500,
@@ -41434,6 +42182,8 @@
         "additionalPassRate": 52.8
       }
     ],
+    "admissionsUrl": "https://enter.jbnu.ac.kr",
+    "guidePages": "p.9",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 500,
@@ -41720,6 +42470,8 @@
         "additionalPassRate": 50.7
       }
     ],
+    "admissionsUrl": "https://enter.jbnu.ac.kr",
+    "guidePages": "p.9",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 500,
@@ -42006,6 +42758,8 @@
         "additionalPassRate": 42.5
       }
     ],
+    "admissionsUrl": "https://enter.jbnu.ac.kr",
+    "guidePages": "p.9",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 500,
@@ -42292,6 +43046,8 @@
         "additionalPassRate": 55.6
       }
     ],
+    "admissionsUrl": "https://enter.jbnu.ac.kr",
+    "guidePages": "p.9",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 500,
@@ -42577,6 +43333,8 @@
         "competitionRate": 9
       }
     ],
+    "admissionsUrl": "https://enter.jbnu.ac.kr",
+    "guidePages": "p.9",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 500,
@@ -42856,6 +43614,8 @@
         "additionalPassRate": 84.5
       }
     ],
+    "admissionsUrl": "https://enter.jbnu.ac.kr",
+    "guidePages": "p.9",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 500,
@@ -43142,6 +43902,8 @@
         "additionalPassRate": 95.7
       }
     ],
+    "admissionsUrl": "https://enter.jbnu.ac.kr",
+    "guidePages": "p.9",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 500,
@@ -43430,6 +44192,8 @@
     ],
     "suneungWeight": 90,
     "selectionNote": "기타 10% · 1단계 수능 100%(모집인원 200%) → 2단계 수능 900점 + 면접 100점",
+    "admissionsUrl": "https://www.jnue.kr",
+    "guidePages": "p.4",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 900,
@@ -43495,6 +44259,8 @@
         "competitionRate": 7.67
       }
     ],
+    "admissionsUrl": "https://admission.kangwon.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 500,
@@ -43583,6 +44349,8 @@
         "additionalPassRate": 100
       }
     ],
+    "admissionsUrl": "https://admission.kangwon.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 500,
@@ -43668,6 +44436,8 @@
         "competitionRate": 3.33
       }
     ],
+    "admissionsUrl": "https://admission.kangwon.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 500,
@@ -43743,6 +44513,8 @@
     "region": "지방",
     "group": "다",
     "quota": 16,
+    "admissionsUrl": "https://admission.kangwon.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -43817,6 +44589,8 @@
         "additionalPassRate": 85.7
       }
     ],
+    "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -43902,6 +44676,8 @@
         "additionalPassRate": 183.3
       }
     ],
+    "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -43991,6 +44767,8 @@
         "additionalPassRate": 50
       }
     ],
+    "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -44080,6 +44858,8 @@
         "additionalPassRate": 128
       }
     ],
+    "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -44169,6 +44949,8 @@
         "additionalPassRate": 62.5
       }
     ],
+    "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -44258,6 +45040,8 @@
         "additionalPassRate": 42.9
       }
     ],
+    "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -44347,6 +45131,8 @@
         "additionalPassRate": 63.6
       }
     ],
+    "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -44436,6 +45222,8 @@
         "additionalPassRate": 77.8
       }
     ],
+    "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -44525,6 +45313,8 @@
         "additionalPassRate": 84.6
       }
     ],
+    "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -44614,6 +45404,8 @@
         "additionalPassRate": 66.7
       }
     ],
+    "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -44703,6 +45495,8 @@
         "additionalPassRate": 9.1
       }
     ],
+    "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -44792,6 +45586,8 @@
         "additionalPassRate": 35.7
       }
     ],
+    "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -44881,6 +45677,8 @@
         "additionalPassRate": 27.3
       }
     ],
+    "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -44970,6 +45768,8 @@
         "additionalPassRate": 100
       }
     ],
+    "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -45059,6 +45859,8 @@
         "additionalPassRate": 55.6
       }
     ],
+    "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -45148,6 +45950,8 @@
         "additionalPassRate": 41.7
       }
     ],
+    "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -45237,6 +46041,8 @@
         "additionalPassRate": 170
       }
     ],
+    "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -45326,6 +46132,8 @@
         "additionalPassRate": 115.4
       }
     ],
+    "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -45415,6 +46223,8 @@
         "additionalPassRate": 81.8
       }
     ],
+    "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -45504,6 +46314,8 @@
         "additionalPassRate": 75
       }
     ],
+    "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -45593,6 +46405,8 @@
         "additionalPassRate": 66.7
       }
     ],
+    "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -45682,6 +46496,8 @@
         "additionalPassRate": 16.7
       }
     ],
+    "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -45771,6 +46587,8 @@
         "additionalPassRate": 75
       }
     ],
+    "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -45860,6 +46678,8 @@
         "additionalPassRate": 31.8
       }
     ],
+    "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -45949,6 +46769,8 @@
         "additionalPassRate": 88
       }
     ],
+    "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+    "guidePages": "p.7",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -46038,6 +46860,8 @@
         "additionalPassRate": 155
       }
     ],
+    "admissionsUrl": "https://ipsi.cku.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -46117,6 +46941,8 @@
         "additionalPassRate": 185.7
       }
     ],
+    "admissionsUrl": "https://ipsi.cku.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -46202,6 +47028,8 @@
         "additionalPassRate": 325
       }
     ],
+    "admissionsUrl": "https://ipsi.cku.ac.kr",
+    "guidePages": "p.5",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 1000,
@@ -46277,6 +47105,8 @@
     "quota": 5,
     "suneungWeight": 80,
     "selectionNote": "학생부 20% · 학생부 교과 20%(200점)",
+    "admissionsUrl": "https://ipsi.sangji.ac.kr",
+    "guidePages": "p.6",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 800,
@@ -46349,6 +47179,7 @@
     "region": "수도권",
     "group": "나",
     "quota": 6,
+    "admissionsUrl": "https://ipsi.tukorea.ac.kr",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 500,
@@ -46420,6 +47251,7 @@
     "region": "수도권",
     "group": "나",
     "quota": 5,
+    "admissionsUrl": "https://ipsi.tukorea.ac.kr",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 500,
@@ -46491,6 +47323,7 @@
     "region": "수도권",
     "group": "다",
     "quota": 11,
+    "admissionsUrl": "https://ipsi.tukorea.ac.kr",
     "formula": {
       "formulaVersion": 1,
       "totalScore": 500,

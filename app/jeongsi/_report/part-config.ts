@@ -6,6 +6,10 @@ import type { JeongsiSectionId } from "@/libs/jeongsi/report-types";
  * 템플릿(JeongsiReport)·목차·PART 표지·섹션 제목이 공유하는 단일 출처다.
  * color 는 기존 리포트 팔레트(인디고 ~ 블루) 안에서만 고른다.
  * points 는 PART 표지의 "이 파트에서 보는 것" 3칸이다.
+ *
+ * 성적 분석은 별도 PART 가 아니라 표지 성적표 아래 한 단락이다(컨설턴트 피드백 2026-12-09).
+ * onCover 항목은 본문·목차에 그리지 않고 관리자 편집 목록에만 남긴다.
+ * 그 뒤 PART 번호를 한 칸씩 당겼다 — 코드 주석의 "PART 2~5"는 옛 번호(지금 1~4)다.
  */
 export interface JeongsiPartPoint {
   head: string;
@@ -19,12 +23,15 @@ export interface JeongsiPartConfig {
   color: string;
   sectionIds: JeongsiSectionId[];
   points: JeongsiPartPoint[];
+  /** 표지에 싣는 항목 — PART 표지·목차·본문에 그리지 않는다 */
+  onCover?: true;
 }
 
 export const JEONGSI_PART_CONFIG: JeongsiPartConfig[] = [
   {
-    partNumber: "PART 1",
-    title: "성적 종합 분석",
+    partNumber: "표지",
+    title: "성적 해설",
+    onCover: true,
     description: "영역별 위치와 강점, 약점 구조를 진단합니다.",
     color: "#4f46e5",
     sectionIds: ["jeongsiScoreAnalysis"],
@@ -38,7 +45,7 @@ export const JEONGSI_PART_CONFIG: JeongsiPartConfig[] = [
     ],
   },
   {
-    partNumber: "PART 2",
+    partNumber: "PART 1",
     title: "나에게 유리한 대학",
     description:
       "추천 대학마다 대학 환산식을 그대로 적용한 실제 점수를 비교합니다.",
@@ -57,7 +64,7 @@ export const JEONGSI_PART_CONFIG: JeongsiPartConfig[] = [
     ],
   },
   {
-    partNumber: "PART 3",
+    partNumber: "PART 2",
     title: "지원 가능 대학과 학과",
     description:
       "기준컷과의 격차에 모든 대학 같은 구간을 적용해 상향, 적정, 안정을 나눕니다.",
@@ -79,7 +86,7 @@ export const JEONGSI_PART_CONFIG: JeongsiPartConfig[] = [
     ],
   },
   {
-    partNumber: "PART 4",
+    partNumber: "PART 3",
     title: "군별 지원 조합",
     description: "세 장의 원서를 군마다 어떻게 놓을지 조합으로 비교합니다.",
     color: "#1d4ed8",
@@ -91,7 +98,7 @@ export const JEONGSI_PART_CONFIG: JeongsiPartConfig[] = [
     ],
   },
   {
-    partNumber: "PART 5",
+    partNumber: "PART 4",
     title: "대학별 상세 분석",
     description:
       "추천 대학의 환산점수, 학년도별 컷, 전형 반영방식을 한 장씩 정리합니다.",
@@ -110,3 +117,8 @@ export const JEONGSI_PART_CONFIG: JeongsiPartConfig[] = [
     ],
   },
 ];
+
+/** 리포트 본문·목차에 그리는 PART (표지 항목 제외) */
+export const JEONGSI_BODY_PARTS = JEONGSI_PART_CONFIG.filter(
+  (part) => !part.onCover
+);

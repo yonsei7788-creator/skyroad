@@ -110,6 +110,11 @@ export const JUDGEMENT_CRITERIA: {
     range: `${formatBound(SNIPING_MIN_GAP)} 이상 ${formatBound(GAP_BANDS.상향하한)} 미만`,
     chance: `매우낮음 (실측 ${percentOf(SNIPING_PASS_RATE_MIN)}~${percentOf(GAP_BAND_PASS_RATES.상향하한)})`,
   },
+  {
+    tier: "하향",
+    range: `${formatBound(GAP_BANDS.안정상한)} 초과`,
+    chance: "성적보다 크게 낮은 곳이라 추천하지 않음",
+  },
 ];
 
 /**

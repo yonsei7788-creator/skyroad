@@ -1,4 +1,15 @@
-import { composeScoreReasons, computeAreaEffects } from "../score-effects";
+import { convertScore } from "../../engine/convert-score";
+import {
+  baseScore,
+  makeEvaluation,
+  makePlan,
+  percentileFormula,
+} from "../../engine/__tests__/fixtures";
+import {
+  buildScoreBreakdown,
+  composeScoreReasons,
+  computeAreaEffects,
+} from "../score-effects";
 
 import type { ScoreBreakdown } from "../../report-types";
 
@@ -57,5 +68,28 @@ describe("composeScoreReasons", () => {
       reason.split(/(?<=[.!?])\s+/)
     );
     expect(new Set(sentences).size).toBe(sentences.length);
+  });
+});
+
+describe("buildScoreBreakdown", () => {
+  it("영역 점수와 영어·한국사·가산점 가감을 더하면 환산점수가 된다", () => {
+    // Arrange — 영어·한국사를 비율 밖에서 더하는 환산식
+    const plan = makePlan({ formula: percentileFormula });
+    const { convertedScore } = convertScore(baseScore, percentileFormula);
+    const evaluation = makeEvaluation({ plan, convertedScore });
+
+    // Act
+    const result = buildScoreBreakdown(evaluation, baseScore);
+
+    // Assert
+    const areaSum = result.areas.reduce((sum, area) => sum + area.earned, 0);
+    const total =
+      areaSum +
+      (result.englishAdjustment ?? 0) +
+      result.historyAdjustment +
+      result.bonusAdjustment;
+    expect(result.englishAdjustment).toBeGreaterThan(0);
+    expect(result.historyAdjustment).toBeGreaterThan(0);
+    expect(total).toBeCloseTo(result.convertedScore, 2);
   });
 });

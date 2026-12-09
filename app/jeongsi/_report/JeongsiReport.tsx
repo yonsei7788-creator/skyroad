@@ -14,7 +14,7 @@ import { JeongsiDivider } from "./JeongsiDivider";
 import styles from "./jeongsi-report.module.css";
 import { JeongsiSectionRenderer } from "./JeongsiSectionRenderer";
 import { JeongsiTableOfContents } from "./JeongsiTableOfContents";
-import { JEONGSI_PART_CONFIG } from "./part-config";
+import { JEONGSI_BODY_PARTS } from "./part-config";
 
 interface JeongsiReportProps {
   data: JeongsiReportContent;
@@ -23,7 +23,7 @@ interface JeongsiReportProps {
 /**
  * 정시 분석 리포트 최상위 템플릿.
  *
- * 표지 → 목차 → (PART 표지 → 본문) × 5 순서로 A4 페이지를 쌓는다.
+ * 표지 → 목차 → (PART 표지 → 본문) × 4 순서로 A4 페이지를 쌓는다.
  *
  * - 페이지 셸(크기·머리말·꼬리말)은 수시와 같은 ReportPage 를 쓴다.
  * - 본문은 AutoPaginatedSection 이 블록 단위로 A4 에 나눈다.
@@ -46,7 +46,7 @@ export const JeongsiReport = ({ data }: JeongsiReportProps) => {
 
   const detail = findSection("jeongsiUniversityDetail");
 
-  const parts = JEONGSI_PART_CONFIG.map((part) => ({
+  const parts = JEONGSI_BODY_PARTS.map((part) => ({
     part,
     sections: part.sectionIds
       .map((id) => sectionMap.get(id))
@@ -77,7 +77,7 @@ export const JeongsiReport = ({ data }: JeongsiReportProps) => {
             <div key={part.partNumber} style={partStyle}>
               <JeongsiDivider
                 part={part}
-                index={JEONGSI_PART_CONFIG.indexOf(part)}
+                index={JEONGSI_BODY_PARTS.indexOf(part)}
               />
 
               {partSections.map((section) => (

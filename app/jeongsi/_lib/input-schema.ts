@@ -18,10 +18,12 @@ import {
   MAX_INQUIRY_STANDARD_SCORE,
   MAX_MAIN_STANDARD_SCORE,
   MAX_PERCENTILE,
+  MAX_RAW_SCORE,
   MIN_GRADE,
   RISK_APPETITE_OPTIONS,
   STUDENT_GENDER_OPTIONS,
   SUNEUNG_GRADE_OPTIONS,
+  TARGET_SCOPE_OPTIONS,
 } from "./options";
 
 const createStandardScoreSchema = (max: number) =>
@@ -42,12 +44,29 @@ const GradeSchema = z.literal(SUNEUNG_GRADE_OPTIONS, {
   error: `등급은 ${MIN_GRADE}~${MAX_GRADE} 사이의 정수로 입력해주세요.`,
 });
 
+const createRawScoreSchema = (max: number) =>
+  z
+    .number()
+    .int("원점수는 정수로 입력해주세요.")
+    .min(0, "원점수는 0점 이상이어야 합니다.")
+    .max(max, `원점수는 ${max}점 이하여야 합니다.`);
+
+const createRawSplitSchema = (commonMax: number, electiveMax: number) =>
+  z.object({
+    common: createRawScoreSchema(commonMax),
+    elective: createRawScoreSchema(electiveMax),
+  });
+
 const KoreanScoreSchema = z.object({
   elective: z.enum(KOREAN_ELECTIVE_OPTIONS, {
     error: "국어 선택과목을 선택해주세요.",
   }),
   standardScore: createStandardScoreSchema(MAX_MAIN_STANDARD_SCORE),
   percentile: PercentileSchema,
+  raw: createRawSplitSchema(
+    MAX_RAW_SCORE.koreanCommon,
+    MAX_RAW_SCORE.koreanElective
+  ).optional(),
 });
 
 const MathScoreSchema = z.object({
@@ -56,6 +75,10 @@ const MathScoreSchema = z.object({
   }),
   standardScore: createStandardScoreSchema(MAX_MAIN_STANDARD_SCORE),
   percentile: PercentileSchema,
+  raw: createRawSplitSchema(
+    MAX_RAW_SCORE.mathCommon,
+    MAX_RAW_SCORE.mathElective
+  ).optional(),
 });
 
 const InquiryScoreSchema = z.object({
@@ -64,6 +87,7 @@ const InquiryScoreSchema = z.object({
   }),
   standardScore: createStandardScoreSchema(MAX_INQUIRY_STANDARD_SCORE),
   percentile: PercentileSchema,
+  rawScore: createRawScoreSchema(MAX_RAW_SCORE.inquiry).optional(),
 });
 
 const SuneungScoreSchema = z
@@ -73,7 +97,10 @@ const SuneungScoreSchema = z
     }),
     korean: KoreanScoreSchema,
     math: MathScoreSchema,
-    english: z.object({ grade: GradeSchema }),
+    english: z.object({
+      grade: GradeSchema,
+      rawScore: createRawScoreSchema(MAX_RAW_SCORE.english).optional(),
+    }),
     inquiry1: InquiryScoreSchema,
     inquiry2: InquiryScoreSchema,
     history: z.object({ grade: GradeSchema }),
@@ -92,6 +119,9 @@ const JeongsiPreferenceSchema = z.object({
   targetKind: z.enum(["department", "field"], {
     error: "희망 학과 또는 계열 구분이 올바르지 않습니다.",
   }),
+  scope: z
+    .enum(TARGET_SCOPE_OPTIONS, { error: "희망 범위가 올바르지 않습니다." })
+    .optional(),
   risk: z.enum(RISK_APPETITE_OPTIONS, {
     error: "지원 성향을 선택해주세요.",
   }),

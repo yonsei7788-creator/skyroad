@@ -1,9 +1,15 @@
+import { Fragment } from "react";
+
 import type {
   JeongsiCombinationSection,
   JeongsiRecommendationSection,
   JeongsiReportMeta,
   JeongsiScoreAnalysisSection,
 } from "@/libs/jeongsi/report-types";
+import { calcPercentileAverages } from "@/libs/jeongsi/engine/diagnose";
+import { parseMajorFieldTarget } from "@/libs/jeongsi/engine/field-groups";
+import { TARGET_SCOPE_LABEL } from "@/libs/jeongsi/report/system-prompt";
+import type { RawScoreSplit } from "@/libs/jeongsi/types";
 
 import { ReportPage } from "../../report/_components";
 import { TIER_ORDER, toneStyleOf } from "./JeongsiBadge";
@@ -18,9 +24,20 @@ interface JeongsiCoverProps {
 
 interface ScoreCell {
   label: string;
-  value: string;
-  sub: string;
+  /** [항목명, 값] — 원점수·백분위·표준점수·등급 순 */
+  lines: [string, string][];
+  rawNote?: string;
 }
+
+const rawLine = (raw: RawScoreSplit | undefined): [string, string][] =>
+  raw ? [["원점수", `${raw.common + raw.elective}`]] : [];
+
+/** 원점수 공통·선택 내역. 칸이 좁아 값 옆이 아니라 아래 줄에 둔다 */
+const rawNoteOf = (raw: RawScoreSplit | undefined): string | undefined =>
+  raw ? `공통 ${raw.common} / 선택 ${raw.elective}` : undefined;
+
+const rawScoreLine = (rawScore: number | undefined): [string, string][] =>
+  rawScore === undefined ? [] : [["원점수", `${rawScore}`]];
 
 const buildScoreCells = (meta: JeongsiReportMeta): ScoreCell[] => {
   const { korean, math, english, inquiry1, inquiry2, history } =
@@ -29,23 +46,39 @@ const buildScoreCells = (meta: JeongsiReportMeta): ScoreCell[] => {
   return [
     {
       label: `국어 (${korean.elective})`,
-      value: `${korean.standardScore}`,
-      sub: `백분위 ${korean.percentile}`,
+      lines: [
+        ...rawLine(korean.raw),
+        ["백분위", `${korean.percentile}`],
+        ["표준점수", `${korean.standardScore}`],
+      ],
+      rawNote: rawNoteOf(korean.raw),
     },
     {
       label: `수학 (${math.elective})`,
-      value: `${math.standardScore}`,
-      sub: `백분위 ${math.percentile}`,
+      lines: [
+        ...rawLine(math.raw),
+        ["백분위", `${math.percentile}`],
+        ["표준점수", `${math.standardScore}`],
+      ],
+      rawNote: rawNoteOf(math.raw),
+    },
+    ...[inquiry1, inquiry2].map(
+      (inquiry): ScoreCell => ({
+        label: `탐구 (${inquiry.subject})`,
+        lines: [
+          ...rawScoreLine(inquiry.rawScore),
+          ["백분위", `${inquiry.percentile}`],
+          ["표준점수", `${inquiry.standardScore}`],
+        ],
+      })
+    ),
+    {
+      label: "영어",
+      lines: [...rawScoreLine(english.rawScore), ["등급", `${english.grade}`]],
     },
     {
-      label: `탐구 (${inquiry1.subject}, ${inquiry2.subject})`,
-      value: `${inquiry1.standardScore} / ${inquiry2.standardScore}`,
-      sub: `백분위 ${inquiry1.percentile} / ${inquiry2.percentile}`,
-    },
-    {
-      label: "영어와 한국사",
-      value: `${english.grade} / ${history.grade}등급`,
-      sub: "절대평가",
+      label: "한국사",
+      lines: [["등급", `${history.grade}`]],
     },
   ];
 };
@@ -53,9 +86,6 @@ const buildScoreCells = (meta: JeongsiReportMeta): ScoreCell[] => {
 /** 문단의 첫 문장. 리포트 본문에 이미 있는 문장만 요약에 옮긴다 */
 const firstSentenceOf = (text: string): string =>
   text.trim().split(/(?<=[.!?])\s+/)[0] ?? "";
-
-const formatDeviation = (value: number): string =>
-  `${value > 0 ? "+" : value < 0 ? "−" : "±"}${Math.abs(value).toFixed(1)}`;
 
 export const JeongsiCover = ({
   meta,
@@ -89,13 +119,11 @@ export const JeongsiCover = ({
     score?.rows.filter((row) => score.weaknessAreas.includes(row.area)) ?? [];
   const labelsOf = (items: typeof strengthRows): string =>
     items.map((row) => row.label).join(", ") || "—";
-  const areaDeviations = [...strengthRows, ...weaknessRows]
-    .map((row) => row.deviation)
-    .filter((value): value is number => value !== null)
-    .map(formatDeviation);
 
+  const averages = calcPercentileAverages(input.score);
+
+  // 성적 해설은 성적표 바로 아래 단락으로 싣는다(별도 PART 없음)
   const keyPoints = [
-    score?.overallComment,
     recommendation?.overallComment,
     combination?.overallComment,
   ]
@@ -131,18 +159,40 @@ export const JeongsiCover = ({
           {buildScoreCells(meta).map((cell) => (
             <div key={cell.label} className={styles.coverScoreCell}>
               <span className={styles.coverScoreLabel}>{cell.label}</span>
-              <span className={styles.coverScoreValue}>{cell.value}</span>
-              <span className={styles.coverScoreSub}>{cell.sub}</span>
+              {cell.lines.map(([name, value]) => (
+                <Fragment key={name}>
+                  <span className={styles.coverScoreLine}>
+                    <span className={styles.coverScoreSub}>{name}</span>
+                    <span className={styles.coverScoreValue}>{value}</span>
+                  </span>
+                  {name === "원점수" && cell.rawNote && (
+                    <span className={styles.coverScoreSub}>{cell.rawNote}</span>
+                  )}
+                </Fragment>
+              ))}
             </div>
           ))}
         </div>
+
+        {score?.overallComment && (
+          <p className={styles.coverScoreComment}>{score.overallComment}</p>
+        )}
 
         <div className={styles.coverPrefRow}>
           <span>
             <b>희망</b>
             {preference.target}
-            {preference.targetKind === "field" ? " (계열)" : ""}
+            {preference.targetKind === "field" &&
+            !parseMajorFieldTarget(preference.target)
+              ? " (계열)"
+              : ""}
           </span>
+          {preference.scope && (
+            <span>
+              <b>범위</b>
+              {TARGET_SCOPE_LABEL[preference.scope]}
+            </span>
+          )}
           <span>
             <b>성향</b>
             {preference.risk}
@@ -157,16 +207,22 @@ export const JeongsiCover = ({
         <div className={styles.summaryCards}>
           <div className={styles.summaryCard}>
             <span className={styles.summaryCardLabel}>
-              국어, 수학, 탐구 평균 백분위
+              국어, 수학, 탐구 2과목 평균 백분위
             </span>
             <span className={styles.summaryCardValue}>
-              {score ? score.averagePercentile.toFixed(1) : "—"}
+              {averages.koreanMathInquiry2.toFixed(1)}
             </span>
-            {score && (
-              <span className={styles.summaryCardNote}>
-                표준점수 합 {score.totalStandardScore}
-              </span>
-            )}
+            <span className={styles.summaryCardNote}>
+              탐구 1과목 반영 {averages.koreanMathInquiry1.toFixed(1)}
+              <br />
+              상위 2영역 반영 {averages.topTwoAreas.toFixed(1)}
+              {score && (
+                <>
+                  <br />
+                  표준점수 합 {score.totalStandardScore}
+                </>
+              )}
+            </span>
           </div>
 
           <div className={styles.summaryCard}>
@@ -199,11 +255,6 @@ export const JeongsiCover = ({
                 {labelsOf(weaknessRows)}
               </span>
             </span>
-            {areaDeviations.length > 0 && (
-              <span className={styles.summaryCardNote}>
-                평균 대비 {areaDeviations.join(", ")}
-              </span>
-            )}
           </div>
 
           <div className={styles.summaryCard}>

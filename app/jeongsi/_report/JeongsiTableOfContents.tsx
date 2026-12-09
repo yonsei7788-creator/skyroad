@@ -6,7 +6,7 @@ import type {
 import { ReportPage } from "../../report/_components";
 import { toneStyleOf } from "./JeongsiBadge";
 import styles from "./jeongsi-report.module.css";
-import { JEONGSI_PART_CONFIG } from "./part-config";
+import { JEONGSI_BODY_PARTS } from "./part-config";
 
 interface JeongsiTableOfContentsProps {
   sections: JeongsiSection[];
@@ -18,7 +18,7 @@ export const JeongsiTableOfContents = ({
   detailItems,
 }: JeongsiTableOfContentsProps) => {
   const presentIds = new Set(sections.map((section) => section.sectionId));
-  const parts = JEONGSI_PART_CONFIG.filter((part) =>
+  const parts = JEONGSI_BODY_PARTS.filter((part) =>
     part.sectionIds.some((id) => presentIds.has(id))
   );
 
@@ -49,7 +49,7 @@ export const JeongsiTableOfContents = ({
         {detailItems.length > 0 && (
           <>
             <div className={`${styles.blockTitle} ${styles.tocUnivTitle}`}>
-              PART 5 수록 대학
+              PART 4 수록 대학
             </div>
             <div className={styles.tocUnivGrid}>
               {detailItems.map((item) => (

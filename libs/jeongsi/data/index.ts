@@ -245,6 +245,8 @@ export const admissionPlanSchema = z.object({
   quota: z.number().int().nonnegative(),
   suneungWeight: z.number().positive().lt(100).optional(),
   selectionNote: z.string().min(1).optional(),
+  admissionsUrl: z.url().optional(),
+  guidePages: z.string().min(1).optional(),
   finalQuota: z.number().int().positive().optional(),
   recentCompetitions: z
     .array(

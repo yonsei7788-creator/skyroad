@@ -14,6 +14,7 @@ import type {
   AdmissionTier,
   JeongsiInput,
   PassChance,
+  PercentileReferenceEntry,
   ResultMetric,
   SafeCapReason,
   ScoreArea,
@@ -130,6 +131,11 @@ export interface ScoreBreakdown {
   }[];
   /** 영어 등급으로 1등급 대비 달라진 점수 (0 이하). 영어 미반영이면 null */
   englishVsFirstGrade: number | null;
+  /**
+   * 영어를 비율 밖에서 더하거나 빼는 대학의 실제 가감 점수.
+   * 반영비율 포함 대학은 0. 이 필드가 생기기 전 저장된 리포트에는 없다.
+   */
+  englishAdjustment?: number;
   /** 한국사 가감 점수 */
   historyAdjustment: number;
   /** 가산점 */
@@ -253,6 +259,8 @@ export interface JeongsiRecommendationSection extends JeongsiBaseSection {
   notListed?: NotListedRow[];
   /** 비교하지 못한 곳과 사유 */
   notCompared?: NotComparedGroup[];
+  /** 백분위 입결만 있어 구분 없이 참고로 싣는 곳 (코드 작성, 이 필드가 생기기 전 리포트에는 없다) */
+  percentileReference?: PercentileReferenceEntry[];
 }
 
 // ─── PART 4. 가·나·다군 지원 조합 ───
@@ -315,6 +323,8 @@ export interface JeongsiCombinationSection extends JeongsiBaseSection {
   combinations: CombinationItem[];
   /** 대표 조합을 고른 규칙 한 문장 (코드 작성). 대표 조합이 없으면 없다 */
   recommendationNote?: string;
+  /** 추천 목록에 한 곳도 없는 군과 그 이유 (코드 작성) */
+  emptyGroupNote?: string;
   /** AI: 조합 선택 가이드 */
   overallComment: string;
 }
@@ -348,6 +358,10 @@ export interface UniversityDetailItem {
   suneungWeight?: number;
   /** 수능 외 전형 요소 원문 표기. 없으면 생략 */
   selectionNote?: string;
+  /** 대학 입학처 주소. 이 필드가 생기기 전 리포트에는 없다 */
+  admissionsUrl?: string;
+  /** 2027 정시 모집요강에서 이 모집단위가 실린 쪽 (예: "p.18~19") */
+  guidePages?: string;
   tier: Exclude<AdmissionTier, "지원불가">;
   chance: PassChance;
   /** 판정 근거 (PART 3 과 같은 값) */

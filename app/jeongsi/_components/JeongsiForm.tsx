@@ -18,6 +18,15 @@ import {
 } from "lucide-react";
 
 import { SearchableSelect } from "@/app/_components/SearchableSelect";
+import { RISK_TIER_MATRIX } from "@/libs/jeongsi/engine/combination";
+import {
+  MAJOR_FIELDS,
+  findFieldGroup,
+  findMajorField,
+  parseMajorFieldTarget,
+  toMajorFieldTarget,
+} from "@/libs/jeongsi/engine/field-groups";
+import type { MajorField } from "@/libs/jeongsi/engine/field-groups";
 import type {
   ExamYear,
   InquirySubject,
@@ -27,11 +36,13 @@ import type {
   RiskAppetite,
   StudentGender,
   SuneungGrade,
+  TargetScope,
 } from "@/libs/jeongsi/types";
 
 import {
   DEFAULT_EXAM_YEAR,
   EXAM_YEAR_OPTIONS,
+  GROUP_DA_NOTE,
   INQUIRY_SUBJECT_OPTIONS,
   KOREAN_ELECTIVE_OPTIONS,
   MATH_ELECTIVE_OPTIONS,
@@ -39,15 +50,18 @@ import {
   MAX_INQUIRY_STANDARD_SCORE,
   MAX_MAIN_STANDARD_SCORE,
   MAX_PERCENTILE,
+  MAX_RAW_SCORE,
   MIN_GRADE,
   RISK_APPETITE_DESCRIPTION,
   RISK_APPETITE_OPTIONS,
   STUDENT_GENDER_LABEL,
   STUDENT_GENDER_OPTIONS,
   SUNEUNG_GRADE_OPTIONS,
+  TARGET_SCOPE_OPTIONS,
 } from "../_lib/options";
 import { checkScoreConsistency } from "../_lib/score-consistency";
 import { savePendingInput } from "../_lib/pending-input";
+import { JUDGEMENT_CRITERIA } from "../_report/judgement-format";
 
 import styles from "../page.module.css";
 
@@ -72,8 +86,17 @@ interface FormState {
   inquiry2StandardScore: string;
   inquiry2Percentile: string;
   historyGrade: string;
+  koreanRawCommon: string;
+  koreanRawElective: string;
+  mathRawCommon: string;
+  mathRawElective: string;
+  englishRaw: string;
+  inquiry1Raw: string;
+  inquiry2Raw: string;
   gender: string;
+  majorField: string;
   target: string;
+  scope: string;
   risk: string;
 }
 
@@ -142,9 +165,30 @@ const INITIAL_STATE: FormState = {
   inquiry2StandardScore: "",
   inquiry2Percentile: "",
   historyGrade: "",
+  koreanRawCommon: "",
+  koreanRawElective: "",
+  mathRawCommon: "",
+  mathRawElective: "",
+  englishRaw: "",
+  inquiry1Raw: "",
+  inquiry2Raw: "",
   gender: "",
+  majorField: "",
   target: "",
+  scope: "related",
   risk: "",
+};
+
+/** 면허 트랙 대분류 — 희망 범위를 고르지 않는다 */
+const LICENSE_MAJORS: MajorField[] = ["메디컬", "보건", "교육"];
+
+/** 성향별 가·나·다군 세 장의 구분 배분 (예: "상향 1 · 적정 1 · 안정 1") */
+const formatTierAllocation = (risk: RiskAppetite): string => {
+  const counts = new Map<string, number>();
+  for (const tier of RISK_TIER_MATRIX[risk].tiers) {
+    counts.set(tier, (counts.get(tier) ?? 0) + 1);
+  }
+  return [...counts].map(([tier, count]) => `${tier} ${count}`).join(" · ");
 };
 
 /** 숫자 입력칸에서 숫자 이외의 문자를 제거한다 */
@@ -262,6 +306,43 @@ export const JeongsiForm = ({ categoryOptions }: JeongsiFormProps) => {
     return parsed;
   };
 
+  /** 원점수 한 칸 검증 (선택 입력). 비었으면 undefined */
+  const validateRawScore = (
+    next: FieldErrors,
+    field: keyof FormState,
+    max: number
+  ): number | undefined => {
+    const parsed = parseNumber(form[field]);
+    if (parsed === null) {
+      return undefined;
+    }
+    if (parsed > max) {
+      next[field] = `원점수는 0~${max}점 사이로 입력해주세요.`;
+      return undefined;
+    }
+    return parsed;
+  };
+
+  /** 공통·선택 원점수는 둘 다 채웠을 때만 쓴다 */
+  const validateRawSplit = (
+    next: FieldErrors,
+    commonField: keyof FormState,
+    electiveField: keyof FormState,
+    commonMax: number,
+    electiveMax: number
+  ): { common: number; elective: number } | undefined => {
+    const common = validateRawScore(next, commonField, commonMax);
+    const elective = validateRawScore(next, electiveField, electiveMax);
+    if (common !== undefined && elective !== undefined) {
+      return { common, elective };
+    }
+    if (!form[commonField] !== !form[electiveField]) {
+      next[form[commonField] ? electiveField : commonField] =
+        "공통과 선택과목 원점수를 함께 입력해주세요.";
+    }
+    return undefined;
+  };
+
   /**
    * 폼 전체를 검증한다.
    * 통과하면 JeongsiInput 을, 실패하면 null 을 반환하고 errors 를 채운다.
@@ -365,8 +446,11 @@ export const JeongsiForm = ({ categoryOptions }: JeongsiFormProps) => {
     }
 
     const target = form.target.trim();
+    if (!form.majorField) {
+      next.majorField = "희망 계열을 선택해주세요.";
+    }
     if (!target) {
-      next.target = "희망 학과 또는 계열을 선택해주세요.";
+      next.target = "희망 학과를 선택해주세요.";
     } else if (target.length > 50) {
       next.target = "희망 학과·계열은 50자 이내로 입력해주세요.";
     }
@@ -378,6 +462,36 @@ export const JeongsiForm = ({ categoryOptions }: JeongsiFormProps) => {
     if (!form.risk) {
       next.risk = "지원 성향을 선택해주세요.";
     }
+
+    const koreanRaw = validateRawSplit(
+      next,
+      "koreanRawCommon",
+      "koreanRawElective",
+      MAX_RAW_SCORE.koreanCommon,
+      MAX_RAW_SCORE.koreanElective
+    );
+    const mathRaw = validateRawSplit(
+      next,
+      "mathRawCommon",
+      "mathRawElective",
+      MAX_RAW_SCORE.mathCommon,
+      MAX_RAW_SCORE.mathElective
+    );
+    const englishRaw = validateRawScore(
+      next,
+      "englishRaw",
+      MAX_RAW_SCORE.english
+    );
+    const inquiry1Raw = validateRawScore(
+      next,
+      "inquiry1Raw",
+      MAX_RAW_SCORE.inquiry
+    );
+    const inquiry2Raw = validateRawScore(
+      next,
+      "inquiry2Raw",
+      MAX_RAW_SCORE.inquiry
+    );
 
     // 표준점수 ↔ 백분위 정합성은 경고만 남기고 제출을 막지 않는다
     const nextWarnings: Partial<Record<ScoreAreaKey, string>> = {};
@@ -402,29 +516,42 @@ export const JeongsiForm = ({ categoryOptions }: JeongsiFormProps) => {
           elective: form.koreanElective as KoreanElective,
           standardScore: koreanStandardScore as number,
           percentile: koreanPercentile as number,
+          ...(koreanRaw ? { raw: koreanRaw } : {}),
         },
         math: {
           elective: form.mathElective as MathElective,
           standardScore: mathStandardScore as number,
           percentile: mathPercentile as number,
+          ...(mathRaw ? { raw: mathRaw } : {}),
         },
-        english: { grade: englishGrade as SuneungGrade },
+        english: {
+          grade: englishGrade as SuneungGrade,
+          ...(englishRaw !== undefined ? { rawScore: englishRaw } : {}),
+        },
         inquiry1: {
           subject: form.inquiry1Subject as InquirySubject,
           standardScore: inquiry1StandardScore as number,
           percentile: inquiry1Percentile as number,
+          ...(inquiry1Raw !== undefined ? { rawScore: inquiry1Raw } : {}),
         },
         inquiry2: {
           subject: form.inquiry2Subject as InquirySubject,
           standardScore: inquiry2StandardScore as number,
           percentile: inquiry2Percentile as number,
+          ...(inquiry2Raw !== undefined ? { rawScore: inquiry2Raw } : {}),
         },
         history: { grade: historyGrade as SuneungGrade },
       },
       preference: {
         target,
-        // 표준 계열 목록에 있으면 계열 단위, 직접 입력이면 개별 학과로 본다
-        targetKind: categoryOptions.includes(target) ? "field" : "department",
+        // 표준 계열 목록이나 대분류 전체면 계열 단위, 직접 입력이면 개별 학과로 본다
+        targetKind:
+          categoryOptions.includes(target) || parseMajorFieldTarget(target)
+            ? "field"
+            : "department",
+        ...(parseMajorFieldTarget(target) || !scopeSelectable
+          ? {}
+          : { scope: form.scope as TargetScope }),
         risk: form.risk as RiskAppetite,
       },
       gender: form.gender as StudentGender,
@@ -484,6 +611,58 @@ export const JeongsiForm = ({ categoryOptions }: JeongsiFormProps) => {
 
   const warningMessages = SCORE_AREAS.map((area) => warnings[area.key]).filter(
     (message): message is string => !!message
+  );
+
+  // 1단계에서 고른 대분류의 세부 학과(분류)만 2단계 목록에 둔다
+  const majorFieldOptions = MAJOR_FIELDS.filter((major) =>
+    categoryOptions.some((category) => findMajorField(category) === major)
+  );
+  const selectedMajor = (form.majorField || null) as MajorField | null;
+  const targetOptions = selectedMajor
+    ? [
+        toMajorFieldTarget(selectedMajor),
+        ...categoryOptions.filter(
+          (category) => findMajorField(category) === selectedMajor
+        ),
+      ]
+    : [];
+  // 의약·보건·교육은 면허 트랙이라 범위를 넓히는 규칙이 정해져 있다(엔진 field-groups)
+  const scopeSelectable =
+    !!form.target.trim() &&
+    !parseMajorFieldTarget(form.target) &&
+    !LICENSE_MAJORS.includes(selectedMajor ?? "공학");
+  const targetGroup = findFieldGroup(form.target);
+  const scopeLabels: Record<TargetScope, string> = {
+    exact: `${form.target.trim() || "희망 학과"}만`,
+    related: targetGroup ? `${targetGroup} 관련 전공까지` : "관련 전공까지",
+    broad: `${selectedMajor ?? "같은 계열"} 다른 전공도`,
+  };
+
+  const handleMajorFieldChange = (major: MajorField) => {
+    setForm((prev) => ({ ...prev, majorField: major, target: "" }));
+  };
+
+  /** 원점수 입력칸 (선택 입력) */
+  const renderRawInput = (
+    field: keyof FormState,
+    label: string,
+    max: number
+  ) => (
+    <div className={styles.field}>
+      <label htmlFor={`js-${field}`} className={styles.label}>
+        {label}
+      </label>
+      <input
+        id={`js-${field}`}
+        type="text"
+        inputMode="numeric"
+        className={`${styles.input} ${errors[field] ? styles.inputError : ""}`}
+        placeholder={`0~${max} (선택)`}
+        value={form[field]}
+        onChange={(e) => handleNumericChange(field, e.target.value)}
+      />
+      {renderFieldError(field)}
+    </div>
   );
 
   return (
@@ -582,6 +761,19 @@ export const JeongsiForm = ({ categoryOptions }: JeongsiFormProps) => {
             {renderFieldError("koreanPercentile")}
           </div>
         </div>
+
+        <div className={styles.scoreRow}>
+          {renderRawInput(
+            "koreanRawCommon",
+            "공통 원점수",
+            MAX_RAW_SCORE.koreanCommon
+          )}
+          {renderRawInput(
+            "koreanRawElective",
+            "선택과목 원점수",
+            MAX_RAW_SCORE.koreanElective
+          )}
+        </div>
       </div>
 
       {/* ─── 수학 ─── */}
@@ -645,6 +837,19 @@ export const JeongsiForm = ({ categoryOptions }: JeongsiFormProps) => {
             />
             {renderFieldError("mathPercentile")}
           </div>
+        </div>
+
+        <div className={styles.scoreRow}>
+          {renderRawInput(
+            "mathRawCommon",
+            "공통 원점수",
+            MAX_RAW_SCORE.mathCommon
+          )}
+          {renderRawInput(
+            "mathRawElective",
+            "선택과목 원점수",
+            MAX_RAW_SCORE.mathElective
+          )}
         </div>
       </div>
 
@@ -715,6 +920,10 @@ export const JeongsiForm = ({ categoryOptions }: JeongsiFormProps) => {
         </div>
 
         <div className={styles.scoreRow}>
+          {renderRawInput("inquiry1Raw", "탐구1 원점수", MAX_RAW_SCORE.inquiry)}
+        </div>
+
+        <div className={styles.scoreRow}>
           <div className={styles.field}>
             <label className={styles.label}>
               탐구2 과목 <span className={styles.required}>*</span>
@@ -767,6 +976,10 @@ export const JeongsiForm = ({ categoryOptions }: JeongsiFormProps) => {
             {renderFieldError("inquiry2Percentile")}
           </div>
         </div>
+
+        <div className={styles.scoreRow}>
+          {renderRawInput("inquiry2Raw", "탐구2 원점수", MAX_RAW_SCORE.inquiry)}
+        </div>
       </div>
 
       {/* ─── 영어 · 한국사 ─── */}
@@ -777,7 +990,7 @@ export const JeongsiForm = ({ categoryOptions }: JeongsiFormProps) => {
             영어 · 한국사
           </span>
           <span className={styles.blockDesc}>
-            절대평가 영역이라 등급만 입력합니다.
+            절대평가 영역이라 등급을 입력합니다. 영어 원점수는 알면 적어주세요.
           </span>
         </div>
 
@@ -822,6 +1035,10 @@ export const JeongsiForm = ({ categoryOptions }: JeongsiFormProps) => {
             {renderFieldError("historyGrade")}
           </div>
         </div>
+
+        <div className={styles.gradeRow}>
+          {renderRawInput("englishRaw", "영어 원점수", MAX_RAW_SCORE.english)}
+        </div>
       </div>
 
       {/* ─── 희망 조건 ─── */}
@@ -862,22 +1079,66 @@ export const JeongsiForm = ({ categoryOptions }: JeongsiFormProps) => {
         <div className={styles.field}>
           <label className={styles.label}>
             <GraduationCap size={14} className={styles.labelIcon} />
-            희망 학과 또는 계열 <span className={styles.required}>*</span>
+            희망 계열 <span className={styles.required}>*</span>
           </label>
-          <SearchableSelect
-            options={categoryOptions}
-            value={form.target}
-            onChange={(val) => handleChange("target", val)}
-            placeholder="계열을 선택하거나 학과명을 직접 입력해주세요"
-            hasError={!!errors.target}
-            allowCustom
-          />
-          <span className={styles.fieldHint}>
-            목록은 2027 정시 모집 계열입니다. 학과명을 직접 입력할 수도 있고,
-            매칭되는 모집단위가 없으면 제출 전에 알려드립니다.
-          </span>
-          {renderFieldError("target")}
+          <div className={styles.selectButtonRow}>
+            {majorFieldOptions.map((major) => (
+              <button
+                key={major}
+                type="button"
+                className={`${styles.selectButton} ${form.majorField === major ? styles.selectButtonActive : ""}`}
+                onClick={() => handleMajorFieldChange(major)}
+              >
+                {major}
+              </button>
+            ))}
+          </div>
+          {renderFieldError("majorField")}
         </div>
+
+        {selectedMajor && (
+          <div className={styles.field}>
+            <label className={styles.label}>
+              희망 학과 <span className={styles.required}>*</span>
+            </label>
+            <SearchableSelect
+              options={targetOptions}
+              value={form.target}
+              onChange={(val) => handleChange("target", val)}
+              placeholder="세부 학과를 고르거나 학과명을 직접 입력해주세요"
+              hasError={!!errors.target}
+              allowCustom
+            />
+            <span className={styles.fieldHint}>
+              {toMajorFieldTarget(selectedMajor)}를 고르면 계열 안의 모든 학과를
+              비교합니다. 학과명을 직접 입력할 수도 있고, 매칭되는 모집단위가
+              없으면 제출 전에 알려드립니다.
+            </span>
+            {renderFieldError("target")}
+          </div>
+        )}
+
+        {scopeSelectable && (
+          <div className={styles.field}>
+            <label className={styles.label}>희망 범위</label>
+            <div className={styles.selectButtonRow}>
+              {TARGET_SCOPE_OPTIONS.map((scope) => (
+                <button
+                  key={scope}
+                  type="button"
+                  className={`${styles.selectButton} ${form.scope === scope ? styles.selectButtonActive : ""}`}
+                  onClick={() => handleChange("scope", scope)}
+                >
+                  {scopeLabels[scope]}
+                </button>
+              ))}
+            </div>
+            <span className={styles.fieldHint}>
+              희망 학과만으로 지원처가 모자랄 때 어디까지 넓혀 비교할지
+              정합니다.
+            </span>
+          </div>
+        )}
 
         <div className={styles.field}>
           <label className={styles.label}>
@@ -898,9 +1159,22 @@ export const JeongsiForm = ({ categoryOptions }: JeongsiFormProps) => {
           </div>
           <span className={styles.fieldHint}>
             {form.risk
-              ? RISK_APPETITE_DESCRIPTION[form.risk as RiskAppetite]
+              ? `${RISK_APPETITE_DESCRIPTION[form.risk as RiskAppetite]} 원서 3장: ${formatTierAllocation(form.risk as RiskAppetite)}`
               : "안정·균형·공격 중 하나를 선택해주세요."}
           </span>
+          <ul className={styles.riskGuide}>
+            {RISK_APPETITE_OPTIONS.map((risk) => (
+              <li key={risk}>
+                <b>{risk}</b> {formatTierAllocation(risk)}
+              </li>
+            ))}
+            {JUDGEMENT_CRITERIA.map((row) => (
+              <li key={row.tier}>
+                <b>{row.tier}</b> 기준컷 대비 {row.range}, {row.chance}
+              </li>
+            ))}
+            <li>{GROUP_DA_NOTE}</li>
+          </ul>
           {renderFieldError("risk")}
         </div>
       </div>

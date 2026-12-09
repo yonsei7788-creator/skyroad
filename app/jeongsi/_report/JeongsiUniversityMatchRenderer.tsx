@@ -57,6 +57,27 @@ const ScoreTable = ({ breakdown, judgement }: ScoreTableProps) => (
         </span>
       </div>
     )}
+    {/* 아래 가감 칸은 영역 점수와 더해 환산점수가 되도록 실제 반영분을 보인다 */}
+    {!!breakdown.englishAdjustment && (
+      <div className={styles.scoreCell}>
+        <span className={styles.scoreCellLabel}>
+          영어 {breakdown.englishAdjustment > 0 ? "가산" : "감점"}
+        </span>
+        <span className={styles.scoreCellValue}>
+          {formatSignedPoint(breakdown.englishAdjustment)}
+        </span>
+      </div>
+    )}
+    {breakdown.historyAdjustment !== 0 && (
+      <div className={styles.scoreCell}>
+        <span className={styles.scoreCellLabel}>
+          한국사 {breakdown.historyAdjustment > 0 ? "가산" : "감점"}
+        </span>
+        <span className={styles.scoreCellValue}>
+          {formatSignedPoint(breakdown.historyAdjustment)}
+        </span>
+      </div>
+    )}
     {breakdown.bonusAdjustment !== 0 && (
       <div className={styles.scoreCell}>
         <span className={styles.scoreCellLabel}>가산점</span>
@@ -112,7 +133,7 @@ export const JeongsiUniversityMatchRenderer = ({
       <JeongsiPartHeading
         partNumber={partNumber}
         title={data.title}
-        lead="추천 대학(PART 3)을 반영방식이 내 성적 구조에 유리한 순서로 놓고, 대학 환산식을 그대로 적용한 영역별 점수를 함께 보였습니다."
+        lead="추천 대학(PART 2)을 반영방식이 내 성적 구조에 유리한 순서로 놓고, 대학 환산식을 그대로 적용한 영역별 점수를 함께 보였습니다."
       />
 
       {/* Block 2~N: 순위 목록. 대학 한 곳이 쪽 나눔 단위 1개다.

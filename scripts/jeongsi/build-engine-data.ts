@@ -29,8 +29,10 @@ import type {
   SourceConvertedTable,
   SourceFormula,
   SourceGradeScoreTable,
+  SourceReference,
   SourceResultScore,
   SourceUnit,
+  SourceUniversity,
 } from "../../libs/jeongsi/source-types.ts";
 import type {
   AdmissionGroup,
@@ -157,6 +159,21 @@ const groupBy = <T>(
 };
 
 const units = readSource<SourceUnit>("units");
+const admissionsUrlByCode = new Map(
+  readSource<SourceUniversity>("universities").map((entry) => [
+    entry.code,
+    entry.admissionsUrl,
+  ])
+);
+const sourceById = new Map(
+  readSource<SourceReference>("sources").map((entry) => [entry.id, entry])
+);
+
+/** 출처 문서가 2027 정시 모집요강이면 그 쪽 표기 (예: "p.18~19") */
+const guidePagesOf = (unit: SourceUnit): string | undefined =>
+  sourceById
+    .get(unit.sourceId ?? "")
+    ?.doc?.match(/^2027 정시 모집요강 (p\.[^(]+?)\s*\(/)?.[1];
 const formulaById = new Map(
   readSource<SourceFormula>("formulas").map((entry) => [entry.id, entry])
 );
@@ -1554,15 +1571,9 @@ const collectResultRows = (
   const allowConverted =
     converted.confidence === "exact" && !converted.formula.bonus;
 
+  percentileRows.push(...collectPercentileRows(unit));
   for (const year of RESULT_YEARS) {
     const rows = resultScoresByUnit.get(`${unit.unitId}|${year}`) ?? [];
-    const percentile = pickRow(
-      rows.filter((row) => isPercentileRow(row)),
-      unit
-    );
-    if (percentile && toNumber(percentile.cut70) !== null) {
-      percentileRows.push({ year, row: percentile });
-    }
     if (!allowConverted) {
       continue;
     }
@@ -1616,6 +1627,20 @@ const collectResultRows = (
   return { metric: null, rows: [], formulaChangedYears: changed };
 };
 
+/** 국·수·탐(2과목 평균) 백분위 최종등록자 70% 컷 행. 환산식 없이도 쓸 수 있다 */
+const collectPercentileRows = (unit: SourceUnit): ResultRow[] =>
+  RESULT_YEARS.flatMap((year) => {
+    const percentile = pickRow(
+      (resultScoresByUnit.get(`${unit.unitId}|${year}`) ?? []).filter((row) =>
+        isPercentileRow(row)
+      ),
+      unit
+    );
+    return percentile && toNumber(percentile.cut70) !== null
+      ? [{ year, row: percentile }]
+      : [];
+  });
+
 const quotaForYear = (unit: SourceUnit, year: number): number | null => {
   const competition = pickRow(
     competitionsByUnit.get(`${unit.unitId}|${year}`) ?? [],
@@ -1644,7 +1669,18 @@ const buildResults = (
   if (!metric) {
     return { entries: [], formulaChangedYears };
   }
+  return {
+    entries: toResultEntries(unit, plan, metric, rows),
+    formulaChangedYears,
+  };
+};
 
+const toResultEntries = (
+  unit: SourceUnit,
+  plan: Pick<JeongsiAdmissionPlan, "id" | "university" | "department">,
+  metric: ResultCut["metric"],
+  rows: ResultRow[]
+): JeongsiResultEntry[] => {
   const entries: JeongsiResultEntry[] = [];
   for (const { year, row } of rows) {
     const quota = quotaForYear(unit, year);
@@ -1689,7 +1725,7 @@ const buildResults = (
       }),
     });
   }
-  return { entries, formulaChangedYears };
+  return entries;
 };
 
 /**
@@ -1857,6 +1893,10 @@ const toCandidate = (unit: SourceUnit): Outcome<Candidate> => {
     ...(recentCompetitions.length > 0 ? { recentCompetitions } : {}),
     ...(suneungWeight < 100 ? { suneungWeight } : {}),
     ...(selectionNoteOf(unit) ? { selectionNote: selectionNoteOf(unit) } : {}),
+    ...(admissionsUrlByCode.get(unit.universityCode)
+      ? { admissionsUrl: admissionsUrlByCode.get(unit.universityCode) }
+      : {}),
+    ...(guidePagesOf(unit) ? { guidePages: guidePagesOf(unit) } : {}),
     ...(converted.value.statedRatios
       ? { statedRatios: converted.value.statedRatios }
       : {}),
@@ -2113,6 +2153,18 @@ const buildServiceExcludedUnits = (
     const key = `${unit.university}|${campus ?? ""}|${unit.department}|${group}|${finalReason}`;
     if (seen.has(key)) continue;
     seen.add(key);
+    // 환산식을 못 옮겨도 백분위 입결은 대학 환산식 없이 비교할 수 있다(컨설턴트 피드백 2026-12-09)
+    // 2027 모집인원이 없거나 0명인 곳은 모집 여부를 알 수 없어 비교하지 않는다
+    const percentileCuts = (
+      finalReason === "quotaUnpublished" ? [] : collectPercentileRows(unit)
+    ).flatMap(({ year, row }) => {
+      const cut70 = toNumber(row.cut70);
+      return ENGINE_RESULT_YEARS.includes(year) &&
+        row.group === group &&
+        cut70 !== null
+        ? [{ year, cut70 }]
+        : [];
+    });
     entries.push({
       university: unit.university,
       ...(campus ? { campus } : {}),
@@ -2120,6 +2172,7 @@ const buildServiceExcludedUnits = (
       category,
       group,
       reason: finalReason,
+      ...(percentileCuts.length > 0 ? { percentileCuts } : {}),
     });
   }
   return entries.sort(

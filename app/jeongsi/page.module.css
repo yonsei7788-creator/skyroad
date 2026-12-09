@@ -160,6 +160,16 @@
   color: var(--color-fg-tertiary);
 }
 
+.riskGuide {
+  margin: 4px 0 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.75rem;
+  color: var(--color-fg-tertiary);
+}
+
 .fieldError {
   font-size: 0.75rem;
   color: var(--color-error-500);

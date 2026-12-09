@@ -278,7 +278,7 @@
   border-top: 2px solid var(--js-ink);
   border-bottom: 1px solid var(--js-line);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
 .coverScoreCell {
@@ -304,15 +304,30 @@
   color: var(--js-muted);
 }
 
+.coverScoreLine {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
 .coverScoreValue {
-  font-size: 22px;
+  font-size: 15px;
   font-weight: 800;
   color: var(--js-ink);
+  text-align: right;
 }
 
 .coverScoreSub {
   font-size: 11px;
   color: var(--js-muted);
+}
+
+.coverScoreComment {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--js-ink-3);
 }
 
 .coverPrefRow {
@@ -1457,6 +1472,13 @@
 .profileDept {
   font-weight: 600;
   color: var(--js-ink-3);
+}
+
+.profileLink {
+  font-size: 12px;
+  color: var(--js-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .profilePills {

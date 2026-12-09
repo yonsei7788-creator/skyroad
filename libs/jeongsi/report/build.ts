@@ -16,7 +16,7 @@ import type {
   GeminiCallOptions,
   GeminiCallResult,
 } from "../../report/pipeline/gemini-client.ts";
-import { GAP_BANDS } from "../engine/classify.ts";
+import { GAP_BANDS, SNIPING_MIN_GAP } from "../engine/classify.ts";
 import {
   calcEnglishLoss,
   convertScore,
@@ -64,6 +64,7 @@ import type {
   SubjectRestriction,
   SuneungGrade,
   SuneungScore,
+  TargetScope,
 } from "../types.ts";
 import {
   JEONGSI_AREA_LABEL,
@@ -164,7 +165,11 @@ import {
   JEONGSI_COMMON_SYSTEM_PROMPT,
   buildJeongsiSystemPrefix,
 } from "./system-prompt.ts";
-import { findFieldGroup, type FieldGroupName } from "../engine/field-groups.ts";
+import {
+  findFieldGroup,
+  findMajorField,
+  type FieldGroupName,
+} from "../engine/field-groups.ts";
 import { findReportInconsistencies } from "./consistency.ts";
 import { removeInterpunctsFromContent } from "./interpunct.ts";
 import {
@@ -694,6 +699,12 @@ const buildDetailItem = (
     ...(evaluation.plan.selectionNote
       ? { selectionNote: evaluation.plan.selectionNote }
       : {}),
+    ...(evaluation.plan.admissionsUrl
+      ? { admissionsUrl: evaluation.plan.admissionsUrl }
+      : {}),
+    ...(evaluation.plan.guidePages
+      ? { guidePages: evaluation.plan.guidePages }
+      : {}),
     tier,
     chance: evaluation.chance,
     ...(() => {
@@ -958,10 +969,17 @@ const EXAMPLE_COUNT = 3;
  */
 const buildPoolStageNotice = (
   targetLabel: string,
-  targetCategory: string
+  targetCategory: string,
+  targetScope: TargetScope | undefined
 ): string => {
   const reason =
     "희망 학과와 같은 분류만으로는 현재 성적에 맞는 지원처를 고루 찾기 어려워 비교 범위를 넓혔습니다.";
+
+  // 희망 범위를 "같은 계열의 다른 전공도"로 고른 경우 대분류까지 넓힌다
+  const major = targetScope === "broad" ? findMajorField(targetCategory) : null;
+  if (major) {
+    return `희망하신 ${targetLabel} 외에 ${major} 계열의 다른 전공까지 함께 비교했습니다. ${reason}`;
+  }
 
   const group = findFieldGroup(targetCategory);
   const display = group === null ? undefined : FIELD_GROUP_DISPLAY[group];
@@ -1057,6 +1075,59 @@ const buildModerateEmptyNotice = (
 const formatBand = (value: number): string =>
   `${value > 0 ? "+" : value < 0 ? "−" : ""}${Math.abs(value).toFixed(1)}`;
 
+const ADMISSION_GROUPS: AdmissionGroup[] = ["가", "나", "다"];
+
+/**
+ * 추천 목록에 한 곳도 없는 군과 그 이유 (컨설턴트 피드백 2026-12-09: "왜 가·나군이 없나").
+ * 목록이 모두 빈 경우는 buildRecommendationNotices 의 전체 안내가 다룬다.
+ */
+export const buildEmptyGroupNotice = (
+  analysis: JeongsiAnalysis
+): string | null => {
+  const flattened = flattenRecommendations(analysis);
+  if (flattened.length === 0) return null;
+  const listedGroups = new Set(
+    flattened.map(({ evaluation }) => evaluation.plan.group)
+  );
+  const emptyGroups = ADMISSION_GROUPS.filter(
+    (group) => !listedGroups.has(group)
+  );
+  if (emptyGroups.length === 0) return null;
+
+  const groupLabel = emptyGroups.map((group) => `${group}군`).join("과 ");
+  const [nearest] = (analysis.notListed ?? [])
+    .filter(
+      (entry) =>
+        emptyGroups.includes(entry.group) &&
+        entry.reason === "belowRange" &&
+        entry.gapRatio !== null
+    )
+    .sort((a, b) => (b.gapRatio ?? 0) - (a.gapRatio ?? 0));
+  const references = (analysis.percentileReference ?? []).filter((entry) =>
+    emptyGroups.includes(entry.group)
+  );
+
+  const sentences = [
+    `${groupLabel}에는 기준컷 대비 소신 하한(${formatBand(SNIPING_MIN_GAP)})과 안정 상한(${formatBand(GAP_BANDS.안정상한)}) 사이에 드는 모집단위가 없어 추천 목록과 조합에서 비었습니다.`,
+  ];
+  if (nearest) {
+    sentences.push(
+      `희망 학과와 같은 분류에서 가장 가까운 곳은 ${nearest.university} ${nearest.department}(${nearest.group}군, 기준컷 대비 ${formatBand(nearest.gapRatio ?? 0)})입니다.`
+    );
+  }
+  if (references.length > 0) {
+    sentences.push(
+      `대학 환산점수 입결이 없어 백분위로만 비교한 ${references
+        .map(
+          (entry) =>
+            `${entry.university} ${entry.department}(${entry.group}군, 백분위 ${formatBand(entry.gap)})`
+        )
+        .join(", ")}은 PART 2의 "백분위 입결로만 비교한 곳" 목록에 있습니다.`
+    );
+  }
+  return sentences.join(" ");
+};
+
 export const buildRecommendationNotices = (
   analysis: JeongsiAnalysis
 ): string[] => {
@@ -1127,7 +1198,13 @@ export const buildRecommendationNotices = (
 
   // 같은 분류만으로 밴드가 안 차 같은 계열로 넓혔으면 그 사실과 계열명을 밝힌다
   if (selection.poolStage !== 1) {
-    notices.push(buildPoolStageNotice(targetLabel, targetCategory));
+    notices.push(
+      buildPoolStageNotice(
+        targetLabel,
+        targetCategory,
+        analysis.input.preference.scope
+      )
+    );
   }
 
   // 문구를 고르는 1차 기준은 플래그가 아니라 **적정 버킷의 항목 수**다.
@@ -1139,6 +1216,9 @@ export const buildRecommendationNotices = (
   } else if (selection.moderateBandSubstituted) {
     notices.push(MODERATE_SUBSTITUTED_NOTICE);
   }
+
+  const emptyGroupNotice = buildEmptyGroupNotice(analysis);
+  if (emptyGroupNotice) notices.push(emptyGroupNotice);
 
   return notices;
 };
@@ -2525,6 +2605,9 @@ export const buildJeongsiReport = async (
     notices,
     ...(notListedRows.length > 0 ? { notListed: notListedRows } : {}),
     ...(notComparedGroups.length > 0 ? { notCompared: notComparedGroups } : {}),
+    ...(analysis.percentileReference?.length
+      ? { percentileReference: analysis.percentileReference }
+      : {}),
   };
 
   const combinationSection: JeongsiCombinationSection = {
@@ -2559,6 +2642,10 @@ export const buildJeongsiReport = async (
             ),
           }
         : {};
+    })(),
+    ...(() => {
+      const emptyGroupNote = buildEmptyGroupNotice(analysis);
+      return emptyGroupNote ? { emptyGroupNote } : {};
     })(),
     overallComment: uniqueCombinationOverall,
   };
@@ -2601,6 +2688,10 @@ export const buildJeongsiReport = async (
       ]),
       // 비교하지 못한 곳은 "대학 학과(군)" 문자열로 싣는다. 원문 고유명의 점을 지킨다
       ...(analysis.notCompared ?? []).flatMap((entry) => [
+        entry.university,
+        entry.department,
+      ]),
+      ...(analysis.percentileReference ?? []).flatMap((entry) => [
         entry.university,
         entry.department,
       ]),

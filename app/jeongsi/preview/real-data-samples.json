@@ -37,7 +37,7 @@
             "risk": "균형"
           }
         },
-        "createdAt": "2026-11-18T14:51:51.475Z",
+        "createdAt": "2026-12-09T15:49:11.828Z",
         "version": 2
       },
       "sections": [
@@ -90,7 +90,7 @@
           "totalStandardScore": 401,
           "strengthAreas": ["math"],
           "weaknessAreas": ["inquiry"],
-          "overallComment": "국어, 수학, 탐구 평균 백분위 94.8점, 표준점수 합 401점으로, 국어, 수학, 탐구 모두 응시자 상위 약 12% 안(백분위 88 이상)에 드는 성적이며, 영어는 2등급입니다. 강점인 수학(평균 대비 +3.2점)과 약점인 탐구(평균 대비 -4.3점)의 백분위 차이가 7.5점으로 커, 강점과 약점이 뚜렷한 구조입니다. 수학 비중이 높고 탐구 비중이 낮은 대학일수록 같은 성적이 더 높게 환산되므로, 원서 후보를 이 기준으로 먼저 좁히는 편이 합리적입니다.",
+          "overallComment": "국어, 수학, 탐구 평균 백분위 94.8점, 표준점수 합 401점으로, 국어, 수학, 탐구 모두 응시자 상위 약 12% 안(백분위 88 이상)에 드는 성적이며, 영어는 2등급입니다. 강점은 수학 백분위 98점, 약점은 탐구 백분위 90.5점으로, 강점과 약점이 뚜렷한 구조입니다. 수학 비중이 높고 탐구 비중이 낮은 대학일수록 같은 성적이 더 높게 환산되므로, 원서 후보를 이 기준으로 먼저 좁히는 편이 합리적입니다.",
           "strengthComment": "수학 백분위 98점(상위 약 2%)은 국어, 수학, 탐구 중 1순위로, 평균 대비 +3.2점 앞선 강점입니다. 수학 반영비율이 높은 대학에서 환산점수가 유리하게 잡히므로, 수학 비중이 큰 대학을 원서 후보로 먼저 살피는 편이 합리적입니다.",
           "weaknessComment": "탐구 백분위 90.5점(물리학I 상위 약 7%, 지구과학I 상위 약 12%)은 국어, 수학, 탐구 중 3순위로, 평균 대비 -4.3점 뒤처진 약점입니다. 탐구 반영비율이 높은 대학에서는 환산 손실이 생기므로, 탐구 비중이 작은 대학을 우선 살피는 편이 합리적입니다."
         },
@@ -124,6 +124,7 @@
                   }
                 ],
                 "englishVsFirstGrade": -2,
+                "englishAdjustment": 0,
                 "historyAdjustment": 10,
                 "bonusAdjustment": 0,
                 "convertedScore": 741.19,
@@ -190,6 +191,7 @@
                   }
                 ],
                 "englishVsFirstGrade": -1.5,
+                "englishAdjustment": 0,
                 "historyAdjustment": 0,
                 "bonusAdjustment": 0,
                 "convertedScore": 697.36,
@@ -251,6 +253,7 @@
                   }
                 ],
                 "englishVsFirstGrade": -2,
+                "englishAdjustment": 0,
                 "historyAdjustment": 10,
                 "bonusAdjustment": 0,
                 "convertedScore": 738.374,
@@ -307,6 +310,7 @@
                   }
                 ],
                 "englishVsFirstGrade": -2,
+                "englishAdjustment": 0,
                 "historyAdjustment": 10,
                 "bonusAdjustment": 0,
                 "convertedScore": 739.225,
@@ -372,6 +376,7 @@
                   }
                 ],
                 "englishVsFirstGrade": -3,
+                "englishAdjustment": -3,
                 "historyAdjustment": 0,
                 "bonusAdjustment": 0,
                 "convertedScore": 659.125,
@@ -408,7 +413,7 @@
               "reason": "이 대학 환산식으로 내 점수는 659.1점(만점 1000점)입니다. 기준컷과 비교하면 환산점수 +2.8점으로 상향에 해당합니다. 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 37.5% 반영으로 8.7점을 더 받고, 탐구 31.3% 반영으로 6.6점을 덜 받습니다. 영어 2등급이라 1등급보다 3점 낮게 환산되며, 목록에서 영어로 잃는 점수가 가장 큰 대학입니다. 반영비율로 더 받는 점수가 목록에서 가장 커, 같은 성적이 가장 유리하게 환산되는 대학입니다."
             }
           ],
-          "overallComment": "목록 5곳 중 반영비율로 더 받는 점수가 가장 큰 곳은 고려대학교(8.7점)이고, 가장 작은 곳은 세종대학교(6.5점)입니다. 영어 2등급으로 1등급보다 낮게 환산되는 점수는 고려대학교가 3점으로 가장 크고, 건국대학교가 1.5점으로 가장 작습니다. 이 득실은 기준컷 대비 차이(PART 3)와 함께 보고, 기준컷 대비 차이가 비슷한 대학 사이에서 고르는 기준으로 쓰는 편이 합리적입니다."
+          "overallComment": "목록 5곳 중 반영비율로 더 받는 점수가 가장 큰 곳은 고려대학교(8.7점)이고, 가장 작은 곳은 세종대학교(6.5점)입니다. 영어 2등급으로 1등급보다 낮게 환산되는 점수는 고려대학교가 3점으로 가장 크고, 건국대학교가 1.5점으로 가장 작습니다. 이 득실은 기준컷 대비 차이(PART 2)와 함께 보고, 기준컷 대비 차이가 비슷한 대학 사이에서 고르는 기준으로 쓰는 편이 합리적입니다."
         },
         {
           "sectionId": "jeongsiRecommendation",
@@ -724,7 +729,8 @@
           "overallComment": "지원 가능 대학은 상향 1곳, 적정 4곳, 소신 1곳으로, 안정 선택지가 없어, 그 자리는 다른 구분의 원서로 채워야 하는 구성입니다. 균형 성향의 기본 배분은 상향 1장, 적정 1장, 안정 1장이지만, 지원 가능 목록으로는 이 배분을 그대로 채울 수 없어, 원서 조합에서는 가장 가까운 구성을 대표로 보여 드립니다. 신중히 볼 곳은 고려대학교 데이터과학과(환산점수 +2.8점), 고려대학교 컴퓨터학과(환산점수 −5.5점)이며, 합격 가능성이 낮게 나온 곳(같은 여유였던 곳이 다음 해 컷을 넘은 비율 40% 미만)이라, 원서로 둘 때는 나머지 두 장으로 결과를 받쳐 두는 편이 합리적입니다.",
           "notices": [
             "과거 입결이 다른 모집군에서 나온 곳: 건국대학교 컴퓨터공학과(2027 가군, 2026 입결은 다군 모집 때 값). 군이 바뀌면 함께 지원하는 대학이 달라져 합격선이 달라질 수 있습니다.",
-            "희망하신 컴퓨터공학과 외에 컴퓨터와 IT 계열(소프트웨어, 인공지능 등)까지 함께 비교했습니다. 희망 학과와 같은 분류만으로는 현재 성적에 맞는 지원처를 고루 찾기 어려워 비교 범위를 넓혔습니다."
+            "희망하신 컴퓨터공학과 외에 컴퓨터와 IT 계열(소프트웨어, 인공지능 등)까지 함께 비교했습니다. 희망 학과와 같은 분류만으로는 현재 성적에 맞는 지원처를 고루 찾기 어려워 비교 범위를 넓혔습니다.",
+            "나군에는 기준컷 대비 소신 하한(−2.0)과 안정 상한(+6.3) 사이에 드는 모집단위가 없어 추천 목록과 조합에서 비었습니다. 대학 환산점수 입결이 없어 백분위로만 비교한 동국대학교 컴퓨터·AI학부(인문)(나군, 백분위 +4.8), 서울시립대학교 컴퓨터과학부(나군, 백분위 +2.8), 한양대학교 컴퓨터소프트웨어학부(나군, 백분위 +1.8), 서울대학교 컴퓨터공학부(나군, 백분위 +0.8), 성균관대학교(자연과학캠퍼스) 컴퓨터공학과(나군, 백분위 −0.2)은 PART 2의 \"백분위 입결로만 비교한 곳\" 목록에 있습니다."
           ],
           "notListed": [
             {
@@ -774,10 +780,6 @@
                 "서강대학교 컴퓨터공학과(나군)",
                 "숙명여자대학교 소프트웨어학부 컴퓨터과학전공(가군)",
                 "아주대학교 AI컴퓨터공학부(다군)",
-                "인하대학교 컴퓨터공학과(나군)",
-                "한국외국어대학교(글로벌캠퍼스) 컴퓨터공학부(나군)",
-                "한양대학교(ERICA캠퍼스) 컴퓨터학부(나군)",
-                "한양대학교(ERICA캠퍼스) 컴퓨터학부(지능형클라우드전공)(가군)",
                 "한양대학교(ERICA캠퍼스) 컴퓨터학부(컴퓨터전공)(가군)"
               ]
             },
@@ -789,15 +791,15 @@
                 "건국대학교(글로컬캠퍼스) 컴퓨터공학과(다군)",
                 "경남대학교 컴퓨터공학부(다군)",
                 "경상국립대학교 AI컴퓨터공학부(컴퓨터공학전공/인공지능전공)(다군)",
-                "경성대학교 컴퓨터공학과(나군)",
                 "경희대학교(국제캠퍼스) 컴퓨터공학부 인공지능학과(가군)",
-                "경희대학교(국제캠퍼스) 컴퓨터공학부 컴퓨터공학과(가군)",
-                "고려대학교(세종캠퍼스) 컴퓨터소프트웨어학과(다군)",
                 "국립공주대학교(천안캠퍼스) 컴퓨터공학과(가군)",
-                "국립부경대학교 컴퓨터공학전공(가군)",
-                "국립창원대학교 컴퓨터공학과(가군)"
+                "국립창원대학교 컴퓨터공학과(가군)",
+                "대진대학교 컴퓨터공학과(나군)",
+                "부산대학교 AI컴퓨터공학부(AI컴퓨팅자율전공)(다군)",
+                "부산대학교 AI컴퓨터공학부(인공지능전공)(가군)",
+                "부산대학교 AI컴퓨터공학부(인터랙티브컴퓨팅전공)(가군)"
               ],
-              "moreCount": 30
+              "moreCount": 9
             },
             {
               "reason": "공개 입결이 대학 환산점수가 아니거나 2027 환산식과 같은 기준으로 맞출 수 없어, 같은 기준으로 비교하지 않았습니다.",
@@ -840,6 +842,68 @@
                 "상지대학교 컴퓨터공학과(다군)",
                 "서원대학교 컴퓨터공학과(다군)"
               ]
+            }
+          ],
+          "percentileReference": [
+            {
+              "unitKey": "excluded:경희대학교|국제캠퍼스|컴퓨터공학부 컴퓨터공학과|가",
+              "university": "경희대학교(국제캠퍼스)",
+              "department": "컴퓨터공학부 컴퓨터공학과",
+              "group": "가",
+              "studentValue": 94.833,
+              "referenceCut": 89,
+              "gap": 5.833,
+              "latestCut": { "year": 2026, "cut": 89 }
+            },
+            {
+              "unitKey": "excluded:동국대학교||컴퓨터·AI학부(인문)|나",
+              "university": "동국대학교",
+              "department": "컴퓨터·AI학부(인문)",
+              "group": "나",
+              "studentValue": 94.833,
+              "referenceCut": 90,
+              "gap": 4.833,
+              "latestCut": { "year": 2026, "cut": 90 }
+            },
+            {
+              "unitKey": "excluded:서울시립대학교||컴퓨터과학부|나",
+              "university": "서울시립대학교",
+              "department": "컴퓨터과학부",
+              "group": "나",
+              "studentValue": 94.833,
+              "referenceCut": 92,
+              "gap": 2.833,
+              "latestCut": { "year": 2026, "cut": 92 }
+            },
+            {
+              "unitKey": "excluded:한양대학교||컴퓨터소프트웨어학부|나",
+              "university": "한양대학교",
+              "department": "컴퓨터소프트웨어학부",
+              "group": "나",
+              "studentValue": 94.833,
+              "referenceCut": 93,
+              "gap": 1.833,
+              "latestCut": { "year": 2026, "cut": 93 }
+            },
+            {
+              "unitKey": "excluded:서울대학교||컴퓨터공학부|나",
+              "university": "서울대학교",
+              "department": "컴퓨터공학부",
+              "group": "나",
+              "studentValue": 94.833,
+              "referenceCut": 94,
+              "gap": 0.833,
+              "latestCut": { "year": 2026, "cut": 94 }
+            },
+            {
+              "unitKey": "excluded:성균관대학교|자연과학캠퍼스|컴퓨터공학과|나",
+              "university": "성균관대학교(자연과학캠퍼스)",
+              "department": "컴퓨터공학과",
+              "group": "나",
+              "studentValue": 94.833,
+              "referenceCut": 95,
+              "gap": -0.167,
+              "latestCut": { "year": 2026, "cut": 95 }
             }
           ]
         },
@@ -926,6 +990,7 @@
             }
           ],
           "recommendationNote": "균형 성향의 기본 배분(상향, 적정, 안정)을 모두 지키는 조합이 없어, 원서를 가장 많이 채운 조합 중 구분 구성이 기본 배분에 가장 가깝고, 그다음 희망 학과에 가장 가까운 조합을 대표로 골랐습니다.",
+          "emptyGroupNote": "나군에는 기준컷 대비 소신 하한(−2.0)과 안정 상한(+6.3) 사이에 드는 모집단위가 없어 추천 목록과 조합에서 비었습니다. 대학 환산점수 입결이 없어 백분위로만 비교한 동국대학교 컴퓨터·AI학부(인문)(나군, 백분위 +4.8), 서울시립대학교 컴퓨터과학부(나군, 백분위 +2.8), 한양대학교 컴퓨터소프트웨어학부(나군, 백분위 +1.8), 서울대학교 컴퓨터공학부(나군, 백분위 +0.8), 성균관대학교(자연과학캠퍼스) 컴퓨터공학과(나군, 백분위 −0.2)은 PART 2의 \"백분위 입결로만 비교한 곳\" 목록에 있습니다.",
           "overallComment": "가군, 나군, 다군에서 한 장씩 쓰는 정시 구조라, 조합은 군마다 어떤 구분의 원서를 두느냐로 성격이 갈립니다. 기본 배분(상향 1장, 적정 1장, 안정 1장)과 같은 조합은 없고 모든 조합이 상향, 적정 원서로 구성되어, 성향보다 지원 가능한 원서 안에서 고르는 구성입니다. 조합 사이에서 고민된다면 희망 학과, 대학 선호, 합격 여유 중 무엇을 앞세울지를 먼저 정하는 편이 합리적입니다."
         },
         {
@@ -956,6 +1021,8 @@
                 "referenceCut": 656.31,
                 "previousYear": { "year": 2026, "cut": 655.11 }
               },
+              "admissionsUrl": "https://oku.korea.ac.kr",
+              "guidePages": "p.5",
               "tier": "상향",
               "chance": "낮음",
               "judgement": {
@@ -1047,6 +1114,8 @@
                 "referenceCut": 674.133,
                 "previousYear": { "year": 2026, "cut": 669.97 }
               },
+              "admissionsUrl": "https://enter.konkuk.ac.kr",
+              "guidePages": "p.17",
               "tier": "적정",
               "chance": "보통",
               "judgement": {
@@ -1137,6 +1206,8 @@
                 "referenceCut": 711.62,
                 "previousYear": { "year": 2026, "cut": 711.62 }
               },
+              "admissionsUrl": "https://ipsi.sejong.ac.kr",
+              "guidePages": "p.4",
               "tier": "적정",
               "chance": "보통",
               "judgement": {
@@ -1226,6 +1297,8 @@
                 "referenceCut": 703.72,
                 "previousYear": { "year": 2026, "cut": 703.72 }
               },
+              "admissionsUrl": "https://go.pusan.ac.kr",
+              "guidePages": "p.10",
               "tier": "적정",
               "chance": "보통",
               "judgement": {
@@ -1314,6 +1387,8 @@
                 "referenceCut": 702.532,
                 "previousYear": { "year": 2026, "cut": 698.84 }
               },
+              "admissionsUrl": "https://iphak.kw.ac.kr",
+              "guidePages": "p.7",
               "tier": "적정",
               "chance": "보통",
               "judgement": {
@@ -1403,6 +1478,8 @@
                 "referenceCut": 664.62,
                 "previousYear": { "year": 2026, "cut": 659.82 }
               },
+              "admissionsUrl": "https://oku.korea.ac.kr",
+              "guidePages": "p.5",
               "tier": "소신",
               "chance": "매우낮음",
               "judgement": {
@@ -1511,7 +1588,7 @@
             "risk": "안정"
           }
         },
-        "createdAt": "2026-11-18T14:51:51.515Z",
+        "createdAt": "2026-12-09T15:49:11.871Z",
         "version": 2
       },
       "sections": [
@@ -1564,7 +1641,7 @@
           "totalStandardScore": 360,
           "strengthAreas": ["math"],
           "weaknessAreas": ["korean"],
-          "overallComment": "국어, 수학, 탐구 평균 백분위 82.8점, 표준점수 합 360점으로, 국어, 수학, 탐구 모두 응시자 상위 약 20% 안(백분위 80 이상)에 드는 성적이며, 영어는 3등급입니다. 강점인 수학(평균 대비 +1.2점)과 약점인 국어(평균 대비 -0.8점)의 백분위 차이가 2점으로 작아, 강점과 약점의 차이가 크지 않은 고른 구조입니다. 반영방식보다 기준컷과의 격차가 지원 판단을 좌우하므로, 원서 후보는 격차로 먼저 좁히고 수학 비중은 비슷한 후보 사이에서 고르는 기준으로 쓰는 편이 합리적입니다.",
+          "overallComment": "국어, 수학, 탐구 평균 백분위 82.8점, 표준점수 합 360점으로, 국어, 수학, 탐구 모두 응시자 상위 약 20% 안(백분위 80 이상)에 드는 성적이며, 영어는 3등급입니다. 강점은 수학 백분위 84점, 약점은 국어 백분위 82점으로, 강점과 약점의 차이가 크지 않은 고른 구조입니다. 반영방식보다 기준컷과의 격차가 지원 판단을 좌우하므로, 원서 후보는 격차로 먼저 좁히고 수학 비중은 비슷한 후보 사이에서 고르는 기준으로 쓰는 편이 합리적입니다.",
           "strengthComment": "수학 백분위 84점(상위 약 16%)은 국어, 수학, 탐구 중 1순위로, 평균 대비 +1.2점 앞선 강점입니다. 다만 영역 간 백분위 차이가 2점으로 작아 반영비율이 환산점수를 크게 바꾸지 않으므로, 수학 비중은 기준컷 대비 차이가 비슷한 대학 사이에서 고르는 기준으로 쓰는 편이 합리적입니다.",
           "weaknessComment": "국어 백분위 82점(상위 약 18%)은 국어, 수학, 탐구 중 3순위로, 평균 대비 -0.8점 뒤처진 약점입니다. 다만 영역 간 백분위 차이가 2점으로 작아 반영비율이 환산점수를 크게 바꾸지 않으므로, 국어 비중은 기준컷 대비 차이가 비슷한 대학 사이에서 고르는 기준으로 쓰는 편이 합리적입니다."
         },
@@ -1587,6 +1664,7 @@
                   { "area": "inquiry", "ratio": 20, "earned": 170, "max": 200 }
                 ],
                 "englishVsFirstGrade": -16,
+                "englishAdjustment": 0,
                 "historyAdjustment": 10,
                 "bonusAdjustment": 0,
                 "convertedScore": 900,
@@ -1648,6 +1726,7 @@
                   }
                 ],
                 "englishVsFirstGrade": -11.655,
+                "englishAdjustment": 0,
                 "historyAdjustment": 5,
                 "bonusAdjustment": 0,
                 "convertedScore": 441.65,
@@ -1713,6 +1792,7 @@
                   }
                 ],
                 "englishVsFirstGrade": -33.33,
+                "englishAdjustment": 0,
                 "historyAdjustment": 0,
                 "bonusAdjustment": 0,
                 "convertedScore": 863.333,
@@ -1778,6 +1858,7 @@
                   }
                 ],
                 "englishVsFirstGrade": -16.665,
+                "englishAdjustment": 0,
                 "historyAdjustment": 0,
                 "bonusAdjustment": 0,
                 "convertedScore": 431.667,
@@ -1834,6 +1915,7 @@
                   { "area": "inquiry", "ratio": 30, "earned": 102, "max": 120 }
                 ],
                 "englishVsFirstGrade": -9.8,
+                "englishAdjustment": 0,
                 "historyAdjustment": 5,
                 "bonusAdjustment": 0,
                 "convertedScore": 353.6,
@@ -1870,7 +1952,7 @@
               "reason": "이 대학 환산식으로 내 점수는 353.6점(만점 400점)입니다. 기준컷과 비교하면 환산점수 +9.6점으로 적정에 해당합니다. 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 30% 반영으로 1.2점을 더 받고, 국어 15% 반영으로 1.2점을 덜 받습니다. 영어 3등급이라 1등급보다 9.8점 낮게 환산됩니다. 반영비율로 더 받는 점수가 목록에서 가장 커, 같은 성적이 가장 유리하게 환산되는 대학입니다."
             }
           ],
-          "overallComment": "목록 5곳 중 반영비율로 더 받는 점수가 가장 큰 곳은 서울여자대학교(1.2점)이고, 가장 작은 곳은 상명대학교(1.3점)입니다. 영어 3등급으로 1등급보다 낮게 환산되는 점수는 국립한국교통대학교가 33.3점으로 가장 크고, 상명대학교가 16점으로 가장 작습니다. 이 득실은 기준컷 대비 차이(PART 3)와 함께 보고, 기준컷 대비 차이가 비슷한 대학 사이에서 고르는 기준으로 쓰는 편이 합리적입니다."
+          "overallComment": "목록 5곳 중 반영비율로 더 받는 점수가 가장 큰 곳은 서울여자대학교(1.2점)이고, 가장 작은 곳은 상명대학교(1.3점)입니다. 영어 3등급으로 1등급보다 낮게 환산되는 점수는 국립한국교통대학교가 33.3점으로 가장 크고, 상명대학교가 16점으로 가장 작습니다. 이 득실은 기준컷 대비 차이(PART 2)와 함께 보고, 기준컷 대비 차이가 비슷한 대학 사이에서 고르는 기준으로 쓰는 편이 합리적입니다."
         },
         {
           "sectionId": "jeongsiRecommendation",
@@ -2593,33 +2675,27 @@
               "reason": "환산에 필요한 최고점이나 환산 만점이 원문에 없어 내 환산점수를 만들지 않았습니다.",
               "units": [
                 "경상국립대학교 경영정보학과(나군)",
-                "경상국립대학교 경영학부(나군)",
                 "서강대학교 경영학부(나군)",
-                "서울대학교 경영대학(나군)",
-                "아주대학교 경영인텔리전스학과(다군)",
-                "아주대학교 경영학과(다군)",
-                "전남대학교 경영학부(가군)",
-                "한국외국어대학교 경영학부(다군)",
-                "한양대학교(ERICA캠퍼스) 경영학부(나군)"
+                "전남대학교 경영학부(가군)"
               ]
             },
             {
               "reason": "대학 환산식에 원문 자료만으로 정확히 계산할 수 없는 규칙이 있어 내 환산점수를 만들지 않았습니다.",
               "units": [
                 "가천대학교 경영학과(다군)",
-                "강원대학교 경영·회계학부(가군)",
                 "강원대학교(강릉캠퍼스) 경영학과(다군)",
                 "건국대학교(글로컬캠퍼스) 경영학과(다군)",
                 "경남대학교 경영학부(나군)",
-                "경성대학교 경영학과(나군)",
                 "국립공주대학교 경영학과(가군)",
                 "국립창원대학교 경영학과(다군)",
                 "대진대학교 경영학과(가군)",
-                "동국대학교(WISE캠퍼스(경주)) 경영학과(다군)",
                 "동명대학교 경영학부(다군)",
-                "동서대학교 경영학부(가군)"
+                "동서대학교 경영학부(가군)",
+                "동의대학교 경영정보학과(다군)",
+                "동의대학교 경영학과(다군)",
+                "동의대학교 금융경영학과(나군)"
               ],
-              "moreCount": 46
+              "moreCount": 22
             },
             {
               "reason": "공개 입결이 대학 환산점수가 아니거나 2027 환산식과 같은 기준으로 맞출 수 없어, 같은 기준으로 비교하지 않았습니다.",
@@ -2665,6 +2741,78 @@
                 "서원대학교 경영학부(다군)",
                 "조선대학교 경영학부(나군)"
               ]
+            }
+          ],
+          "percentileReference": [
+            {
+              "unitKey": "excluded:강원대학교||경영·회계학부|가",
+              "university": "강원대학교",
+              "department": "경영·회계학부",
+              "group": "가",
+              "studentValue": 82.833,
+              "referenceCut": 77,
+              "gap": 5.833,
+              "latestCut": { "year": 2026, "cut": 77 }
+            },
+            {
+              "unitKey": "excluded:청운대학교|인천캠퍼스|경영학과|가",
+              "university": "청운대학교(인천캠퍼스)",
+              "department": "경영학과",
+              "group": "가",
+              "studentValue": 82.833,
+              "referenceCut": 80,
+              "gap": 2.833,
+              "latestCut": { "year": 2026, "cut": 80 }
+            },
+            {
+              "unitKey": "excluded:한양대학교|ERICA캠퍼스|경영학부|나",
+              "university": "한양대학교(ERICA캠퍼스)",
+              "department": "경영학부",
+              "group": "나",
+              "studentValue": 82.833,
+              "referenceCut": 81.17,
+              "gap": 1.663,
+              "latestCut": { "year": 2026, "cut": 81.17 }
+            },
+            {
+              "unitKey": "excluded:숙명여자대학교||경영학부|가",
+              "university": "숙명여자대학교",
+              "department": "경영학부",
+              "group": "가",
+              "studentValue": 82.833,
+              "referenceCut": 84,
+              "gap": -1.167,
+              "latestCut": { "year": 2026, "cut": 84 }
+            },
+            {
+              "unitKey": "excluded:인하대학교||경영융합학부|나",
+              "university": "인하대학교",
+              "department": "경영융합학부",
+              "group": "나",
+              "studentValue": 82.833,
+              "referenceCut": 84,
+              "gap": -1.167,
+              "latestCut": { "year": 2026, "cut": 84 }
+            },
+            {
+              "unitKey": "excluded:서울과학기술대학교||경영학과(경영학전공)|가",
+              "university": "서울과학기술대학교",
+              "department": "경영학과(경영학전공)",
+              "group": "가",
+              "studentValue": 82.833,
+              "referenceCut": 84.564,
+              "gap": -1.731,
+              "latestCut": { "year": 2026, "cut": 86 }
+            },
+            {
+              "unitKey": "excluded:서울과학기술대학교||경영학과(글로벌테크노경영전공)_인문|가",
+              "university": "서울과학기술대학교",
+              "department": "경영학과(글로벌테크노경영전공)_인문",
+              "group": "가",
+              "studentValue": 82.833,
+              "referenceCut": 84.625,
+              "gap": -1.792,
+              "latestCut": { "year": 2026, "cut": 85 }
             }
           ]
         },
@@ -2904,6 +3052,8 @@
                 "referenceCut": 426.775,
                 "previousYear": { "year": 2026, "cut": 428.38 }
               },
+              "admissionsUrl": "https://ipsi.sungshin.ac.kr",
+              "guidePages": "p.8~11",
               "tier": "상향",
               "chance": "낮음",
               "judgement": {
@@ -2993,6 +3143,8 @@
                 "referenceCut": 855.062,
                 "previousYear": { "year": 2026, "cut": 859 }
               },
+              "admissionsUrl": "https://admission.smu.ac.kr",
+              "guidePages": "p.4",
               "tier": "상향",
               "chance": "낮음",
               "judgement": {
@@ -3078,6 +3230,8 @@
                 "referenceCut": 668.012,
                 "previousYear": { "year": 2026, "cut": 669.97 }
               },
+              "admissionsUrl": "https://ipsi.pknu.ac.kr",
+              "guidePages": "p.10",
               "tier": "상향",
               "chance": "낮음",
               "judgement": {
@@ -3165,6 +3319,8 @@
                 "referenceCut": 442.724,
                 "previousYear": { "year": 2026, "cut": 445 }
               },
+              "admissionsUrl": "https://ipsi.skhu.ac.kr",
+              "guidePages": "p.9",
               "tier": "상향",
               "chance": "낮음",
               "judgement": {
@@ -3254,6 +3410,8 @@
                 "referenceCut": 344,
                 "previousYear": { "year": 2026, "cut": 344 }
               },
+              "admissionsUrl": "https://admission.swu.ac.kr",
+              "guidePages": "p.6",
               "tier": "적정",
               "chance": "보통",
               "judgement": {
@@ -3341,6 +3499,8 @@
                 "referenceCut": 823.119,
                 "previousYear": { "year": 2026, "cut": 803.33 }
               },
+              "admissionsUrl": "https://ipsi.ut.ac.kr",
+              "guidePages": "p.6",
               "tier": "적정",
               "chance": "보통",
               "judgement": {
@@ -3431,6 +3591,8 @@
                 "referenceCut": 415.73,
                 "previousYear": { "year": 2026, "cut": 413.33 }
               },
+              "admissionsUrl": "https://ipsi.hanbat.ac.kr",
+              "guidePages": "p.5",
               "tier": "적정",
               "chance": "보통",
               "judgement": {
@@ -3521,6 +3683,8 @@
                 "referenceCut": 806.781,
                 "previousYear": { "year": 2026, "cut": 814.3 }
               },
+              "admissionsUrl": "https://admission.inu.ac.kr",
+              "guidePages": "p.5",
               "tier": "적정",
               "chance": "보통",
               "judgement": {
@@ -3610,6 +3774,8 @@
                 "referenceCut": 799.219,
                 "previousYear": { "year": 2026, "cut": 802.5 }
               },
+              "admissionsUrl": "https://admission.inu.ac.kr",
+              "guidePages": "p.5",
               "tier": "안정",
               "chance": "높음",
               "judgement": {
@@ -3698,6 +3864,8 @@
                 "referenceCut": 855.5,
                 "previousYear": { "year": 2026, "cut": 854 }
               },
+              "admissionsUrl": "https://admission.smu.ac.kr",
+              "guidePages": "p.8",
               "tier": "안정",
               "chance": "높음",
               "judgement": {
@@ -3783,6 +3951,8 @@
                 "referenceCut": 826.107,
                 "previousYear": { "year": 2026, "cut": 830 }
               },
+              "admissionsUrl": "https://ipsi.suwon.ac.kr",
+              "guidePages": "p.16",
               "tier": "안정",
               "chance": "높음",
               "judgement": {
@@ -3869,6 +4039,8 @@
                 "referenceCut": 861.5,
                 "previousYear": { "year": 2026, "cut": 866 }
               },
+              "admissionsUrl": "https://ipsi.dankook.ac.kr",
+              "guidePages": "p.26~27",
               "tier": "소신",
               "chance": "매우낮음",
               "judgement": {
@@ -3958,6 +4130,8 @@
                 "referenceCut": 697.35,
                 "previousYear": { "year": 2026, "cut": 697.35 }
               },
+              "admissionsUrl": "https://iphak.kw.ac.kr",
+              "guidePages": "p.7",
               "tier": "소신",
               "chance": "매우낮음",
               "judgement": {
@@ -4062,7 +4236,7 @@
             "risk": "공격"
           }
         },
-        "createdAt": "2026-11-18T14:51:51.538Z",
+        "createdAt": "2026-12-09T15:49:11.895Z",
         "version": 2
       },
       "sections": [
@@ -4115,7 +4289,7 @@
           "totalStandardScore": 427,
           "strengthAreas": ["math"],
           "weaknessAreas": ["inquiry"],
-          "overallComment": "국어, 수학, 탐구 평균 백분위 99.2점, 표준점수 합 427점으로, 국어, 수학, 탐구 모두 응시자 상위 약 2% 안(백분위 98 이상)에 드는 성적이며, 영어는 1등급입니다. 강점인 수학(평균 대비 +0.8점)과 약점인 탐구(평균 대비 -0.7점)의 백분위 차이가 1.5점으로 작아, 강점과 약점의 차이가 크지 않은 고른 구조입니다. 반영방식보다 기준컷과의 격차가 지원 판단을 좌우하므로, 원서 후보는 격차로 먼저 좁히고 수학 비중은 비슷한 후보 사이에서 고르는 기준으로 쓰는 편이 합리적입니다.",
+          "overallComment": "국어, 수학, 탐구 평균 백분위 99.2점, 표준점수 합 427점으로, 국어, 수학, 탐구 모두 응시자 상위 약 2% 안(백분위 98 이상)에 드는 성적이며, 영어는 1등급입니다. 강점은 수학 백분위 100점, 약점은 탐구 백분위 98.5점으로, 강점과 약점의 차이가 크지 않은 고른 구조입니다. 반영방식보다 기준컷과의 격차가 지원 판단을 좌우하므로, 원서 후보는 격차로 먼저 좁히고 수학 비중은 비슷한 후보 사이에서 고르는 기준으로 쓰는 편이 합리적입니다.",
           "strengthComment": "수학 백분위 100점(최상위)은 국어, 수학, 탐구 중 1순위로, 평균 대비 +0.8점 앞선 강점입니다. 다만 영역 간 백분위 차이가 1.5점으로 작아 반영비율이 환산점수를 크게 바꾸지 않으므로, 수학 비중은 기준컷 대비 차이가 비슷한 대학 사이에서 고르는 기준으로 쓰는 편이 합리적입니다.",
           "weaknessComment": "탐구 백분위 98.5점(화학I 상위 약 1%, 생명과학I 상위 약 2%)은 국어, 수학, 탐구 중 3순위로, 평균 대비 -0.7점 뒤처진 약점입니다. 다만 영역 간 백분위 차이가 1.5점으로 작아 반영비율이 환산점수를 크게 바꾸지 않으므로, 탐구 비중은 기준컷 대비 차이가 비슷한 대학 사이에서 고르는 기준으로 쓰는 편이 합리적입니다."
         },
@@ -4143,6 +4317,7 @@
                   }
                 ],
                 "englishVsFirstGrade": 0,
+                "englishAdjustment": 200,
                 "historyAdjustment": 10,
                 "bonusAdjustment": 0,
                 "convertedScore": 806.8,
@@ -4199,6 +4374,7 @@
                   }
                 ],
                 "englishVsFirstGrade": 0,
+                "englishAdjustment": 30,
                 "historyAdjustment": 5,
                 "bonusAdjustment": 0,
                 "convertedScore": 387.141,
@@ -4254,6 +4430,7 @@
                   { "area": "inquiry", "ratio": 30, "earned": 64.35, "max": 90 }
                 ],
                 "englishVsFirstGrade": 0,
+                "englishAdjustment": 0,
                 "historyAdjustment": 0,
                 "bonusAdjustment": 0,
                 "convertedScore": 214.35,
@@ -4308,6 +4485,7 @@
                   { "area": "inquiry", "ratio": 25, "earned": 98.5, "max": 100 }
                 ],
                 "englishVsFirstGrade": 0,
+                "englishAdjustment": 0,
                 "historyAdjustment": 5,
                 "bonusAdjustment": 0,
                 "convertedScore": 402.5,
@@ -4364,6 +4542,7 @@
                   }
                 ],
                 "englishVsFirstGrade": 0,
+                "englishAdjustment": 0,
                 "historyAdjustment": 10,
                 "bonusAdjustment": 0,
                 "convertedScore": 804.4,
@@ -4400,7 +4579,7 @@
               "reason": "이 대학 환산식으로 내 점수는 804.4점(만점 800점)입니다. 기준컷과 비교하면 환산점수 +11.2점으로 상향에 해당합니다. 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 35% 반영으로 2.2점을 더 받고, 탐구 30% 반영으로 1.7점을 덜 받습니다. 영남대학교도 영어 1등급도 1등급과 같은 점수로 환산됩니다."
             }
           ],
-          "overallComment": "목록 5곳 중 반영비율로 더 받는 점수가 가장 큰 곳은 전북대학교(4.1점)이고, 가장 작은 곳은 조선대학교(1.5점)입니다. 영어 1등급이라 목록 대학 모두에서 영어로 잃는 점수가 없습니다. 이 득실은 기준컷 대비 차이(PART 3)와 함께 보고, 기준컷 대비 차이가 비슷한 대학 사이에서 고르는 기준으로 쓰는 편이 합리적입니다."
+          "overallComment": "목록 5곳 중 반영비율로 더 받는 점수가 가장 큰 곳은 전북대학교(4.1점)이고, 가장 작은 곳은 조선대학교(1.5점)입니다. 영어 1등급이라 목록 대학 모두에서 영어로 잃는 점수가 없습니다. 이 득실은 기준컷 대비 차이(PART 2)와 함께 보고, 기준컷 대비 차이가 비슷한 대학 사이에서 고르는 기준으로 쓰는 편이 합리적입니다."
         },
         {
           "sectionId": "jeongsiRecommendation",
@@ -4812,31 +4991,13 @@
               "units": ["고려대학교 의학과(가군)"]
             },
             {
-              "reason": "환산에 필요한 최고점이나 환산 만점이 원문에 없어 내 환산점수를 만들지 않았습니다.",
-              "units": [
-                "아주대학교 의학과(나군)",
-                "인하대학교 의예과(가군)",
-                "전남대학교 의학과(가군)",
-                "한림대학교 의학과(나군)"
-              ]
-            },
-            {
               "reason": "대학 환산식에 원문 자료만으로 정확히 계산할 수 없는 규칙이 있어 내 환산점수를 만들지 않았습니다.",
               "units": [
                 "가천대학교(메디컬캠퍼스(인천)) 의예과(가군)",
-                "가톨릭관동대학교 의학과(의예과)(다군)",
-                "가톨릭대학교(성의교정(서울 서초)) 의예과(가군)",
-                "건국대학교(글로컬캠퍼스) 의예과(다군)",
-                "경상국립대학교 의예과(가군)",
-                "고신대학교 의예과(다군)",
-                "단국대학교(천안캠퍼스) 의예과(다군)",
-                "대구가톨릭대학교 의예과(다군)",
                 "동국대학교(WISE캠퍼스(경주)) 의예과(다군)",
-                "동아대학교 의예과(가군)",
-                "서울대학교 의학과(나군)",
-                "성균관대학교(자연과학캠퍼스) 의예과(가군)"
-              ],
-              "moreCount": 9
+                "이화여자대학교 의예과(인문)(나군)",
+                "인제대학교 의예과(가군)"
+              ]
             },
             {
               "reason": "공개 입결이 대학 환산점수가 아니거나 2027 환산식과 같은 기준으로 맞출 수 없어, 같은 기준으로 비교하지 않았습니다.",
@@ -4848,6 +5009,88 @@
                 "연세대학교 의예과(가군)",
                 "중앙대학교 의학부(나군)"
               ]
+            }
+          ],
+          "percentileReference": [
+            {
+              "unitKey": "excluded:대구가톨릭대학교||의예과|다",
+              "university": "대구가톨릭대학교",
+              "department": "의예과",
+              "group": "다",
+              "studentValue": 99.167,
+              "referenceCut": 95,
+              "gap": 4.167,
+              "latestCut": { "year": 2026, "cut": 95 }
+            },
+            {
+              "unitKey": "excluded:충북대학교||의예과|나",
+              "university": "충북대학교",
+              "department": "의예과",
+              "group": "나",
+              "studentValue": 99.167,
+              "referenceCut": 96,
+              "gap": 3.167,
+              "latestCut": { "year": 2026, "cut": 96 }
+            },
+            {
+              "unitKey": "excluded:가톨릭관동대학교||의학과(의예과)|다",
+              "university": "가톨릭관동대학교",
+              "department": "의학과(의예과)",
+              "group": "다",
+              "studentValue": 99.167,
+              "referenceCut": 97,
+              "gap": 2.167,
+              "latestCut": { "year": 2026, "cut": 97 }
+            },
+            {
+              "unitKey": "excluded:경상국립대학교||의예과|가",
+              "university": "경상국립대학교",
+              "department": "의예과",
+              "group": "가",
+              "studentValue": 99.167,
+              "referenceCut": 97,
+              "gap": 2.167,
+              "latestCut": { "year": 2026, "cut": 97 }
+            },
+            {
+              "unitKey": "excluded:단국대학교|천안캠퍼스|의예과|다",
+              "university": "단국대학교(천안캠퍼스)",
+              "department": "의예과",
+              "group": "다",
+              "studentValue": 99.167,
+              "referenceCut": 97,
+              "gap": 2.167,
+              "latestCut": { "year": 2026, "cut": 97 }
+            },
+            {
+              "unitKey": "excluded:전남대학교||의학과|가",
+              "university": "전남대학교",
+              "department": "의학과",
+              "group": "가",
+              "studentValue": 99.167,
+              "referenceCut": 97,
+              "gap": 2.167,
+              "latestCut": { "year": 2026, "cut": 97 }
+            },
+            {
+              "unitKey": "excluded:건국대학교|글로컬캠퍼스|의예과|다",
+              "university": "건국대학교(글로컬캠퍼스)",
+              "department": "의예과",
+              "group": "다",
+              "studentValue": 99.167,
+              "referenceCut": 98,
+              "gap": 1.167,
+              "latestCut": { "year": 2026, "cut": 98 }
+            },
+            {
+              "unitKey": "excluded:고신대학교||의예과|다",
+              "university": "고신대학교",
+              "department": "의예과",
+              "group": "다",
+              "studentValue": 99.167,
+              "referenceCut": 98,
+              "gap": 1.167,
+              "latestCut": { "year": 2026, "cut": 98 }
             }
           ]
         },
@@ -5066,6 +5309,8 @@
                 "referenceCut": 793.2,
                 "previousYear": { "year": 2026, "cut": 793.2 }
               },
+              "admissionsUrl": "https://enter.yu.ac.kr",
+              "guidePages": "p.4",
               "tier": "상향",
               "chance": "낮음",
               "judgement": {
@@ -5149,6 +5394,8 @@
                 "referenceCut": 992.137,
                 "previousYear": { "year": 2026, "cut": 988.5 }
               },
+              "admissionsUrl": "https://ipsi.jejunu.ac.kr",
+              "guidePages": "p.7",
               "tier": "상향",
               "chance": "낮음",
               "judgement": {
@@ -5234,6 +5481,8 @@
                 "referenceCut": 800.24,
                 "previousYear": { "year": 2026, "cut": 794 }
               },
+              "admissionsUrl": "http://i.chosun.ac.kr",
+              "guidePages": "p.10",
               "tier": "상향",
               "chance": "낮음",
               "judgement": {
@@ -5316,6 +5565,8 @@
                 "referenceCut": 991.613,
                 "previousYear": { "year": 2026, "cut": 987 }
               },
+              "admissionsUrl": "https://ipsi.eulji.ac.kr",
+              "guidePages": "p.25",
               "tier": "상향",
               "chance": "낮음",
               "judgement": {
@@ -5397,6 +5648,8 @@
                 "referenceCut": 374.054,
                 "previousYear": { "year": 2026, "cut": 373.02 }
               },
+              "admissionsUrl": "https://enter.jbnu.ac.kr",
+              "guidePages": "p.9",
               "tier": "적정",
               "chance": "보통",
               "judgement": {
@@ -5480,6 +5733,8 @@
                 "referenceCut": 203.524,
                 "previousYear": { "year": 2026, "cut": 202.7 }
               },
+              "admissionsUrl": "https://ipsi.cnu.ac.kr",
+              "guidePages": "p.9",
               "tier": "적정",
               "chance": "보통",
               "judgement": {
@@ -5568,6 +5823,8 @@
                 "referenceCut": 394.16,
                 "previousYear": { "year": 2026, "cut": 393.2 }
               },
+              "admissionsUrl": "https://www.gokmu.ac.kr",
+              "guidePages": "p.6",
               "tier": "적정",
               "chance": "보통",
               "judgement": {
@@ -5651,6 +5908,8 @@
                 "referenceCut": 982.5,
                 "previousYear": { "year": 2026, "cut": 982.5 }
               },
+              "admissionsUrl": "https://ipsi.konyang.ac.kr",
+              "guidePages": "p.9",
               "tier": "상향",
               "chance": "낮음",
               "judgement": {

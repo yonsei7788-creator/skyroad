@@ -13,7 +13,12 @@
 //   그 표현을 따라 쓰거나 정상 서술까지 회피하게 만드는 원인이었다.
 // ============================================================
 
-import type { JeongsiPreference, PassChance, RiskAppetite } from "../types.ts";
+import type {
+  JeongsiPreference,
+  PassChance,
+  RiskAppetite,
+  TargetScope,
+} from "../types.ts";
 import { GAP_BANDS } from "../engine/classify.ts";
 
 /**
@@ -163,7 +168,7 @@ export const JEONGSI_COMMON_SYSTEM_PROMPT = `당신은 대한민국 정시 입�
 |-----------|------------------------|-----------------------|
 ${CHANCE_PHRASE_TABLE}
 
-- PART 3 코멘트는 프롬프트가 항목마다 배정한 해석 문구로 문장을 맺습니다. PART 5 추천 이유의 해석 문구는 코드가 붙입니다. 합격 가능성 라벨은 화면 배지가 보여 주므로, 항목 해설은 해석 문구로 맺습니다.
+- PART 2 코멘트는 프롬프트가 항목마다 배정한 해석 문구로 문장을 맺습니다. PART 4 추천 이유의 해석 문구는 코드가 붙입니다. 합격 가능성 라벨은 화면 배지가 보여 주므로, 항목 해설은 해석 문구로 맺습니다.
 - 총평에서 여러 대학을 함께 말할 때는 같은 라벨의 대학을 한 묶음으로 모아 "'합격가능성이 있는 구간'으로 분류된 A와 B는 ~"처럼 라벨을 작은따옴표로 인용합니다.
 - 구분은 "상향", "적정", "안정", "소신" 네 단어로 부르고, 그 뜻은 기준컷 대비 격차와 위 해석 문구로 설명합니다. 소신은 추천 범위 바로 아래라 합격 가능성이 매우 낮지만 원서 한 장을 걸고 시도해 볼 곳이고, 그 사실을 그대로 씁니다. 대학의 역할은 "가군의 상향 원서", "적정 원서"처럼 구분과 원서로 부릅니다.
 
@@ -230,6 +235,13 @@ const RISK_GUIDE: Record<RiskAppetite, string> = {
   공격: "학생은 공격 지원을 선택했습니다. 상향 2장, 적정 1장의 배분을 기준으로 해설하되, 남은 적정 한 장이 상향 두 장의 결과를 받쳐 주는 원서라는 점을 함께 설명합니다.",
 };
 
+/** 희망 범위 표기 (입력 폼·표지·프롬프트 공통) */
+export const TARGET_SCOPE_LABEL: Record<TargetScope, string> = {
+  exact: "희망 학과만",
+  related: "관련 전공까지",
+  broad: "같은 계열의 다른 전공까지",
+};
+
 const TARGET_KIND_LABEL: Record<JeongsiPreference["targetKind"], string> = {
   department: "학과",
   field: "계열",
@@ -248,7 +260,7 @@ export const buildJeongsiSystemPrefix = (
 
   return `## 이 학생의 지원 조건
 
-- 희망 ${targetLabel}: ${preference.target}
+- 희망 ${targetLabel}: ${preference.target}${preference.scope ? `\n- 희망 범위: ${TARGET_SCOPE_LABEL[preference.scope]}` : ""}
 - 지원 성향: ${preference.risk}
 
 ### 지원 조건을 해설에 반영하는 방법

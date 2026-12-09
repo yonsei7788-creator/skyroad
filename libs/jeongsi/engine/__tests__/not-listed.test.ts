@@ -1,8 +1,10 @@
 import {
+  compareExcludedByPercentile,
   FIT_EXACT,
   FIT_FIELD_GROUP,
   collectNotCompared,
   collectNotListed,
+  collectPercentileReference,
 } from "../analyze";
 import { makeEvaluation, makePlan, makePreference } from "./fixtures";
 
@@ -269,5 +271,102 @@ describe("collectNotCompared", () => {
         formulaChangedYears: [2025],
       },
     ]);
+  });
+});
+
+describe("collectPercentileReference", () => {
+  const planOf = (university: string, department = "컴퓨터공학과") =>
+    makePlan({ id: `${university}-${department}-가`, university, department });
+
+  it("같은 분류의 백분위 입결 중 추천 범위 근처인 곳만 차이 큰 순으로 싣는다", () => {
+    // Arrange — 가: 범위 안, 나: 환산점수 입결, 다: 범위 밖, 라: 지원불가, 마: 다른 분류
+    const specs = new Map([
+      ["가대학교", { metric: "percentile", gap: -0.7, eligible: true }],
+      ["나대학교", { metric: "convertedScore", gap: 1, eligible: true }],
+      ["다대학교", { metric: "percentile", gap: -5, eligible: true }],
+      ["라대학교", { metric: "percentile", gap: 1, eligible: false }],
+      ["바대학교", { metric: "percentile", gap: 3, eligible: true }],
+    ] as const);
+    const plans = [
+      ...[...specs.keys()].map((name) => planOf(name)),
+      {
+        ...planOf("마대학교", "국어국문학과"),
+        category: "국어국문학",
+      },
+    ];
+    const classify = (plan: (typeof plans)[number]) => {
+      const spec = specs.get(plan.university as never) ?? {
+        metric: "percentile" as const,
+        gap: 0,
+        eligible: true,
+      };
+      return makeEvaluation({
+        plan,
+        eligible: spec.eligible,
+        referenceCut: { metric: spec.metric, value: 50 },
+        gapRatio: spec.gap,
+        cutHistory: [{ year: 2026, cut: 49 }],
+      });
+    };
+
+    // Act
+    const result = collectPercentileReference({
+      plans,
+      classify,
+      preference: makePreference(),
+      gender: undefined,
+      track: null,
+    });
+
+    // Assert
+    expect(result.map((entry) => entry.university)).toEqual([
+      "바대학교",
+      "가대학교",
+    ]);
+    expect(result[1]).toMatchObject({
+      studentValue: 49.3,
+      referenceCut: 50,
+      gap: -0.7,
+      latestCut: { year: 2026, cut: 49 },
+    });
+  });
+});
+
+describe("compareExcludedByPercentile", () => {
+  it("환산식이 없는 모집단위를 학년도 가중 백분위 컷과 비교한다", () => {
+    // Arrange
+    const unit = {
+      university: "가나대학교",
+      department: "기계공학과",
+      category: "기계공학",
+      group: "가" as const,
+      reason: "formulaUnsupported" as const,
+      percentileCuts: [
+        { year: 2025 as const, cut70: 50 },
+        { year: 2026 as const, cut70: 60 },
+      ],
+    };
+
+    // Act
+    const [entry] = compareExcludedByPercentile([unit], 55);
+
+    // Assert: (50×0.3 + 60×0.5) / 0.8 = 56.25
+    expect(entry).toMatchObject({
+      referenceCut: 56.25,
+      gap: -1.25,
+      latestCut: { year: 2026, cut: 60 },
+    });
+  });
+
+  it("백분위 컷이 없으면 비교하지 않는다", () => {
+    const unit = {
+      university: "가나대학교",
+      department: "기계공학과",
+      category: "기계공학",
+      group: "가" as const,
+      reason: "formulaUnsupported" as const,
+    };
+
+    expect(compareExcludedByPercentile([unit], 55)).toEqual([]);
   });
 });

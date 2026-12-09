@@ -1,4 +1,4 @@
-import { diagnoseScore } from "../diagnose";
+import { calcPercentileAverages, diagnoseScore } from "../diagnose";
 import { baseScore } from "./fixtures";
 
 import type { AreaStanding, ScoreArea, SuneungScore } from "../../types";
@@ -110,5 +110,19 @@ describe("diagnoseScore", () => {
     // Assert
     expect(result.strengths).toEqual(["math"]);
     expect(result.weaknesses).toEqual(["inquiry"]);
+  });
+});
+
+describe("calcPercentileAverages", () => {
+  it("탐구 두 과목, 탐구 상위 한 과목, 상위 두 영역 평균을 구한다", () => {
+    // Arrange — 국 93, 수 96, 탐 95·90
+
+    // Act
+    const result = calcPercentileAverages(baseScore);
+
+    // Assert
+    expect(result.koreanMathInquiry2).toBeCloseTo(93.833, 3);
+    expect(result.koreanMathInquiry1).toBeCloseTo(94.667, 3);
+    expect(result.topTwoAreas).toBeCloseTo(95.5, 3);
   });
 });

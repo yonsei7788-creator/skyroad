@@ -23,6 +23,7 @@ import {
   FILL_RATE_SIGNAL,
   FINAL_QUOTA_SIGNAL_RATIO,
   GAP_BANDS,
+  RESULT_YEAR_WEIGHTS,
   SNIPING_MIN_GAP,
   classifyPlan,
   isSmallQuota,
@@ -52,11 +53,14 @@ import {
   resolveApplicantTrack,
 } from "./eligibility";
 import {
+  categoriesOfMajorField,
   expandableCategories,
   findFieldGroup,
   isMedicalCategory,
+  majorFieldCategories,
   matchesNeutralPlanField,
   NEUTRAL_GROUP,
+  parseMajorFieldTarget,
 } from "./field-groups";
 
 import type { AdvantageContext } from "./advantage";
@@ -73,6 +77,7 @@ import type {
   NotComparedEntry,
   NotListedEntry,
   NotListedReason,
+  PercentileReferenceEntry,
   PlanEvaluation,
   StudentGender,
   SuneungScore,
@@ -133,6 +138,14 @@ export const calcDepartmentFit = (
 ): number => {
   const { target, targetKind } = preference;
   const planCategory = plan.category || toCategory(plan.department);
+
+  // 대분류만 고른 희망("공학 계열 전체")은 그 대분류의 모든 분류가 같은 분류다
+  const major = parseMajorFieldTarget(target);
+  if (major) {
+    return categoriesOfMajorField(major).has(planCategory)
+      ? FIT_SAME_CATEGORY
+      : FIT_NONE;
+  }
 
   if (targetKind === "field") {
     if (planCategory === target) {
@@ -479,7 +492,7 @@ export interface CandidatePool {
 
 export const collectCandidatePlans = (
   plans: JeongsiAdmissionPlan[],
-  preference: Pick<JeongsiPreference, "target" | "targetKind">,
+  preference: Pick<JeongsiPreference, "target" | "targetKind" | "scope">,
   /** 1단계 뒤 종료 여부 (세 밴드가 모두 찼는가) */
   shouldStop: (matched: MatchedPlan[]) => boolean
 ): CandidatePool => {
@@ -508,14 +521,22 @@ export const collectCandidatePlans = (
     taken.add(plan.id);
   }
 
-  if (shouldStop(matched)) {
+  // 희망 범위가 "희망 학과만"이거나 대분류 전체를 이미 골랐으면 넓히지 않는다
+  if (
+    shouldStop(matched) ||
+    preference.scope === "exact" ||
+    parseMajorFieldTarget(preference.target)
+  ) {
     return { plans: matched, stage: 1 };
   }
 
   // 2단계: 같은 계열로 넓힌다(사용자 결정 2026-11-15 "범위를 좀 더 넓혀"). 의약은
   // 학과마다 따로 보므로(expandableCategories) 약학 희망에 의예·수의예가 섞이지 않는다.
   const targetIsMedical = isMedicalCategory(targetCategory);
-  const groupCategories = expandableCategories(targetCategory);
+  const groupCategories =
+    preference.scope === "broad"
+      ? majorFieldCategories(targetCategory)
+      : expandableCategories(targetCategory);
   for (const plan of plans) {
     if (taken.has(plan.id)) continue;
     // 의약·보건은 비의약과 섞지 않는다 (양방향)
@@ -906,9 +927,149 @@ const TEACHER_TRACK = /교육과$|교육학과$|교육학부$/;
  * 남학생이면 여자대학교는 지원 자격이 없어 싣지 않는다. 교원 자격 트랙은 후보 수집과 같은
  * 기준으로 뺀다.
  */
+/**
+ * 희망 학과와 같은 분류인지 (비교하지 못한 곳·백분위 참고가 같은 범위를 쓴다).
+ * 남학생이면 여자대학교, 교육 계열 희망이 아니면 교원 자격 트랙을 뺀다.
+ */
+const buildTargetScope = (
+  preference: Pick<JeongsiPreference, "target" | "targetKind">,
+  gender: StudentGender | undefined
+) => {
+  const targetIsEducation =
+    findFieldGroup(toCategory(preference.target)) === "교육";
+  return (unit: {
+    university: string;
+    department: string;
+    category: string;
+  }): boolean =>
+    calcDepartmentFit(unit, preference) >= FIT_SAME_CATEGORY &&
+    !(gender === "male" && WOMENS_UNIVERSITY.test(unit.university)) &&
+    !(!targetIsEducation && TEACHER_TRACK.test(unit.department));
+};
+
+const displayUniversityOf = (unit: {
+  university: string;
+  campus?: string;
+}): string =>
+  unit.campus ? `${unit.university}(${unit.campus})` : unit.university;
+
+/** 백분위 참고 목록 최대 곳 수 */
+export const PERCENTILE_REFERENCE_SIZE = 8;
+
+/**
+ * 백분위 입결만 있는 같은 분류 모집단위 중 추천 범위 근처(소신 하한 ~ 안정 상한)인 곳.
+ * 구분 구간은 환산점수로 실측해 백분위에는 쓰지 않는다 — 차이만 싣고 차이 큰 순으로 둔다.
+ */
+/** 엔진에 넣지 못한 모집단위의 참고 비교 키 */
+export const excludedUnitKeyOf = (unit: ExcludedUnit): string =>
+  `excluded:${unit.university}|${unit.campus ?? ""}|${unit.department}|${unit.group}`;
+
+/** 백분위 컷의 학년도 가중평균 (classify 의 기준컷과 같은 가중치, 모집인원 보정 없음) */
+const weightedPercentileCut = (
+  cuts: NonNullable<ExcludedUnit["percentileCuts"]>
+): number => {
+  const weightSum = cuts.reduce(
+    (total, cut) => total + RESULT_YEAR_WEIGHTS[cut.year],
+    0
+  );
+  return (
+    cuts.reduce(
+      (total, cut) => total + cut.cut70 * RESULT_YEAR_WEIGHTS[cut.year],
+      0
+    ) / weightSum
+  );
+};
+
+/** 환산식을 옮기지 못한 모집단위를 학생 단순평균 백분위와 백분위 컷으로 비교한다 */
+export const compareExcludedByPercentile = (
+  units: ExcludedUnit[],
+  studentValue: number
+): PercentileReferenceEntry[] =>
+  units.flatMap((unit): PercentileReferenceEntry[] => {
+    const cuts = unit.percentileCuts ?? [];
+    if (cuts.length === 0) return [];
+    const referenceCut = roundTo3(weightedPercentileCut(cuts));
+    const [latest] = [...cuts].sort((a, b) => b.year - a.year);
+    return [
+      {
+        unitKey: excludedUnitKeyOf(unit),
+        university: unit.campus
+          ? `${unit.university}(${unit.campus})`
+          : unit.university,
+        department: unit.department,
+        group: unit.group,
+        studentValue,
+        referenceCut,
+        gap: roundTo3(studentValue - referenceCut),
+        latestCut: { year: latest.year, cut: latest.cut70 },
+      },
+    ];
+  });
+
+const isReferenceGap = (gap: number): boolean =>
+  gap >= SNIPING_MIN_GAP && gap <= GAP_BANDS.안정상한;
+
+export const collectPercentileReference = ({
+  plans,
+  excludedComparisons = [],
+  classify,
+  preference,
+  gender,
+  track,
+}: {
+  plans: JeongsiAdmissionPlan[];
+  /** compareExcludedByPercentile 결과 (범위 밖 포함) */
+  excludedComparisons?: PercentileReferenceEntry[];
+  classify: (plan: JeongsiAdmissionPlan) => PlanClassification;
+  preference: Pick<JeongsiPreference, "target" | "targetKind">;
+  gender: StudentGender | undefined;
+  track: ReturnType<typeof resolveApplicantTrack>;
+}): PercentileReferenceEntry[] => {
+  const inScope = buildTargetScope(preference, gender);
+  const fromExcluded = excludedComparisons.filter((entry) =>
+    isReferenceGap(entry.gap)
+  );
+  return excludeOtherTrackSplits(plans.filter(inScope), track)
+    .flatMap((plan): PercentileReferenceEntry[] => {
+      const classification = classify(plan);
+      const cut = classification.referenceCut;
+      const gap = classification.gapRatio;
+      if (
+        !classification.eligible ||
+        cut?.metric !== "percentile" ||
+        gap === null ||
+        !isReferenceGap(gap)
+      ) {
+        return [];
+      }
+      const latest = [...classification.cutHistory]
+        .sort((a, b) => b.year - a.year)
+        .find((entry) => entry.cut !== null);
+      return [
+        {
+          unitKey: plan.id,
+          university: displayUniversityOf(plan),
+          department: plan.department,
+          group: plan.group,
+          studentValue: roundTo3(cut.value + gap),
+          referenceCut: cut.value,
+          gap: roundTo3(gap),
+          latestCut:
+            latest && latest.cut !== null
+              ? { year: latest.year, cut: latest.cut }
+              : null,
+        },
+      ];
+    })
+    .concat(fromExcluded)
+    .sort((a, b) => b.gap - a.gap || a.unitKey.localeCompare(b.unitKey))
+    .slice(0, PERCENTILE_REFERENCE_SIZE);
+};
+
 export const collectNotCompared = ({
   plans,
   excludedUnits,
+  comparedExcludedKeys = new Set<string>(),
   comparedPlanIds,
   isComparable,
   preference,
@@ -917,22 +1078,15 @@ export const collectNotCompared = ({
 }: {
   plans: JeongsiAdmissionPlan[];
   excludedUnits: ExcludedUnit[];
+  /** 백분위로 비교한 제외 모집단위 키 (excludedUnitKeyOf) */
+  comparedExcludedKeys?: Set<string>;
   comparedPlanIds: Set<string>;
   isComparable: (plan: JeongsiAdmissionPlan) => boolean;
   preference: Pick<JeongsiPreference, "target" | "targetKind">;
   gender: StudentGender | undefined;
   track: ReturnType<typeof resolveApplicantTrack>;
 }): NotComparedEntry[] => {
-  const targetIsEducation =
-    findFieldGroup(toCategory(preference.target)) === "교육";
-  const inScope = (unit: {
-    university: string;
-    department: string;
-    category: string;
-  }): boolean =>
-    calcDepartmentFit(unit, preference) >= FIT_SAME_CATEGORY &&
-    !(gender === "male" && WOMENS_UNIVERSITY.test(unit.university)) &&
-    !(!targetIsEducation && TEACHER_TRACK.test(unit.department));
+  const inScope = buildTargetScope(preference, gender);
 
   const fromPlans: NotComparedEntry[] = excludeOtherTrackSplits(
     plans.filter(inScope),
@@ -951,7 +1105,10 @@ export const collectNotCompared = ({
         : {}),
     }));
   const fromExcluded: NotComparedEntry[] = excludedUnits
-    .filter(inScope)
+    .filter(
+      (unit) =>
+        inScope(unit) && !comparedExcludedKeys.has(excludedUnitKeyOf(unit))
+    )
     .map((unit) => ({
       university: unit.campus
         ? `${unit.university}(${unit.campus})`
@@ -1155,14 +1312,41 @@ export const analyzeJeongsi = async (
     (candidate) => candidate.evaluation
   );
   const notListed = collectNotListed(candidates, picked, sniping);
+  const excludedUnits = await loadExcludedUnits();
+  const applicantTrack = resolveApplicantTrack(score);
+  const inTargetScope = buildTargetScope(preference, gender);
+  // 범위 밖(성적과 동떨어진 곳)도 비교는 한 것이므로 "비교하지 못한 곳"에서 뺀다
+  const excludedComparisons = compareExcludedByPercentile(
+    excludeOtherTrackSplits(
+      excludedUnits.filter(inTargetScope),
+      applicantTrack
+    ),
+    calcSimpleAveragePercentile(score)
+  );
+  const percentileReference = collectPercentileReference({
+    plans: plans.filter((plan) => findResults(resultIndex, plan).length > 0),
+    excludedComparisons,
+    classify: classificationOf,
+    preference,
+    gender,
+    track: resolveApplicantTrack(score),
+  });
+  const percentileReferenceIds = new Set(
+    percentileReference.map((entry) => entry.unitKey)
+  );
   const notCompared = collectNotCompared({
     plans,
-    excludedUnits: await loadExcludedUnits(),
+    excludedUnits,
+    comparedExcludedKeys: new Set(
+      excludedComparisons.map((entry) => entry.unitKey)
+    ),
     comparedPlanIds: new Set(studentPlans.map((plan) => plan.id)),
+    // 백분위 참고 목록에 실은 곳은 그 목록이 다룬다
     isComparable: (plan) =>
-      findResults(resultIndex, plan).length > 0 &&
-      classificationOf(plan).gapRatio !== null &&
-      classificationOf(plan).referenceCut?.metric === "convertedScore",
+      percentileReferenceIds.has(plan.id) ||
+      (findResults(resultIndex, plan).length > 0 &&
+        classificationOf(plan).gapRatio !== null &&
+        classificationOf(plan).referenceCut?.metric === "convertedScore"),
     preference,
     gender,
     track: resolveApplicantTrack(score),
@@ -1210,5 +1394,6 @@ export const analyzeJeongsi = async (
     combinations,
     notListed,
     notCompared,
+    percentileReference,
   };
 };
