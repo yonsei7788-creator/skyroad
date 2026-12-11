@@ -152,10 +152,11 @@ export const JeongsiCover = ({
           </span>
           <h1 className={styles.coverTitle}>정시 지원 분석 리포트</h1>
           <p className={styles.coverSubtitle}>
-            수능 성적을 대학별 환산식으로 다시 계산하고, 공개된 2025년, 2026년
-            입결과 비교해
+            자체 축적한 과거 입시 데이터와 올해 대학별 환산점수, 모집군, 선발
+            인원을 종합해
             <br />
-            {preference.target} 지원 전략을 설계했습니다.
+            학생의 강점이 살아나는 모집단위를 선별하고 정시 원서 세 장의
+            조합까지 설계했습니다.
           </p>
         </div>
 

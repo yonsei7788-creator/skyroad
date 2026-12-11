@@ -577,7 +577,7 @@ const MODERATE_TARGET_GAP = (GAP_BANDS.적정하한 + GAP_BANDS.안정하한) / 
 
 /**
  * 구분 안에서 고르는 순서 (specs/014 C1). 희망 적합도가 먼저이고,
- * 같으면 학생 성적을 최대한 살리는 쪽을 먼저 둔다.
+ * 같으면 대학 수준이 높은 곳, 그다음 학생 성적을 최대한 살리는 쪽을 먼저 둔다.
  *   - 상향: 적정에 가장 가까운 곳(격차가 큰 쪽)
  *   - 적정: 합격 가능성이 높음으로 바뀌는 지점(+0.5)에 가까운 곳
  *   - 안정: 안정 하한에 가장 가까운 곳(격차가 작은 쪽). 여유가 큰 곳부터 고르면
@@ -593,6 +593,9 @@ const byRecommendationIn =
   (tier: RecommendableTier) =>
   (a: CombinationCandidate, b: CombinationCandidate): number =>
     b.fit - a.fit ||
+    // 같은 구분이면 수준이 높은 대학을 먼저 둔다. 격차 순으로만 고르면 경희대가 적정인
+    // 학생에게 합격선이 낮은 대학이 추천됐다(컨설턴트 피드백 2026-12-12).
+    b.prestige - a.prestige ||
     closenessInTier(tier, a.gapRatio ?? Infinity) -
       closenessInTier(tier, b.gapRatio ?? Infinity) ||
     b.evaluation.advantageScore - a.evaluation.advantageScore ||

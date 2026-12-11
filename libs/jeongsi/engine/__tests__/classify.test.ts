@@ -225,6 +225,30 @@ describe("classifyPlan - 환산점수 기준 입결", () => {
     expect(result.safeCapReasons).toEqual(["소수 모집"]);
   });
 
+  it("두 해 사이 합격선이 안정 하한만큼 움직였으면 안정 구간이어도 적정으로 둔다", () => {
+    // Arrange — 만점 1000 에서 810 → 850 (변동 4.0), 815 → 850 (변동 3.5)
+    const resultsOf = (pastCut: number) => [
+      makeResult({
+        admissionYear: 2025,
+        cut70: { metric: "convertedScore", value: pastCut },
+      }),
+      makeResult({
+        admissionYear: 2026,
+        cut70: { metric: "convertedScore", value: 850 },
+      }),
+    ];
+
+    // Act
+    const swinging = classifyPlan(convertedInput({ results: resultsOf(810) }));
+    const steady = classifyPlan(convertedInput({ results: resultsOf(815) }));
+
+    // Assert
+    expect(swinging.tier).toBe("적정");
+    expect(swinging.safeCapReasons).toEqual(["합격선 변동 큼"]);
+    expect(steady.tier).toBe("안정");
+    expect(steady.safeCapReasons).toEqual([]);
+  });
+
   it("모집인원이 소수 모집 기준보다 많으면 안정으로 둔다", () => {
     // Arrange
     const quota = SMALL_QUOTA_MAX + 1;

@@ -124,6 +124,20 @@ export const isSmallQuota = (quota: number): boolean =>
 export const MIN_YEARS_FOR_SAFE = 2;
 
 /**
+ * 합격선 변동이 큰 모집단위 기준 (판정 격차 단위). 기준컷에 쓴 학년도 사이에
+ * 70%컷이 안정 하한만큼 움직였으면, 같은 폭으로 다시 오를 때 안정 여유가 사라진다.
+ * 대학마다 합격선 변동 폭이 다르다는 컨설턴트 피드백(2026-12-12) 반영.
+ * 2025→2026 두 해 입결이 있는 환산점수 모집단위 중 약 13%가 해당한다.
+ */
+export const LARGE_CUT_SWING_MIN = GAP_BANDS.안정하한;
+
+/** 기준컷에 쓴 학년도 사이의 컷 변동 폭 (지표 단위) */
+const cutSwingOf = (yearCuts: YearCut[]): number => {
+  const values = yearCuts.map((item) => item.value);
+  return Math.max(...values) - Math.min(...values);
+};
+
+/**
  * 안정으로 매기지 않는 사유 (specs/014 3차 검토).
  * - 1개년 입결: 전년도 하나로 안정이라 단정하지 않는다.
  * - 모집군 변경: 기준컷에 쓴 입결 중 2027 과 다른 군에서 모집한 해가 있다.
@@ -131,6 +145,7 @@ export const MIN_YEARS_FOR_SAFE = 2;
  * - 백분위 입결: 판정 구간의 실측 통과율은 환산점수 입결 모집단위에서 잰 값이다.
  *   백분위 입결로 두 해를 비교할 수 있는 곳은 16곳뿐이라 같은 비율을 쓸 근거가 없다.
  * - 소수 모집: 2027 모집인원이 SMALL_QUOTA_MAX 이하. 컷이 더 크게 움직였다(실측).
+ * - 합격선 변동 큼: 이 모집단위의 컷이 학년도 사이에 LARGE_CUT_SWING_MIN 이상 움직였다.
  */
 export type { SafeCapReason } from "../types";
 
@@ -622,6 +637,9 @@ export const classifyPlan = (input: ClassifyInput): ClassifyResult => {
     ...(pastGroups.length > 0 ? ["모집군 변경" as const] : []),
     ...(metric === "percentile" ? ["백분위 입결" as const] : []),
     ...(isSmallQuota(input.quota) ? ["소수 모집" as const] : []),
+    ...(cutSwingOf(yearCuts) / unitPerGap >= LARGE_CUT_SWING_MIN
+      ? ["합격선 변동 큼" as const]
+      : []),
   ];
   const bandTier = tierForGap(gapRatio);
   const safeCapped = bandTier === "안정" && safeCapReasons.length > 0;

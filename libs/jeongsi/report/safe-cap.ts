@@ -46,6 +46,9 @@ const describeReason = (
     // 실측: 5명 이하 모집은 다음 해 컷이 더 크게 움직였다(classify.ts SMALL_QUOTA_MAX)
     return `모집인원이 ${SMALL_QUOTA_MAX}명 이하라 합격선이 해마다 크게 움직이는 곳`;
   }
+  if (reason === "합격선 변동 큼") {
+    return "최근 두 해 사이 합격선이 크게 움직인 곳";
+  }
   return "대학 환산점수 입결이 없어 평균 백분위로 비교한 곳";
 };
 
