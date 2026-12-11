@@ -195,7 +195,11 @@ import {
   composeCombinationOutlook,
   describeComposition,
 } from "./combination-outlook.ts";
-import { buildScoreBreakdown, composeScoreNotes } from "./score-effects.ts";
+import {
+  buildScoreBreakdown,
+  composeGroupNotes,
+  composeScoreNotes,
+} from "./score-effects.ts";
 
 export { buildScoreBreakdown };
 import { FIT_SAME_CATEGORY, calcDepartmentFit } from "../engine/analyze.ts";
@@ -1753,7 +1757,7 @@ export const buildJeongsiReport = async (
   };
   const fitOf = (evaluation: PlanEvaluation): number =>
     calcDepartmentFit(evaluation.plan, preference);
-  const detailItems = flattened.map(({ tier, evaluation }) => ({
+  const bareDetailItems = flattened.map(({ tier, evaluation }) => ({
     ...buildDetailItem(
       actualTierOf(evaluation, tier),
       evaluation,
@@ -1764,6 +1768,11 @@ export const buildJeongsiReport = async (
       fit: fitOf(evaluation),
     }),
   }));
+  const groupNotes = composeGroupNotes(bareDetailItems);
+  const detailItems = bareDetailItems.map((item, index) => {
+    const groupNote = groupNotes[index];
+    return groupNote ? { ...item, groupNote } : item;
+  });
   // 섹션에는 report-types 계약대로 담고, 프롬프트에만 분류 척도를 덧붙인다.
   const notices = buildRecommendationNotices(analysis);
   const selectionNotes: JeongsiSelectionNotes = {

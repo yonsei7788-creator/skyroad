@@ -424,3 +424,41 @@ export const composeMatchOverall = (
   );
   return sentences.join(" ");
 };
+
+interface GroupNoteItem {
+  university: string;
+  department: string;
+  group: string;
+  judgement?: { metric: string; gapRatio: number };
+}
+
+/**
+ * 같은 군의 다른 후보와 견준 문장. 같은 군에서는 한 곳만 지원하므로 둘 중
+ * 무엇을 고를지의 근거가 된다(컨설턴트 요청 2026-12-12). 판정 지표가 같은
+ * 후보끼리만 견준다 — 환산점수 격차와 백분위 격차는 단위가 다르다.
+ */
+export const composeGroupNotes = (
+  items: GroupNoteItem[]
+): (string | undefined)[] =>
+  items.map((item, index) => {
+    const { judgement } = item;
+    if (!judgement) return undefined;
+    const other = items.find(
+      (candidate, otherIndex) =>
+        otherIndex !== index &&
+        candidate.group === item.group &&
+        candidate.judgement?.metric === judgement.metric
+    );
+    if (!other?.judgement) return undefined;
+    const diff = judgement.gapRatio - other.judgement.gapRatio;
+    const amount =
+      judgement.metric === "percentile"
+        ? `백분위 ${Math.abs(diff).toFixed(1)}점`
+        : `만점 대비 ${Math.abs(diff).toFixed(1)}%`;
+    const name = `${other.university} ${other.department}`;
+    const compared =
+      Math.abs(diff) < 0.05
+        ? `${name}도 기준컷 대비 여유가 비슷합니다`
+        : `${name}보다 기준컷 대비 여유가 ${amount} ${diff > 0 ? "큽니다" : "작습니다"}`;
+    return `같은 ${item.group}군 후보 ${compared}. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.`;
+  });

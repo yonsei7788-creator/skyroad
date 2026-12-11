@@ -474,6 +474,10 @@ const DetailProfile = ({ item, index }: DetailProfileProps) => {
         <ConversionTableBlock table={item.conversionTable} />
       )}
 
+      {item.groupNote && (
+        <p className={styles.notComparedReason}>{item.groupNote}</p>
+      )}
+
       {item.explanation && <ExplanationBlock explanation={item.explanation} />}
 
       <div className={`${styles.insightBox} ${styles.profileReason}`}>

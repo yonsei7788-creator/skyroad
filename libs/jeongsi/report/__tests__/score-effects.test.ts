@@ -7,6 +7,7 @@ import {
 } from "../../engine/__tests__/fixtures";
 import {
   buildScoreBreakdown,
+  composeGroupNotes,
   composeScoreNotes,
   composeScoreReasons,
   computeAreaEffects,
@@ -115,5 +116,50 @@ describe("composeScoreNotes", () => {
       `반영한 탐구 과목은 ${inquiryUsage.subjects.join(", ")}입니다.`
     );
     expect(notes[2]).toContain(`영어 ${baseScore.english.grade}등급은`);
+  });
+});
+
+describe("composeGroupNotes", () => {
+  it("같은 군에서 판정 지표가 같은 후보와만 여유를 견준다", () => {
+    // Arrange
+    const items = [
+      {
+        university: "A대학교",
+        department: "가학과",
+        group: "가",
+        judgement: { metric: "convertedScore", gapRatio: 2.3 },
+      },
+      {
+        university: "B대학교",
+        department: "나학과",
+        group: "가",
+        judgement: { metric: "convertedScore", gapRatio: 1.1 },
+      },
+      {
+        university: "C대학교",
+        department: "다학과",
+        group: "가",
+        judgement: { metric: "percentile", gapRatio: 3 },
+      },
+      {
+        university: "D대학교",
+        department: "라학과",
+        group: "나",
+        judgement: { metric: "convertedScore", gapRatio: 0.5 },
+      },
+    ];
+
+    // Act
+    const notes = composeGroupNotes(items);
+
+    // Assert
+    expect(notes[0]).toBe(
+      "같은 가군 후보 B대학교 나학과보다 기준컷 대비 여유가 만점 대비 1.2% 큽니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다."
+    );
+    expect(notes[1]).toContain(
+      "A대학교 가학과보다 기준컷 대비 여유가 만점 대비 1.2% 작습니다"
+    );
+    expect(notes[2]).toBeUndefined();
+    expect(notes[3]).toBeUndefined();
   });
 });

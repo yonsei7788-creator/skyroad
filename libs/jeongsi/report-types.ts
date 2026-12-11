@@ -400,6 +400,8 @@ export interface UniversityDetailItem {
   breakdown?: ScoreBreakdown;
   /** 점수 내역 설명 문장 (강한 영역 반영비율, 반영 과목, 영어 영향) */
   scoreNotes?: string[];
+  /** 같은 군의 다른 후보와 견준 문장 */
+  groupNote?: string;
   /** 2027 정시 모집요강에서 이 모집단위가 실린 쪽 (예: "p.18~19") */
   guidePages?: string;
   tier: Exclude<AdmissionTier, "지원불가">;
