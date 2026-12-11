@@ -56,6 +56,13 @@ export const countByTier = (
     ])
   );
 
+/**
+ * 최종 목록 크기. 대학은 이름으로 중복을 빼고, 모집단위는 추천 항목마다 센다.
+ * 예) "10개 대학, 12개 모집단위"
+ */
+export const formatListSize = (items: { university: string }[]): string =>
+  `${new Set(items.map((item) => item.university)).size}개 대학, ${items.length}개 모집단위`;
+
 /** 구간별 목록 대학 수 표기. 예) "상향 1곳, 적정 3곳, 안정 3곳" */
 export const formatTierCounts = (counts: Map<DisplayTier, number>): string =>
   [...counts]

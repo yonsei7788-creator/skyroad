@@ -106,7 +106,7 @@ describe("composeCombinationOutlook", () => {
 
     // Assert
     expect(outlook?.summary).toBe(
-      "상향 1장, 적정 1장, 안정 1장입니다. 합격 가능성이 보통 이상인 원서가 2장이라, 위를 노리는 원서가 어렵더라도 보통 이상인 원서로 합격을 노립니다."
+      "상향 1장, 적정 1장, 안정 1장입니다. 적정 이상 원서가 2장이라, 위를 노리는 원서가 어렵더라도 적정 이상 원서로 합격을 노립니다."
     );
   });
 
@@ -140,7 +140,7 @@ describe("composeCombinationOutlook", () => {
     const riskOf = (group: AdmissionGroup) =>
       outlook?.slots.find((slot) => slot.group === group)?.risk;
     expect(riskOf("가")).toBe(
-      "합격 가능성이 낮아, 이 원서가 어렵게 되면 다군 다대학교(안정)가 받쳐 줍니다."
+      "기준컷 근처의 상향 원서라, 이 원서가 어렵게 되면 다군 다대학교(안정)가 받쳐 줍니다."
     );
     expect(riskOf("나")).toBe(
       "2027 70%컷이 기준컷보다 25.0점 넘게 오르면 내 점수가 70%컷 아래가 됩니다."
@@ -162,7 +162,7 @@ describe("composeCombinationOutlook", () => {
     expect(swap?.options).toHaveLength(1);
     expect(swap?.options[0].university).toBe("라대학교");
     expect(swap?.options[0].text).toBe(
-      "바꾸면 상향 2장, 안정 1장이 됩니다. 나군 원서의 기준컷 대비 여유가 줄어 더 어려운 곳을 노리게 되고, 합격 가능성이 보통 이상인 원서가 2장에서 1장으로 줄어듭니다."
+      "바꾸면 상향 2장, 안정 1장이 됩니다. 나군 원서의 기준컷 대비 여유가 줄어 더 어려운 곳을 노리게 되고, 적정 이상 원서가 2장에서 1장으로 줄어듭니다."
     );
     const empty = outlook?.swaps.find((entry) => entry.group === "다");
     expect(empty?.note).toBe(

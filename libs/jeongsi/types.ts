@@ -84,6 +84,8 @@ export interface InquiryScore extends ScoredSubject {
   subject: InquirySubject;
   /** 가채점 원점수 (선택 입력, 표기 전용) */
   rawScore?: number;
+  /** 성적표 등급 (선택 입력, 표기 전용). 백분위로 등급을 추정하지 않는다 */
+  grade?: SuneungGrade;
 }
 
 /** 수능 성적 원본 입력 */
@@ -276,6 +278,11 @@ export interface ConversionFormula {
     science: Record<number, number> | null;
     social: Record<number, number> | null;
   };
+  /**
+   * 위 변환표의 학년도와 공식 출처. 변환표를 쓰는 환산식에만 있고,
+   * 이 필드가 생기기 전 데이터에는 없다(그때는 "환산점수 확인 필요").
+   */
+  convertedStandardTableSource?: ConvertedTableSource;
   english: EnglishPolicy;
   history: HistoryPolicy;
   bonus?: BonusPolicy;
@@ -286,6 +293,17 @@ export interface ConversionFormula {
    * 학생 성적으로 정한다(engine resolveAreaRatios).
    */
   selection?: AreaSelectionRule;
+}
+
+/** 탐구 변환표준점수표의 학년도와 공식 출처 */
+export interface ConvertedTableSource {
+  /** 표의 학년도. 2027 표는 수능 성적 발표 후 공개된다 */
+  year: number;
+  /** 원문이 밝힌 적용 범위 (예: "의예과·간호학과") */
+  scope?: string;
+  /** 공식 출처 문서명 */
+  doc?: string;
+  url?: string;
 }
 
 /** 대학-학과-모집군 단위의 정시 전형 시행계획 */

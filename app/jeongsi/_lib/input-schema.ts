@@ -88,6 +88,7 @@ const InquiryScoreSchema = z.object({
   standardScore: createStandardScoreSchema(MAX_INQUIRY_STANDARD_SCORE),
   percentile: PercentileSchema,
   rawScore: createRawScoreSchema(MAX_RAW_SCORE.inquiry).optional(),
+  grade: GradeSchema.optional(),
 });
 
 const SuneungScoreSchema = z

@@ -137,15 +137,15 @@ const RecommendationRow = ({ item, style }: RecommendationRowProps) => {
           )}
         </div>
         <span className={`${styles.alignRight} ${styles.toneText}`}>
-          {item.chance}
-          {judgement?.historicalPassRate != null && (
-            <span className={styles.passRate}>
-              실측 {formatPassRate(judgement.historicalPassRate)}
-            </span>
-          )}
+          {judgement?.historicalPassRate != null
+            ? formatPassRate(judgement.historicalPassRate)
+            : "—"}
         </span>
       </div>
       <p className={styles.recComment}>{item.comment}</p>
+      {item.conversionNote && (
+        <p className={styles.recNote}>환산점수: {item.conversionNote}</p>
+      )}
       {(item.suneungWeight !== undefined || item.selectionNote) && (
         <p className={styles.recNote}>
           수능 {item.suneungWeight ?? 100}% 전형
@@ -181,6 +181,10 @@ export const JeongsiRecommendationRenderer = ({
     (tier) => tier !== "소신" || countOf(tier) > 0
   );
 
+  const listedItems = orderedGroups.flatMap((group) => group.items);
+  const universityCount = new Set(listedItems.map((item) => item.university))
+    .size;
+
   const hasJudgement = orderedGroups.some((group) =>
     group.items.some((item) => item.judgement)
   );
@@ -195,7 +199,11 @@ export const JeongsiRecommendationRenderer = ({
           lead={
             <>
               모든 대학을 <b>내 대학별 환산점수</b>와 그 대학의 환산점수 입결로
-              비교해, 같은 기준으로 상향, 적정, 안정을 나눴습니다.
+              비교해, 같은 기준으로 상향, 적정, 안정을 나눴습니다. 최종 목록은{" "}
+              <b>
+                {universityCount}개 대학, {listedItems.length}개 모집단위
+              </b>
+              입니다.
             </>
           }
         />
@@ -262,7 +270,9 @@ export const JeongsiRecommendationRenderer = ({
                 <span className={styles.alignRight}>내 값</span>
                 <span className={styles.alignRight}>기준컷</span>
                 <span>기준컷 대비 (소신, 상향, 적정, 안정)</span>
-                <span className={styles.alignRight}>합격 가능성</span>
+                <span className={styles.alignRight}>
+                  과거 유사 모집단위의 70%컷 초과 비율
+                </span>
               </div>
               <div className={styles.recTierLabel}>{group.tier}</div>
               {firstItem === undefined ? (

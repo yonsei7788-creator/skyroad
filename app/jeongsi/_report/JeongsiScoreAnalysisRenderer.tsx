@@ -34,6 +34,7 @@ export const JeongsiScoreAnalysisRenderer = ({
   const {
     rows,
     averagePercentile,
+    averagePercentileTopInquiry,
     totalStandardScore,
     strengthAreas,
     weaknessAreas,
@@ -103,12 +104,22 @@ export const JeongsiScoreAnalysisRenderer = ({
         <div className={styles.statGrid}>
           <div className={styles.statCell}>
             <span className={styles.statLabel}>
-              국어, 수학, 탐구 평균 백분위
+              국어, 수학, 탐구 평균 백분위 (탐구 2과목 평균)
             </span>
             <span className={styles.statValue}>
               {averagePercentile.toFixed(1)}
             </span>
           </div>
+          {averagePercentileTopInquiry !== undefined && (
+            <div className={styles.statCell}>
+              <span className={styles.statLabel}>
+                국어, 수학, 탐구 평균 백분위 (탐구 상위 1과목)
+              </span>
+              <span className={styles.statValue}>
+                {averagePercentileTopInquiry.toFixed(1)}
+              </span>
+            </div>
+          )}
           <div className={styles.statCell}>
             <span className={styles.statLabel}>표준점수 합 (국+수+탐)</span>
             <span className={styles.statValue}>{totalStandardScore}</span>
@@ -137,32 +148,61 @@ export const JeongsiScoreAnalysisRenderer = ({
             </tr>
           </thead>
           <tbody>
-            {tableRows.map((row) => (
-              <tr key={row.area}>
-                <td className={styles.cellBold}>
-                  {row.label}
-                  {strengthSet.has(row.area) && (
-                    <span className={styles.strengthTag}>강점</span>
-                  )}
-                  {weaknessSet.has(row.area) && (
-                    <span className={styles.weaknessTag}>약점</span>
-                  )}
-                </td>
-                <td className={styles.cellLeft}>{row.subjectName ?? EMPTY}</td>
-                <td>{row.standardScore ?? EMPTY}</td>
-                <td className={styles.cellBold}>{row.percentile ?? EMPTY}</td>
-                <td>{row.rank ?? EMPTY}</td>
-                <td
-                  className={
-                    row.deviation === null
-                      ? undefined
-                      : deviationClassOf(row.area)
-                  }
-                >
-                  {row.deviation === null ? EMPTY : formatSigned(row.deviation)}
-                </td>
-              </tr>
-            ))}
+            {tableRows
+              .map((row) => (
+                <tr key={row.area}>
+                  <td className={styles.cellBold}>
+                    {row.label}
+                    {strengthSet.has(row.area) && (
+                      <span className={styles.strengthTag}>강점</span>
+                    )}
+                    {weaknessSet.has(row.area) && (
+                      <span className={styles.weaknessTag}>약점</span>
+                    )}
+                  </td>
+                  <td className={styles.cellLeft}>
+                    {row.subjects ? "2과목 평균" : (row.subjectName ?? EMPTY)}
+                  </td>
+                  <td>{row.standardScore ?? EMPTY}</td>
+                  <td className={styles.cellBold}>{row.percentile ?? EMPTY}</td>
+                  <td>{row.rank ?? EMPTY}</td>
+                  <td
+                    className={
+                      row.deviation === null
+                        ? undefined
+                        : deviationClassOf(row.area)
+                    }
+                  >
+                    {row.deviation === null
+                      ? EMPTY
+                      : formatSigned(row.deviation)}
+                  </td>
+                </tr>
+              ))
+              .flatMap((areaRow, index) => {
+                const { subjects } = tableRows[index];
+                if (!subjects) return [areaRow];
+                // 과목별 줄: 과목명, 표준점수, 백분위, 등급을 한 묶음으로 보인다
+                return [
+                  areaRow,
+                  ...subjects.map((subject) => (
+                    <tr
+                      key={`inquiry-${subject.name}`}
+                      className={styles.rowMuted}
+                    >
+                      <td />
+                      <td className={styles.cellLeft}>{subject.name}</td>
+                      <td>{subject.standardScore}</td>
+                      <td>{subject.percentile}</td>
+                      <td colSpan={2}>
+                        {subject.grade === null
+                          ? EMPTY
+                          : `${subject.grade}등급`}
+                      </td>
+                    </tr>
+                  )),
+                ];
+              })}
             {englishRow && (
               <tr className={styles.rowMuted}>
                 <td>영어</td>

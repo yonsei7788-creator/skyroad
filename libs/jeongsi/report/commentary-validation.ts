@@ -196,7 +196,7 @@ export const composeMeasuredChanceSentence = (
   }
   const rounded = roundGapForDisplay(gap.points);
   const percent = Math.round(passRate * 100);
-  const measured = `같은 여유였던 곳이 다음 해 컷을 넘은 비율이 ${percent}%`;
+  const measured = `과거 유사 모집단위의 70%컷 초과 비율이 ${percent}%`;
   // 안정 구간인데 근거가 부족해 적정으로 둔 곳은, 비율이 높아도 왜 적정인지 밝힌다
   if (basis?.capReason && rounded > 0) {
     return `기준컷보다 ${formatGapAmount(gap)} 높고 ${measured}지만, ${basis.capReason}이라 안정 대신 적정으로 판단해, ${meaning}.`;

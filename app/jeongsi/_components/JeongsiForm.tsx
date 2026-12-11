@@ -92,6 +92,8 @@ interface FormState {
   mathRawElective: string;
   englishRaw: string;
   inquiry1Raw: string;
+  inquiry1Grade: string;
+  inquiry2Grade: string;
   inquiry2Raw: string;
   gender: string;
   majorField: string;
@@ -171,6 +173,8 @@ const INITIAL_STATE: FormState = {
   mathRawElective: "",
   englishRaw: "",
   inquiry1Raw: "",
+  inquiry1Grade: "",
+  inquiry2Grade: "",
   inquiry2Raw: "",
   gender: "",
   majorField: "",
@@ -533,12 +537,18 @@ export const JeongsiForm = ({ categoryOptions }: JeongsiFormProps) => {
           standardScore: inquiry1StandardScore as number,
           percentile: inquiry1Percentile as number,
           ...(inquiry1Raw !== undefined ? { rawScore: inquiry1Raw } : {}),
+          ...(form.inquiry1Grade
+            ? { grade: Number(form.inquiry1Grade) as SuneungGrade }
+            : {}),
         },
         inquiry2: {
           subject: form.inquiry2Subject as InquirySubject,
           standardScore: inquiry2StandardScore as number,
           percentile: inquiry2Percentile as number,
           ...(inquiry2Raw !== undefined ? { rawScore: inquiry2Raw } : {}),
+          ...(form.inquiry2Grade
+            ? { grade: Number(form.inquiry2Grade) as SuneungGrade }
+            : {}),
         },
         history: { grade: historyGrade as SuneungGrade },
       },
@@ -662,6 +672,28 @@ export const JeongsiForm = ({ categoryOptions }: JeongsiFormProps) => {
         onChange={(e) => handleNumericChange(field, e.target.value)}
       />
       {renderFieldError(field)}
+    </div>
+  );
+
+  /** 탐구 등급 (선택). 성적표 값을 그대로 표기에만 쓴다 */
+  const renderInquiryGradeSelect = (field: keyof FormState, label: string) => (
+    <div className={styles.field}>
+      <label htmlFor={`js-${field}`} className={styles.label}>
+        {label}
+      </label>
+      <select
+        id={`js-${field}`}
+        className={styles.select}
+        value={form[field]}
+        onChange={(e) => handleChange(field, e.target.value)}
+      >
+        <option value="">선택 안 함</option>
+        {SUNEUNG_GRADE_OPTIONS.map((grade) => (
+          <option key={grade} value={grade}>
+            {grade}등급
+          </option>
+        ))}
+      </select>
     </div>
   );
 
@@ -921,6 +953,7 @@ export const JeongsiForm = ({ categoryOptions }: JeongsiFormProps) => {
 
         <div className={styles.scoreRow}>
           {renderRawInput("inquiry1Raw", "탐구1 원점수", MAX_RAW_SCORE.inquiry)}
+          {renderInquiryGradeSelect("inquiry1Grade", "탐구1 등급")}
         </div>
 
         <div className={styles.scoreRow}>
@@ -979,6 +1012,7 @@ export const JeongsiForm = ({ categoryOptions }: JeongsiFormProps) => {
 
         <div className={styles.scoreRow}>
           {renderRawInput("inquiry2Raw", "탐구2 원점수", MAX_RAW_SCORE.inquiry)}
+          {renderInquiryGradeSelect("inquiry2Grade", "탐구2 등급")}
         </div>
       </div>
 

@@ -47,6 +47,7 @@ import type {
   ScoreArea,
 } from "../types.ts";
 
+import { formatSignedGapRatio } from "./cut-format.ts";
 import { describePastGroups, describeSafeCapReasons } from "./safe-cap.ts";
 import { buildScoreBreakdown, computeAreaEffects } from "./score-effects.ts";
 import type { AreaEffect } from "./score-effects.ts";
@@ -76,7 +77,7 @@ const signed = (value: number): string => {
 
 const percent = (rate: number): string => `${Math.round(rate * 100)}%`;
 
-/** 부호 있는 판정 격차(만점 대비 %). 0.1 미만은 둘째 자리까지 써서 "±0.0"을 피한다 */
+/** 부호 있는 판정 격차(만점 대비 %). 구간 경계 근처는 구간이 갈리는 자릿수까지 적는다 */
 const signedGap = (gap: number): string => {
   const size = Math.abs(gap);
   if (size > 0 && size < 0.1) {
@@ -85,7 +86,7 @@ const signedGap = (gap: number): string => {
       return `${rounded > 0 ? "+" : "−"}${Math.abs(rounded).toFixed(2)}`;
     }
   }
-  return signed(gap);
+  return formatSignedGapRatio(gap);
 };
 
 /** 소수 첫째 자리까지, 끝의 .0 은 뗀다 (비율, 백분위, 인원) */
@@ -171,7 +172,7 @@ const describeMeasuredRate = (evaluation: PlanEvaluation): string | null => {
     evaluation.historicalPassRateScope === "smallQuota"
       ? ` 모집인원 ${SMALL_QUOTA_MAX}명 이하 모집단위끼리 잰 값입니다.`
       : "";
-  const measured = `2025 기준컷 대비 같은 여유였던 모집단위가 2026 70%컷을 넘은 비율은 ${percent(rate)}였습니다.${scope}`;
+  const measured = `과거 유사 모집단위의 70%컷 초과 비율은 ${percent(rate)}였습니다.${scope}`;
   if (evaluation.tier === "상향" && (evaluation.gapPoints ?? 0) > 0) {
     return `기준컷보다 높아도 상향인 것은 컷이 해마다 움직이기 때문입니다. ${measured}`;
   }

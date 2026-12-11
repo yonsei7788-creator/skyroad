@@ -6,6 +6,8 @@
 // 된다. 컷 값에는 항상 단위를 붙이고, 학생 값도 같은 지표로 적는다.
 // ============================================================
 
+import { GAP_BANDS, tierForGap } from "../engine/classify";
+
 import type { CutComparison } from "../report-types";
 import type { ResultMetric } from "../types";
 
@@ -57,6 +59,31 @@ export interface GapValue {
   points: number;
   metric: ResultMetric;
 }
+
+/** 격차가 속한 구간. 안정 상한을 넘으면 추천하지 않는 "하향"이다 */
+const bandOfGap = (gap: number): string =>
+  gap > GAP_BANDS.안정상한 ? "하향" : tierForGap(gap);
+
+/** 구간을 가르는 데 필요한 최대 소수 자릿수 */
+const MAX_GAP_DIGITS = 6;
+
+/**
+ * 부호 있는 판정 격차. 소수 첫째 자리로 적되, 반올림하면 다른 구간으로 보이는
+ * 경계 값은 구간 차이가 드러나는 자릿수까지 적는다.
+ * 예) 1.696 → "+1.696" (적정 하한 1.7 미만이라 상향), 1.7 → "+1.7", 2.34 → "+2.3"
+ */
+export const formatSignedGapRatio = (gap: number): string => {
+  let digits = 1;
+  while (
+    digits < MAX_GAP_DIGITS &&
+    bandOfGap(Number(gap.toFixed(digits))) !== bandOfGap(gap)
+  ) {
+    digits += 1;
+  }
+  const rounded = Number(gap.toFixed(digits));
+  const sign = rounded > 0 ? "+" : rounded < 0 ? "−" : "±";
+  return `${sign}${Math.abs(rounded).toFixed(digits)}`;
+};
 
 /** 소수 첫째 자리 반올림 (화면과 같은 자릿수) */
 export const roundGapForDisplay = (value: number): number =>

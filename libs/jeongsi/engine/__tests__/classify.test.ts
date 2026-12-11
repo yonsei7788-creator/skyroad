@@ -101,7 +101,7 @@ describe("classifyPlan - 환산점수 기준 입결", () => {
       value: 878.125,
     });
     expect(result.gapPoints).toBe(21.042);
-    expect(result.gapRatio).toBe(2.104);
+    expect(result.gapRatio).toBeCloseTo(2.104, 2);
     expect(result.resultYears).toEqual([2025, 2026]);
   });
 
@@ -132,7 +132,7 @@ describe("classifyPlan - 환산점수 기준 입결", () => {
     const result = classifyPlan(convertedInput({ results: lowCuts }));
 
     // Assert
-    expect(result.gapRatio).toBe(4.104);
+    expect(result.gapRatio).toBeCloseTo(4.104, 2);
     expect(result.tier).toBe("안정");
     expect(result.chance).toBe("높음");
     expect(result.safeCapped).toBe(false);
@@ -153,7 +153,7 @@ describe("classifyPlan - 환산점수 기준 입결", () => {
 
     // Assert
     expect(MIN_YEARS_FOR_SAFE).toBe(2);
-    expect(result.gapRatio).toBe(4.917);
+    expect(result.gapRatio).toBeCloseTo(4.917, 2);
     expect(result.tier).toBe("적정");
     expect(result.chance).toBe("보통");
     expect(result.safeCapped).toBe(true);
@@ -219,7 +219,7 @@ describe("classifyPlan - 환산점수 기준 입결", () => {
     );
 
     // Assert
-    expect(result.gapRatio).toBe(4.917);
+    expect(result.gapRatio).toBeCloseTo(4.917, 2);
     expect(result.tier).toBe("적정");
     expect(result.safeCapped).toBe(true);
     expect(result.safeCapReasons).toEqual(["소수 모집"]);
@@ -258,7 +258,7 @@ describe("classifyPlan - 환산점수 기준 입결", () => {
     const result = classifyPlan(convertedInput({ results }));
 
     // Assert
-    expect(result.gapRatio).toBe(5.833);
+    expect(result.gapRatio).toBeCloseTo(5.833, 2);
     expect(result.tier).toBe("적정");
     expect(result.safeCapReasons).toEqual(["백분위 입결"]);
   });
@@ -343,8 +343,8 @@ describe("classifyPlan - 백분위 기준 입결", () => {
     const result = classifyPlan(convertedInput({ results }));
 
     // Assert
-    expect(result.gapRatio).toBe(0.833);
-    expect(result.gapPoints).toBe(0.833);
+    expect(result.gapRatio).toBeCloseTo(0.833, 2);
+    expect(result.gapPoints).toBeCloseTo(0.833, 3);
     expect(result.tier).toBe("상향");
     expect(result.chance).toBe("낮음");
   });
@@ -369,12 +369,12 @@ describe("classifyPlan - 백분위 기준 입결", () => {
     ];
 
     // Act & Assert
-    expect(classifyPlan(convertedInput({ results: simple })).gapRatio).toBe(
-      0.833
-    );
-    expect(classifyPlan(convertedInput({ results: weighted })).gapRatio).toBe(
-      1.028
-    );
+    expect(
+      classifyPlan(convertedInput({ results: simple })).gapRatio
+    ).toBeCloseTo(0.833, 3);
+    expect(
+      classifyPlan(convertedInput({ results: weighted })).gapRatio
+    ).toBeCloseTo(1.028, 3);
   });
 
   it("컷이 가산 제외 기준이면 학생 쪽도 가산을 뺀 값으로 비교한다", () => {
@@ -413,9 +413,9 @@ describe("classifyPlan - 백분위 기준 입결", () => {
 
     // Assert
     // 포함 기준: (899.167-880)/1000x100 = 1.917%
-    expect(withBonus.gapRatio).toBe(1.917);
+    expect(withBonus.gapRatio).toBeCloseTo(1.917, 2);
     // 제외 기준: (879.167-880)/1000x100 = -0.083%
-    expect(withoutBonus.gapRatio).toBe(-0.083);
+    expect(withoutBonus.gapRatio).toBeCloseTo(-0.083, 2);
     // 가산 포함으로 비교하면 가산 수혜자만 과대평가된다
     expect(withBonus.gapRatio).toBeGreaterThan(withoutBonus.gapRatio ?? 0);
   });
@@ -493,7 +493,7 @@ describe("classifyPlan - 백분위 기준 입결", () => {
     const result = classifyPlan(convertedInput({ ...bonusStudent, results }));
 
     // Assert
-    expect(result.gapRatio).toBe(0.833);
+    expect(result.gapRatio).toBeCloseTo(0.833, 2);
   });
 
   it("basis 가 없으면 국·수·탐 단순평균으로 간주한다", () => {

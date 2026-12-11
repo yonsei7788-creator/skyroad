@@ -10,6 +10,8 @@
 // 장수와 구분으로만 말하고, 비율은 cut-movement 실측 값만 인용한다.
 // ============================================================
 
+import { formatSignedGapRatio } from "./cut-format.ts";
+
 import type {
   CombinationOutlook,
   CombinationSwapOption,
@@ -35,7 +37,7 @@ const TIER_RANK: Record<SlotTier, number> = {
   안정: 3,
 };
 
-/** 합격 가능성이 보통 이상인 구분 */
+/** 적정 이상 구분 (결과를 받쳐 주는 원서) */
 const isSteady = (tier: SlotTier): boolean =>
   tier === "적정" || tier === "안정";
 
@@ -57,15 +59,15 @@ const describeOverallRisk = (tiers: SlotTier[]): string => {
   const steady = tiers.filter(isSteady).length;
   if (tiers.length === 0) return "채운 원서가 없습니다.";
   if (steady === 0) {
-    return "합격 가능성이 보통 이상인 원서가 없어, 모든 원서가 70%컷에 못 미칠 수 있는 구성입니다.";
+    return "적정 이상 원서가 없어, 모든 원서가 70%컷에 못 미칠 수 있는 구성입니다.";
   }
   const reaching = tiers.filter((tier) => !isSteady(tier)).length;
   if (reaching === 0) {
-    return `합격 가능성이 보통 이상인 원서만 ${steady}장이라, 한 단계 위를 노리는 원서는 없습니다.`;
+    return `적정 이상 원서만 ${steady}장이라, 한 단계 위를 노리는 원서는 없습니다.`;
   }
   const reachingText =
     reaching === 1 ? "위를 노리는 원서가" : `위를 노리는 ${reaching}장이 모두`;
-  return `합격 가능성이 보통 이상인 원서가 ${steady}장이라, ${reachingText} 어렵더라도 보통 이상인 원서로 합격을 노립니다.`;
+  return `적정 이상 원서가 ${steady}장이라, ${reachingText} 어렵더라도 적정 이상 원서로 합격을 노립니다.`;
 };
 
 /** 원서 한 장이 주는 것 */
@@ -73,15 +75,13 @@ const GAIN: Record<SlotTier, string> = {
   상향: "성적보다 기준컷이 높은 대학에 도전합니다.",
   적정: "성적과 기준컷이 비슷한 대학에서 합격을 노립니다.",
   안정: "기준컷보다 여유 있는 곳으로 전체 불합격 위험을 줄입니다.",
-  소신: "합격 가능성은 매우 낮지만 기준컷이 성적보다 높은 대학에 도전합니다.",
+  소신: "추천 범위 바로 아래지만 기준컷이 성적보다 높은 대학에 도전합니다.",
 };
 
-/** "합격 가능성이 ○○," 의 연결형 */
-const CHANCE_ADVERB: Record<PlanEvaluation["chance"], string> = {
-  높음: "높고",
-  보통: "보통이고",
-  낮음: "낮아",
-  매우낮음: "매우 낮아",
+/** 위를 노리는 원서의 연결형. "상향 원서라," */
+const REACHING_PHRASE: Record<"상향" | "소신", string> = {
+  상향: "기준컷 근처의 상향 원서라",
+  소신: "기준컷에 못 미치는 소신 원서라",
 };
 
 const fmtPoints = (value: number): string =>
@@ -104,8 +104,8 @@ const describeSlotRisk = (
       .sort((a, b) => TIER_RANK[b.tier] - TIER_RANK[a.tier]);
     parts.push(
       backup
-        ? `합격 가능성이 ${CHANCE_ADVERB[slot.chance]}, 이 원서가 어렵게 되면 ${backup.group}군 ${backup.slot.plan.university}(${backup.tier})가 받쳐 줍니다.`
-        : `합격 가능성이 ${CHANCE_ADVERB[slot.chance]}, 받쳐 줄 합격 가능성 보통 이상 원서가 이 조합에 없습니다.`
+        ? `${REACHING_PHRASE[tier]}, 이 원서가 어렵게 되면 ${backup.group}군 ${backup.slot.plan.university}(${backup.tier})가 받쳐 줍니다.`
+        : `${REACHING_PHRASE[tier]}, 받쳐 줄 적정 이상 원서가 이 조합에 없습니다.`
     );
   } else if (slot.gapPoints !== null && slot.gapPoints >= 0) {
     parts.push(
@@ -131,12 +131,12 @@ const describeSwapEffect = (
   const after = tiersAfter.filter(isSteady).length;
   const steadyChange =
     after === 0
-      ? "합격 가능성이 보통 이상인 원서가 없어져, 모든 원서가 70%컷에 못 미칠 수 있습니다."
+      ? "적정 이상 원서가 없어져, 모든 원서가 70%컷에 못 미칠 수 있습니다."
       : after < before
-        ? `합격 가능성이 보통 이상인 원서가 ${before}장에서 ${after}장으로 줄어듭니다.`
+        ? `적정 이상 원서가 ${before}장에서 ${after}장으로 줄어듭니다.`
         : after > before
-          ? `합격 가능성이 보통 이상인 원서가 ${before}장에서 ${after}장으로 늘어납니다.`
-          : `합격 가능성이 보통 이상인 원서는 ${after}장 그대로입니다.`;
+          ? `적정 이상 원서가 ${before}장에서 ${after}장으로 늘어납니다.`
+          : `적정 이상 원서는 ${after}장 그대로입니다.`;
   if (TIER_RANK[nextTier] < TIER_RANK[currentTier]) {
     return `${head} ${group}군 원서의 기준컷 대비 여유가 줄어 더 어려운 곳을 노리게 되고, ${steadyChange}`;
   }
@@ -146,12 +146,8 @@ const describeSwapEffect = (
   return `${head} 구분은 같은 ${nextTier}이고, 기준컷 대비 격차가 만점 대비 ${formatGap(current.gapRatio)}에서 ${formatGap(next.gapRatio)}로 바뀝니다.`;
 };
 
-const formatGap = (gap: number | null): string => {
-  if (gap === null) return "없음";
-  const rounded = Math.round(gap * 10) / 10;
-  const sign = rounded > 0 ? "+" : rounded < 0 ? "−" : "±";
-  return `${sign}${String(Math.abs(rounded))}%`;
-};
+const formatGap = (gap: number | null): string =>
+  gap === null ? "없음" : `${formatSignedGapRatio(gap)}%`;
 
 /**
  * 대표 조합의 실익, 위험, 원서 교체 효과. 대표 조합이 아니면 null.

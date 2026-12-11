@@ -71,7 +71,7 @@ describe("composeRecommendedSlotReasons", () => {
     // Assert
     expect(
       reason.startsWith(
-        "테스트대학교 컴퓨터공학과는 내 환산점수가 기준컷보다 20.0점 높고 같은 여유였던 곳이 다음 해 컷을 넘은 비율이 45%라 합격을 목표로 하는 적정 원서로 배치했습니다."
+        "테스트대학교 컴퓨터공학과는 내 환산점수가 기준컷보다 20.0점 높고 과거 유사 모집단위의 70%컷 초과 비율이 45%라 합격을 목표로 하는 적정 원서로 배치했습니다."
       )
     ).toBe(true);
   });
@@ -102,7 +102,7 @@ describe("composeRecommendedSlotReasons", () => {
 
     // Assert
     expect(reason).toContain(
-      "기준컷보다 10.0점 높지만 같은 여유였던 곳이 다음 해 컷을 넘은 비율이 30%라 한 단계 위를 노리는 상향 원서로 배치했습니다."
+      "기준컷보다 10.0점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 30%라 한 단계 위를 노리는 상향 원서로 배치했습니다."
     );
     expect(reason).not.toContain("두 학년도 70%컷");
   });

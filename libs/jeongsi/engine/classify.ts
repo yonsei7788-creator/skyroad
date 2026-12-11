@@ -609,8 +609,11 @@ export const classifyPlan = (input: ClassifyInput): ClassifyResult => {
     return classifyWithoutResults();
   }
 
-  const gapPoints = roundTo3(studentValue - refCutValue);
-  const gapRatio = roundTo3(gapPoints / unitPerGap);
+  // 판정은 반올림 전 값으로 한 번만 한다. 저장한 gapRatio 를 모든 페이지가 그대로 쓰고,
+  // 화면은 구간이 바뀌지 않는 자릿수까지 보인다(formatSignedGapRatio).
+  const rawGapPoints = studentValue - refCutValue;
+  const gapPoints = roundTo3(rawGapPoints);
+  const gapRatio = rawGapPoints / unitPerGap;
 
   const usedYears = yearCuts.map((item) => item.year);
   const pastGroups = collectPastGroups(input.results, usedYears, input.group);

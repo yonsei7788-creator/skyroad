@@ -69,6 +69,9 @@ const buildScoreCells = (meta: JeongsiReportMeta): ScoreCell[] => {
           ...rawScoreLine(inquiry.rawScore),
           ["백분위", `${inquiry.percentile}`],
           ["표준점수", `${inquiry.standardScore}`],
+          ...(inquiry.grade === undefined
+            ? []
+            : ([["등급", `${inquiry.grade}`]] as [string, string][])),
         ],
       })
     ),
@@ -102,16 +105,17 @@ export const JeongsiCover = ({
     day: "numeric",
   });
 
-  // 스나이핑은 고른 곳이 있을 때만 보이고, 추천(상향·적정·안정) 곳 수에는 넣지 않는다
+  // 소신은 고른 곳이 있을 때만 보인다. 개수는 최종 목록(소신 포함)에서 센다
   const tierCounts = TIER_ORDER.map((tier) => ({
     tier,
     count:
       recommendation?.groups.find((group) => group.tier === tier)?.items
         .length ?? 0,
   })).filter(({ tier, count }) => tier !== "소신" || count > 0);
-  const totalCount = tierCounts
-    .filter(({ tier }) => tier !== "소신")
-    .reduce((sum, item) => sum + item.count, 0);
+  const listedItems =
+    recommendation?.groups.flatMap((group) => group.items) ?? [];
+  const universityCount = new Set(listedItems.map((item) => item.university))
+    .size;
 
   const strengthRows =
     score?.rows.filter((row) => score.strengthAreas.includes(row.area)) ?? [];
@@ -213,7 +217,7 @@ export const JeongsiCover = ({
               {averages.koreanMathInquiry2.toFixed(1)}
             </span>
             <span className={styles.summaryCardNote}>
-              탐구 1과목 반영 {averages.koreanMathInquiry1.toFixed(1)}
+              탐구 상위 1과목 적용 {averages.koreanMathInquiry1.toFixed(1)}
               <br />
               상위 2영역 반영 {averages.topTwoAreas.toFixed(1)}
               {score && (
@@ -226,10 +230,13 @@ export const JeongsiCover = ({
           </div>
 
           <div className={styles.summaryCard}>
-            <span className={styles.summaryCardLabel}>지원 가능 모집단위</span>
+            <span className={styles.summaryCardLabel}>지원 가능 목록</span>
             <span className={styles.summaryCardValue}>
-              {totalCount}
-              <span className={styles.summaryCardUnit}>곳</span>
+              {listedItems.length}
+              <span className={styles.summaryCardUnit}>개 모집단위</span>
+            </span>
+            <span className={styles.summaryCardNote}>
+              {universityCount}개 대학 (중복 제외)
             </span>
             <div className={styles.summaryTierCounts}>
               {tierCounts.map(({ tier, count }) => (

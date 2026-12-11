@@ -1,5 +1,6 @@
 import { CUT_METRIC_LABEL } from "@/libs/jeongsi/report/cut-format";
 import type {
+  ConversionTableInfo,
   UnitExplanation,
   UnitJudgement,
 } from "@/libs/jeongsi/report-types";
@@ -260,11 +261,11 @@ const JudgementBlock = ({ judgement }: { judgement: UnitJudgement }) => {
     judgement.safeCapped
       ? `안정 구간이지만 ${formatSafeCapReason(judgement)}이라 적정`
       : judgement.tier
-  }, 합격 가능성 ${judgement.chance}`;
+  }`;
   const passRateNote =
     judgement.historicalPassRate == null
       ? null
-      : `같은 여유였던 모집단위 중 다음 해 컷을 넘은 비율 ${formatPassRate(judgement.historicalPassRate)} (2025→2026 실측)`;
+      : `과거 유사 모집단위의 70%컷 초과 비율 ${formatPassRate(judgement.historicalPassRate)} (2025→2026 실측)`;
 
   return (
     <div className={styles.judgementBlock}>
@@ -344,7 +345,10 @@ const DetailProfile = ({ item, index }: DetailProfileProps) => {
         <div className={styles.profilePills}>
           <JeongsiGroupChip group={item.group} />
           <JeongsiTierBadge tier={item.tier} />
-          <JeongsiChanceBadge chance={item.chance} tier={item.tier} />
+          <JeongsiChanceBadge
+            passRate={item.judgement?.historicalPassRate}
+            tier={item.tier}
+          />
         </div>
       </div>
 
@@ -450,6 +454,10 @@ const DetailProfile = ({ item, index }: DetailProfileProps) => {
         </div>
       </div>
 
+      {item.conversionTable && (
+        <ConversionTableBlock table={item.conversionTable} />
+      )}
+
       {item.explanation && <ExplanationBlock explanation={item.explanation} />}
 
       <div className={`${styles.insightBox} ${styles.profileReason}`}>
@@ -459,6 +467,49 @@ const DetailProfile = ({ item, index }: DetailProfileProps) => {
     </div>
   );
 };
+
+/** 대학 환산에 쓴 탐구 변환표: 적용 학년도, 공식 출처, 과목별 백분위와 변환점수 */
+const ConversionTableBlock = ({ table }: { table: ConversionTableInfo }) => (
+  <div className={styles.profileColumn}>
+    <span className={styles.blockTitle}>
+      탐구 변환표{" "}
+      {table.estimated && (
+        <span className={styles.blockTitleSub}>/ {table.label}</span>
+      )}
+    </span>
+    <div className={styles.ruledList}>
+      <div className={styles.specRow}>
+        <span className={styles.specLabel}>적용 학년도</span>
+        <span>
+          {table.year === undefined
+            ? table.label
+            : `${table.year}학년도${table.scope ? ` (${table.scope})` : ""}`}
+        </span>
+      </div>
+      <div className={styles.specRow}>
+        <span className={styles.specLabel}>공식 출처</span>
+        <span>
+          {table.url ? (
+            <a href={table.url} target="_blank" rel="noopener noreferrer">
+              {table.doc ?? table.url}
+            </a>
+          ) : (
+            (table.doc ?? "확인 필요")
+          )}
+        </span>
+      </div>
+      {table.rows.map((row) => (
+        <div key={row.subject} className={styles.specRow}>
+          <span className={styles.specLabel}>{row.subject}</span>
+          <span>
+            백분위 {row.percentile} → 변환점수{" "}
+            {row.converted === null ? "표에 없음" : row.converted.toFixed(2)}
+          </span>
+        </div>
+      ))}
+    </div>
+  </div>
+);
 
 /** 판정 설명 (코드 작성): 왜 이 구분인지, 유리·불리, 조건, 변수, 다른 분류 근거 */
 const ExplanationBlock = ({

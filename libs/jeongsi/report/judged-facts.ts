@@ -884,7 +884,7 @@ const detailAdviceSentences = ({
     return chance === "높음"
       ? [
           `${group}군의 주력 원서로 검토할 만한 위치입니다.`,
-          `${group}군에서 합격 가능성을 챙기는 축으로 둘 만한 원서입니다.`,
+          `${group}군에서 결과를 받쳐 주는 축으로 둘 만한 원서입니다.`,
           `${group}군 원서로 두면 원서 세 장의 중심을 잡아 주는 역할을 합니다.`,
         ]
       : [
@@ -965,7 +965,7 @@ const MATCH_VERDICT_SENTENCES: Record<MatchVerdict, string[]> = {
   ],
   중립: [
     "반영방식에서 생기는 유불리는 크지 않아, 기준컷과의 격차를 보고 판단할 대학입니다.",
-    "반영 구조의 차이가 작아, 합격 가능성을 기준으로 원서 여부를 정하는 편이 합리적입니다.",
+    "반영 구조의 차이가 작아, 기준컷 대비 격차를 기준으로 원서 여부를 정하는 편이 합리적입니다.",
     "반영방식보다는 기준컷 여유와 모집군 배치를 함께 보고 고를 대학입니다.",
     "반영방식이 결과를 크게 바꾸지 않는 대학이라, 다른 원서와의 군 배치를 먼저 따져 볼 대학입니다.",
   ],
@@ -1084,8 +1084,8 @@ export const assignMatchFacts = (
     `${first.value}|${second.value}`;
   const choiceBetween = (twin: string, condition: string): JudgedFact => ({
     value: `${twin}와 같은 ${condition}`,
-    meaning: `${twin}와 ${condition}이 같아, 둘 중에서는 모집군과 합격 가능성으로 원서를 고르는 편이 합리적입니다.`,
-    sentence: `${twin}와 ${condition}이 같아, 둘 중에서는 모집군과 합격 가능성으로 원서를 고르는 편이 합리적입니다.`,
+    meaning: `${twin}와 ${condition}이 같아, 둘 중에서는 모집군과 기준컷 대비 격차로 원서를 고르는 편이 합리적입니다.`,
+    sentence: `${twin}와 ${condition}이 같아, 둘 중에서는 모집군과 기준컷 대비 격차로 원서를 고르는 편이 합리적입니다.`,
   });
   const nearestBefore = (
     index: number,
@@ -1259,6 +1259,8 @@ const RISK_ALLOCATION_MEANING: Record<RiskAppetite, string> = {
 };
 
 export interface RecommendationOverallInput {
+  /** 최종 목록 크기. "10개 대학, 12개 모집단위". 없으면 구분별 곳 수만 쓴다 */
+  listSize?: string;
   /** "상향 1곳, 적정 3곳, 안정 3곳" */
   tierCounts: string;
   /** 구분별 곳 수 */
@@ -1309,14 +1311,16 @@ export const judgeRecommendationOverall = (
   const noCautionMeaning =
     "목록의 모든 대학이 기준컷 이상이라, 배분 안에서 희망 학과와 대학 선호로 고르는 편이 합리적입니다.";
   const cautionMeaning =
-    "합격 가능성이 낮게 나온 곳(같은 여유였던 곳이 다음 해 컷을 넘은 비율 40% 미만)이라, 원서로 둘 때는 나머지 두 장으로 결과를 받쳐 두는 편이 합리적입니다.";
+    "과거 유사 모집단위의 70%컷 초과 비율이 40% 미만인 곳이라, 원서로 둘 때는 나머지 두 장으로 결과를 받쳐 두는 편이 합리적입니다.";
   return [
     {
       value: input.gapRanges
         ? `${input.tierCounts} (기준컷 대비 격차 ${input.gapRanges})`
         : input.tierCounts,
       meaning: spreadMeaning,
-      sentence: `지원 가능 대학은 ${input.tierCounts}으로, ${spreadMeaning}`,
+      sentence: input.listSize
+        ? `지원 가능 목록은 ${input.listSize}(${input.tierCounts})로, ${spreadMeaning}`
+        : `지원 가능 대학은 ${input.tierCounts}으로, ${spreadMeaning}`,
     },
     {
       value: `${input.risk} 성향의 기본 배분 ${input.allocation}`,
@@ -1327,7 +1331,7 @@ export const judgeRecommendationOverall = (
     },
     input.cautions.length === 0
       ? {
-          value: "합격 가능성 낮음 또는 매우낮음 0곳",
+          value: "상향 또는 소신 0곳",
           meaning: noCautionMeaning,
           sentence: noCautionMeaning,
         }

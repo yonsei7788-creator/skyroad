@@ -39,6 +39,7 @@ import type {
   AreaSelectionRule,
   BonusPolicy,
   ConversionFormula,
+  ConvertedTableSource,
   EnglishPolicy,
   ExcludedUnit,
   GradeScoreTable,
@@ -344,6 +345,7 @@ const resolveBaseMax = (
  * 계산할 수 없다(값을 만들지 않는다).
  */
 interface ConvertedColumns {
+  source: ConvertedTableSource;
   common?: Record<number, number>;
   science?: Record<number, number> | null;
   social?: Record<number, number> | null;
@@ -377,19 +379,26 @@ const resolveConvertedTable = (
     science.set(row.percentile, toNumber(row.science));
   }
 
+  const reference = sourceById.get(table.sourceId ?? "");
+  const source: ConvertedTableSource = {
+    year: table.year,
+    ...(table.scope ? { scope: table.scope } : {}),
+    ...(reference?.doc ? { doc: reference.doc } : {}),
+    ...(reference?.url ? { url: reference.url } : {}),
+  };
   const sameColumns = table.rows.every(
     (row) => toNumber(row.social) === toNumber(row.science)
   );
   if (sameColumns) {
     const common = toColumn(science);
-    return common ? ok({ common }) : fail(REASON.convertedTable);
+    return common ? ok({ source, common }) : fail(REASON.convertedTable);
   }
   const scienceColumn = toColumn(science);
   const socialColumn = toColumn(social);
   if (!scienceColumn && !socialColumn) {
     return fail(REASON.convertedTable);
   }
-  return ok({ science: scienceColumn, social: socialColumn });
+  return ok({ source, science: scienceColumn, social: socialColumn });
 };
 
 /** 열마다 최고점. 열이 없으면 넣지 않는다 */
@@ -1371,6 +1380,9 @@ const convertFormula = (
             social: convertedColumns.social ?? null,
           },
         }
+      : {}),
+    ...(convertedColumns
+      ? { convertedStandardTableSource: convertedColumns.source }
       : {}),
     english: english.value,
     history: history.value,

@@ -28,6 +28,15 @@ interface JeongsiBaseSection {
 
 // ─── PART 1. 성적 종합 분석 ───
 
+/** 탐구 과목 한 줄. 과목명과 점수를 한 묶음으로 둔다 */
+export interface InquirySubjectRow {
+  name: string;
+  standardScore: number;
+  percentile: number;
+  /** 성적표 등급. 입력하지 않았으면 null */
+  grade: number | null;
+}
+
 /** 영역 한 칸. 수치는 전부 코드 계산값 */
 export interface AreaScoreRow {
   area: ScoreArea;
@@ -38,6 +47,8 @@ export interface AreaScoreRow {
   standardScore: number | null;
   percentile: number | null;
   grade: number | null;
+  /** 탐구 영역의 과목별 성적 (입력 순서). 다른 영역과 이 필드가 생기기 전 리포트에는 없다 */
+  subjects?: InquirySubjectRow[];
   /** 국어·수학·탐구 중 상대 순위. 영어는 원문에 백분위가 없어 null */
   rank: number | null;
   /** 국·수·탐 평균 백분위 대비 편차. 영어는 null */
@@ -48,6 +59,8 @@ export interface JeongsiScoreAnalysisSection extends JeongsiBaseSection {
   sectionId: "jeongsiScoreAnalysis";
   rows: AreaScoreRow[];
   averagePercentile: number;
+  /** 국어, 수학, 탐구 상위 1과목 평균 백분위. 이 필드가 생기기 전 리포트에는 없다 */
+  averagePercentileTopInquiry?: number;
   totalStandardScore: number;
   strengthAreas: ScoreArea[];
   weaknessAreas: ScoreArea[];
@@ -211,6 +224,8 @@ export interface RecommendationItem {
   suneungWeight?: number;
   /** 수능 외 전형 요소 원문 표기. 없으면 생략 */
   selectionNote?: string;
+  /** 변환표 추정, 확인 필요 표기. 변환표준점수를 그해 표로 계산한 대학과 다른 대학은 없다 */
+  conversionNote?: string;
   chance: PassChance;
   /** 판정 근거 (PART 5 와 같은 값) */
   judgement?: UnitJudgement;
@@ -280,6 +295,8 @@ export interface CombinationItem {
   /** 조합 성격 라벨 (예: "균형 조합") */
   label: string;
   slots: CombinationSlot[];
+  /** 원서를 두지 못한 군과 그 사유. 이 필드가 생기기 전 리포트에는 없다 */
+  emptySlots?: { group: AdmissionGroup; reason: string }[];
   /** 대표 조합 (리포트에 "추천"으로 표시). 하나만 true */
   recommended?: boolean;
   /** 세 칸의 구분이 성향의 기본 배분과 같은지 */
@@ -331,6 +348,23 @@ export interface JeongsiCombinationSection extends JeongsiBaseSection {
 
 // ─── PART 5. 대학별 상세 분석 ───
 
+/** 대학별 환산에 쓴 탐구 변환표 (변환표준점수 반영 대학만) */
+export interface ConversionTableInfo {
+  /** "전년도 변환표 적용 추정치", "환산점수 확인 필요" 등 */
+  label: string;
+  /** 그해 표가 아니거나 표를 확인할 수 없어 추정치인지 */
+  estimated: boolean;
+  /** 표의 학년도. 확인할 수 없으면 없다 */
+  year?: number;
+  /** 원문이 밝힌 적용 범위 */
+  scope?: string;
+  /** 공식 출처 문서명 */
+  doc?: string;
+  url?: string;
+  /** 학생 탐구 과목별 백분위와 대응 변환점수. 표에 과목 열이 없으면 null */
+  rows: { subject: string; percentile: number; converted: number | null }[];
+}
+
 export interface UniversityDetailItem {
   university: string;
   department: string;
@@ -360,6 +394,8 @@ export interface UniversityDetailItem {
   selectionNote?: string;
   /** 대학 입학처 주소. 이 필드가 생기기 전 리포트에는 없다 */
   admissionsUrl?: string;
+  /** 탐구 변환표. 변환표준점수를 쓰는 대학만 있다 */
+  conversionTable?: ConversionTableInfo;
   /** 2027 정시 모집요강에서 이 모집단위가 실린 쪽 (예: "p.18~19") */
   guidePages?: string;
   tier: Exclude<AdmissionTier, "지원불가">;

@@ -4,6 +4,7 @@ import {
   SNIPING_MIN_GAP,
   SNIPING_PASS_RATE_MIN,
 } from "@/libs/jeongsi/engine/classify";
+import { formatSignedGapRatio } from "@/libs/jeongsi/report/cut-format";
 import {
   describePastGroups,
   describeSafeCapReasons,
@@ -35,12 +36,8 @@ export const formatGapPoints = (gapPoints: number): string => {
   return `${sign}${Math.abs(rounded).toFixed(1)}점`;
 };
 
-/** 부호 있는 구간 판정 격차. 예) "+1.2" */
-export const formatGapRatio = (gapRatio: number): string => {
-  const rounded = Math.round(gapRatio * 10) / 10;
-  const sign = rounded > 0 ? "+" : rounded < 0 ? "−" : "±";
-  return `${sign}${Math.abs(rounded).toFixed(1)}`;
-};
+/** 부호 있는 구간 판정 격차. 예) "+1.2", 경계 근처는 "+1.696" */
+export const formatGapRatio = formatSignedGapRatio;
 
 /**
  * 기준컷에 쓴 입결 학년도와, 2027 과 다른 군에서 모집한 해(원문 군).
@@ -93,27 +90,27 @@ export const JUDGEMENT_CRITERIA: {
   {
     tier: "상향",
     range: `${formatBound(GAP_BANDS.상향하한)} 이상 ${formatBound(GAP_BANDS.적정하한)} 미만`,
-    chance: `낮음 (실측 ${percentOf(GAP_BAND_PASS_RATES.상향하한)}~${percentOf(GAP_BAND_PASS_RATES.적정하한)})`,
+    chance: `${percentOf(GAP_BAND_PASS_RATES.상향하한)}~${percentOf(GAP_BAND_PASS_RATES.적정하한)}`,
   },
   {
     tier: "적정",
     range: `${formatBound(GAP_BANDS.적정하한)} 이상 ${formatBound(GAP_BANDS.안정하한)} 미만`,
-    chance: `보통 (실측 ${percentOf(GAP_BAND_PASS_RATES.적정하한)}~${percentOf(GAP_BAND_PASS_RATES.안정하한)})`,
+    chance: `${percentOf(GAP_BAND_PASS_RATES.적정하한)}~${percentOf(GAP_BAND_PASS_RATES.안정하한)}`,
   },
   {
     tier: "안정",
     range: `${formatBound(GAP_BANDS.안정하한)} 이상 ${formatBound(GAP_BANDS.안정상한)} 이하`,
-    chance: `높음 (실측 ${percentOf(GAP_BAND_PASS_RATES.안정하한)}~${percentOf(GAP_BAND_PASS_RATES.안정상한)})`,
+    chance: `${percentOf(GAP_BAND_PASS_RATES.안정하한)}~${percentOf(GAP_BAND_PASS_RATES.안정상한)}`,
   },
   {
     tier: "소신",
     range: `${formatBound(SNIPING_MIN_GAP)} 이상 ${formatBound(GAP_BANDS.상향하한)} 미만`,
-    chance: `매우낮음 (실측 ${percentOf(SNIPING_PASS_RATE_MIN)}~${percentOf(GAP_BAND_PASS_RATES.상향하한)})`,
+    chance: `${percentOf(SNIPING_PASS_RATE_MIN)}~${percentOf(GAP_BAND_PASS_RATES.상향하한)}`,
   },
   {
     tier: "하향",
     range: `${formatBound(GAP_BANDS.안정상한)} 초과`,
-    chance: "성적보다 크게 낮은 곳이라 추천하지 않음",
+    chance: "추천하지 않음 (성적보다 크게 낮은 곳)",
   },
 ];
 

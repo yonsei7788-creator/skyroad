@@ -230,7 +230,7 @@ describe("assignMatchFacts", () => {
     // Assert
     expect(facts[1][1].value).toBe("가대학교와 같은 반영비율");
     expect(composeFactSentence(facts[1][1])).toContain(
-      "모집군과 합격 가능성으로 원서를 고르는 편이 합리적입니다"
+      "모집군과 기준컷 대비 격차로 원서를 고르는 편이 합리적입니다"
     );
   });
 });
@@ -433,7 +433,7 @@ describe("judgeRecommendationOverall", () => {
     expect(facts[0].meaning).toContain("상향은 1곳뿐이라");
     expect(facts[1].meaning).toContain("도전과 안정 사이의 균형");
     expect(composeFactSentence(facts[2])).toBe(
-      "신중히 볼 곳은 가대학교 컴퓨터학과(-1.3백분위점)이며, 합격 가능성이 낮게 나온 곳(같은 여유였던 곳이 다음 해 컷을 넘은 비율 40% 미만)이라, 원서로 둘 때는 나머지 두 장으로 결과를 받쳐 두는 편이 합리적입니다."
+      "신중히 볼 곳은 가대학교 컴퓨터학과(-1.3백분위점)이며, 과거 유사 모집단위의 70%컷 초과 비율이 40% 미만인 곳이라, 원서로 둘 때는 나머지 두 장으로 결과를 받쳐 두는 편이 합리적입니다."
     );
   });
 

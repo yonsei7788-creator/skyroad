@@ -17,6 +17,8 @@ import type {
   GeminiCallResult,
 } from "../../report/pipeline/gemini-client.ts";
 import { GAP_BANDS, SNIPING_MIN_GAP } from "../engine/classify.ts";
+import { calcPercentileAverages } from "../engine/diagnose.ts";
+import { describeConversionTable } from "./conversion-table.ts";
 import {
   calcEnglishLoss,
   convertScore,
@@ -102,6 +104,7 @@ import {
   findUniversityRankLabels,
   findYearCountMentions,
   formatCardAllocation,
+  formatListSize,
   formatTierCounts,
   normalizeCardAllocation,
   normalizeChanceWording,
@@ -197,7 +200,11 @@ import { buildScoreBreakdown } from "./score-effects.ts";
 export { buildScoreBreakdown };
 import { FIT_SAME_CATEGORY, calcDepartmentFit } from "../engine/analyze.ts";
 import type { ChanceBasis } from "./commentary-validation.ts";
-import { gapValueOf, roundGapForDisplay } from "./cut-format.ts";
+import {
+  formatSignedGapRatio,
+  gapValueOf,
+  roundGapForDisplay,
+} from "./cut-format.ts";
 import type { GapValue } from "./cut-format.ts";
 
 // ─── 상수 ───
@@ -435,6 +442,17 @@ export const buildAreaScoreRows = (
       grade: resolveGrade(standing.area, score),
       rank: standing.rank,
       deviation: standing.deviation,
+      ...(standing.area === "inquiry"
+        ? {
+            // 과목마다 입력 객체 하나에서 이름과 점수를 함께 꺼내 서로 어긋나지 않는다
+            subjects: [score.inquiry1, score.inquiry2].map((inquiry) => ({
+              name: inquiry.subject,
+              standardScore: inquiry.standardScore,
+              percentile: inquiry.percentile,
+              grade: inquiry.grade ?? null,
+            })),
+          }
+        : {}),
     }));
 };
 
@@ -577,9 +595,19 @@ const formatCutTrend = (evaluation: PlanEvaluation): string | undefined => {
   return direction ? `${series}, ${direction}` : series;
 };
 
+/** 요약표에 붙일 변환표 표기. 그해 표로 계산한 대학과 변환표를 쓰지 않는 대학은 없다 */
+const conversionNoteOf = (
+  evaluation: PlanEvaluation,
+  score: SuneungScore
+): { conversionNote?: string } => {
+  const table = describeConversionTable(evaluation.plan, score);
+  return table?.estimated ? { conversionNote: table.label } : {};
+};
+
 const toRecommendationEntry = (
   tier: RecommendationTier,
-  evaluation: PlanEvaluation
+  evaluation: PlanEvaluation,
+  score: SuneungScore
 ): RecommendationPromptEntry => ({
   tier,
   gap: gapValueOf(evaluation),
@@ -598,6 +626,7 @@ const toRecommendationEntry = (
     ? { selectionNote: evaluation.plan.selectionNote }
     : {}),
   cutTrend: formatCutTrend(evaluation),
+  ...conversionNoteOf(evaluation, score),
   chance: evaluation.chance,
   ...(() => {
     const judgement = buildUnitJudgement(evaluation, tier);
@@ -666,8 +695,10 @@ const chanceBasisOf = (evaluation: PlanEvaluation): ChanceBasis => ({
 
 const buildDetailItem = (
   tier: RecommendationTier,
-  evaluation: PlanEvaluation
+  evaluation: PlanEvaluation,
+  score: SuneungScore
 ): Omit<UniversityDetailItem, "reason"> => {
+  const conversionTable = describeConversionTable(evaluation.plan, score);
   // 경쟁률·컷 추이는 엔진이 입결에서 뽑아 PlanEvaluation 에 담아 준다.
   // 리포트에서 입결을 다시 조회하면 두 곳의 판정이 어긋날 수 있다.
   const cutHistory = [...evaluation.cutHistory]
@@ -705,6 +736,7 @@ const buildDetailItem = (
     ...(evaluation.plan.guidePages
       ? { guidePages: evaluation.plan.guidePages }
       : {}),
+    ...(conversionTable ? { conversionTable } : {}),
     tier,
     chance: evaluation.chance,
     ...(() => {
@@ -1112,7 +1144,7 @@ export const buildEmptyGroupNotice = (
   ];
   if (nearest) {
     sentences.push(
-      `희망 학과와 같은 분류에서 가장 가까운 곳은 ${nearest.university} ${nearest.department}(${nearest.group}군, 기준컷 대비 ${formatBand(nearest.gapRatio ?? 0)})입니다.`
+      `희망 학과와 같은 분류에서 가장 가까운 곳은 ${nearest.university} ${nearest.department}(${nearest.group}군, 기준컷 대비 ${formatSignedGapRatio(nearest.gapRatio ?? 0)})입니다.`
     );
   }
   if (references.length > 0) {
@@ -1120,7 +1152,7 @@ export const buildEmptyGroupNotice = (
       `대학 환산점수 입결이 없어 백분위로만 비교한 ${references
         .map(
           (entry) =>
-            `${entry.university} ${entry.department}(${entry.group}군, 백분위 ${formatBand(entry.gap)})`
+            `${entry.university} ${entry.department}(${entry.group}군, 백분위 ${formatSignedGapRatio(entry.gap)})`
         )
         .join(", ")}은 PART 2의 "백분위 입결로만 비교한 곳" 목록에 있습니다.`
     );
@@ -1229,8 +1261,15 @@ const COMBINATION_GROUP_ORDER: AdmissionGroup[] = ["가", "나", "다"];
 
 export const buildCombinationItems = (
   analysis: JeongsiAnalysis
-): Omit<CombinationItem, "strategy">[] =>
-  analysis.combinations.map((combination) => {
+): Omit<CombinationItem, "strategy">[] => {
+  // 목록(소신 포함)에 후보가 있는 군. 빈 칸 사유를 가른다
+  const listedGroups = new Set(
+    [
+      ...Object.values(analysis.recommendations).flat(),
+      ...analysis.sniping,
+    ].map((evaluation) => evaluation.plan.group)
+  );
+  return analysis.combinations.map((combination) => {
     const slots: CombinationSlot[] = [];
 
     for (const group of COMBINATION_GROUP_ORDER) {
@@ -1252,14 +1291,31 @@ export const buildCombinationItems = (
       });
     }
 
+    const emptySlots = COMBINATION_GROUP_ORDER.filter(
+      (group) => !slots.some((slot) => slot.group === group)
+    ).map((group) => ({
+      group,
+      reason: listedGroups.has(group)
+        ? EMPTY_SLOT_REASON.duplicate
+        : EMPTY_SLOT_REASON.noCandidate,
+    }));
+
     return {
       id: combination.id,
       label: combination.label,
       slots,
+      ...(emptySlots.length > 0 ? { emptySlots } : {}),
       recommended: combination.recommended,
       matchesRiskAllocation: combination.matchesRiskAllocation,
     };
   });
+};
+
+/** 조합의 빈 칸 사유 */
+export const EMPTY_SLOT_REASON = {
+  noCandidate: "해당 군 후보 없음",
+  duplicate: "다른 조합과 중복되어 제외",
+} as const;
 
 // ─── 진행률 ───
 
@@ -1678,7 +1734,7 @@ export const buildJeongsiReport = async (
   const advantageItems = buildAdvantageItems(analysis);
   const flattened = flattenRecommendations(analysis);
   const recommendationEntries = flattened.map(({ tier, evaluation }) =>
-    toRecommendationEntry(tier, evaluation)
+    toRecommendationEntry(tier, evaluation, analysis.input.score)
   );
   const combinationItems = buildCombinationItems(analysis);
   // PART 5 는 대학마다 한 장이라 칸이 아니라 실제 판정으로 구분을 쓴다.
@@ -1695,7 +1751,11 @@ export const buildJeongsiReport = async (
   const fitOf = (evaluation: PlanEvaluation): number =>
     calcDepartmentFit(evaluation.plan, preference);
   const detailItems = flattened.map(({ tier, evaluation }) => ({
-    ...buildDetailItem(actualTierOf(evaluation, tier), evaluation),
+    ...buildDetailItem(
+      actualTierOf(evaluation, tier),
+      evaluation,
+      analysis.input.score
+    ),
     explanation: composeUnitExplanation(evaluation, analysis, {
       ...fitLabels,
       fit: fitOf(evaluation),
@@ -1756,6 +1816,7 @@ export const buildJeongsiReport = async (
   const matchVerdicts = composeMatchVerdicts(matchFactInputs);
   const tierCounts = countByTier(recommendationEntries);
   const recommendationOverallInput = {
+    listSize: formatListSize(recommendationEntries),
     tierCounts: formatTierCounts(tierCounts),
     counts: {
       상향: tierCounts.get("상향") ?? 0,
@@ -2523,6 +2584,8 @@ export const buildJeongsiReport = async (
     title: SECTION_TITLE.jeongsiScoreAnalysis,
     rows,
     averagePercentile: analysis.diagnosis.averagePercentile,
+    averagePercentileTopInquiry: calcPercentileAverages(analysis.input.score)
+      .koreanMathInquiry1,
     totalStandardScore: analysis.diagnosis.totalStandardScore,
     strengthAreas: analysis.diagnosis.strengths,
     weaknessAreas: analysis.diagnosis.weaknesses,

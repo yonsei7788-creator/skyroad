@@ -44,19 +44,21 @@ export const JeongsiTierBadge = ({ tier }: JeongsiTierBadgeProps) => (
 );
 
 interface JeongsiChanceBadgeProps {
-  chance: PassChance;
+  /** 과거 유사 모집단위의 70%컷 초과 비율 (0~1). 없으면 배지를 그리지 않는다 */
+  passRate: number | null | undefined;
   tier: RecommendableTier;
 }
 
-/** 합격 가능성 배지 — 구분 색 외곽선 */
+/** 과거 통계 배지 — 학생 개인의 합격 확률이 아니라 과거 유사 모집단위의 실측 비율 */
 export const JeongsiChanceBadge = ({
-  chance,
+  passRate,
   tier,
-}: JeongsiChanceBadgeProps) => (
-  <span className={styles.toneOutlinePill} style={toneStyleOf(tier)}>
-    합격 가능성 {chance}
-  </span>
-);
+}: JeongsiChanceBadgeProps) =>
+  passRate == null ? null : (
+    <span className={styles.toneOutlinePill} style={toneStyleOf(tier)}>
+      과거 유사 모집단위의 70%컷 초과 비율 {Math.round(passRate * 100)}%
+    </span>
+  );
 
 interface JeongsiGroupChipProps {
   group: AdmissionGroup;

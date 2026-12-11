@@ -39,7 +39,7 @@ const TIER_ROLE: Record<"상향" | "적정" | "안정" | "소신", string> = {
   상향: "한 단계 위를 노리는 상향 원서",
   적정: "합격을 목표로 하는 적정 원서",
   안정: "합격을 받쳐 주는 안정 원서",
-  소신: "합격 가능성은 매우 낮지만 도전하는 소신 원서",
+  소신: "추천 범위 바로 아래에서 도전하는 소신 원서",
 };
 
 const fitPhrase = (fit: number): string => {
@@ -90,7 +90,7 @@ const describePlacement = (slot: PlanEvaluation, tier: SlotTier): string => {
   const rate = slot.historicalPassRate;
   const position =
     gap === null
-      ? `합격 가능성이 ${slot.chance}이라`
+      ? `${slot.tier} 구간이라`
       : (() => {
           const rounded = Math.round(gap.points * 10) / 10;
           const head =
@@ -99,7 +99,7 @@ const describePlacement = (slot: PlanEvaluation, tier: SlotTier): string => {
               : `내 환산점수가 기준컷보다 ${fmt(Math.abs(gap.points))}점 ${rounded > 0 ? "높" : "낮"}${rounded > 0 && (tier === "상향" || tier === "소신") ? "지만" : "고"}`;
           return rate === null || rate === undefined
             ? `${head} ${formatSignedGap(gap)} 격차라`
-            : `${head} 같은 여유였던 곳이 다음 해 컷을 넘은 비율이 ${Math.round(rate * 100)}%라`;
+            : `${head} 과거 유사 모집단위의 70%컷 초과 비율이 ${Math.round(rate * 100)}%라`;
         })();
   // 안정 구간인데 근거가 부족해 적정으로 둔 곳은 그 이유를 같은 문장에 밝힌다
   const capReason = slot.safeCapped ? describeSafeCapReasons(slot) : null;
@@ -107,7 +107,7 @@ const describePlacement = (slot: PlanEvaluation, tier: SlotTier): string => {
     const measured =
       rate === null || rate === undefined
         ? ""
-        : ` 같은 여유였던 곳이 다음 해 컷을 넘은 비율은 ${Math.round(rate * 100)}%였습니다.`;
+        : ` 과거 유사 모집단위의 70%컷 초과 비율은 ${Math.round(rate * 100)}%였습니다.`;
     return `${subject} 내 환산점수가 기준컷보다 ${fmt(Math.abs(gap.points))}점 높아 격차만 보면 안정 구간이지만, ${capReason}이라 ${TIER_ROLE[tier]}로 배치했습니다.${measured}`;
   }
   return `${subject} ${position} ${TIER_ROLE[tier]}로 배치했습니다.`;

@@ -109,9 +109,14 @@ export const JeongsiCombinationRenderer = ({
                   (item) => item.group === group
                 );
                 if (!slot) {
+                  const emptyReason = combination.emptySlots?.find(
+                    (item) => item.group === group
+                  )?.reason;
                   return (
                     <div key={group} className={styles.comboSlot}>
-                      <span className={styles.comboEmpty}>지원 없음</span>
+                      <span className={styles.comboEmpty}>
+                        {emptyReason ?? "지원 없음"}
+                      </span>
                     </div>
                   );
                 }
@@ -126,9 +131,7 @@ export const JeongsiCombinationRenderer = ({
                   >
                     <span className={styles.comboUniv}>{slot.university}</span>
                     <span className={styles.comboDept}>{slot.department}</span>
-                    <span className={styles.comboTier}>
-                      {slot.tier} / {slot.chance}
-                    </span>
+                    <span className={styles.comboTier}>{slot.tier}</span>
                   </div>
                 );
               })}
@@ -177,9 +180,7 @@ export const JeongsiCombinationRenderer = ({
                           {slot.department}
                         </span>
                       </span>
-                      <span className={styles.comboTier}>
-                        {slot.tier} / 합격 가능성 {slot.chance}
-                      </span>
+                      <span className={styles.comboTier}>{slot.tier}</span>
                       {reason && (
                         <p className={styles.recommendedReason}>{reason}</p>
                       )}
@@ -194,7 +195,9 @@ export const JeongsiCombinationRenderer = ({
                     </>
                   ) : (
                     <span className={styles.comboEmpty}>
-                      추천 목록에 이 군 후보가 없어 비워 둡니다.
+                      {recommended.emptySlots?.find(
+                        (item) => item.group === group
+                      )?.reason ?? "추천 목록에 이 군 후보가 없어 비워 둡니다."}
                     </span>
                   )}
                 </div>

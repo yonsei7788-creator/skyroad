@@ -180,6 +180,14 @@ const conversionFormulaSchema = z.object({
       social: z.record(z.string(), z.number()).nullable(),
     })
     .optional(),
+  convertedStandardTableSource: z
+    .object({
+      year: z.number(),
+      scope: z.string().optional(),
+      doc: z.string().optional(),
+      url: z.string().optional(),
+    })
+    .optional(),
   english: z.union([
     z.object({
       type: z.literal("ratioIncluded"),
