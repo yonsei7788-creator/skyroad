@@ -1200,7 +1200,7 @@ export const judgeScoreOverall = (
   const lowest = lowestPercentile(context.score);
   const englishGrade = context.score.english.grade;
 
-  const levelMeaning = `국어, 수학, 탐구 모두 응시자 상위 약 ${formatNumber(100 - lowest)}% 안(백분위 ${formatNumber(lowest)} 이상)에 드는 성적이며, 영어는 ${englishGrade}등급입니다.`;
+  const levelMeaning = `국어, 수학, 탐구 백분위가 모두 ${formatNumber(lowest)} 이상이며, 영어는 ${englishGrade}등급입니다.`;
   const first: JudgedFact = {
     value: averageValue,
     meaning: levelMeaning,

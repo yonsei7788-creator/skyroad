@@ -196,7 +196,7 @@ import {
   composeCombinationOutlook,
   describeComposition,
 } from "./combination-outlook.ts";
-import { buildScoreBreakdown } from "./score-effects.ts";
+import { buildScoreBreakdown, composeScoreNotes } from "./score-effects.ts";
 
 export { buildScoreBreakdown };
 import { FIT_SAME_CATEGORY, calcDepartmentFit } from "../engine/analyze.ts";
@@ -700,6 +700,7 @@ const buildDetailItem = (
   score: SuneungScore
 ): Omit<UniversityDetailItem, "reason"> => {
   const conversionTable = describeConversionTable(evaluation.plan, score);
+  const breakdown = buildScoreBreakdown(evaluation, score);
   // 경쟁률·컷 추이는 엔진이 입결에서 뽑아 PlanEvaluation 에 담아 준다.
   // 리포트에서 입결을 다시 조회하면 두 곳의 판정이 어긋날 수 있다.
   const cutHistory = [...evaluation.cutHistory]
@@ -738,6 +739,8 @@ const buildDetailItem = (
       ? { guidePages: evaluation.plan.guidePages }
       : {}),
     ...(conversionTable ? { conversionTable } : {}),
+    breakdown,
+    scoreNotes: composeScoreNotes(evaluation, score, breakdown),
     tier,
     chance: evaluation.chance,
     ...(() => {
@@ -1314,7 +1317,7 @@ export const buildCombinationItems = (
 
 /** 조합의 빈 칸 사유 */
 export const EMPTY_SLOT_REASON = {
-  noCandidate: "해당 군 후보 없음",
+  noCandidate: "현재 추천 조건에서 후보 없음",
   duplicate: "다른 조합과 중복되어 제외",
 } as const;
 

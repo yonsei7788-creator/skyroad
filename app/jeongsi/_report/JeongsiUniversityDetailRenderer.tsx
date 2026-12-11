@@ -19,6 +19,7 @@ import {
 } from "./JeongsiBadge";
 import styles from "./jeongsi-report.module.css";
 import { JeongsiPartHeading } from "./JeongsiPartHeading";
+import { ScoreTable } from "./JeongsiUniversityMatchRenderer";
 import {
   GAP_UNIT_NAME,
   METRIC_NAME,
@@ -315,7 +316,8 @@ const DetailProfile = ({ item, index }: DetailProfileProps) => {
     ["반영비율", item.ratioSummary],
     ["활용지표", item.metricSummary],
     ["영어와 한국사", item.englishHistorySummary],
-    ["가산점", item.bonusSummary ?? "없음"],
+    // 한국사 가산과 헷갈리지 않게 선택과목 가산점임을 밝힌다
+    ["선택과목 가산점", item.bonusSummary ?? "없음"],
     ["응시 제한", item.restrictionSummary ?? "제한 없음"],
   ];
 
@@ -453,6 +455,20 @@ const DetailProfile = ({ item, index }: DetailProfileProps) => {
           </div>
         </div>
       </div>
+
+      {item.breakdown && (
+        <div className={styles.profileColumn}>
+          <span className={styles.blockTitle}>
+            내 점수 계산 내역 (영역별 받은 점수 / 영역 만점)
+          </span>
+          <ScoreTable breakdown={item.breakdown} />
+          {item.scoreNotes?.map((note) => (
+            <p key={note} className={styles.notComparedReason}>
+              {note}
+            </p>
+          ))}
+        </div>
+      )}
 
       {item.conversionTable && (
         <ConversionTableBlock table={item.conversionTable} />

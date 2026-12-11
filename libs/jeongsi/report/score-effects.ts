@@ -87,6 +87,61 @@ export const buildScoreBreakdown = (
   };
 };
 
+/**
+ * 대학별 상세의 점수 설명 문장 (컨설턴트 공통 코멘트 2026-12-12).
+ * 상담자가 표를 보고 검산할 때 궁금해할 세 가지 — 강한 영역의 반영비율, 실제로 쓰인
+ * 영역과 탐구 과목, 영어 등급의 영향 — 을 환산식 계산 결과로만 쓴다.
+ */
+export const composeScoreNotes = (
+  evaluation: PlanEvaluation,
+  score: JeongsiAnalysis["input"]["score"],
+  breakdown: ScoreBreakdown
+): string[] => {
+  const { formula } = evaluation.plan;
+  const notes: string[] = [];
+
+  const percentiles: [ScoreArea, number][] = [
+    ["korean", score.korean.percentile],
+    ["math", score.math.percentile],
+    ["inquiry", (score.inquiry1.percentile + score.inquiry2.percentile) / 2],
+  ];
+  const [strongest] = [...percentiles].sort((a, b) => b[1] - a[1]);
+  const strongestArea = breakdown.areas.find(
+    (area) => area.area === strongest[0]
+  );
+  notes.push(
+    strongestArea
+      ? `국어, 수학, 탐구 중 상대적으로 높은 영역은 ${AREA_LABEL[strongest[0]]}입니다. 이 대학에서는 해당 영역을 ${formatPoint(strongestArea.ratio)}% 반영합니다.`
+      : `국어, 수학, 탐구 중 상대적으로 높은 영역은 ${AREA_LABEL[strongest[0]]}입니다. 이 대학의 이번 계산에는 해당 영역이 쓰이지 않았습니다.`
+  );
+
+  const usedAreas = breakdown.areas.map((area) => AREA_LABEL[area.area]);
+  const usesInquiry = breakdown.areas.some((area) => area.area === "inquiry");
+  const { subjects } = convertScore(score, formula).inquiryUsage;
+  notes.push(
+    usesInquiry && subjects.length > 0
+      ? `이 대학이 점수 계산에 사용한 영역은 ${usedAreas.join(", ")}이고, 반영한 탐구 과목은 ${subjects.join(", ")}입니다.`
+      : `이 대학이 점수 계산에 사용한 영역은 ${usedAreas.join(", ")}입니다.`
+  );
+
+  const { grade } = score.english;
+  const gradePoints =
+    formula.english.type === "subtract"
+      ? formula.english.penaltyByGrade[grade]
+      : formula.english.scoreByGrade[grade];
+  if (gradePoints !== undefined && breakdown.englishVsFirstGrade !== null) {
+    const standing =
+      formula.english.type === "subtract"
+        ? `감점 ${formatPoint(gradePoints)}점`
+        : `${formatPoint(gradePoints)}점`;
+    notes.push(
+      `영어 ${grade}등급은 이 대학 기준 ${standing}이며, 1등급과의 차이는 최종 환산점수 기준 ${formatPoint(breakdown.englishVsFirstGrade)}점입니다.`
+    );
+  }
+
+  return notes;
+};
+
 export interface AreaEffect {
   area: ScoreArea;
   ratio: number;

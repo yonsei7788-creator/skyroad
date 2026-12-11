@@ -36,7 +36,7 @@ interface ScoreTableProps {
  * 대학 환산식을 내 성적에 그대로 적용한 점수표. 영역마다 받은 점수와 그 영역
  * 만점을 보여, 어느 영역이 이 대학에서 점수를 벌고 잃는지 숫자로 비교된다.
  */
-const ScoreTable = ({ breakdown, judgement }: ScoreTableProps) => (
+export const ScoreTable = ({ breakdown, judgement }: ScoreTableProps) => (
   <div className={styles.scoreTable}>
     {breakdown.areas.map((area) => (
       <div key={area.area} className={styles.scoreCell}>
@@ -80,7 +80,7 @@ const ScoreTable = ({ breakdown, judgement }: ScoreTableProps) => (
     )}
     {breakdown.bonusAdjustment !== 0 && (
       <div className={styles.scoreCell}>
-        <span className={styles.scoreCellLabel}>가산점</span>
+        <span className={styles.scoreCellLabel}>선택과목 가산점</span>
         <span className={styles.scoreCellValue}>
           {formatSignedPoint(breakdown.bonusAdjustment)}
         </span>

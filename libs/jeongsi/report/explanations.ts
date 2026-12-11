@@ -138,11 +138,14 @@ const describeReferenceCut = (evaluation: PlanEvaluation): string | null => {
       ? `${cuts[0].year} 70%컷 ${fmt(cuts[0].cut)}점과 ${cuts[1].year} 70%컷 ${fmt(cuts[1].cut)}점을 ${RESULT_YEAR_WEIGHTS[cuts[0].year] * 10}:${RESULT_YEAR_WEIGHTS[cuts[1].year] * 10} 비중으로 묶은 값`
       : `${cuts[0].year} 70%컷 ${fmt(cuts[0].cut)}점`;
   const adjustment = evaluation.quotaChange?.cutAdjustment ?? 0;
-  const adjusted =
-    Math.abs(adjustment) >= 0.05
-      ? `${base}에 2027 모집인원 변화를 반영해 ${signed(adjustment)}점 보정한 값`
-      : base;
-  return `기준컷 ${fmt(ref)}점은 ${adjusted}입니다.`;
+  const isAdjusted = Math.abs(adjustment) >= 0.05;
+  const adjusted = isAdjusted
+    ? `${base}에 2027 모집인원 변화를 반영해 ${signed(adjustment)}점 보정한 값`
+    : base;
+  // 대학이 공개한 값 그대로인지, 리포트가 묶거나 보정한 값인지 구분한다(컨설턴트 피드백 2026-12-12)
+  return cuts.length >= 2 || isAdjusted
+    ? `리포트 추정 기준컷 ${fmt(ref)}점은 대학이 공개한 ${adjusted}입니다.`
+    : `기준컷 ${fmt(ref)}점은 대학이 공개한 ${adjusted}입니다.`;
 };
 
 /** 구간 판정 문장 */

@@ -396,6 +396,10 @@ export interface UniversityDetailItem {
   admissionsUrl?: string;
   /** 탐구 변환표. 변환표준점수를 쓰는 대학만 있다 */
   conversionTable?: ConversionTableInfo;
+  /** 검산용 점수 내역 (영역별 점수, 영어·한국사·선택과목 가감, 합계) */
+  breakdown?: ScoreBreakdown;
+  /** 점수 내역 설명 문장 (강한 영역 반영비율, 반영 과목, 영어 영향) */
+  scoreNotes?: string[];
   /** 2027 정시 모집요강에서 이 모집단위가 실린 쪽 (예: "p.18~19") */
   guidePages?: string;
   tier: Exclude<AdmissionTier, "지원불가">;

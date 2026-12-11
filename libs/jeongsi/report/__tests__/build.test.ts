@@ -295,7 +295,7 @@ describe("buildJeongsiReport — AI 호출 전면 실패", () => {
     );
     // 총평 폴백도 코드가 판정한 해석 문장으로 채운다
     expect(score.overallComment).toContain(
-      "국어, 수학, 탐구 평균 백분위 93.7점, 표준점수 합 403점으로, 국어, 수학, 탐구 모두 응시자 상위 약 9% 안"
+      "국어, 수학, 탐구 평균 백분위 93.7점, 표준점수 합 403점으로, 국어, 수학, 탐구 백분위가 모두 91 이상"
     );
     // 강점·약점 폴백도 그 영역의 실제 성적으로 쓴다(안내문 대신)
     expect(score.strengthComment).toBe(
@@ -988,7 +988,7 @@ describe("buildJeongsiReport — geminiClient 미주입", () => {
     );
     // 총평 폴백도 코드가 판정한 해석 문장으로 채운다
     expect(score.overallComment).toContain(
-      "국어, 수학, 탐구 평균 백분위 93.7점, 표준점수 합 403점으로, 국어, 수학, 탐구 모두 응시자 상위 약 9% 안"
+      "국어, 수학, 탐구 평균 백분위 93.7점, 표준점수 합 403점으로, 국어, 수학, 탐구 백분위가 모두 91 이상"
     );
     expect(score.averagePercentile).toBe(93.7);
 

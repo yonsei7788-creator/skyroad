@@ -7,6 +7,7 @@ import {
 } from "../../engine/__tests__/fixtures";
 import {
   buildScoreBreakdown,
+  composeScoreNotes,
   composeScoreReasons,
   computeAreaEffects,
 } from "../score-effects";
@@ -91,5 +92,28 @@ describe("buildScoreBreakdown", () => {
     expect(result.englishAdjustment).toBeGreaterThan(0);
     expect(result.historyAdjustment).toBeGreaterThan(0);
     expect(total).toBeCloseTo(result.convertedScore, 2);
+  });
+});
+
+describe("composeScoreNotes", () => {
+  it("강한 영역의 반영비율, 반영 영역과 탐구 과목, 영어 등급 영향을 계산 결과로 쓴다", () => {
+    // Arrange
+    const plan = makePlan({ formula: percentileFormula });
+    const { convertedScore, inquiryUsage } = convertScore(
+      baseScore,
+      percentileFormula
+    );
+    const evaluation = makeEvaluation({ plan, convertedScore });
+    const result = buildScoreBreakdown(evaluation, baseScore);
+
+    // Act
+    const notes = composeScoreNotes(evaluation, baseScore, result);
+
+    // Assert
+    expect(notes[0]).toMatch(/상대적으로 높은 영역은 (국어|수학|탐구)입니다/);
+    expect(notes[1]).toContain(
+      `반영한 탐구 과목은 ${inquiryUsage.subjects.join(", ")}입니다.`
+    );
+    expect(notes[2]).toContain(`영어 ${baseScore.english.grade}등급은`);
   });
 });

@@ -95,7 +95,7 @@ const RecommendationRow = ({ item, style }: RecommendationRowProps) => {
         <span className={styles.recName}>
           <b>{item.university}</b> <span>{item.department}</span>
           {item.outsideTargetCategory && (
-            <span className={styles.outsideChip}>희망 학과와 다른 분류</span>
+            <span className={styles.outsideChip}>유사 전공</span>
           )}
           {judgement && (
             <span className={styles.recBasis}>
@@ -191,6 +191,25 @@ export const JeongsiRecommendationRenderer = ({
   const universityCount = new Set(listedItems.map((item) => item.university))
     .size;
 
+  const similarCount = listedItems.filter(
+    (item) => item.outsideTargetCategory
+  ).length;
+  // 같은 군에서는 한 곳만 쓸 수 있다는 관계를 첫머리에 밝힌다(컨설턴트 피드백 2026-12-12)
+  const groupCounts = (["가", "나", "다"] as const).map((group) => ({
+    group,
+    count: listedItems.filter((item) => item.group === group).length,
+  }));
+  const filledGroups = groupCounts.filter(({ count }) => count > 0);
+  const emptyGroups = groupCounts.filter(({ count }) => count === 0);
+  const groupChoice =
+    filledGroups.length === 1
+      ? `실제로는 ${filledGroups[0].group}군에서 1곳을 선택합니다.`
+      : `${filledGroups.map(({ group, count }) => `${group}군 후보 ${count}곳`).join(", ")} 중 군마다 한 곳을 선택합니다.`;
+  const emptyGroupNote =
+    emptyGroups.length > 0
+      ? ` ${emptyGroups.map(({ group }) => `${group}군`).join(", ")}은 현재 추천 조건에서 후보 없음입니다.`
+      : "";
+
   const hasJudgement = orderedGroups.some((group) =>
     group.items.some((item) => item.judgement)
   );
@@ -210,6 +229,14 @@ export const JeongsiRecommendationRenderer = ({
                 {universityCount}개 대학, {listedItems.length}개 모집단위
               </b>
               입니다.
+              {listedItems.length > 0 && (
+                <>
+                  {" "}
+                  희망 전공과 일치하는 곳이 {listedItems.length - similarCount}
+                  곳, 유사 전공이 {similarCount}곳입니다. {groupChoice}
+                  {emptyGroupNote}
+                </>
+              )}
             </>
           }
         />
@@ -304,10 +331,10 @@ export const JeongsiRecommendationRenderer = ({
           </span>
           <p className={styles.notComparedReason}>
             환산점수 입결이 공개되지 않아, 공개된 백분위 70% 컷으로 만든
-            기준컷(2025년, 2026년 가중평균)과 같은 기준의 내 백분위를
-            비교했습니다. 영어와 대학별 반영비율이 빠진 값이라 상향, 적정, 안정
-            구분은 매기지 않았고, 원서 조합에도 넣지 않았습니다. 지원을
-            검토한다면 모집요강의 환산식으로 다시 확인하세요.
+            기준컷(공개된 해의 값, 두 해가 모두 있으면 가중평균)과 같은 기준의
+            내 백분위를 비교했습니다. 영어와 대학별 반영비율이 빠진 값이라 상향,
+            적정, 안정 구분은 매기지 않았고, 원서 조합에도 넣지 않았습니다.
+            지원을 검토한다면 모집요강의 환산식으로 다시 확인하세요.
           </p>
           <div className={styles.ruledList}>
             {percentileReference.map((row) => (
