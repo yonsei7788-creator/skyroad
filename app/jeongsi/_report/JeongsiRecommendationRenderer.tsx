@@ -210,6 +210,12 @@ export const JeongsiRecommendationRenderer = ({
       ? ` ${emptyGroups.map(({ group }) => `${group}군`).join(", ")}은 현재 추천 조건에서 후보 없음입니다.`
       : "";
 
+  // 안정 후보가 없으면 무엇을 넓혀 볼 수 있는지 안내한다(컨설턴트 공통 코멘트 2026-12-12)
+  const noSafeNote =
+    countOf("안정") === 0
+      ? " 현재 희망 전공 조건에서는 안정 후보가 없습니다. 희망 전공 범위를 유사 전공까지 넓히면 안정 후보를 더 찾아볼 수 있습니다."
+      : "";
+
   const hasJudgement = orderedGroups.some((group) =>
     group.items.some((item) => item.judgement)
   );
@@ -223,8 +229,9 @@ export const JeongsiRecommendationRenderer = ({
           title={data.title}
           lead={
             <>
-              모든 대학을 <b>내 대학별 환산점수</b>와 그 대학의 환산점수 입결로
-              비교해, 같은 기준으로 상향, 적정, 안정을 나눴습니다. 최종 목록은{" "}
+              <b>내 대학별 환산점수</b>를 그 대학의 환산점수 입결과 비교해 상향,
+              적정, 안정을 나눴습니다. 평균 백분위 입결만 공개한 대학은 백분위로
+              비교했고 항목에 표시했습니다. 최종 목록은{" "}
               <b>
                 {universityCount}개 대학, {listedItems.length}개 모집단위
               </b>
@@ -235,6 +242,7 @@ export const JeongsiRecommendationRenderer = ({
                   희망 전공과 일치하는 곳이 {listedItems.length - similarCount}
                   곳, 유사 전공이 {similarCount}곳입니다. {groupChoice}
                   {emptyGroupNote}
+                  {noSafeNote}
                 </>
               )}
             </>
@@ -332,9 +340,9 @@ export const JeongsiRecommendationRenderer = ({
           <p className={styles.notComparedReason}>
             환산점수 입결이 공개되지 않아, 공개된 백분위 70% 컷으로 만든
             기준컷(공개된 해의 값, 두 해가 모두 있으면 가중평균)과 같은 기준의
-            내 백분위를 비교했습니다. 영어와 대학별 반영비율이 빠진 값이라 상향,
-            적정, 안정 구분은 매기지 않았고, 원서 조합에도 넣지 않았습니다.
-            지원을 검토한다면 모집요강의 환산식으로 다시 확인하세요.
+            내 백분위를 비교했습니다. 위 추천 목록에 싣지 않은 곳이며, 영어와
+            대학별 반영비율이 빠진 값이라 참고용으로만 보입니다. 지원을
+            검토한다면 모집요강의 환산식으로 다시 확인하세요.
           </p>
           <div className={styles.ruledList}>
             {percentileReference.map((row) => (

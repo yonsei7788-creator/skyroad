@@ -276,8 +276,13 @@ export const composeRecommendedSlotReasons = (
  */
 export const composeRecommendedCombinationNote = (
   combination: GroupCombination,
-  risk: JeongsiAnalysis["input"]["preference"]["risk"]
+  risk: JeongsiAnalysis["input"]["preference"]["risk"],
+  /** 만들 수 있는 조합 수. 하나뿐이면 다른 조합과 견주는 문장을 쓰지 않는다 */
+  combinationCount = 2
 ): string => {
+  if (combinationCount === 1) {
+    return "추천 목록으로 만들 수 있는 조합이 하나라, 그 조합을 그대로 보입니다.";
+  }
   const rule = `${risk} 성향의 기본 배분(${RISK_TIER_MATRIX[risk].tiers.join(", ")})`;
   if (combination.matchesRiskAllocation) {
     return `${rule}을 지키는 조합 중 세 원서가 희망 학과에 가장 가깝고, 같으면 안정 원서의 여유가 큰 조합을 대표로 골랐습니다.`;

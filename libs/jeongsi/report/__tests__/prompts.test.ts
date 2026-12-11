@@ -73,7 +73,6 @@ describe("buildScoreAnalysisPrompt", () => {
   it("확정값 전제와 영역별 수치를 프롬프트에 그대로 싣는다", () => {
     // Arrange / Act
     const prompt = buildScoreAnalysisPrompt({
-      areaLevels: { korean: "상위 약 4%" },
       rows,
       overallFacts: SCORE_FACTS,
       averagePercentile: 93.7,
@@ -87,10 +86,8 @@ describe("buildScoreAnalysisPrompt", () => {
     expect(prompt).toContain("계산을 마친 확정값");
 
     // Assert: 수치가 주어진 자리수 그대로 들어간다
-    expect(prompt).toContain("| 수학 | 미적분 | 138 | 97 | - | - | 1순위 |");
-    // 응시자 중 위치는 백분위 정의로 정해진 값을 그대로 싣는다
-    expect(prompt).toContain("상위 약 4%");
-    expect(prompt).toContain("| 영어 | - | - | 89 | - | 2 | 4순위 |");
+    expect(prompt).toContain("| 수학 | 미적분 | 138 | 97 | - | 1순위 |");
+    expect(prompt).toContain("| 영어 | - | - | 89 | 2 | 4순위 |");
     expect(prompt).toContain("국어, 수학, 탐구 평균 백분위: 93.7");
     expect(prompt).toContain("국어, 수학, 탐구 표준점수 합: 403");
     expect(prompt).toContain("코드가 판정한 강점 영역: 수학");
@@ -105,7 +102,6 @@ describe("buildScoreAnalysisPrompt", () => {
   it("해설 필드마다 문장 수와 글자 수 상한을 지정한다", () => {
     // Arrange / Act
     const prompt = buildScoreAnalysisPrompt({
-      areaLevels: { korean: "상위 약 4%" },
       rows,
       overallFacts: SCORE_FACTS,
       averagePercentile: 93.7,
@@ -124,7 +120,6 @@ describe("buildScoreAnalysisPrompt", () => {
   it("파트의 서술 관점과 다른 파트가 다루는 범위를 싣는다", () => {
     // Arrange / Act
     const prompt = buildScoreAnalysisPrompt({
-      areaLevels: { korean: "상위 약 4%" },
       rows,
       overallFacts: SCORE_FACTS,
       averagePercentile: 93.7,

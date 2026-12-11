@@ -4,7 +4,6 @@ import {
   classifyMatchVerdict,
   composeDetailAdvice,
   composeMatchVerdicts,
-  describeAreaLevel,
   composeFactSentence,
   judgeCombinationAllocation,
   judgeRecommendationOverall,
@@ -143,17 +142,6 @@ describe("judgeScoreOverall", () => {
     expect(facts[0].meaning).toBe(
       "국어, 수학, 탐구 백분위가 모두 88 이상이며, 영어는 2등급입니다."
     );
-  });
-});
-
-describe("describeAreaLevel", () => {
-  it("백분위의 정의로 응시자 중 위치를 적고, 탐구는 과목별로 적는다", () => {
-    // Act & Assert
-    expect(describeAreaLevel(score, "korean")).toBe("상위 약 4%");
-    expect(describeAreaLevel(score, "inquiry")).toBe(
-      "물리학I 상위 약 7%, 지구과학I 상위 약 12%"
-    );
-    expect(describeAreaLevel(score, "english")).toBeNull();
   });
 });
 

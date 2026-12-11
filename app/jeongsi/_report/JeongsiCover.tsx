@@ -13,6 +13,7 @@ import type { RawScoreSplit } from "@/libs/jeongsi/types";
 
 import { ReportPage } from "../../report/_components";
 import { TIER_ORDER, toneStyleOf } from "./JeongsiBadge";
+import { STUDENT_GENDER_LABEL } from "../_lib/options";
 import styles from "./jeongsi-report.module.css";
 
 interface JeongsiCoverProps {
@@ -184,6 +185,12 @@ export const JeongsiCover = ({
         )}
 
         <div className={styles.coverPrefRow}>
+          {input.gender && (
+            <span>
+              <b>성별</b>
+              {STUDENT_GENDER_LABEL[input.gender]}
+            </span>
+          )}
           <span>
             <b>희망</b>
             {preference.target}

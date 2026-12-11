@@ -17,6 +17,7 @@ interface JeongsiCombinationRendererProps {
 /** 조합 표는 항상 가·나·다 3칸을 유지한다. 빈 군도 자리를 비워 보여준다 */
 const GROUP_ORDER: AdmissionGroup[] = ["가", "나", "다"];
 
+// 연결형 "성향, ~" 로 이어 쓴다
 const RISK_NOTE: Record<RiskAppetite, string> = {
   안정: "합격 여유를 우선하는 성향으로, 안정과 적정 비중이 높은 조합을 위에 두었습니다.",
   균형: "상향 한 장과 안전망 한 장을 함께 두는 성향으로, 세 군의 구분이 서로 다른 조합을 위에 두었습니다.",
@@ -64,7 +65,9 @@ export const JeongsiCombinationRenderer = ({
         title={data.title}
         lead={
           <>
-            지원 성향 <b>{risk}</b>, {RISK_NOTE[risk]}
+            지원 성향 <b>{risk}</b>
+            {/* 조합이 하나면 "위에 두었다"는 비교 설명을 쓰지 않는다 */}
+            {showsDistinct ? `, ${RISK_NOTE[risk]}` : "입니다."}
             {showsDistinct &&
               " 색이 칠해진 칸이 다른 조합과 갈리는 원서입니다."}
           </>

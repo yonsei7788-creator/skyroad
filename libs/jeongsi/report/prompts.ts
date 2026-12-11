@@ -169,7 +169,7 @@ const PART_PERSPECTIVES = {
   score: {
     role: "입시 컨설턴트",
     focus:
-      "이 학생의 현재 성적 수준(백분위가 뜻하는 응시자 중 위치)은 어디이고, 영역별 강점과 약점이 정시 지원에서 어떤 의미를 갖는가",
+      "이 학생의 현재 성적 수준(영역별 백분위와 등급)은 어디이고, 영역별 강점과 약점이 정시 지원에서 어떤 의미를 갖는가",
     elsewhere:
       "개별 대학의 이름, 반영비율은 PART 1과 PART 4, 합격 가능성과 기준컷 격차는 PART 2와 PART 4가 다룹니다. 이 파트는 반영방식의 유형(수학 비율이 높은 대학, 표준점수를 쓰는 대학 등)으로 말합니다.",
   },
@@ -243,8 +243,6 @@ export const buildAreaSummaryLine = (rows: AreaScoreRow[]): string =>
 
 export interface ScoreAnalysisPromptInput {
   rows: AreaScoreRow[];
-  /** 영역별 응시자 중 위치(describeAreaLevel). 영어는 없다 */
-  areaLevels: Partial<Record<ScoreArea, string>>;
   /** 총평 세 문장의 재료 (judgeScoreOverall) */
   overallFacts: JudgedFact[];
   averagePercentile: number;
@@ -264,12 +262,9 @@ const EMPTY_CELL = "-";
 const formatCell = (value: number | null): string =>
   value === null ? EMPTY_CELL : String(value);
 
-const buildAreaTable = (
-  rows: AreaScoreRow[],
-  levels: Partial<Record<ScoreArea, string>>
-): string => {
+const buildAreaTable = (rows: AreaScoreRow[]): string => {
   const header =
-    "| 영역 | 과목 | 표준점수 | 백분위 | 응시자 중 위치 | 등급 | 국어, 수학, 탐구 중 순위 |\n| --- | --- | --- | --- | --- | --- | --- |";
+    "| 영역 | 과목 | 표준점수 | 백분위 | 등급 | 국어, 수학, 탐구 중 순위 |\n| --- | --- | --- | --- | --- | --- |";
   const body = rows
     .map((row) =>
       [
@@ -277,7 +272,6 @@ const buildAreaTable = (
         row.subjectName ?? EMPTY_CELL,
         formatCell(row.standardScore),
         formatCell(row.percentile),
-        levels[row.area] ?? EMPTY_CELL,
         formatCell(row.grade),
         row.rank === null ? EMPTY_CELL : `${row.rank}순위`,
       ].join(" | ")
@@ -301,8 +295,8 @@ ${FIXED_VALUE_NOTICE}
 ${FACT_GUIDE}
 
 ### 영역별 성적
-${buildAreaTable(input.rows, input.areaLevels)}
-"응시자 중 위치"는 백분위의 정의(그 점수보다 낮은 응시자의 비율)로 정해지는 값입니다. 위치는 백분위가 있는 국어, 수학, 탐구에 적습니다(영어는 등급으로 봅니다).
+${buildAreaTable(input.rows)}
+성적 수준은 표의 백분위와 등급 숫자 그대로 인용합니다(영어는 등급으로 봅니다).
 
 ### 종합 지표
 - 국어, 수학, 탐구 평균 백분위: ${roundForDisplay(input.averagePercentile)}
@@ -329,11 +323,11 @@ ${formatFactLines(input.overallFacts)}
 - 권장 작성 형태: 인용할 값 "<값>", 판단 "<판단>" → "<값>의 성적은 <판단의 내용을 컨설턴트의 말로 푼 문장>" (<> 자리는 그 문장 재료로 채웁니다. 판단의 방향은 재료에 적힌 그대로 씁니다.)
 
 ### strengthComment — 문장 2개, 합계 200자 이내
-1문장: 강점 영역의 수준을 진단합니다. 백분위와 표의 "응시자 중 위치"를 인용해 이 영역이 어느 수준인지 씁니다.
+1문장: 강점 영역의 수준을 진단합니다. 표의 백분위를 인용해 이 영역이 어느 수준인지 씁니다.
 2문장: 컨설턴트로서 이 강점을 원서 선택에 어떻게 쓰면 되는지 조언합니다(해당 영역 비율이 높은 대학, 표준점수 활용 대학을 먼저 살피는 등).
 
 ### weaknessComment — 문장 2개, 합계 200자 이내
-1문장: 약점 영역의 수준을 진단합니다. 백분위와 표의 "응시자 중 위치"를 인용해 이 영역이 어느 수준인지 씁니다.
+1문장: 약점 영역의 수준을 진단합니다. 표의 백분위를 인용해 이 영역이 어느 수준인지 씁니다.
 2문장: 컨설턴트로서 이 약점이 어떤 반영비율의 대학에서 환산 손실로 이어지는지, 원서 선택에서 어떻게 피하거나 줄이면 되는지 조언합니다. 이 파트의 입력에는 대학별 활용지표가 없으므로, 반영방식은 반영비율 기준으로 말합니다.
 
 세 필드 모두 위에 지정된 개수의 문장으로 배열을 채웁니다.`;

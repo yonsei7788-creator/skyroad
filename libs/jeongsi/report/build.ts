@@ -130,7 +130,6 @@ import {
   judgeRecommendationOverall,
   listDetailFacts,
   listMatchFacts,
-  describeAreaLevel,
   judgeScoreOverall,
   percentileSpreadOf,
   WIDE_SPREAD,
@@ -1786,13 +1785,8 @@ export const buildJeongsiReport = async (
     strengths: analysis.diagnosis.strengths,
     weaknesses: analysis.diagnosis.weaknesses,
   };
-  // 영역별 응시자 중 위치(백분위 정의로 정해지는 값). 해설이 인용할 수 있게 수치 대조에도 싣는다.
-  const areaLevels: Partial<Record<ScoreArea, string>> = Object.fromEntries(
-    (["korean", "math", "inquiry"] as const).flatMap((area) => {
-      const level = describeAreaLevel(analysis.input.score, area);
-      return level ? [[area, level]] : [];
-    })
-  );
+  // 백분위를 "상위 몇 %"로 풀어 쓰지 않는다(컨설턴트 피드백 2026-12-12). 해설은 백분위 숫자만 인용한다.
+  const areaLevels: Partial<Record<ScoreArea, string>> = {};
   const scoreFacts = judgeScoreOverall(
     studentContext,
     analysis.diagnosis.averagePercentile,
@@ -2119,7 +2113,6 @@ export const buildJeongsiReport = async (
   const prompts: Record<ModelSectionId, string> = {
     jeongsiScoreAnalysis: buildScoreAnalysisPrompt({
       rows,
-      areaLevels,
       overallFacts: scoreFacts,
       averagePercentile: analysis.diagnosis.averagePercentile,
       totalStandardScore: analysis.diagnosis.totalStandardScore,
@@ -2710,7 +2703,8 @@ export const buildJeongsiReport = async (
         ? {
             recommendationNote: composeRecommendedCombinationNote(
               recommended,
-              preference.risk
+              preference.risk,
+              analysis.combinations.length
             ),
           }
         : {};

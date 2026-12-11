@@ -1169,15 +1169,15 @@ export const analyzeJeongsi = async (
   // 후보에서 뺀다. 기준컷 없이 구분을 매기면 추측이다(실측: 기본값 "적정"이
   // 붙은 40곳이 "공개 기준컷이 없어 … 판단한 구분"으로 추천됨).
   // 남학생이면 여자대학교는 지원 자격이 없어 후보에 넣지 않는다.
-  // 모든 추천은 같은 기준(학생의 대학별 환산점수 vs 그 대학 환산점수 입결)으로 판단한다
-  // (사용자 결정 2026-11-15). 평균 백분위 입결은 영어와 반영비율이 빠진 값이라 대학마다
-  // 기준이 달라져(영어 4등급 학생에게 연세대가 고려대보다 쉽게 나옴) 후보에서 뺀다.
+  // 평균 백분위 입결만 공개한 대학(경희대, 중앙대, 연세대, 국민대)도 후보에 넣는다
+  // (사용자 결정 2026-12-12: 빼면 경희대 수준 학생에게 그 아래 대학만 추천됐다).
+  // 영어와 반영비율이 빠진 비교라 안정으로는 매기지 않고(SafeCapReason "백분위 입결"),
+  // 리포트가 백분위 비교임을 밝힌다. 2026-11-15 의 제외 결정을 대체한다.
   const studentPlans = excludeOtherTrackSplits(
     excludeWomensUniversities(plans, gender).filter(
       (plan) =>
         findResults(resultIndex, plan).length > 0 &&
-        classificationOf(plan).gapRatio !== null &&
-        classificationOf(plan).referenceCut?.metric === "convertedScore"
+        classificationOf(plan).gapRatio !== null
     ),
     resolveApplicantTrack(score)
   );
@@ -1326,8 +1326,16 @@ export const analyzeJeongsi = async (
     ),
     calcSimpleAveragePercentile(score)
   );
+  // 추천 목록에 실은 곳은 참고 목록에서 뺀다
+  const listedIds = new Set([
+    ...recommended.map((candidate) => candidate.evaluation.plan.id),
+    ...sniping.map((evaluation) => evaluation.plan.id),
+  ]);
   const percentileReference = collectPercentileReference({
-    plans: plans.filter((plan) => findResults(resultIndex, plan).length > 0),
+    plans: plans.filter(
+      (plan) =>
+        findResults(resultIndex, plan).length > 0 && !listedIds.has(plan.id)
+    ),
     excludedComparisons,
     classify: classificationOf,
     preference,

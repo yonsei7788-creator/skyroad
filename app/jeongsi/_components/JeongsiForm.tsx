@@ -105,6 +105,23 @@ interface FormState {
 type FieldErrors = Partial<Record<keyof FormState, string>>;
 
 /** 표준점수 ↔ 백분위 정합성을 점검하는 네 영역 */
+/** 제출 전 확인 화면에 보이는 입력 요약 (성적표와 같은 순서) */
+const describeInputForConfirm = (input: JeongsiInput): string[] => {
+  const { score, preference, gender } = input;
+  const inquiryLine = (inquiry: JeongsiInput["score"]["inquiry1"]) =>
+    `탐구 ${inquiry.subject}: 표준점수 ${inquiry.standardScore}, 백분위 ${inquiry.percentile}${inquiry.grade ? `, ${inquiry.grade}등급` : ""}`;
+  return [
+    `성별: ${gender ? STUDENT_GENDER_LABEL[gender] : "선택 안 함"}`,
+    `국어 ${score.korean.elective}: 표준점수 ${score.korean.standardScore}, 백분위 ${score.korean.percentile}`,
+    `수학 ${score.math.elective}: 표준점수 ${score.math.standardScore}, 백분위 ${score.math.percentile}`,
+    `영어: ${score.english.grade}등급`,
+    inquiryLine(score.inquiry1),
+    inquiryLine(score.inquiry2),
+    `한국사: ${score.history.grade}등급`,
+    `희망: ${preference.target} / 성향: ${preference.risk}`,
+  ];
+};
+
 /** 탐구 입력 확인 줄에 쓰는 칸 */
 const INQUIRY_CONFIRM_KEYS = [
   {
@@ -264,6 +281,10 @@ export const JeongsiForm = ({ categoryOptions }: JeongsiFormProps) => {
   >({});
   const [generalError, setGeneralError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // 제출 전 확인 단계에 보인 입력. 성적표와 대조한 뒤 한 번 더 눌러야 생성한다
+  const [confirmedInput, setConfirmedInput] = useState<JeongsiInput | null>(
+    null
+  );
 
   const handleChange = (field: keyof FormState, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -624,6 +645,14 @@ export const JeongsiForm = ({ categoryOptions }: JeongsiFormProps) => {
         target: `"${target}"에 해당하는 2027 정시 모집단위를 찾지 못했습니다. 정식 학과명(예: 컴퓨터공학과)으로 입력하거나 목록에서 계열을 선택해주세요.`,
       }));
       setGeneralError("희망 학과·계열을 확인해주세요.");
+      setIsSubmitting(false);
+      return;
+    }
+
+    // 확인 화면에 보인 값과 지금 값이 같을 때만 생성한다. 처음이거나 그 뒤에 고쳤으면
+    // 확인 화면을 (다시) 보인다 — 잘못 넣은 값이 그대로 리포트가 되는 것을 막는다.
+    if (JSON.stringify(confirmedInput) !== JSON.stringify(input)) {
+      setConfirmedInput(input);
       setIsSubmitting(false);
       return;
     }
@@ -1265,6 +1294,20 @@ export const JeongsiForm = ({ categoryOptions }: JeongsiFormProps) => {
 
         {generalError && (
           <div className={styles.generalError}>{generalError}</div>
+        )}
+
+        {confirmedInput && (
+          <div className={styles.warningBox} role="status">
+            <div>
+              <b>성적표와 한 줄씩 대조해 주세요.</b> 맞으면 아래 버튼을 한 번 더
+              누르고, 다르면 위에서 고친 뒤 다시 눌러 주세요.
+              <ul className={styles.riskGuide}>
+                {describeInputForConfirm(confirmedInput).map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
         )}
 
         <button

@@ -143,9 +143,14 @@ const describeReferenceCut = (evaluation: PlanEvaluation): string | null => {
     ? `${base}에 2027 모집인원 변화를 반영해 ${signed(adjustment)}점 보정한 값`
     : base;
   // 대학이 공개한 값 그대로인지, 리포트가 묶거나 보정한 값인지 구분한다(컨설턴트 피드백 2026-12-12)
+  // 한 해 자료만 쓴 곳은 어느 학년도 자료인지 밝힌다
+  const single =
+    cuts.length === 1
+      ? ` 최근 비교 가능한 공개 입결은 ${cuts[0].year}학년도 자료입니다.`
+      : "";
   return cuts.length >= 2 || isAdjusted
-    ? `리포트 추정 기준컷 ${fmt(ref)}점은 대학이 공개한 ${adjusted}입니다.`
-    : `기준컷 ${fmt(ref)}점은 대학이 공개한 ${adjusted}입니다.`;
+    ? `리포트 추정 기준컷 ${fmt(ref)}점은 대학이 공개한 ${adjusted}입니다.${single}`
+    : `기준컷 ${fmt(ref)}점은 대학이 공개한 ${adjusted}입니다.${single}`;
 };
 
 /** 구간 판정 문장 */
@@ -543,7 +548,8 @@ const NOT_COMPARED_REASON_TEXT: Record<NotComparedReason, string> = {
     "대학 환산식에 원문 자료만으로 정확히 계산할 수 없는 규칙이 있어 내 환산점수를 만들지 않았습니다.",
   noComparableResults:
     "공개 입결이 대학 환산점수가 아니거나 2027 환산식과 같은 기준으로 맞출 수 없어, 같은 기준으로 비교하지 않았습니다.",
-  noPublicResults: "공개된 입결이 없어 비교할 기준컷이 없습니다.",
+  noPublicResults:
+    "공개 입결이 없어 점수 차이와 지원 판정은 제시하기 어렵습니다.",
   suneungWeightLow:
     "전형 총점에서 수능 비율이 80% 미만이라 수능 성적만으로 위치를 판정하지 않았습니다.",
   quotaUnpublished: "2027 모집인원이 원문에 없거나 0명입니다.",

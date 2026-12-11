@@ -299,7 +299,7 @@ describe("buildJeongsiReport — AI 호출 전면 실패", () => {
     );
     // 강점·약점 폴백도 그 영역의 실제 성적으로 쓴다(안내문 대신)
     expect(score.strengthComment).toBe(
-      "수학 백분위 97점(상위 약 3%)은 국어, 수학, 탐구 중 1순위로, 평균 대비 +3.3점 앞선 강점입니다. 수학 반영비율이 높은 대학에서 환산점수가 유리하게 잡히므로, 수학 비중이 큰 대학을 원서 후보로 먼저 살피는 편이 합리적입니다."
+      "수학 백분위 97점은 국어, 수학, 탐구 중 1순위로, 평균 대비 +3.3점 앞선 강점입니다. 수학 반영비율이 높은 대학에서 환산점수가 유리하게 잡히므로, 수학 비중이 큰 대학을 원서 후보로 먼저 살피는 편이 합리적입니다."
     );
     expect(score.weaknessComment).not.toBe(
       JEONGSI_COMMENTARY_FALLBACK.scoreWeakness

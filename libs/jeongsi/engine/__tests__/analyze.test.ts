@@ -1191,7 +1191,7 @@ describe("analyzeJeongsi - 소신", () => {
     ).not.toContain("스나대학교");
   });
 
-  it("평균 백분위 입결만 있는 모집단위는 추천과 소신 어디에도 넣지 않는다 (모든 추천은 환산점수 기준)", async () => {
+  it("평균 백분위 입결만 있는 모집단위도 추천에 넣되 안정과 소신으로는 매기지 않는다", async () => {
     // Arrange: 적정 구간 격차의 백분위 입결만 있는 모집단위
     const percentilePlan = snipingPlan(
       "백분위대학교-컴퓨터공학과-나",
@@ -1215,13 +1215,14 @@ describe("analyzeJeongsi - 소신", () => {
     const analysis = await analyzeJeongsi(makeInput());
 
     // Assert
-    const shown = [
-      ...allRecommended(analysis.recommendations),
-      ...analysis.sniping,
-    ];
-    expect(universitiesOf(shown)).not.toContain("백분위대학교");
+    const recommended = allRecommended(analysis.recommendations);
+    const percentileUnit = recommended.find(
+      (evaluation) => evaluation.plan.university === "백분위대학교"
+    );
+    expect(percentileUnit?.referenceCut?.metric).toBe("percentile");
+    expect(percentileUnit?.tier).not.toBe("안정");
     expect(
-      shown.every(
+      analysis.sniping.every(
         (evaluation) => evaluation.referenceCut?.metric === "convertedScore"
       )
     ).toBe(true);

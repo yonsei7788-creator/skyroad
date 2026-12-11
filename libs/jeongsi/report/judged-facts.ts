@@ -1139,26 +1139,6 @@ export const percentileSpreadOf = (
     : 0;
 };
 
-/**
- * 백분위가 뜻하는 응시자 중 위치. 백분위는 "그 점수보다 낮은 응시자의 비율"이라
- * 상위 몇 %인지는 원문 값만으로 정해진다(추정 아님). 영어는 백분위가 없어 null.
- * 탐구는 두 과목의 평균 백분위가 실제 위치가 아니므로 과목별로 적는다.
- */
-export const describeAreaLevel = (
-  score: SuneungScore,
-  area: ScoreArea
-): string | null => {
-  // 백분위 100 은 "상위 약 0%"가 아니라 최상위다
-  const top = (percentile: number) =>
-    percentile >= 100 ? "최상위" : `상위 약 ${formatNumber(100 - percentile)}%`;
-  if (area === "korean") return top(score.korean.percentile);
-  if (area === "math") return top(score.math.percentile);
-  if (area === "inquiry") {
-    return `${score.inquiry1.subject} ${top(score.inquiry1.percentile)}, ${score.inquiry2.subject} ${top(score.inquiry2.percentile)}`;
-  }
-  return null;
-};
-
 /** 국어·수학·탐구 두 과목 중 가장 낮은 백분위. "모두 상위 N% 안" 판정의 근거 */
 const lowestPercentile = (score: SuneungScore): number =>
   Math.min(
