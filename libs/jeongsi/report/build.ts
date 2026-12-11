@@ -113,6 +113,7 @@ import {
   normalizeNumberParticles,
   normalizeRatioMentions,
   normalizeTierCounts,
+  ensureListSize,
   sanitizeCommentaryTone,
   stripLeadingSubject,
   stripTopicLabel,
@@ -2316,12 +2317,17 @@ export const buildJeongsiReport = async (
           recommendationEntries,
           recommendationOpenings
         ),
-        (raw) =>
-          normalizeTierCounts(
+        (raw) => {
+          const normalized = normalizeTierCounts(
             normalizeCardAllocation(raw, preference.risk),
             tierCounts,
             preference.risk
-          ),
+          );
+          // 목록이 빈 리포트는 빈 목록 안내 문구를 그대로 둔다
+          return recommendationEntries.length > 0
+            ? ensureListSize(normalized, recommendationOverallInput.listSize)
+            : normalized;
+        },
         (text) => [
           ...(firstCaution && !text.includes(firstCaution.university)
             ? [

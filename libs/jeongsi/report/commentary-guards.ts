@@ -63,6 +63,18 @@ export const countByTier = (
 export const formatListSize = (items: { university: string }[]): string =>
   `${new Set(items.map((item) => item.university)).size}개 대학, ${items.length}개 모집단위`;
 
+const LIST_SUBJECT = /지원 가능 (?:대학|목록)은\s*/;
+
+/**
+ * 총평이 최종 목록 크기(대학, 모집단위 수)를 빠뜨리면 코드가 센 값을 넣는다.
+ * "지원 가능 대학은 상향 3곳…" → "지원 가능 목록은 10개 대학, 12개 모집단위이며, 상향 3곳…"
+ */
+export const ensureListSize = (text: string, listSize: string): string => {
+  if (text.includes(listSize)) return text;
+  // 목록 수를 말하지 않은 총평은 문장 수 상한이 있어 덧붙이지 않는다(표지와 PART 2 머리에 있다)
+  return text.replace(LIST_SUBJECT, `지원 가능 목록은 ${listSize}이며, `);
+};
+
 /** 구간별 목록 대학 수 표기. 예) "상향 1곳, 적정 3곳, 안정 3곳" */
 export const formatTierCounts = (counts: Map<DisplayTier, number>): string =>
   [...counts]

@@ -1,5 +1,6 @@
 import {
   countByTier,
+  ensureListSize,
   formatCardAllocation,
   normalizeCardAllocation,
   normalizeChanceWording,
@@ -570,5 +571,30 @@ describe("findUniversityRankLabels", () => {
     expect(
       findUniversityRankLabels("수학 백분위 100은 응시자 최상위입니다.")
     ).toEqual([]);
+  });
+});
+
+describe("ensureListSize", () => {
+  it("총평이 목록 크기를 빠뜨리면 코드가 센 값을 첫 문장에 넣는다", () => {
+    // Arrange
+    const text =
+      "지원 가능 대학은 상향 3곳, 적정 4곳으로, 고루 있는 구성입니다.";
+
+    // Act
+    const result = ensureListSize(text, "10개 대학, 12개 모집단위");
+
+    // Assert
+    expect(result).toBe(
+      "지원 가능 목록은 10개 대학, 12개 모집단위이며, 상향 3곳, 적정 4곳으로, 고루 있는 구성입니다."
+    );
+  });
+
+  it("목록 크기가 이미 있으면 그대로 둔다", () => {
+    // Arrange
+    const text =
+      "지원 가능 목록은 10개 대학, 12개 모집단위(상향 3곳)로, 구성입니다.";
+
+    // Act & Assert
+    expect(ensureListSize(text, "10개 대학, 12개 모집단위")).toBe(text);
   });
 });

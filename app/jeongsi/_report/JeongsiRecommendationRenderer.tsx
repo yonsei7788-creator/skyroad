@@ -17,6 +17,7 @@ import {
   METRIC_NAME,
   describeAdmitPosition,
   formatGapPoints,
+  formatGapRatio,
   formatJudgementValue,
   formatPassRate,
   formatResultYears,
@@ -126,6 +127,11 @@ const RecommendationRow = ({ item, style }: RecommendationRowProps) => {
               <PositionBar judgement={judgement} />
               <span className={styles.gapValue}>
                 {formatGapPoints(judgement.gapPoints)}
+                <span className={styles.passRate}>
+                  {judgement.metric === "convertedScore"
+                    ? `만점 대비 ${formatGapRatio(judgement.gapRatio)}%`
+                    : `${formatGapRatio(judgement.gapRatio)}백분위점`}
+                </span>
               </span>
             </>
           ) : legacy ? (

@@ -105,6 +105,24 @@ interface FormState {
 type FieldErrors = Partial<Record<keyof FormState, string>>;
 
 /** 표준점수 ↔ 백분위 정합성을 점검하는 네 영역 */
+/** 탐구 입력 확인 줄에 쓰는 칸 */
+const INQUIRY_CONFIRM_KEYS = [
+  {
+    label: "탐구1",
+    subject: "inquiry1Subject",
+    standard: "inquiry1StandardScore",
+    percentile: "inquiry1Percentile",
+    grade: "inquiry1Grade",
+  },
+  {
+    label: "탐구2",
+    subject: "inquiry2Subject",
+    standard: "inquiry2StandardScore",
+    percentile: "inquiry2Percentile",
+    grade: "inquiry2Grade",
+  },
+] as const;
+
 type ScoreAreaKey = "korean" | "math" | "inquiry1" | "inquiry2";
 
 interface ScoreAreaConfig {
@@ -1014,6 +1032,21 @@ export const JeongsiForm = ({ categoryOptions }: JeongsiFormProps) => {
           {renderRawInput("inquiry2Raw", "탐구2 원점수", MAX_RAW_SCORE.inquiry)}
           {renderInquiryGradeSelect("inquiry2Grade", "탐구2 등급")}
         </div>
+
+        {/* 과목을 잘못 고르면 점수가 다른 과목에 붙는다. 성적표와 한 줄씩 대조하게 보인다 */}
+        {(form.inquiry1Subject || form.inquiry2Subject) && (
+          <span className={styles.fieldHint}>
+            성적표와 대조해 주세요.{" "}
+            {INQUIRY_CONFIRM_KEYS.map(
+              ({ label, subject, standard, percentile, grade }) =>
+                form[subject]
+                  ? `${label} ${form[subject]}: 표준점수 ${form[standard] || "—"}, 백분위 ${form[percentile] || "—"}${form[grade] ? `, ${form[grade]}등급` : ""}`
+                  : null
+            )
+              .filter(Boolean)
+              .join(" / ")}
+          </span>
+        )}
       </div>
 
       {/* ─── 영어 · 한국사 ─── */}
