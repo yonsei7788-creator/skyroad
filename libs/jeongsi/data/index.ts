@@ -154,8 +154,14 @@ const readSource = async (
 const gradeScoreTableSchema = z.record(z.string(), z.number());
 
 const bonusRuleSchema = z.object({
-  type: z.enum(["percent", "point"]),
+  type: z.enum(["percent", "point", "rawPercent"]),
   value: z.number(),
+  basis: z.enum(["standard", "percentile"]).optional(),
+});
+
+const inquiryBonusRuleSchema = bonusRuleSchema.extend({
+  appliesTo: z.enum(["each", "total"]),
+  minCount: z.literal(2).optional(),
 });
 
 const conversionFormulaSchema = z.object({
@@ -191,6 +197,7 @@ const conversionFormulaSchema = z.object({
   inquiryBaseMaxByTrack: z
     .object({ science: z.number(), social: z.number() })
     .optional(),
+  inquiryBaseMaxBySubject: z.record(z.string(), z.number()).optional(),
   english: z.union([
     z.object({
       type: z.literal("ratioIncluded"),
@@ -219,12 +226,8 @@ const conversionFormulaSchema = z.object({
           bonusRuleSchema
         )
         .optional(),
-      scienceInquiry: bonusRuleSchema
-        .extend({
-          appliesTo: z.enum(["each", "total"]),
-          minCount: z.literal(2).optional(),
-        })
-        .optional(),
+      scienceInquiry: inquiryBonusRuleSchema.optional(),
+      socialInquiry: inquiryBonusRuleSchema.optional(),
     })
     .optional(),
   baseMax: z.object({

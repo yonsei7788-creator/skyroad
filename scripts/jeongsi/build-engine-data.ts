@@ -39,12 +39,15 @@ import type {
   AdmissionGroup,
   AreaSelectionRule,
   BonusPolicy,
+  BonusRule,
   ConversionFormula,
   ConvertedTableSource,
   EnglishPolicy,
   ExcludedUnit,
   GradeScoreTable,
   HistoryPolicy,
+  InquiryBonusRule,
+  InquirySubject,
   JeongsiAdmissionPlan,
   JeongsiResultEntry,
   MathElective,
@@ -214,6 +217,53 @@ const OFFICIAL_STANDARD_MAX = {
   math: officialStandardMax("수학"),
   inquiry: null,
 } as const;
+
+/**
+ * 35 시트의 2027 확정 탐구 과목별 최고점. 엔진 과목명(평가원 표기에서 띄어쓰기·가운뎃점
+ * 제거, Ⅰ→I)으로 옮긴다. 엔진 과목이 하나라도 빠지면 null — 그 과목 학생을 계산할 수 없다.
+ */
+const INQUIRY_MAX_BY_SUBJECT = ((): Record<InquirySubject, number> | null => {
+  const engineName = (subject: string): string =>
+    subject.replace(/[\s·]/g, "").replace(/Ⅱ/g, "II").replace(/Ⅰ/g, "I");
+  const map: Record<string, number> = {};
+  for (const row of readSource<SourceStandardMax>("standard-max")) {
+    if (
+      row.year === ADMISSION_YEAR &&
+      row.status === "확정" &&
+      (row.area === "사회탐구" || row.area === "과학탐구") &&
+      typeof row.highest === "number"
+    ) {
+      map[engineName(row.subject)] = row.highest;
+    }
+  }
+  const subjects: InquirySubject[] = [
+    "생활과윤리",
+    "윤리와사상",
+    "한국지리",
+    "세계지리",
+    "동아시아사",
+    "세계사",
+    "경제",
+    "정치와법",
+    "사회문화",
+    "물리학I",
+    "화학I",
+    "생명과학I",
+    "지구과학I",
+    "물리학II",
+    "화학II",
+    "생명과학II",
+    "지구과학II",
+  ];
+  return subjects.every((subject) => map[subject] !== undefined)
+    ? (Object.fromEntries(
+        subjects.map((subject) => [subject, map[subject]])
+      ) as Record<InquirySubject, number>)
+    : null;
+})();
+
+/** 탐구 표준점수를 과목별 최고점으로 나눈다고 밝힌 산출식 원문 (서울과기대) */
+const PER_SUBJECT_MAX_PATTERN = /과목별\s*\(?\s*표준점수\s*\/\s*과목\s*최고점/;
 
 /** 표준점수 분모. 원문 확정값이 없으면 추정치(호출부가 estimated 로 표시) */
 const standardMaxOf = (area: "korean" | "math" | "inquiry"): number =>
@@ -497,6 +547,18 @@ const SCIENCE_BONUS_TARGETS = new Set(["과학탐구(전체)", "과학탐구"]);
 /** 과탐 2과목을 모두 응시해야 주는 가산 */
 const SCIENCE_PAIR_BONUS_TARGET =
   /^과학탐구\s*\(?2(과목|개 과목)\)?(\s*응시)?$/;
+/** 사탐 전체에 주는 가산 */
+const SOCIAL_BONUS_TARGETS = new Set(["사회탐구(전체)", "사회탐구"]);
+/** 사탐 2과목을 모두 응시해야 주는 가산 */
+const SOCIAL_PAIR_BONUS_TARGET = /^사회탐구\s*\(?2(과목|개 과목)\)?(\s*응시)?$/;
+/**
+ * 취득 점수 × % 를 영역 점수에 곱하지 않고 총점에 점수로 더하는 가산 (숭실대).
+ * 예) "총점에 (수학 표준점수×%)점을 합산", "총점에 (과학탐구 과목 백분위×%)점을 합산(최대 2과목)"
+ */
+const TOTAL_ADD_CONDITION =
+  /^총점에 \((?:수학 표준점수|(?:사회|과학)탐구 과목 (백분위|표준점수))×%\)점을 합산/;
+/** "사회탐구 2과목 모두 선택 시(특성화고 … 직업탐구 2과목도 인정)" (서울시립대) */
+const TRACK_PAIR_CONDITION = /^(?:사회|과학)탐구 2과목 모두 선택 시/;
 /** 과학Ⅰ·과학Ⅱ 를 따로 적은 행. 두 행의 규칙이 같으면 과탐 전체 가산이다 */
 const SCIENCE_LEVEL_BONUS_TARGET = /^과학(Ⅰ|Ⅱ)\(물·화·생·지\)$/;
 
@@ -533,7 +595,11 @@ const resolveBonusCondition = (
   condition: string,
   unit: { track?: string; department?: string }
 ): BonusConditionResult => {
-  if (isSupportedBonusCondition(condition)) {
+  if (
+    isSupportedBonusCondition(condition) ||
+    TOTAL_ADD_CONDITION.test(condition) ||
+    TRACK_PAIR_CONDITION.test(condition)
+  ) {
     return "apply";
   }
   if (/상위|합산|1과목|2과목/.test(condition)) {
@@ -566,9 +632,11 @@ const bonusRowKey = (row: SourceBonus): string =>
     row.condition,
   ]);
 
-const requiresTwoSciences = (row: SourceBonus): boolean =>
+/** 그 계열 2과목을 모두 응시해야 주는 가산인지. "최대 2과목"은 상한이라 조건이 아니다 */
+const requiresTwoOfTrack = (row: SourceBonus): boolean =>
   SCIENCE_PAIR_BONUS_TARGET.test(row.targetSubjects ?? "") ||
-  /2과목|2개 과목/.test(row.condition ?? "");
+  SOCIAL_PAIR_BONUS_TARGET.test(row.targetSubjects ?? "") ||
+  /(?<!최대 )2과목|2개 과목/.test(row.condition ?? "");
 
 /**
  * 가산점 변환. 엔진은 percent 를 영역 환산점수에 곱하고 point 를 총점에
@@ -617,6 +685,19 @@ const resolveBonus = (
       return fail(REASON.bonus);
     }
     const onRawScore = (row.appliesTo ?? "").startsWith("취득");
+    const totalAdd = TOTAL_ADD_CONDITION.test(row.condition ?? "");
+    if (totalAdd && unit !== "%") {
+      return fail(REASON.bonus);
+    }
+    const rawBasis =
+      row.appliesTo === "취득 백분위"
+        ? ("percentile" as const)
+        : row.appliesTo === "취득 표준점수"
+          ? ("standard" as const)
+          : null;
+    if (totalAdd && rawBasis === null) {
+      return fail(REASON.bonus);
+    }
     const area = row.area === "수학" ? "math" : "inquiry";
     if (onRawScore && selectedAreas.includes(area)) {
       return fail(REASON.bonus);
@@ -631,10 +712,11 @@ const resolveBonus = (
         ? value *
           pointValue(base.ratios.math, base.totalScore, base.baseMax.math)
         : value;
-      const rule =
-        unit === "%"
-          ? { type: "percent" as const, value }
-          : { type: "point" as const, value: round3(points) };
+      const rule: BonusRule = totalAdd
+        ? { type: "rawPercent", value, basis: rawBasis ?? "standard" }
+        : unit === "%"
+          ? { type: "percent", value }
+          : { type: "point", value: round3(points) };
       bonus.mathElective = bonus.mathElective ?? {};
       for (const elective of electives) {
         if (bonus.mathElective[elective]) {
@@ -651,7 +733,9 @@ const resolveBonus = (
       SCIENCE_BONUS_TARGETS.has(target) ||
       SCIENCE_PAIR_BONUS_TARGET.test(target) ||
       isLevelRow;
-    if (row.area !== "탐구" || !isScienceRow) {
+    const isSocialRow =
+      SOCIAL_BONUS_TARGETS.has(target) || SOCIAL_PAIR_BONUS_TARGET.test(target);
+    if (row.area !== "탐구" || (!isScienceRow && !isSocialRow)) {
       return fail(REASON.bonus);
     }
 
@@ -661,13 +745,27 @@ const resolveBonus = (
       pointValue(base.ratios.inquiry, base.totalScore, base.baseMax.inquiry) /
       base.inquiryCount;
     const points = onRawScore ? value * perSubject : value;
-    const rule =
-      unit === "%"
-        ? { type: "percent" as const, value, appliesTo }
-        : { type: "point" as const, value: round3(points), appliesTo };
-    const scienceRule = requiresTwoSciences(row)
+    const rule: InquiryBonusRule = totalAdd
+      ? {
+          type: "rawPercent",
+          value,
+          basis: rawBasis ?? "standard",
+          appliesTo: "each",
+        }
+      : unit === "%"
+        ? { type: "percent", value, appliesTo }
+        : { type: "point", value: round3(points), appliesTo };
+    const scienceRule = requiresTwoOfTrack(row)
       ? { ...rule, minCount: 2 as const }
       : rule;
+
+    if (isSocialRow) {
+      if (bonus.socialInquiry) {
+        return fail(REASON.bonus);
+      }
+      bonus.socialInquiry = scienceRule;
+      continue;
+    }
 
     if (isLevelRow) {
       if (bonus.scienceInquiry && levelRules.size === 0) {
@@ -741,7 +839,14 @@ const resolveEnglish = (
       family === "percentile"
         ? [100, (englishRatio / 100) * totalScore]
         : [100, 200, (englishRatio / 100) * totalScore];
-    if (!allowed.some((value) => nearlyEqual(max, value))) {
+    // 원문이 영어 분모를 표 최댓값으로 밝히면 그대로 맞는다 (서울과기대 "가상표준점수/135")
+    const statedDenominator = new RegExp(`영어[^,]*\\/\\s*${max}(?!\\d)`).test(
+      formula.formulaText ?? ""
+    );
+    if (
+      !statedDenominator &&
+      !allowed.some((value) => nearlyEqual(max, value))
+    ) {
       return fail(REASON.englishScale);
     }
     return ok({ type: "ratioIncluded", scoreByGrade: table });
@@ -911,7 +1016,9 @@ const resolvePercentScaling = (
   metrics: Metrics,
   weights: AreaWeights,
   tableMax: number | null,
-  override: FormulaOverride | undefined
+  override: FormulaOverride | undefined,
+  /** 탐구 표준점수를 과목별 확정 최고점으로 나누면 그 최댓값 (baseMax.inquiry) */
+  inquirySubjectMax: number | null = null
 ): Outcome<Scaling> => {
   const totalScore =
     toNumber(formula.totalScore) ?? override?.totalScore ?? null;
@@ -951,12 +1058,16 @@ const resolvePercentScaling = (
   const baseMax = {
     korean: resolveBaseMax(metrics.korean, family, "korean", null),
     math: resolveBaseMax(metrics.math, family, "math", null),
-    inquiry: resolveBaseMax(metrics.inquiry, family, "inquiry", tableMax),
+    inquiry:
+      inquirySubjectMax ??
+      resolveBaseMax(metrics.inquiry, family, "inquiry", tableMax),
   };
   const usesEstimate =
     family === "highest" &&
-    (["korean", "math", "inquiry"] as const).some((area) =>
-      usesEstimatedStandardMax(metrics[area], area)
+    (["korean", "math", "inquiry"] as const).some(
+      (area) =>
+        !(area === "inquiry" && inquirySubjectMax !== null) &&
+        usesEstimatedStandardMax(metrics[area], area)
     );
 
   return ok({
@@ -1309,6 +1420,11 @@ const convertFormula = (
   const splitMax = new Set(maxima).size > 1;
   const tableMax = maxima.length > 0 ? Math.max(...maxima) : null;
 
+  const inquiryMaxBySubject =
+    inquiry === "standard" && PER_SUBJECT_MAX_PATTERN.test(text)
+      ? INQUIRY_MAX_BY_SUBJECT
+      : null;
+
   const ratios: Record<ScoreArea, number | null> = {
     korean: toNumber(formula.korean.ratio),
     math: toNumber(formula.math.ratio),
@@ -1350,7 +1466,16 @@ const convertFormula = (
         tableMax,
         override
       )
-    : resolvePercentScaling(formula, metrics, weights, tableMax, override);
+    : resolvePercentScaling(
+        formula,
+        metrics,
+        weights,
+        tableMax,
+        override,
+        inquiryMaxBySubject
+          ? Math.max(...Object.values(inquiryMaxBySubject))
+          : null
+      );
   if (!scaling.ok) {
     return fail(scaling.reason);
   }
@@ -1449,6 +1574,9 @@ const convertFormula = (
       : {}),
     ...(inquiryBaseMaxByTrack && family === "highest"
       ? { inquiryBaseMaxByTrack }
+      : {}),
+    ...(inquiryMaxBySubject && family === "highest"
+      ? { inquiryBaseMaxBySubject: inquiryMaxBySubject }
       : {}),
     english: english.value,
     history: history.value,

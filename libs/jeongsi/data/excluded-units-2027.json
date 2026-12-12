@@ -555,50 +555,11 @@
   },
   {
     "university": "강원대학교",
-    "department": "경영·회계학부",
-    "category": "경영학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 77
-      }
-    ]
-  },
-  {
-    "university": "강원대학교",
-    "department": "경영대학 자유전공학과",
-    "category": "자유전공",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 73
-      }
-    ]
-  },
-  {
-    "university": "강원대학교",
     "campus": "강릉캠퍼스",
     "department": "경영학과",
     "category": "경영학",
     "group": "다",
     "reason": "formulaUnsupported"
-  },
-  {
-    "university": "강원대학교",
-    "department": "경제·정보통계학부",
-    "category": "경제학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 75
-      }
-    ]
   },
   {
     "university": "강원대학교",
@@ -646,19 +607,6 @@
   },
   {
     "university": "강원대학교",
-    "department": "관광경영학과",
-    "category": "관광학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 72
-      }
-    ]
-  },
-  {
-    "university": "강원대학교",
     "campus": "강릉캠퍼스",
     "department": "관광경영학과",
     "category": "관광학",
@@ -681,63 +629,11 @@
   },
   {
     "university": "강원대학교",
-    "department": "교육학과",
-    "category": "교육학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 73
-      }
-    ]
-  },
-  {
-    "university": "강원대학교",
-    "department": "국어교육과",
-    "category": "국어교육",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 81
-      }
-    ]
-  },
-  {
-    "university": "강원대학교",
-    "department": "국어국문학과",
-    "category": "국어국문학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 70
-      }
-    ]
-  },
-  {
-    "university": "강원대학교",
     "campus": "강릉캠퍼스",
     "department": "국어국문학과",
     "category": "국어국문학",
     "group": "다",
     "reason": "formulaUnsupported"
-  },
-  {
-    "university": "강원대학교",
-    "department": "국제무역학과",
-    "category": "무역학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 71
-      }
-    ]
   },
   {
     "university": "강원대학교",
@@ -797,19 +693,6 @@
   },
   {
     "university": "강원대학교",
-    "department": "독어독문학과",
-    "category": "독어독문학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 72
-      }
-    ]
-  },
-  {
-    "university": "강원대학교",
     "department": "디지털밀리터리학과",
     "category": "디지털밀리터리",
     "group": "나",
@@ -825,19 +708,6 @@
   },
   {
     "university": "강원대학교",
-    "department": "문화인류학과",
-    "category": "인류학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 72
-      }
-    ]
-  },
-  {
-    "university": "강원대학교",
     "campus": "도계캠퍼스",
     "department": "물리치료학과",
     "category": "물리치료학",
@@ -847,19 +717,6 @@
       {
         "year": 2026,
         "cut70": 54
-      }
-    ]
-  },
-  {
-    "university": "강원대학교",
-    "department": "미디어커뮤니케이션학과",
-    "category": "미디어학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 76
       }
     ]
   },
@@ -880,63 +737,11 @@
   },
   {
     "university": "강원대학교",
-    "department": "부동산학과",
-    "category": "부동산학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 75
-      }
-    ]
-  },
-  {
-    "university": "강원대학교",
-    "department": "불어불문학과",
-    "category": "불어불문학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 74
-      }
-    ]
-  },
-  {
-    "university": "강원대학교",
-    "department": "사학과",
-    "category": "역사학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 72
-      }
-    ]
-  },
-  {
-    "university": "강원대학교",
     "campus": "강릉캠퍼스",
     "department": "사학과",
     "category": "역사학",
     "group": "다",
     "reason": "formulaUnsupported"
-  },
-  {
-    "university": "강원대학교",
-    "department": "사회과학대학 자유전공학과",
-    "category": "자유전공",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 72
-      }
-    ]
   },
   {
     "university": "강원대학교",
@@ -959,19 +764,6 @@
     "category": "사회복지학",
     "group": "다",
     "reason": "formulaUnsupported"
-  },
-  {
-    "university": "강원대학교",
-    "department": "사회학과",
-    "category": "사회학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 73
-      }
-    ]
   },
   {
     "university": "강원대학교",
@@ -1066,63 +858,11 @@
   },
   {
     "university": "강원대학교",
-    "department": "식품자원경제학과",
-    "category": "식품학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 74
-      }
-    ]
-  },
-  {
-    "university": "강원대학교",
-    "department": "심리학과",
-    "category": "심리학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 77
-      }
-    ]
-  },
-  {
-    "university": "강원대학교",
     "campus": "도계캠퍼스",
     "department": "안경광학과",
     "category": "안경광학",
     "group": "나",
     "reason": "formulaUnsupported"
-  },
-  {
-    "university": "강원대학교",
-    "department": "역사교육과",
-    "category": "역사학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 77
-      }
-    ]
-  },
-  {
-    "university": "강원대학교",
-    "department": "영상문화학과",
-    "category": "영상학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 71
-      }
-    ]
   },
   {
     "university": "강원대학교",
@@ -1135,32 +875,6 @@
       {
         "year": 2026,
         "cut70": 65
-      }
-    ]
-  },
-  {
-    "university": "강원대학교",
-    "department": "영어교육과",
-    "category": "영어영문학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 74
-      }
-    ]
-  },
-  {
-    "university": "강원대학교",
-    "department": "영어영문학과",
-    "category": "영어영문학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 76
       }
     ]
   },
@@ -1197,19 +911,6 @@
   },
   {
     "university": "강원대학교",
-    "department": "윤리교육과",
-    "category": "윤리교육",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 78
-      }
-    ]
-  },
-  {
-    "university": "강원대학교",
     "campus": "강릉캠퍼스",
     "department": "음악학과",
     "category": "음악",
@@ -1232,19 +933,6 @@
   },
   {
     "university": "강원대학교",
-    "department": "인문대학 자유전공학과",
-    "category": "자유전공",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 73
-      }
-    ]
-  },
-  {
-    "university": "강원대학교",
     "campus": "강릉캠퍼스",
     "department": "인문대학 자유전공학과",
     "category": "자유전공",
@@ -1262,32 +950,6 @@
       {
         "year": 2026,
         "cut70": 75
-      }
-    ]
-  },
-  {
-    "university": "강원대학교",
-    "department": "일반사회교육과",
-    "category": "일반사회교육",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 76
-      }
-    ]
-  },
-  {
-    "university": "강원대학교",
-    "department": "일본학과",
-    "category": "일본학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 73
       }
     ]
   },
@@ -1330,19 +992,6 @@
     "category": "자유전공",
     "group": "다",
     "reason": "formulaUnsupported"
-  },
-  {
-    "university": "강원대학교",
-    "department": "자유전공학부(인문계열)",
-    "category": "자유전공",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 73
-      }
-    ]
   },
   {
     "university": "강원대학교",
@@ -1428,63 +1077,11 @@
   },
   {
     "university": "강원대학교",
-    "department": "정치외교학과",
-    "category": "정치학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 72
-      }
-    ]
-  },
-  {
-    "university": "강원대학교",
     "campus": "강릉캠퍼스",
     "department": "중어중문학과",
     "category": "중어중문학",
     "group": "가",
     "reason": "formulaUnsupported"
-  },
-  {
-    "university": "강원대학교",
-    "department": "중어중문학과",
-    "category": "중어중문학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 70
-      }
-    ]
-  },
-  {
-    "university": "강원대학교",
-    "department": "지리교육과",
-    "category": "지리학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 73
-      }
-    ]
-  },
-  {
-    "university": "강원대학교",
-    "department": "철학과",
-    "category": "철학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 73
-      }
-    ]
   },
   {
     "university": "강원대학교",
@@ -1554,32 +1151,6 @@
     "category": "패션디자인",
     "group": "다",
     "reason": "formulaUnsupported"
-  },
-  {
-    "university": "강원대학교",
-    "department": "한문교육과",
-    "category": "한문학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 75
-      }
-    ]
-  },
-  {
-    "university": "강원대학교",
-    "department": "행정학과",
-    "category": "행정학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 75
-      }
-    ]
   },
   {
     "university": "강원대학교",
@@ -10294,19 +9865,6 @@
   },
   {
     "university": "동국대학교",
-    "department": "컴퓨터·AI학부(인문)",
-    "category": "컴퓨터공학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 90
-      }
-    ]
-  },
-  {
-    "university": "동국대학교",
     "campus": "WISE캠퍼스(경주)",
     "department": "컴퓨터공학과",
     "category": "컴퓨터공학",
@@ -14783,107 +14341,6 @@
   },
   {
     "university": "서울과학기술대학교",
-    "department": "MSDE학과",
-    "category": "기계공학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 86.33
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "건설시스템공학과",
-    "category": "건설공학",
-    "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "건축학부(건축공학전공)",
-    "category": "건축학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 84
-      },
-      {
-        "year": 2025,
-        "cut70": 82
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "건축학부(건축학전공)",
-    "category": "건축학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 83
-      },
-      {
-        "year": 2025,
-        "cut70": 84.17
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "경영학과(경영학전공)",
-    "category": "경영학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 86
-      },
-      {
-        "year": 2025,
-        "cut70": 82.17
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "경영학과(글로벌테크노경영전공)_인문",
-    "category": "경영학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 85
-      },
-      {
-        "year": 2025,
-        "cut70": 84
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "경영학과(글로벌테크노경영전공)_자연",
-    "category": "경영학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 86.83
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
     "department": "금속공예디자인학과",
     "category": "공예",
     "group": "나",
@@ -14897,88 +14354,17 @@
   },
   {
     "university": "서울과학기술대학교",
-    "department": "기계공학과",
-    "category": "기계공학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 84
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "기계시스템공학부(미래자동차전공)",
-    "category": "기계공학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 86
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "기계시스템공학부(지능형로봇전공)",
-    "category": "기계공학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 83
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
     "department": "문예창작학과",
     "category": "문예창작학",
     "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 87.75
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "바이오메디컬학과",
-    "category": "바이오메디컬",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 87
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "산업디자인학과",
-    "category": "산업디자인",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 86.75
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "서울과학기술대학교",
     "department": "스포츠과학과",
     "category": "체육학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "서울과학기술대학교",
@@ -14990,256 +14376,6 @@
       {
         "year": 2025,
         "cut70": 88.25
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "식품생명공학과",
-    "category": "식품공학",
-    "group": "가",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "신소재공학과",
-    "category": "신소재공학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 88
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "안경광학과",
-    "category": "안경광학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 82
-      },
-      {
-        "year": 2025,
-        "cut70": 80.67
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "안전공학과",
-    "category": "안전공학",
-    "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "영어영문학과",
-    "category": "영어영문학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 83
-      },
-      {
-        "year": 2025,
-        "cut70": 83.17
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "인공지능응용학과",
-    "category": "인공지능",
-    "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 84.33
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "자유전공학부(공과대학)",
-    "category": "자유전공",
-    "group": "가",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "자유전공학부(기술경영융합대학)",
-    "category": "자유전공",
-    "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "자유전공학부(에너지바이오대학)",
-    "category": "자유전공",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 86
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "자유전공학부(인문사회대학)",
-    "category": "자유전공",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 86
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "자유전공학부(정보통신대학)",
-    "category": "자유전공",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 83
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "자유전공학부(창의융합대학)",
-    "category": "자유전공",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 85
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "전기정보공학과",
-    "category": "전기공학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 88
-      },
-      {
-        "year": 2025,
-        "cut70": 85
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "전자공학과",
-    "category": "전자공학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 86
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "정밀화학과",
-    "category": "화학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 84.17
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "지능형반도체공학과",
-    "category": "반도체공학",
-    "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 85
-      },
-      {
-        "year": 2025,
-        "cut70": 84.33
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "컴퓨터공학과",
-    "category": "컴퓨터공학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 83.83
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "행정학과",
-    "category": "행정학",
-    "group": "가",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "화공생명공학과",
-    "category": "화학공학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 86
-      }
-    ]
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "환경공학과",
-    "category": "환경공학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 84
-      },
-      {
-        "year": 2025,
-        "cut70": 82.83
       }
     ]
   },
@@ -15963,168 +15099,77 @@
     "department": "건축학부(건축공학전공)",
     "category": "건축학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "서울시립대학교",
     "department": "건축학부(건축학전공)",
     "category": "건축학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "서울시립대학교",
     "department": "경영학부",
     "category": "경영학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "서울시립대학교",
     "department": "경제학부",
     "category": "경제학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "서울시립대학교",
     "department": "공간정보공학과",
     "category": "공간정보공학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "서울시립대학교",
     "department": "교통공학과",
     "category": "교통공학",
     "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "서울시립대학교",
-    "department": "국사학과",
-    "category": "역사학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 93
-      }
-    ]
-  },
-  {
-    "university": "서울시립대학교",
-    "department": "국어국문학과",
-    "category": "국어국문학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 87
-      }
-    ]
-  },
-  {
-    "university": "서울시립대학교",
-    "department": "국제관계학과",
-    "category": "국제관계학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 90
-      }
-    ]
-  },
-  {
-    "university": "서울시립대학교",
-    "department": "기계정보공학과",
-    "category": "기계공학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 89
-      }
-    ]
-  },
-  {
-    "university": "서울시립대학교",
-    "department": "도시공학과",
-    "category": "도시공학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 91
-      }
-    ]
-  },
-  {
-    "university": "서울시립대학교",
-    "department": "도시사회학과",
-    "category": "도시학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 88
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "서울시립대학교",
     "department": "도시행정학과",
     "category": "도시학",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "서울시립대학교",
     "department": "물리학과",
     "category": "물리학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "서울시립대학교",
     "department": "사회복지학과",
     "category": "사회복지학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "서울시립대학교",
     "department": "생명과학과",
     "category": "생명과학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "서울시립대학교",
     "department": "세무학과",
     "category": "세무학",
     "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "서울시립대학교",
-    "department": "수학과",
-    "category": "수학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 90
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "서울시립대학교",
@@ -16138,194 +15183,70 @@
     "department": "신소재공학과",
     "category": "신소재공학",
     "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "서울시립대학교",
-    "department": "영어영문학과",
-    "category": "영어영문학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 89
-      }
-    ]
-  },
-  {
-    "university": "서울시립대학교",
-    "department": "융합응용화학과",
-    "category": "화학",
-    "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "서울시립대학교",
-    "department": "인공지능학과",
-    "category": "인공지능",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 90
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "서울시립대학교",
     "department": "자유전공학부(인문)",
     "category": "자유전공",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "서울시립대학교",
     "department": "자유전공학부(자연)",
     "category": "자유전공",
     "group": "가",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "서울시립대학교",
-    "department": "전자전기컴퓨터공학부",
-    "category": "전기전자공학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 90
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "서울시립대학교",
     "department": "조경학과",
     "category": "조경학",
     "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "서울시립대학교",
-    "department": "중국어문화학과",
-    "category": "중어중문학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 89
-      }
-    ]
-  },
-  {
-    "university": "서울시립대학교",
-    "department": "철학과",
-    "category": "철학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 87
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "서울시립대학교",
     "department": "첨단융합학부 융합바이오헬스전공",
     "category": "첨단융합",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "서울시립대학교",
     "department": "첨단융합학부 지능형반도체전공",
     "category": "반도체공학",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "서울시립대학교",
     "department": "첨단융합학부 첨단인공지능전공",
     "category": "첨단융합",
     "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "서울시립대학교",
-    "department": "컴퓨터과학부",
-    "category": "컴퓨터공학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 92
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "서울시립대학교",
     "department": "토목공학과",
     "category": "토목공학",
     "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "서울시립대학교",
-    "department": "통계학과",
-    "category": "통계학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 89
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "서울시립대학교",
     "department": "행정학과",
     "category": "행정학",
     "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "서울시립대학교",
-    "department": "화학공학과",
-    "category": "화학공학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 91
-      }
-    ]
-  },
-  {
-    "university": "서울시립대학교",
-    "department": "환경공학부",
-    "category": "환경공학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 89
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "서울시립대학교",
     "department": "환경원예학과",
     "category": "환경학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "서울여자대학교",
@@ -17843,88 +16764,10 @@
   },
   {
     "university": "숙명여자대학교",
-    "department": "가족자원경영학과",
-    "category": "가족학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 81
-      }
-    ]
-  },
-  {
-    "university": "숙명여자대학교",
-    "department": "경영학부",
-    "category": "경영학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 84
-      }
-    ]
-  },
-  {
-    "university": "숙명여자대학교",
-    "department": "경제학부",
-    "category": "경제학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 84
-      }
-    ]
-  },
-  {
-    "university": "숙명여자대학교",
     "department": "관현악과",
     "category": "음악",
     "group": "가",
     "reason": "suneungWeightLow"
-  },
-  {
-    "university": "숙명여자대학교",
-    "department": "교육학부",
-    "category": "교육학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 86
-      }
-    ]
-  },
-  {
-    "university": "숙명여자대학교",
-    "department": "글로벌서비스학부 글로벌협력전공",
-    "category": "국제학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 84
-      }
-    ]
-  },
-  {
-    "university": "숙명여자대학교",
-    "department": "글로벌서비스학부 앙트러프러너십전공",
-    "category": "창업",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 83
-      }
-    ]
   },
   {
     "university": "숙명여자대학교",
@@ -17935,19 +16778,6 @@
   },
   {
     "university": "숙명여자대학교",
-    "department": "독일언어·문화학과",
-    "category": "독어독문학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 84
-      }
-    ]
-  },
-  {
-    "university": "숙명여자대학교",
     "department": "무용과",
     "category": "무용",
     "group": "가",
@@ -17955,62 +16785,10 @@
   },
   {
     "university": "숙명여자대학교",
-    "department": "문헌정보학과",
-    "category": "문헌정보학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 85
-      }
-    ]
-  },
-  {
-    "university": "숙명여자대학교",
     "department": "문화관광외식학부 르꼬르동블루외식경영전공",
     "category": "외식경영학",
     "group": "가",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "숙명여자대학교",
-    "department": "미디어학부",
-    "category": "미디어학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 85
-      }
-    ]
-  },
-  {
-    "university": "숙명여자대학교",
-    "department": "법학부",
-    "category": "법학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 84
-      }
-    ]
-  },
-  {
-    "university": "숙명여자대학교",
-    "department": "사회심리학과",
-    "category": "심리학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 86
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "숙명여자대학교",
@@ -18024,7 +16802,7 @@
     "department": "소비자경제학과",
     "category": "소비자학",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "숙명여자대학교",
@@ -18056,19 +16834,6 @@
   },
   {
     "university": "숙명여자대학교",
-    "department": "아동복지학부",
-    "category": "아동학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 83
-      }
-    ]
-  },
-  {
-    "university": "숙명여자대학교",
     "department": "약학부",
     "category": "약학",
     "group": "나",
@@ -18076,36 +16841,10 @@
   },
   {
     "university": "숙명여자대학교",
-    "department": "역사문화학과",
-    "category": "역사학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 83
-      }
-    ]
-  },
-  {
-    "university": "숙명여자대학교",
-    "department": "영어영문학부 영어영문학전공",
-    "category": "영어영문학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 83
-      }
-    ]
-  },
-  {
-    "university": "숙명여자대학교",
     "department": "영어영문학부 테슬(TESL)전공",
     "category": "영어영문학",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "숙명여자대학교",
@@ -18113,45 +16852,6 @@
     "category": "인공지능",
     "group": "가",
     "reason": "noPublicResults"
-  },
-  {
-    "university": "숙명여자대학교",
-    "department": "일본학과",
-    "category": "일본학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 85
-      }
-    ]
-  },
-  {
-    "university": "숙명여자대학교",
-    "department": "정치외교학과",
-    "category": "정치학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 83
-      }
-    ]
-  },
-  {
-    "university": "숙명여자대학교",
-    "department": "중어중문학부",
-    "category": "중어중문학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 84
-      }
-    ]
   },
   {
     "university": "숙명여자대학교",
@@ -18176,62 +16876,10 @@
   },
   {
     "university": "숙명여자대학교",
-    "department": "프랑스언어·문화학과",
-    "category": "불어불문학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 82
-      }
-    ]
-  },
-  {
-    "university": "숙명여자대학교",
     "department": "피아노과",
     "category": "음악",
     "group": "가",
     "reason": "suneungWeightLow"
-  },
-  {
-    "university": "숙명여자대학교",
-    "department": "한국어문학부",
-    "category": "국어국문학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 81
-      }
-    ]
-  },
-  {
-    "university": "숙명여자대학교",
-    "department": "행정학과",
-    "category": "행정학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 79
-      }
-    ]
-  },
-  {
-    "university": "숙명여자대학교",
-    "department": "홍보광고학과",
-    "category": "광고홍보학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 83
-      }
-    ]
   },
   {
     "university": "숙명여자대학교",
@@ -18634,615 +17282,17 @@
   },
   {
     "university": "숭실대학교",
-    "department": "AI소프트웨어학부",
-    "category": "소프트웨어공학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 88
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "건축학부(건축학·건축공학전공)",
-    "category": "건축학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 84.83
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "건축학부(실내건축전공)",
-    "category": "건축학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 83.66
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "경영학부",
-    "category": "경영학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 87
-      },
-      {
-        "year": 2025,
-        "cut70": 84.66
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "경제학과",
-    "category": "경제학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 86
-      },
-      {
-        "year": 2025,
-        "cut70": 84.33
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "국어국문학과",
-    "category": "국어국문학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 83
-      },
-      {
-        "year": 2025,
-        "cut70": 83.16
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "국제법무학과",
-    "category": "국제학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 84
-      },
-      {
-        "year": 2025,
-        "cut70": 80.83
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "글로벌미디어학부",
-    "category": "미디어학",
-    "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 84.83
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "글로벌통상학과",
-    "category": "국제통상학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 88
-      },
-      {
-        "year": 2025,
-        "cut70": 83.83
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "금융학부",
-    "category": "금융학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 87
-      },
-      {
-        "year": 2025,
-        "cut70": 85
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "기계공학부",
-    "category": "기계공학",
-    "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 84.33
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
     "department": "기독교학과",
     "category": "신학",
     "group": "가",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "숭실대학교",
-    "department": "독어독문학과",
-    "category": "독어독문학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 83
-      },
-      {
-        "year": 2025,
-        "cut70": 81
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "물리학과",
-    "category": "물리학",
-    "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 85
-      },
-      {
-        "year": 2025,
-        "cut70": 84.5
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "법학과",
-    "category": "법학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 83
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "벤처중소기업학과",
-    "category": "경영학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 86
-      },
-      {
-        "year": 2025,
-        "cut70": 83.66
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "불어불문학과",
-    "category": "불어불문학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 87
-      },
-      {
-        "year": 2025,
-        "cut70": 81.66
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "사학과",
-    "category": "역사학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 80
-      },
-      {
-        "year": 2025,
-        "cut70": 81.33
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "사회복지학부",
-    "category": "사회복지학",
-    "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 82
-      },
-      {
-        "year": 2025,
-        "cut70": 82.5
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "산업·정보시스템공학과",
-    "category": "산업공학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 85
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "수학과",
-    "category": "수학",
-    "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 86
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "신소재공학과",
-    "category": "신소재공학",
-    "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 84
-      },
-      {
-        "year": 2025,
-        "cut70": 84.16
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "언론홍보학과",
-    "category": "언론학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 79
-      },
-      {
-        "year": 2025,
-        "cut70": 81.16
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "영어영문학과",
-    "category": "영어영문학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 81
-      },
-      {
-        "year": 2025,
-        "cut70": 82.16
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "의생명시스템학부",
-    "category": "의생명과학",
-    "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 88
-      },
-      {
-        "year": 2025,
-        "cut70": 85.66
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "일어일문학과",
-    "category": "일어일문학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 82.33
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "자유전공학부(인문)",
-    "category": "자유전공",
-    "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 84
-      },
-      {
-        "year": 2025,
-        "cut70": 83.5
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "자유전공학부(자연)",
-    "category": "자유전공",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 85
-      },
-      {
-        "year": 2025,
-        "cut70": 84.83
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "전기공학부",
-    "category": "전기공학",
-    "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 88
-      },
-      {
-        "year": 2025,
-        "cut70": 84.33
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "정보사회학과",
-    "category": "정보학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 80
-      },
-      {
-        "year": 2025,
-        "cut70": 80.33
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "정보통계·보험수리학과",
-    "category": "통계학",
-    "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 83.5
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "정치외교학과",
-    "category": "정치학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 80
-      },
-      {
-        "year": 2025,
-        "cut70": 84.16
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "중어중문학과",
-    "category": "중어중문학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 82
-      },
-      {
-        "year": 2025,
-        "cut70": 83
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "숭실대학교",
     "department": "철학과",
     "category": "철학",
     "group": "가",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "숭실대학교",
-    "department": "컴퓨터학부",
-    "category": "컴퓨터공학",
-    "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 85.66
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "평생교육학과",
-    "category": "평생교육",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 87
-      },
-      {
-        "year": 2025,
-        "cut70": 80.16
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "행정학부",
-    "category": "행정학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 81
-      },
-      {
-        "year": 2025,
-        "cut70": 81.16
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "화학공학과",
-    "category": "화학공학",
-    "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 86
-      },
-      {
-        "year": 2025,
-        "cut70": 84.83
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "화학과",
-    "category": "화학",
-    "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 83.5
-      }
-    ]
-  },
-  {
-    "university": "숭실대학교",
-    "department": "회계학과",
-    "category": "회계학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 86
-      },
-      {
-        "year": 2025,
-        "cut70": 85.5
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "신라대학교",
@@ -19928,49 +17978,10 @@
   },
   {
     "university": "연세대학교",
-    "department": "경영학과",
-    "category": "경영학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 92
-      }
-    ]
-  },
-  {
-    "university": "연세대학교",
     "department": "관현악과",
     "category": "음악",
     "group": "나",
     "reason": "suneungWeightLow"
-  },
-  {
-    "university": "연세대학교",
-    "department": "교육학부",
-    "category": "교육학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 92
-      }
-    ]
-  },
-  {
-    "university": "연세대학교",
-    "department": "국어국문학과",
-    "category": "국어국문학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 92
-      }
-    ]
   },
   {
     "university": "연세대학교",
@@ -19989,19 +18000,6 @@
   },
   {
     "university": "연세대학교",
-    "department": "노어노문학과",
-    "category": "러시아어문학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 91
-      }
-    ]
-  },
-  {
-    "university": "연세대학교",
     "campus": "미래캠퍼스(원주)",
     "department": "데이터사이언스학부",
     "category": "데이터사이언스",
@@ -20010,50 +18008,11 @@
   },
   {
     "university": "연세대학교",
-    "department": "독어독문학과",
-    "category": "독어독문학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 92
-      }
-    ]
-  },
-  {
-    "university": "연세대학교",
     "campus": "미래캠퍼스(원주)",
     "department": "디지털헬스케어학부",
     "category": "디지털헬스케어",
     "group": "가",
     "reason": "formulaUnsupported"
-  },
-  {
-    "university": "연세대학교",
-    "department": "문헌정보학과",
-    "category": "문헌정보학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 92
-      }
-    ]
-  },
-  {
-    "university": "연세대학교",
-    "department": "문화인류학과",
-    "category": "인류학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 92
-      }
-    ]
   },
   {
     "university": "연세대학교",
@@ -20070,58 +18029,6 @@
     "category": "방사선학",
     "group": "가",
     "reason": "formulaUnsupported"
-  },
-  {
-    "university": "연세대학교",
-    "department": "불어불문학과",
-    "category": "불어불문학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 90
-      }
-    ]
-  },
-  {
-    "university": "연세대학교",
-    "department": "사학과",
-    "category": "역사학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 91
-      }
-    ]
-  },
-  {
-    "university": "연세대학교",
-    "department": "사회복지학과",
-    "category": "사회복지학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 92
-      }
-    ]
-  },
-  {
-    "university": "연세대학교",
-    "department": "사회학과",
-    "category": "사회학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 91
-      }
-    ]
   },
   {
     "university": "연세대학교",
@@ -20147,62 +18054,10 @@
   },
   {
     "university": "연세대학교",
-    "department": "신학과",
-    "category": "신학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 89
-      }
-    ]
-  },
-  {
-    "university": "연세대학교",
     "department": "실내건축학과",
     "category": "실내건축",
     "group": "가",
     "reason": "noPublicResults"
-  },
-  {
-    "university": "연세대학교",
-    "department": "심리학과",
-    "category": "심리학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 92
-      }
-    ]
-  },
-  {
-    "university": "연세대학교",
-    "department": "언론홍보영상학부",
-    "category": "언론학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 92
-      }
-    ]
-  },
-  {
-    "university": "연세대학교",
-    "department": "영어영문학과",
-    "category": "영어영문학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 91
-      }
-    ]
   },
   {
     "university": "연세대학교",
@@ -20261,20 +18116,7 @@
     "department": "정치외교학과",
     "category": "정치학",
     "group": "가",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "연세대학교",
-    "department": "중어중문학과",
-    "category": "중어중문학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 92
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "연세대학교",
@@ -20282,19 +18124,6 @@
     "category": "지구과학",
     "group": "가",
     "reason": "noPublicResults"
-  },
-  {
-    "university": "연세대학교",
-    "department": "철학과",
-    "category": "철학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 93
-      }
-    ]
   },
   {
     "university": "연세대학교",
@@ -20331,19 +18160,6 @@
     "category": "음악",
     "group": "나",
     "reason": "suneungWeightLow"
-  },
-  {
-    "university": "연세대학교",
-    "department": "행정학과",
-    "category": "행정학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 92
-      }
-    ]
   },
   {
     "university": "영남대학교",
@@ -21764,14 +19580,14 @@
     "department": "경영학부(경영학과)",
     "category": "경영학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "newUnit"
   },
   {
     "university": "인하대학교",
     "department": "경영학부(파이낸스경영학과)",
     "category": "경영학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "newUnit"
   },
   {
     "university": "인하대학교",
@@ -21789,45 +19605,6 @@
   },
   {
     "university": "인하대학교",
-    "department": "교육학과",
-    "category": "교육학",
-    "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 79
-      }
-    ]
-  },
-  {
-    "university": "인하대학교",
-    "department": "국어교육과",
-    "category": "국어교육",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 86
-      }
-    ]
-  },
-  {
-    "university": "인하대학교",
-    "department": "국제통상학과",
-    "category": "국제통상학",
-    "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 86
-      }
-    ]
-  },
-  {
-    "university": "인하대학교",
     "department": "기계공학과",
     "category": "기계공학",
     "group": "나",
@@ -21839,19 +19616,6 @@
     "category": "반도체공학",
     "group": "가",
     "reason": "noPublicResults"
-  },
-  {
-    "university": "인하대학교",
-    "department": "사회교육과",
-    "category": "사회교육",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 85
-      }
-    ]
   },
   {
     "university": "인하대학교",
@@ -21869,36 +19633,10 @@
   },
   {
     "university": "인하대학교",
-    "department": "아태물류학부",
-    "category": "물류학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 83
-      }
-    ]
-  },
-  {
-    "university": "인하대학교",
     "department": "에너지자원공학과",
     "category": "에너지공학",
     "group": "나",
     "reason": "noPublicResults"
-  },
-  {
-    "university": "인하대학교",
-    "department": "영어교육과",
-    "category": "영어영문학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 79
-      }
-    ]
   },
   {
     "university": "인하대학교",
@@ -24083,26 +21821,6 @@
   },
   {
     "university": "중앙대학교",
-    "department": "교육학과",
-    "category": "교육학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 92
-      }
-    ]
-  },
-  {
-    "university": "중앙대학교",
-    "department": "국어국문학부 국어국문학전공",
-    "category": "국어국문학",
-    "group": "가",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "중앙대학교",
     "department": "사회기반시스템공학부 건설환경플랜트공학전공",
     "category": "건설공학",
     "group": "나",
@@ -24147,84 +21865,11 @@
   },
   {
     "university": "중앙대학교",
-    "department": "아시아문화학부 중국어문학전공",
-    "category": "중어중문학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 90
-      }
-    ]
-  },
-  {
-    "university": "중앙대학교",
-    "department": "역사학과",
-    "category": "역사학",
-    "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "중앙대학교",
-    "department": "영어교육과",
-    "category": "영어영문학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 91
-      }
-    ]
-  },
-  {
-    "university": "중앙대학교",
-    "department": "영어영문학과",
-    "category": "영어영문학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 85
-      }
-    ]
-  },
-  {
-    "university": "중앙대학교",
     "campus": "다빈치캠퍼스",
     "department": "예술공학부",
     "category": "예술공학",
     "group": "나",
     "reason": "noPublicResults"
-  },
-  {
-    "university": "중앙대학교",
-    "department": "유아교육과",
-    "category": "유아교육",
-    "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "중앙대학교",
-    "department": "철학과",
-    "category": "철학",
-    "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "중앙대학교",
-    "department": "체육교육과",
-    "category": "체육교육",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 85
-      }
-    ]
   },
   {
     "university": "중앙대학교",
@@ -27101,20 +24746,6 @@
   },
   {
     "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "광고홍보학과",
-    "category": "광고홍보학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 79.67
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
     "department": "교육학과",
     "category": "교육학",
     "group": "가",
@@ -27141,20 +24772,6 @@
     "category": "국제학",
     "group": "가",
     "reason": "noPublicResults"
-  },
-  {
-    "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "글로벌문화통상학부",
-    "category": "국제통상학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 79.17
-      }
-    ]
   },
   {
     "university": "한양대학교",
@@ -27202,34 +24819,6 @@
   },
   {
     "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "문화인류학과",
-    "category": "인류학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 79
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "문화콘텐츠학과",
-    "category": "문화콘텐츠학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 80.67
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
     "department": "미디어커뮤니케이션학과",
     "category": "미디어학",
     "group": "나",
@@ -27238,20 +24827,6 @@
       {
         "year": 2026,
         "cut70": 92
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "미디어학과",
-    "category": "미디어학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 79.5
       }
     ]
   },

@@ -15,6 +15,7 @@ import {
 import {
   baseScore,
   convertedStandardFormula,
+  socialScore,
   gradeTable,
   percentileFormula,
   standardFormula,
@@ -249,8 +250,16 @@ describe("convertScore - 과탐 가산점", () => {
     const oneScience = convertScore(mixedScore, eachBonusFormula);
 
     // Assert
+    // 과탐 과목 하나의 실제 기여분(영역 점수 × 그 과목 지표 ÷ 지표 합)에 3%
+    const inquiryScore = oneScience.areaScores.inquiry;
+    const scienceShare =
+      baseScore.inquiry1.standardScore /
+      (baseScore.inquiry1.standardScore + mixedScore.inquiry2.standardScore);
     expect(bothScience.bonusAdjustment).toBe(6.375);
-    expect(oneScience.bonusAdjustment).toBe(3.188);
+    expect(oneScience.bonusAdjustment).toBeCloseTo(
+      inquiryScore * scienceShare * 0.03,
+      2
+    );
   });
 
   it("사탐만 응시하면 과탐 가산을 받지 않는다", () => {
@@ -686,5 +695,79 @@ describe("사탐·과탐 열이 다른 변환표준점수표", () => {
   it("빈 표는 백분위로 대신하지 않는다", () => {
     // Act & Assert
     expect(toConvertedStandard({}, 95)).toBeNaN();
+  });
+});
+
+describe("총점 가산·사탐 가산·과목별 최고점", () => {
+  it("rawPercent 는 취득 점수 × % 를 총점에 더한다 (숭실대형)", () => {
+    // Arrange: 미적분 표준점수 140 × 7% = 9.8, 과탐 백분위 (95 + 90) × 3% = 5.55
+    const formula: ConversionFormula = {
+      ...standardFormula,
+      bonus: {
+        mathElective: { 미적분: { type: "rawPercent", value: 7 } },
+        scienceInquiry: {
+          type: "rawPercent",
+          value: 3,
+          basis: "percentile",
+          appliesTo: "each",
+        },
+      },
+    };
+
+    // Act
+    const result = convertScore(baseScore, formula);
+
+    // Assert
+    expect(result.bonusAdjustment).toBe(15.35);
+  });
+
+  it("사탐 2과목 가산은 두 과목이 모두 사탐일 때만 붙는다 (서울시립대형)", () => {
+    // Arrange
+    const formula: ConversionFormula = {
+      ...standardFormula,
+      bonus: {
+        socialInquiry: {
+          type: "percent",
+          value: 3,
+          appliesTo: "total",
+          minCount: 2,
+        },
+      },
+    };
+    const mixed: SuneungScore = {
+      ...socialScore,
+      inquiry2: baseScore.inquiry1,
+    };
+
+    // Act
+    const both = convertScore(socialScore, formula);
+    const one = convertScore(mixed, formula);
+
+    // Assert
+    expect(both.bonusAdjustment).toBe(roundTo3(both.areaScores.inquiry * 0.03));
+    expect(one.bonusAdjustment).toBe(0);
+  });
+
+  it("과목별 최고점이 있으면 과목마다 자기 최고점으로 나누고, 표에 없는 과목은 반영하지 않는다 (서울과기대형)", () => {
+    // Arrange: 물리학I 70/80, 화학I 66/75
+    const formula: ConversionFormula = {
+      ...standardFormula,
+      baseMax: { ...standardFormula.baseMax, inquiry: 80 },
+      inquiryBaseMaxBySubject: { 물리학I: 80, 화학I: 75 },
+    };
+    const missing: ConversionFormula = {
+      ...formula,
+      inquiryBaseMaxBySubject: { 물리학I: 80 },
+    };
+
+    // Act
+    const result = convertScore(baseScore, formula);
+
+    // Assert: (70/80 + 66/75) ÷ 2 × 25% × 1000
+    expect(result.areaScores.inquiry).toBeCloseTo(
+      ((70 / 80 + 66 / 75) / 2) * 250,
+      3
+    );
+    expect(lacksConvertibleInquiry(baseScore, missing)).toBe(true);
   });
 });

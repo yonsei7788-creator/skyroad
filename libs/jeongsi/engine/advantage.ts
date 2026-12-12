@@ -206,14 +206,20 @@ const bonusAdjustment = (
     }
   }
 
-  const scienceRule = bonus.scienceInquiry;
-  if (scienceRule) {
+  const trackRules = [
+    [bonus.scienceInquiry, true],
+    [bonus.socialInquiry, false],
+  ] as const;
+  for (const [rule, science] of trackRules) {
+    if (!rule) continue;
     const usage = resolveInquiryUsage(score, plan.formula);
-    const scienceCount = usage.subjects.filter(isScienceInquiry).length;
-    if (scienceCount >= (scienceRule.minCount ?? 1)) {
-      const multiplier = scienceRule.appliesTo === "each" ? scienceCount : 1;
+    const count = usage.subjects.filter(
+      (subject) => isScienceInquiry(subject) === science
+    ).length;
+    if (count >= (rule.minCount ?? 1)) {
+      const multiplier = rule.appliesTo === "each" ? count : 1;
       adjustment += Math.min(
-        scienceRule.value * multiplier * BONUS_SCIENCE_FACTOR,
+        rule.value * multiplier * BONUS_SCIENCE_FACTOR,
         BONUS_ITEM_LIMIT
       );
     }

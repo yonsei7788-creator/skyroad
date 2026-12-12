@@ -15,6 +15,7 @@
 
 import { resolveAreaShares } from "../engine/convert-score.ts";
 import type {
+  BonusRule,
   ConversionFormula,
   GradeScoreTable,
   PlanEvaluation,
@@ -353,10 +354,15 @@ const judgeGradeLoss = (
   };
 };
 
-const formatBonus = (rule: { type: "percent" | "point"; value: number }) =>
-  rule.type === "percent"
+const formatBonus = (rule: BonusRule) => {
+  if (rule.type === "rawPercent") {
+    const basis = rule.basis === "percentile" ? "백분위" : "표준점수";
+    return `+${basis}의 ${formatNumber(rule.value)}%`;
+  }
+  return rule.type === "percent"
     ? `+${formatNumber(rule.value)}%`
     : `+${formatNumber(rule.value)}점`;
+};
 
 /** 가산점 판정. 학생에게 실제로 적용되는 가산만 다룬다 */
 const judgeBonus = (

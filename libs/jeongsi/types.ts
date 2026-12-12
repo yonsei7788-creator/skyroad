@@ -185,20 +185,32 @@ export type HistoryPolicy =
 
 /** 가산점 적용 단위 */
 export interface BonusRule {
-  type: "percent" | "point";
+  /**
+   * percent: 영역(또는 과목) 환산점수에 value% 를 곱해 더한다
+   * point: 총점에 value 점을 더한다
+   * rawPercent: 취득 점수(basis) × value% 를 총점에 점수로 더한다 (숭실대)
+   */
+  type: "percent" | "point" | "rawPercent";
   value: number;
+  /** rawPercent 의 기준 점수. 미지정이면 표준점수 */
+  basis?: "standard" | "percentile";
 }
+
+/** 탐구 계열 응시 가산 */
+export type InquiryBonusRule = BonusRule & {
+  appliesTo: "each" | "total";
+  /** 반영 과목 중 그 계열이 이 수 이상일 때만 가산. 미지정이면 1 */
+  minCount?: 2;
+};
 
 /** 가산점 묶음 */
 export interface BonusPolicy {
   /** 수학 선택과목 가산 (예: 미적분·기하 +5%) */
   mathElective?: Partial<Record<MathElective, BonusRule>>;
   /** 과탐 응시 가산 */
-  scienceInquiry?: BonusRule & {
-    appliesTo: "each" | "total";
-    /** 반영 과목 중 과탐이 이 수 이상일 때만 가산. 미지정이면 1 */
-    minCount?: 2;
-  };
+  scienceInquiry?: InquiryBonusRule;
+  /** 사탐 응시 가산 (서울시립대 인문·숭실대 인문) */
+  socialInquiry?: InquiryBonusRule;
 }
 
 /** 영역별 기준 만점 (표준점수 정규화용) */
@@ -288,6 +300,11 @@ export interface ConversionFormula {
    * 있으면 과목마다 자기 계열 최고점으로 나눈다. baseMax.inquiry 는 두 값 중 큰 값.
    */
   inquiryBaseMaxByTrack?: { science: number; social: number };
+  /**
+   * 탐구 표준점수를 과목별 전국 최고점으로 나누는 대학(서울과기대). 있으면 과목마다
+   * 자기 최고점으로 나눈다. 표에 없는 과목은 환산할 수 없다. baseMax.inquiry 는 최댓값.
+   */
+  inquiryBaseMaxBySubject?: Partial<Record<InquirySubject, number>>;
   english: EnglishPolicy;
   history: HistoryPolicy;
   bonus?: BonusPolicy;

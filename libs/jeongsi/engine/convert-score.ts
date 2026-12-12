@@ -16,6 +16,7 @@
 import type {
   AreaRatios,
   ConversionFormula,
+  InquiryBonusRule,
   JeongsiAdmissionPlan,
   PercentileBasis,
   InquirySubject,
@@ -57,6 +58,13 @@ export interface InquiryUsage {
   percentileAverage: number;
   /** 사용 과목 중 과학탐구 과목 수 */
   scienceCount: number;
+  /** 사용 과목별 값. metricValue 는 분모를 맞춘 지표값(평균이 metricAverage) */
+  entries: {
+    subject: InquirySubject;
+    percentile: number;
+    standardScore: number;
+    metricValue: number;
+  }[];
 }
 
 /** 영역별 환산 기여 점수 */
@@ -145,11 +153,18 @@ export const lacksConvertibleInquiry = (
   score: SuneungScore,
   formula: ConversionFormula
 ): boolean => {
-  if (formula.metric.inquiry !== "convertedStandard") {
-    return false;
-  }
-  const convertible = [score.inquiry1, score.inquiry2].filter(
-    (entry) => convertedTableFor(formula, entry.subject) !== null
+  const bySubject = formula.inquiryBaseMaxBySubject;
+  const canConvert = (subject: InquirySubject): boolean => {
+    if (formula.metric.inquiry === "convertedStandard") {
+      return convertedTableFor(formula, subject) !== null;
+    }
+    if (formula.metric.inquiry === "standard" && bySubject) {
+      return bySubject[subject] !== undefined;
+    }
+    return true;
+  };
+  const convertible = [score.inquiry1, score.inquiry2].filter((entry) =>
+    canConvert(entry.subject)
   ).length;
   return convertible < formula.inquiryCount;
 };
@@ -165,7 +180,15 @@ export const resolveInquiryUsage = (
     standardScore: number
   ): number | null => {
     if (formula.metric.inquiry === "standard") {
-      return standardScore;
+      const bySubject = formula.inquiryBaseMaxBySubject;
+      if (!bySubject) {
+        return standardScore;
+      }
+      // 과목별 최고점으로 나누는 대학: baseMax.inquiry 기준으로 맞춰 (점수 ÷ 과목 최고점)을 보존한다
+      const subjectMax = bySubject[subject];
+      return subjectMax
+        ? (standardScore * formula.baseMax.inquiry) / subjectMax
+        : null;
     }
     if (formula.metric.inquiry === "percentile") {
       return percentile;
@@ -200,6 +223,7 @@ export const resolveInquiryUsage = (
           {
             subject: entry.subject,
             percentile: entry.percentile,
+            standardScore: entry.standardScore,
             metricValue,
           },
         ];
@@ -220,6 +244,7 @@ export const resolveInquiryUsage = (
     percentileAverage: sum(used.map((entry) => entry.percentile)) / used.length,
     scienceCount: used.filter((entry) => isScienceInquiry(entry.subject))
       .length,
+    entries: used,
   };
 };
 
@@ -361,37 +386,66 @@ const mathBonus = (
   if (rule.type === "percent") {
     return mathAreaScore * (rule.value / 100);
   }
+  if (rule.type === "rawPercent") {
+    const raw =
+      rule.basis === "percentile"
+        ? score.math.percentile
+        : score.math.standardScore;
+    return raw * (rule.value / 100);
+  }
   return rule.value;
 };
 
 /**
- * 과탐 응시 가산점.
- * - appliesTo "each": 반영된 과탐 과목 하나하나에 적용 (탐구 영역
- *   점수를 반영 과목 수로 나눈 몫이 과목당 기여분)
- * - appliesTo "total": 반영 과목 중 과탐이 하나 이상이면 탐구 영역
- *   총점에 1회 적용
+ * 탐구 계열(과탐·사탐) 응시 가산점.
+ * - appliesTo "each": 반영된 그 계열 과목 하나하나에 적용. 과목 기여분은 탐구 영역
+ *   점수를 과목 지표값 비율로 나눈 몫이다(영역 점수는 지표값에 비례).
+ * - appliesTo "total": 반영 과목 중 그 계열이 minCount 이상이면 탐구 영역 총점에 1회
+ * - rawPercent: 그 계열 과목의 취득 점수 × value% 를 과목마다 총점에 더한다
  */
-const scienceBonus = (
-  formula: ConversionFormula,
+const inquiryTrackBonus = (
+  rule: InquiryBonusRule | undefined,
   usage: InquiryUsage,
-  inquiryAreaScore: number
+  inquiryAreaScore: number,
+  isTrack: (subject: InquirySubject) => boolean
 ): number => {
-  const rule = formula.bonus?.scienceInquiry;
-  if (!rule || usage.scienceCount < (rule.minCount ?? 1)) {
+  if (!rule) {
     return 0;
   }
-
+  const matched = usage.entries.filter((entry) => isTrack(entry.subject));
+  if (matched.length < (rule.minCount ?? 1)) {
+    return 0;
+  }
+  if (rule.type === "rawPercent") {
+    return matched.reduce(
+      (sum, entry) =>
+        sum +
+        (rule.basis === "percentile" ? entry.percentile : entry.standardScore) *
+          (rule.value / 100),
+      0
+    );
+  }
   if (rule.appliesTo === "total") {
     return rule.type === "percent"
       ? inquiryAreaScore * (rule.value / 100)
       : rule.value;
   }
-
-  const perSubject = inquiryAreaScore / usage.subjects.length;
-  return rule.type === "percent"
-    ? perSubject * (rule.value / 100) * usage.scienceCount
-    : rule.value * usage.scienceCount;
+  if (rule.type === "point") {
+    return rule.value * matched.length;
+  }
+  const metricSum = usage.entries.reduce(
+    (sum, entry) => sum + entry.metricValue,
+    0
+  );
+  if (metricSum <= 0) {
+    return 0;
+  }
+  const matchedSum = matched.reduce((sum, entry) => sum + entry.metricValue, 0);
+  return inquiryAreaScore * (matchedSum / metricSum) * (rule.value / 100);
 };
+
+const isSocialInquiry = (subject: InquirySubject): boolean =>
+  !isScienceInquiry(subject);
 
 /** 민감도 하한. 0 나눗셈과 비정상 증폭을 막는다 */
 export const SENSITIVITY_MIN = 0.1;
@@ -592,7 +646,18 @@ export const convertScore = (
   // 4. 가산점
   const bonusAdjustment =
     mathBonus(formula, score, mathScore) +
-    scienceBonus(formula, inquiryUsage, inquiryScore);
+    inquiryTrackBonus(
+      formula.bonus?.scienceInquiry,
+      inquiryUsage,
+      inquiryScore,
+      isScienceInquiry
+    ) +
+    inquiryTrackBonus(
+      formula.bonus?.socialInquiry,
+      inquiryUsage,
+      inquiryScore,
+      isSocialInquiry
+    );
 
   // 5. 영어
   const englishAreaScore =

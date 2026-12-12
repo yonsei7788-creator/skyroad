@@ -354,8 +354,13 @@ export const formatEnglishHistorySummary = (
 ): string =>
   `${formatEnglishPolicy(formula.english)} / ${formatHistoryPolicy(formula.history)}`;
 
-const formatBonusRule = (rule: BonusRule): string =>
-  rule.type === "percent" ? `+${rule.value}%` : `+${rule.value}점`;
+const formatBonusRule = (rule: BonusRule): string => {
+  if (rule.type === "rawPercent") {
+    const basis = rule.basis === "percentile" ? "백분위" : "표준점수";
+    return `+${basis}의 ${rule.value}%`;
+  }
+  return rule.type === "percent" ? `+${rule.value}%` : `+${rule.value}점`;
+};
 
 export const formatBonusSummary = (bonus?: BonusPolicy): string | null => {
   if (!bonus) {
@@ -377,12 +382,15 @@ export const formatBonusSummary = (bonus?: BonusPolicy): string | null => {
     }
   }
 
-  if (bonus.scienceInquiry) {
-    const scope = bonus.scienceInquiry.appliesTo === "each" ? "과목별" : "합산";
-    const condition = bonus.scienceInquiry.minCount ? "(2과목 응시 시)" : "";
-    parts.push(
-      `과탐${condition} ${scope} ${formatBonusRule(bonus.scienceInquiry)}`
-    );
+  const tracks = [
+    ["과탐", bonus.scienceInquiry],
+    ["사탐", bonus.socialInquiry],
+  ] as const;
+  for (const [label, rule] of tracks) {
+    if (!rule) continue;
+    const scope = rule.appliesTo === "each" ? "과목별" : "합산";
+    const condition = rule.minCount ? "(2과목 응시 시)" : "";
+    parts.push(`${label}${condition} ${scope} ${formatBonusRule(rule)}`);
   }
 
   return parts.length > 0 ? parts.join(" / ") : null;
