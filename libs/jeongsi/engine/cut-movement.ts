@@ -10,6 +10,7 @@
 // ============================================================
 
 import { isSmallQuota, quotaAdjustmentInGap } from "./classify";
+import { scoringRange } from "./convert-score";
 
 import type { JeongsiAdmissionPlan, JeongsiResultEntry } from "../types";
 
@@ -48,7 +49,7 @@ export const buildCutMovement = (
     if (from.group !== to.group || to.group !== plan.group) return [];
     if (from.cut70.value <= 0 || to.cut70.value <= 0) return [];
 
-    const unitPerGap = plan.formula.totalScore / 100;
+    const unitPerGap = scoringRange(plan.formula) / 100;
     const reference =
       from.cut70.value +
       quotaAdjustmentInGap(to.quota, from.quota) * unitPerGap;

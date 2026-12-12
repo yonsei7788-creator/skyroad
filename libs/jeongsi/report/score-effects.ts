@@ -14,6 +14,7 @@ import {
   calcEnglishLoss,
   convertScore,
   resolveAreaRatios,
+  scoringRange,
 } from "../engine/convert-score.ts";
 import type { ScoreBreakdown, UnitJudgement } from "../report-types.ts";
 import type { JeongsiAnalysis, PlanEvaluation, ScoreArea } from "../types.ts";
@@ -38,8 +39,11 @@ const formatPoint = (value: number): string => {
 const formatSigned = (value: number): string =>
   `${value > 0 ? "+" : value < 0 ? "−" : "±"}${formatPoint(value)}`;
 
-const percentOfMax = (points: number, totalScore: number): number =>
-  totalScore > 0 ? (points / totalScore) * 100 : 0;
+/** 만점 대비 %. 기본점수가 있으면 만점 − 기본점수 기준 (scoringRange) */
+const percentOfMax = (points: number, breakdown: ScoreBreakdown): number => {
+  const range = breakdown.totalScore - (breakdown.baseScore ?? 0);
+  return range > 0 ? (points / range) * 100 : 0;
+};
 
 /** 소수 셋째 자리 반올림 (엔진 roundTo3 와 같은 규칙) */
 const round3 = (value: number): number =>
@@ -63,7 +67,7 @@ export const buildScoreBreakdown = (
       area,
       ratio: round3(ratios[area]),
       earned: round3(conversion.areaScores[area]),
-      max: round3((ratios[area] / 100) * formula.totalScore),
+      max: round3((ratios[area] / 100) * scoringRange(formula)),
     }));
   const englishVsFirstGrade =
     formula.english.type === "ratioIncluded" ||
@@ -72,7 +76,7 @@ export const buildScoreBreakdown = (
       ? // calcEnglishLoss 는 만점 대비 % 라 점수로 되돌린다
         -round3(
           (calcEnglishLoss(formula, score.english.grade, ratios.english) *
-            formula.totalScore) /
+            scoringRange(formula)) /
             100
         )
       : null;
@@ -84,6 +88,7 @@ export const buildScoreBreakdown = (
     bonusAdjustment: round3(conversion.bonusAdjustment),
     convertedScore: evaluation.convertedScore,
     totalScore: formula.totalScore,
+    ...(formula.baseScore ? { baseScore: formula.baseScore } : {}),
   };
 };
 
@@ -166,7 +171,7 @@ export const computeAreaEffects = (breakdown: ScoreBreakdown): AreaEffect[] => {
       area: area.area,
       ratio: area.ratio,
       points,
-      percent: percentOfMax(points, breakdown.totalScore),
+      percent: percentOfMax(points, breakdown),
     };
   });
 };
@@ -234,10 +239,7 @@ const englishRankPhrase = (
   const losses = items.map((item) =>
     item.breakdown.englishVsFirstGrade === null
       ? null
-      : percentOfMax(
-          -item.breakdown.englishVsFirstGrade,
-          item.breakdown.totalScore
-        )
+      : percentOfMax(-item.breakdown.englishVsFirstGrade, item.breakdown)
   );
   const own = losses[index];
   const comparable = losses.filter((loss): loss is number => loss !== null);
@@ -396,7 +398,7 @@ export const composeMatchOverall = (
       loss: -(item.breakdown.englishVsFirstGrade ?? 0),
       percent: percentOfMax(
         -(item.breakdown.englishVsFirstGrade ?? 0),
-        item.breakdown.totalScore
+        item.breakdown
       ),
     }))
     .sort((a, b) => b.percent - a.percent);

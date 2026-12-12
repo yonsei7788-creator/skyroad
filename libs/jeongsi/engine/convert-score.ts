@@ -16,6 +16,7 @@
 import type {
   AreaRatios,
   AreaSelectionRule,
+  SelectionItem,
   BonusPolicy,
   ConversionFormula,
   EnglishPolicy,
@@ -62,12 +63,16 @@ export interface InquiryUsage {
   /** 사용 과목 중 과학탐구 과목 수 */
   scienceCount: number;
   /** 사용 과목별 값. metricValue 는 분모를 맞춘 지표값(평균이 metricAverage) */
-  entries: {
-    subject: InquirySubject;
-    percentile: number;
-    standardScore: number;
-    metricValue: number;
-  }[];
+  entries: InquiryEntry[];
+  /** 1과목만 반영할 때 반영하지 않은 두 번째 과목 (탐구1·탐구2 를 따로 경쟁시키는 선택 반영용) */
+  runnerUp?: InquiryEntry;
+}
+
+interface InquiryEntry {
+  subject: InquirySubject;
+  percentile: number;
+  standardScore: number;
+  metricValue: number;
 }
 
 /** 영역별 환산 기여 점수 */
@@ -237,6 +242,7 @@ export const resolveInquiryUsage = (
     (a, b) => b.metricValue - a.metricValue || b.percentile - a.percentile
   );
   const used = formula.inquiryCount === 1 ? sorted.slice(0, 1) : sorted;
+  const runnerUp = formula.inquiryCount === 1 ? sorted[1] : undefined;
 
   const sum = (values: number[]): number =>
     values.reduce((total, value) => total + value, 0);
@@ -248,8 +254,17 @@ export const resolveInquiryUsage = (
     scienceCount: used.filter((entry) => isScienceInquiry(entry.subject))
       .length,
     entries: used,
+    ...(runnerUp ? { runnerUp } : {}),
   };
 };
+
+/**
+ * 점수가 실제로 움직이는 범위 (만점 − 기본점수).
+ * 영역 점수 배점과 만점 대비 % (판정 격차, 영어 손실, 민감도)는 모두 이 범위로 잰다.
+ */
+export const scoringRange = (
+  formula: Pick<ConversionFormula, "totalScore" | "baseScore">
+): number => formula.totalScore - (formula.baseScore ?? 0);
 
 /** 영어 비율 포함 표의 만점. 원문 만점이 없으면 표 최댓값 */
 const englishTableMax = (
@@ -260,17 +275,45 @@ const englishTableMax = (
 /** 선택 반영의 모든 묶음 (첫 묶음 + 추가 묶음) */
 export const selectionGroups = (
   selection: AreaSelectionRule
-): { areas: ScoreArea[]; rankRatios: number[] }[] => [
+): { areas: SelectionItem[]; rankRatios: number[] }[] => [
   selection,
   ...(selection.extraGroups ?? []),
 ];
 
+/** 엑셀 한국사 등급점수표는 백분위 자리에 쓰는 100점 기준 값이다 */
+const HISTORY_SELECTION_MAX = 100;
+
+/** 가산점을 더한 지표값 배수 ("백분위(가산점 포함) 우수 순"). 비율(%) 가산만 순위에 반영한다 */
+const rankBonusFactor = (
+  item: "math" | "inquiry" | "inquiry2nd",
+  score: SuneungScore,
+  formula: ConversionFormula,
+  subject?: InquirySubject
+): number => {
+  if (!formula.selection?.rankIncludesBonus) {
+    return 1;
+  }
+  if (item === "math") {
+    const rule = formula.bonus?.mathElective?.[score.math.elective];
+    return rule?.type === "percent" ? 1 + rule.value / 100 : 1;
+  }
+  if (!subject) {
+    return 1;
+  }
+  const rule = isScienceInquiry(subject)
+    ? formula.bonus?.scienceInquiry
+    : formula.bonus?.socialInquiry;
+  return rule?.type === "percent" && rule.appliesTo !== "total"
+    ? 1 + rule.value / 100
+    : 1;
+};
+
 /**
  * 상위 영역 선택의 순위 비교값.
- * 영어는 표준점수·백분위가 없어 대학의 영어 점수표(원문)로 비교한다.
+ * 영어·한국사는 표준점수·백분위가 없어 대학의 등급 점수표(원문)로 비교한다.
  */
 const selectionRankValue = (
-  area: ScoreArea,
+  item: SelectionItem,
   score: SuneungScore,
   formula: ConversionFormula,
   usage: InquiryUsage
@@ -278,7 +321,7 @@ const selectionRankValue = (
   const basis = formula.selection?.rankBasis ?? "areaScore";
   const { baseMax, metric } = formula;
 
-  if (area === "english") {
+  if (item === "english") {
     // 영어 점수표가 없으면 비교할 원문 값이 없어 선택 순위에서 뺀다.
     // 변환기는 이런 규칙을 만들지 않는다(현재 데이터 0건).
     if (formula.english.type !== "ratioIncluded") {
@@ -293,54 +336,122 @@ const selectionRankValue = (
     return basis === "areaScore" ? share : share * 100;
   }
 
-  if (area === "inquiry") {
-    if (basis === "percentile") {
-      return usage.percentileAverage;
+  if (item === "history") {
+    const table = formula.selection?.historyScoreByGrade;
+    if (!table) {
+      return Number.NEGATIVE_INFINITY;
     }
-    return basis === "areaScore"
-      ? usage.metricAverage / baseMax.inquiry
-      : usage.metricAverage;
+    const value = table[score.history.grade];
+    return basis === "areaScore" ? value / HISTORY_SELECTION_MAX : value;
   }
 
-  const entry = score[area];
+  if (item === "inquiry" || item === "inquiry2nd") {
+    // inquiry2nd 는 1과목 반영 대학의 두 번째 과목. 없으면 후보가 아니다.
+    const entry = item === "inquiry2nd" ? usage.runnerUp : undefined;
+    if (item === "inquiry2nd" && !entry) {
+      return Number.NEGATIVE_INFINITY;
+    }
+    const percentile = entry ? entry.percentile : usage.percentileAverage;
+    const metricValue = entry ? entry.metricValue : usage.metricAverage;
+    const factor = rankBonusFactor(
+      item,
+      score,
+      formula,
+      entry?.subject ?? usage.subjects[0]
+    );
+    if (basis === "percentile") {
+      return percentile * factor;
+    }
+    return basis === "areaScore"
+      ? (metricValue / baseMax.inquiry) * factor
+      : metricValue * factor;
+  }
+
+  const entry = score[item];
+  const factor = item === "math" ? rankBonusFactor("math", score, formula) : 1;
   if (basis === "percentile") {
-    return entry.percentile;
+    return entry.percentile * factor;
   }
   const metricValue =
-    metric[area] === "standard" ? entry.standardScore : entry.percentile;
-  return basis === "areaScore" ? metricValue / baseMax[area] : metricValue;
+    metric[item] === "standard" ? entry.standardScore : entry.percentile;
+  return basis === "areaScore"
+    ? (metricValue / baseMax[item]) * factor
+    : metricValue * factor;
+};
+
+/**
+ * 선택 반영 대상별로 학생에게 배정된 반영비율.
+ *
+ * 묶음을 차례로 줄 세운다. 앞 묶음에서 뽑힌 대상은 뒤 묶음 후보에서 빠진다
+ * ("나머지 … 중", "1순위 제외"). 비교값이 같으면 areas 순서를 따른다 — 같은
+ * 기준으로 환산하는 대학은 어느 쪽에 줘도 환산점수가 같다.
+ */
+const resolveSelectionRatios = (
+  score: SuneungScore,
+  formula: ConversionFormula,
+  usage: InquiryUsage
+): Partial<Record<SelectionItem, number>> => {
+  const { selection } = formula;
+  if (!selection) {
+    return {};
+  }
+  const assigned: Partial<Record<SelectionItem, number>> = {};
+  const picked = new Set<SelectionItem>();
+  selectionGroups(selection).forEach((group) => {
+    group.areas.forEach((item) => {
+      if (!picked.has(item)) {
+        assigned[item] = 0;
+      }
+    });
+    const required = new Set(selection.requiredItems ?? []);
+    const ranked = group.areas
+      .filter((item) => !picked.has(item))
+      .map((item, order) => ({
+        item,
+        order,
+        value: selectionRankValue(item, score, formula, usage),
+      }))
+      .filter(({ value }) => value !== Number.NEGATIVE_INFINITY)
+      .sort((a, b) => b.value - a.value || a.order - b.order);
+    // 필수 대상을 먼저 자리에 넣고 남은 자리를 순위로 채운 뒤, 뽑힌 대상끼리 다시 줄 세운다.
+    const mandatory = ranked.filter(({ item }) => required.has(item));
+    const optional = ranked.filter(({ item }) => !required.has(item));
+    [
+      ...mandatory,
+      ...optional.slice(
+        0,
+        Math.max(0, group.rankRatios.length - mandatory.length)
+      ),
+    ]
+      .sort((a, b) => b.value - a.value || a.order - b.order)
+      .forEach(({ item }, rank) => {
+        assigned[item] = group.rankRatios[rank];
+        picked.add(item);
+      });
+  });
+  return assigned;
 };
 
 /**
  * 학생에게 실제로 적용되는 영역별 반영비율.
  *
  * 상위 영역 선택 규칙이 있으면 대상 영역을 rankBasis 로 줄 세워
- * 순위별 비율을 준다. 비교값이 같으면 areas 순서를 따른다 — 같은
- * 기준으로 환산하는 대학은 어느 쪽에 줘도 환산점수가 같다.
- * 규칙이 없으면 formula.ratios 그대로다.
+ * 순위별 비율을 준다. 규칙이 없으면 formula.ratios 그대로다.
+ * 탐구 두 번째 과목·한국사에 배정된 비율은 영역 비율이 아니라
+ * convertScore 가 따로 더한다.
  */
 export const resolveAreaRatios = (
   score: SuneungScore,
   formula: ConversionFormula,
   usage: InquiryUsage = resolveInquiryUsage(score, formula)
 ): AreaRatios => {
-  const { selection } = formula;
-  if (!selection) {
-    return formula.ratios;
-  }
-
+  const assigned = resolveSelectionRatios(score, formula, usage);
   const ratios: AreaRatios = { ...formula.ratios };
-  selectionGroups(selection).forEach((group) => {
-    group.areas
-      .map((area, order) => ({
-        area,
-        order,
-        value: selectionRankValue(area, score, formula, usage),
-      }))
-      .sort((a, b) => b.value - a.value || a.order - b.order)
-      .forEach(({ area }, rank) => {
-        ratios[area] = group.rankRatios[rank] ?? 0;
-      });
+  (Object.keys(ratios) as ScoreArea[]).forEach((area) => {
+    const value = assigned[area];
+    if (value !== undefined) {
+      ratios[area] = value;
+    }
   });
   return ratios;
 };
@@ -446,6 +557,12 @@ const inquiryTrackBonus = (
   if (matched.length < (rule.minCount ?? 1)) {
     return 0;
   }
+  const advancedCount = matched.filter((entry) =>
+    entry.subject.endsWith("II")
+  ).length;
+  if (advancedCount < (rule.minAdvanced ?? 0)) {
+    return 0;
+  }
   if (rule.type === "rawPercent") {
     return matched.reduce(
       (sum, entry) =>
@@ -470,8 +587,17 @@ const inquiryTrackBonus = (
   if (metricSum <= 0) {
     return 0;
   }
-  const matchedSum = matched.reduce((sum, entry) => sum + entry.metricValue, 0);
-  return inquiryAreaScore * (matchedSum / metricSum) * (rule.value / 100);
+  // Ⅱ 과목에 다른 비율을 주면 과목마다 자기 비율을 쓴다.
+  const weightedSum = matched.reduce(
+    (sum, entry) =>
+      sum +
+      entry.metricValue *
+        (entry.subject.endsWith("II")
+          ? (rule.advancedValue ?? rule.value)
+          : rule.value),
+    0
+  );
+  return inquiryAreaScore * (weightedSum / metricSum / 100);
 };
 
 const isSocialInquiry = (subject: InquirySubject): boolean =>
@@ -572,7 +698,7 @@ export const calcSensitivity = (
     formula
   ).convertedScore;
 
-  const delta = ((shifted - base) * direction) / formula.totalScore;
+  const delta = ((shifted - base) * direction) / scoringRange(formula);
   return roundTo3(Math.max(delta * 100, SENSITIVITY_MIN));
 };
 
@@ -586,7 +712,8 @@ export const calcEnglishLoss = (
   /** 상위 영역 선택 대학은 학생별 영어 비율 (resolveAreaRatios) */
   englishRatio = formula.ratios.english
 ): number => {
-  const { english, totalScore } = formula;
+  const { english } = formula;
+  const totalScore = scoringRange(formula);
   if (english.type === "subtract") {
     const { penaltyByGrade } = english;
     return roundTo3(
@@ -642,7 +769,9 @@ export const convertScore = (
   score: SuneungScore,
   formula: ConversionFormula
 ): ScoreConversion => {
-  const { metric, baseMax, totalScore } = formula;
+  const { metric, baseMax } = formula;
+  // 영역 배점은 기본점수를 뺀 범위 안에서 나눈다. 기본점수는 마지막에 더한다.
+  const totalScore = scoringRange(formula);
 
   // 2. 영역별 지표값 추출
   const koreanMetric =
@@ -655,6 +784,7 @@ export const convertScore = (
       : score.math.percentile;
   const inquiryUsage = resolveInquiryUsage(score, formula);
   const ratios = resolveAreaRatios(score, formula, inquiryUsage);
+  const assigned = resolveSelectionRatios(score, formula, inquiryUsage);
 
   // 3. 정규화
   const koreanScore = normalize(
@@ -669,12 +799,19 @@ export const convertScore = (
     ratios.math,
     totalScore
   );
-  const inquiryScore = normalize(
-    inquiryUsage.metricAverage,
-    baseMax.inquiry,
-    ratios.inquiry,
-    totalScore
-  );
+  const inquiryScore =
+    normalize(
+      inquiryUsage.metricAverage,
+      baseMax.inquiry,
+      ratios.inquiry,
+      totalScore
+    ) +
+    normalize(
+      inquiryUsage.runnerUp?.metricValue ?? 0,
+      baseMax.inquiry,
+      assigned.inquiry2nd ?? 0,
+      totalScore
+    );
 
   // 4. 가산점
   const bonusAdjustment =
@@ -713,12 +850,23 @@ export const convertScore = (
   }
 
   // 6. 한국사
+  const historyTable = formula.selection?.historyScoreByGrade;
+  const historySelected = historyTable
+    ? normalize(
+        historyTable[score.history.grade],
+        HISTORY_SELECTION_MAX,
+        assigned.history ?? 0,
+        totalScore
+      )
+    : 0;
   const historyAdjustment =
-    formula.history.type === "add"
+    historySelected +
+    (formula.history.type === "add"
       ? formula.history.scoreByGrade[score.history.grade]
-      : -formula.history.penaltyByGrade[score.history.grade];
+      : -formula.history.penaltyByGrade[score.history.grade]);
 
   const convertedScore =
+    (formula.baseScore ?? 0) +
     koreanScore +
     mathScore +
     inquiryScore +

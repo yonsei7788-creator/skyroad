@@ -13,7 +13,7 @@
 // - 판정 문장은 변수 뒤에 조사가 붙지 않게 쓴다("<영역>의 …", 숫자 뒤에는 "점").
 // ============================================================
 
-import { resolveAreaShares } from "../engine/convert-score.ts";
+import { resolveAreaShares, scoringRange } from "../engine/convert-score.ts";
 import type {
   BonusRule,
   ConversionFormula,
@@ -284,7 +284,7 @@ const lossInGapPoints = (
   if (metric === "convertedScore") {
     return { value: loss, amount: `환산점수 ${formatNumber(loss)}점` };
   }
-  const { totalScore } = evaluation.plan.formula;
+  const totalScore = scoringRange(evaluation.plan.formula);
   const { sensitivity } = evaluation;
   if (totalScore <= 0 || sensitivity === null || sensitivity <= 0) return null;
   const value = ((loss / totalScore) * 100) / sensitivity;

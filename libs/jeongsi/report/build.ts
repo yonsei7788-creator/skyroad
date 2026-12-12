@@ -23,6 +23,7 @@ import {
   calcEnglishLoss,
   convertScore,
   resolveAreaRatios,
+  scoringRange,
   selectionGroups,
 } from "../engine/convert-score.ts";
 import {
@@ -63,6 +64,7 @@ import type {
   PlanEvaluation,
   RiskAppetite,
   ScoreArea,
+  SelectionItem,
   ScoreMetric,
   SubjectRestriction,
   SuneungGrade,
@@ -291,6 +293,13 @@ const AREA_SHORT_LABEL: Record<ScoreArea, string> = {
   inquiry: "탐",
 };
 
+/** 선택 반영 대상 약칭. 탐구를 과목별로 경쟁시키는 대학은 탐구1·탐구2 로 쓴다 */
+const SELECTION_SHORT_LABEL: Record<SelectionItem, string> = {
+  ...AREA_SHORT_LABEL,
+  inquiry2nd: "탐(2과목째)",
+  history: "한국사",
+};
+
 /**
  * 반영비율 요약. 상위 영역 선택 대학은 대상 영역 비율이 학생마다
  * 달라지므로 고정 비율 대신 규칙을 적는다.
@@ -319,7 +328,7 @@ export const formatRatioSummary = (
   const rule = groups
     .map((group) => {
       const targets = group.areas
-        .map((area) => AREA_SHORT_LABEL[area])
+        .map((area) => SELECTION_SHORT_LABEL[area])
         .join(", ");
       return `${targets} 중 상위순 ${group.rankRatios.map(formatRatio).join(", ")}`;
     })
@@ -570,7 +579,7 @@ export const buildCutComparison = (
     cut.metric === "percentile"
       ? cut.value + evaluation.gapRatio
       : cut.value +
-        (evaluation.gapRatio / 100) * evaluation.plan.formula.totalScore;
+        (evaluation.gapRatio / 100) * scoringRange(evaluation.plan.formula);
   const latest = [...evaluation.cutHistory]
     .sort((a, b) => b.year - a.year)
     .find((entry) => entry.cut !== null);
@@ -697,6 +706,9 @@ export const buildUnitJudgement = (
     gapPoints: evaluation.gapPoints,
     gapRatio: evaluation.gapRatio,
     totalScore: evaluation.plan.formula.totalScore,
+    ...(evaluation.plan.formula.baseScore
+      ? { baseScore: evaluation.plan.formula.baseScore }
+      : {}),
     resultYears: evaluation.resultYears,
     safeCapped: evaluation.safeCapped,
     safeCapReasons: evaluation.safeCapReasons,

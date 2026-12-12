@@ -97,6 +97,8 @@ export interface UnitJudgement {
   gapRatio: number;
   /** 환산 만점 (가산점 제외) */
   totalScore: number;
+  /** 기본점수. 있으면 gapRatio 는 만점 − 기본점수 대비 % 다 */
+  baseScore?: number;
   /** 기준컷에 쓴 입결 학년도 */
   resultYears: number[];
   /** 격차는 안정 구간이지만 safeCapReasons 때문에 적정으로 낮췄는지 */
@@ -155,6 +157,8 @@ export interface ScoreBreakdown {
   bonusAdjustment: number;
   convertedScore: number;
   totalScore: number;
+  /** 기본점수. 있으면 만점 대비 % 는 만점 − 기본점수 기준 */
+  baseScore?: number;
 }
 
 // ─── PART 2. 나에게 유리한 대학 분석 ───

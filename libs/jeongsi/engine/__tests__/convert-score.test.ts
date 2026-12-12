@@ -10,6 +10,7 @@ import {
   resolveAreaRatios,
   resolveInquiryUsage,
   roundTo3,
+  scoringRange,
   toConvertedStandard,
 } from "../convert-score";
 import {
@@ -828,5 +829,183 @@ describe("총점 가산·사탐 가산·과목별 최고점", () => {
       3
     );
     expect(lacksConvertibleInquiry(baseScore, missing)).toBe(true);
+  });
+});
+
+describe("convertScore - 기본점수", () => {
+  /** 순천향대형: 800 + [영역 가중 합] × 2 → 만점 1000, 점수 범위 200 */
+  const baseScoreFormula: ConversionFormula = {
+    ...percentileFormula,
+    baseScore: 800,
+    bonus: undefined,
+  };
+
+  it("영역 점수는 만점 − 기본점수 안에서 나누고 기본점수를 더한다", () => {
+    // Arrange
+    // 국어 93 × 30% × 200 = 55.8, 수학 96 × 40% × 200 = 76.8, 탐구 95 × 30% × 200 = 57
+    // 800 + 189.6 + 영어 1등급 가산 10 + 한국사 1등급 가산 5 = 1004.6
+    const expected = 1004.6;
+
+    // Act
+    const result = convertScore(baseScore, baseScoreFormula);
+
+    // Assert
+    expect(result.areaScores.korean).toBe(55.8);
+    expect(result.areaScores.math).toBe(76.8);
+    expect(result.areaScores.inquiry).toBe(57);
+    expect(result.convertedScore).toBe(expected);
+  });
+
+  it("영어 손실 %는 기본점수를 뺀 범위 기준이다", () => {
+    // Arrange
+    // 1등급 가산 10 − 3등급 가산 6 = 4점 → 200점 범위의 2%
+    const expected = 2;
+
+    // Act
+    const result = calcEnglishLoss(baseScoreFormula, 3);
+
+    // Assert
+    expect(result).toBe(expected);
+  });
+
+  it("점수 범위는 만점에서 기본점수를 뺀 값이다", () => {
+    // Arrange & Act
+    const range = scoringRange(baseScoreFormula);
+
+    // Assert
+    expect(range).toBe(200);
+    expect(scoringRange(percentileFormula)).toBe(1000);
+  });
+});
+
+describe("convertScore - 선택 반영 확장", () => {
+  /** 영어 100점 기준 표를 영역 비율로 넣고, 가산·한국사 정책은 0 인 백분위 환산식 */
+  const selectionBase: ConversionFormula = {
+    ...percentileFormula,
+    ratios: { korean: 0, math: 0, english: 0, inquiry: 0 },
+    english: {
+      type: "ratioIncluded",
+      scoreByGrade: gradeTable({ 1: 100, 2: 90, 3: 80, 4: 70 }),
+    },
+    history: { type: "add", scoreByGrade: gradeTable({}) },
+    bonus: undefined,
+  };
+
+  it("탐구1·탐구2·한국사를 각각 후보로 줄 세운다 (목원대형)", () => {
+    // Arrange — 국93 수80 영3(80) 탐95·94 한4(75): 탐구1 60%, 탐구2 40%
+    const formula: ConversionFormula = {
+      ...selectionBase,
+      inquiryCount: 1,
+      selection: {
+        areas: [
+          "korean",
+          "math",
+          "english",
+          "inquiry",
+          "inquiry2nd",
+          "history",
+        ],
+        rankRatios: [60, 40],
+        rankBasis: "percentile",
+        historyScoreByGrade: gradeTable({ 1: 100, 2: 90, 3: 80, 4: 75 }),
+      },
+    };
+    const score: SuneungScore = {
+      ...baseScore,
+      math: { ...baseScore.math, percentile: 80 },
+      english: { grade: 3 },
+      inquiry2: { ...baseScore.inquiry2, percentile: 94 },
+      history: { grade: 4 },
+    };
+
+    // Act
+    const result = convertScore(score, formula);
+    const withHistory = convertScore(
+      { ...score, history: { grade: 1 } },
+      formula
+    );
+
+    // Assert — 95 × 0.6 × 10 + 94 × 0.4 × 10 = 946
+    expect(result.areaScores.inquiry).toBe(946);
+    expect(result.convertedScore).toBe(946);
+    // 한국사 1등급(100)이 1순위 60% → 600 + 탐구1 95 × 40% = 380
+    expect(withHistory.historyAdjustment).toBe(600);
+    expect(withHistory.convertedScore).toBe(980);
+  });
+
+  it("뒤 묶음은 앞 묶음에서 뽑힌 대상을 빼고 줄 세운다 (한림대형)", () => {
+    // Arrange — 국·영·수 중 1개 70% / 1순위 제외 국·영·수·탐 중 1개 30%
+    const formula: ConversionFormula = {
+      ...selectionBase,
+      inquiryCount: 2,
+      selection: {
+        areas: ["korean", "math", "english"],
+        rankRatios: [70],
+        rankBasis: "percentile",
+        extraGroups: [
+          { areas: ["korean", "math", "english", "inquiry"], rankRatios: [30] },
+        ],
+      },
+    };
+
+    // Act
+    const ratios = resolveAreaRatios(baseScore, formula);
+    const result = convertScore(baseScore, formula);
+
+    // Assert — 영어 1등급(100) 70%, 남은 국93·수96·탐92.5 중 수학 30%
+    expect(ratios).toEqual({ korean: 0, math: 30, english: 70, inquiry: 0 });
+    expect(result.convertedScore).toBe(988);
+  });
+
+  it("필수 대상은 순위와 무관하게 뽑고, 뽑힌 대상끼리 비율을 나눈다", () => {
+    // Arrange — 수학 필수 + 국·영·탐 중 상위 2개 → 3개를 성적 순 45/35/20
+    const formula: ConversionFormula = {
+      ...selectionBase,
+      selection: {
+        areas: ["korean", "math", "english", "inquiry"],
+        rankRatios: [45, 35, 20],
+        rankBasis: "areaScore",
+        requiredItems: ["math"],
+      },
+    };
+    const score: SuneungScore = {
+      ...baseScore,
+      math: { ...baseScore.math, percentile: 60 },
+    };
+
+    // Act
+    const ratios = resolveAreaRatios(score, formula);
+
+    // Assert — 영어 1.0, 탐구 0.95 가 뽑히고 국어 0.93 은 빠진다. 수학(0.6)은 3순위
+    expect(ratios).toEqual({ korean: 0, math: 20, english: 45, inquiry: 35 });
+  });
+
+  it("가산점 포함 순위면 비율 가산을 더한 값으로 줄 세운다", () => {
+    // Arrange — 국93, 수(미적분)90 + 10% = 99
+    const rule = {
+      areas: ["korean", "math"] as ("korean" | "math")[],
+      rankRatios: [100],
+      rankBasis: "percentile" as const,
+    };
+    const formula: ConversionFormula = {
+      ...selectionBase,
+      bonus: { mathElective: { 미적분: { type: "percent", value: 10 } } },
+      selection: { ...rule, rankIncludesBonus: true },
+    };
+    const score: SuneungScore = {
+      ...baseScore,
+      math: { ...baseScore.math, percentile: 90 },
+    };
+
+    // Act
+    const withBonus = resolveAreaRatios(score, formula);
+    const withoutBonus = resolveAreaRatios(score, {
+      ...formula,
+      selection: rule,
+    });
+
+    // Assert
+    expect(withBonus.math).toBe(100);
+    expect(withoutBonus.korean).toBe(100);
   });
 });

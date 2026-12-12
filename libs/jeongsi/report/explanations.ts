@@ -31,7 +31,11 @@ import {
   isSmallQuota,
   tierForGap,
 } from "../engine/classify.ts";
-import { calcEnglishLoss, resolveAreaRatios } from "../engine/convert-score.ts";
+import {
+  calcEnglishLoss,
+  resolveAreaRatios,
+  scoringRange,
+} from "../engine/convert-score.ts";
 import type {
   NotComparedGroup,
   NotListedRow,
@@ -228,7 +232,7 @@ const describeEnglishFactor = (
       points: 0,
     };
   }
-  const lossPoints = (lossPercent * formula.totalScore) / 100;
+  const lossPoints = (lossPercent * scoringRange(formula)) / 100;
   const text = `영어 ${grade}등급이라 1등급보다 환산점수 ${fmt(lossPoints)}점(만점 대비 ${fmt(lossPercent)}%) 덜 받습니다.`;
   const gap = evaluation.gapRatio;
   if (gap === null || !isExplainedTier(evaluation.tier)) {

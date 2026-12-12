@@ -100,17 +100,17 @@ export const GAP_BAND_PASS_RATES = {
 /**
  * 소수 모집 기준 (2027 모집인원). 이 인원 이하는 컷이 더 크게 움직여 안정으로 매기지 않는다.
  *
- * 실측(cut-movement, 2025 기준컷 → 2026 컷, 환산점수·같은 군, 2026-11-18): 모집인원 5명 이하
- * 101곳은 안정 하한(+4.0)의 다음 해 컷 통과 비율이 65%로, 6명 이상 201곳(79%)과 전체 기준
- * (75%)보다 낮았다. 안정 상한(+6.3)에서도 84%로 6명 이상(94%)보다 낮다. 그래서 격차가 안정
+ * 실측(cut-movement, 2025 기준컷 → 2026 컷, 환산점수·같은 군, 2026-12-13 재측정): 모집인원 5명
+ * 이하 184곳은 안정 하한(+4.0)의 다음 해 컷 통과 비율이 71%로, 6명 이상 394곳(80%)과 전체 기준
+ * (75%)보다 낮았다. 안정 상한(+6.3)에서도 88%로 6명 이상(93%)보다 낮다. 그래서 격차가 안정
  * 구간이어도 적정으로 두고(SafeCapReason "소수 모집"), 실측 비율은 소수 모집끼리 잰 값을 쓴다.
  */
 export const SMALL_QUOTA_MAX = 5;
 
 /** 위 실측의 안정 하한 통과 비율. cut-movement.test 가 데이터와 대조한다 */
 export const SMALL_QUOTA_SAFE_PASS_RATES = {
-  smallQuota: 0.65,
-  others: 0.79,
+  smallQuota: 0.71,
+  others: 0.8,
 } as const;
 
 /** 소수 모집 모집단위인지 */
@@ -203,7 +203,7 @@ export interface ClassifyInput {
   convertedScoreExcludingBonus: number;
   /** 백분위 입결 산출 기준별 학생 지표 */
   percentileByBasis: Record<PercentileBasis, number | null>;
-  /** 대학 환산 총점 만점 */
+  /** 판정 격차 단위의 기준 점수 (만점 − 기본점수, scoringRange) */
   totalScore: number;
   /** 올해 모집인원 */
   quota: number;

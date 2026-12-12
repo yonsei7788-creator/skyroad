@@ -22,6 +22,7 @@ import {
 } from "../../libs/jeongsi/data/index.ts";
 import { convertScore } from "../../libs/jeongsi/engine/convert-score.ts";
 import { DEPARTMENT_CATEGORY_MAP } from "../../libs/report/constants/department-category-map.ts";
+import { classifyDepartmentByKeyword } from "./department-keywords.ts";
 
 import type {
   SourceBonus,
@@ -38,6 +39,7 @@ import type {
 import type {
   AdmissionGroup,
   AreaSelectionRule,
+  SelectionItem,
   BonusPolicy,
   BonusRule,
   ConversionFormula,
@@ -336,7 +338,38 @@ const METRIC_BY_LABEL: Record<string, ScoreMetric> = {
 type DenominatorFamily = "percentile" | "fixed200" | "highest" | "weighted";
 
 const BASE_CONSTANT_PATTERN =
-  /기본\s*점수(?!\s*없음)|[{[(=]\s*\d{2,4}\s*\+|^\s*\d{2,4}\s*\+|\d+%\s*\+\s*\d+%|[×x]\s*\d+(?:\.\d+)?\s*\+\s*\d{2,4}(?![\d.]|\s*[×x%])/;
+  /기본\s*점수(?!\s*없음)|[{[(=]\s*\d{2,4}\s*\+|^\s*\d{2,4}\s*\+|\(\s*\d+%\s*\+\s*\d+%\s*×|[×x]\s*\d+(?:\.\d+)?\s*\+\s*\d{2,4}(?![\d.]|\s*[×x%])/;
+
+/**
+ * 산출식 원문의 기본점수 (모든 지원자에게 똑같이 더하는 상수).
+ * - 맨 앞 상수: "800 + [...] × 2", "=90 + {...}", "전형총점 = 기본점수 700 + [...]"
+ * - 배율 뒤 상수: "(상위 3개 영역 평균×8.5+150)×수능 반영비율(50%)" → 150 × 50%
+ * - 영역 기본점수: "영역 기본점수(800×비율) + ..." → 800
+ * - 비율 기본점수: "만점 × 비율 × (60% + 40% × 백분위/100)" → 만점 × 60%
+ * 원문에서 읽지 못하면 null (BASE_CONSTANT_PATTERN 에 걸리면 제외한다).
+ */
+const resolveBaseScore = (text: string, totalScore: number): number | null => {
+  const leading = text.match(
+    /^\s*(?:[^\d=]{0,12}=\s*)?(?:기본\s*점수\s*)?[{[(]?\s*(\d{2,4})\s*\+/
+  );
+  const areaBase = text.match(/기본\s*점수\s*\(\s*([\d,]+)\s*×\s*비율\s*\)/);
+  const shareBase = text.match(/\(\s*(\d+)%\s*\+\s*(\d+)%\s*×/);
+  const afterMultiplier = text.match(
+    /[×x]\s*\d+(?:\.\d+)?\s*\+\s*(\d{2,4})(?![\d.]|\s*[×x%])/
+  );
+  let base: number | null = null;
+  if (leading) {
+    base = Number(leading[1]);
+  } else if (areaBase) {
+    base = Number(areaBase[1].replace(",", ""));
+  } else if (shareBase && Number(shareBase[1]) + Number(shareBase[2]) === 100) {
+    base = (totalScore * Number(shareBase[1])) / 100;
+  } else if (afterMultiplier) {
+    const share = text.match(/반영비율\s*\(\s*(\d+)%\s*\)/);
+    base = (Number(afterMultiplier[1]) * Number(share?.[1] ?? 100)) / 100;
+  }
+  return base !== null && base > 0 && base < totalScore ? base : null;
+};
 const RANK_TEXT_PATTERN = /정렬|순위별|가중치/;
 const COMMON_DENOMINATOR_PATTERN = /Σ\s*\(?\s*영역\s*최고/;
 const FIXED_200_PATTERN = /[÷/]\s*200(?![\d,])|200점\s*기준/;
@@ -503,9 +536,11 @@ const MATH_ELECTIVE_PATTERNS: [MathElective, RegExp][] = [
 ];
 
 const parseMathElectives = (text: string): MathElective[] =>
-  MATH_ELECTIVE_PATTERNS.filter(([, pattern]) => pattern.test(text)).map(
-    ([elective]) => elective
-  );
+  /^수학\s*\(전체\)$/.test(text.trim())
+    ? MATH_ELECTIVE_PATTERNS.map(([elective]) => elective)
+    : MATH_ELECTIVE_PATTERNS.filter(([, pattern]) => pattern.test(text)).map(
+        ([elective]) => elective
+      );
 
 const resolveRestrictions = (
   formula: SourceFormula,
@@ -544,6 +579,13 @@ const FREE_INQUIRY_NOTE_PATTERN = /사탐·과탐 중|사회\/과학|사회·과
 
 /** 과탐 전체에 주는 가산 */
 const SCIENCE_BONUS_TARGETS = new Set(["과학탐구(전체)", "과학탐구"]);
+/** "과탐Ⅰ·Ⅱ 또는 과탐Ⅱ·Ⅱ 2과목": 과탐 2과목 중 Ⅱ 과목이 하나 이상 (경상국립대) */
+const SCIENCE_WITH_ADVANCED_TARGET = /^과탐Ⅰ·Ⅱ\s*또는\s*과탐Ⅱ·Ⅱ\s*2과목$/;
+/** "수학이 상위 3개 반영영역에 포함될 때만": 선택 반영으로 뽑힌 영역에만 가산 */
+const SELECTED_AREA_CONDITION = /상위\s*\d개\s*반영\s*영역에\s*포함될\s*때만/;
+/** "자연계열 지원자 과탐 응시": 엑셀이 자연계열 반영방법(…-자연)에 붙인 조건 */
+const NATURAL_TRACK_CONDITION =
+  /^자연계열\s*(?:모집단위\s*)?지원자\s*과탐\s*응시$/;
 /** 과탐 2과목을 모두 응시해야 주는 가산 */
 const SCIENCE_PAIR_BONUS_TARGET =
   /^과학탐구\s*\(?2(과목|개 과목)\)?(\s*응시)?$/;
@@ -686,7 +728,24 @@ const resolveBonus = (
   });
   const rows: SourceBonus[] = [];
   for (const row of candidates) {
-    const applies = resolveBonusCondition(row.condition ?? "없음", unit);
+    const condition = row.condition ?? "없음";
+    const rowArea = row.area === "수학" ? "math" : "inquiry";
+    if (SELECTED_AREA_CONDITION.test(condition)) {
+      // 영역 환산점수 비율 가산은 뽑히지 않은 영역(비율 0)에서 0 이라 조건과 같다.
+      if (!selectedAreas.includes(rowArea) || row.unit !== "%") {
+        return fail(REASON.bonus);
+      }
+      rows.push(row);
+      continue;
+    }
+    if (NATURAL_TRACK_CONDITION.test(condition)) {
+      if (!/자연/.test(formula.id)) {
+        return fail(REASON.bonus);
+      }
+      rows.push(row);
+      continue;
+    }
+    const applies = resolveBonusCondition(condition, unit);
     if (applies === "unsupported") {
       return fail(REASON.bonus);
     }
@@ -733,7 +792,9 @@ const resolveBonus = (
       return fail(REASON.bonus);
     }
     const area = row.area === "수학" ? "math" : "inquiry";
-    if (onRawScore && selectedAreas.includes(area)) {
+    // 취득 점수 X% 가산은 영역 점수 X% 가산과 같다(영역 점수가 지표에 비례).
+    // 점수(점) 가산은 뽑힌 순위의 비율에 따라 1점의 값이 달라 옮길 수 없다.
+    if (onRawScore && unit !== "%" && selectedAreas.includes(area)) {
       return fail(REASON.bonus);
     }
 
@@ -763,9 +824,11 @@ const resolveBonus = (
 
     const target = row.targetSubjects ?? "";
     const isLevelRow = SCIENCE_LEVEL_BONUS_TARGET.test(target);
+    const withAdvanced = SCIENCE_WITH_ADVANCED_TARGET.test(target);
     const isScienceRow =
       SCIENCE_BONUS_TARGETS.has(target) ||
       SCIENCE_PAIR_BONUS_TARGET.test(target) ||
+      withAdvanced ||
       isLevelRow;
     const isSocialRow =
       SOCIAL_BONUS_TARGETS.has(target) || SOCIAL_PAIR_BONUS_TARGET.test(target);
@@ -789,9 +852,13 @@ const resolveBonus = (
       : unit === "%"
         ? { type: "percent", value, appliesTo }
         : { type: "point", value: round3(points), appliesTo };
-    const scienceRule = requiresTwoOfTrack(row)
-      ? { ...rule, minCount: 2 as const }
-      : rule;
+    const scienceRule: InquiryBonusRule = {
+      ...rule,
+      ...(requiresTwoOfTrack(row) || withAdvanced
+        ? { minCount: 2 as const }
+        : {}),
+      ...(withAdvanced ? { minAdvanced: 1 as const } : {}),
+    };
 
     if (isSocialRow) {
       if (bonus.socialInquiry) {
@@ -805,9 +872,32 @@ const resolveBonus = (
       if (bonus.scienceInquiry && levelRules.size === 0) {
         return fail(REASON.bonus);
       }
-      levelRules.add(JSON.stringify(scienceRule));
+      const level = target.match(SCIENCE_LEVEL_BONUS_TARGET)?.[1];
+      levelRules.add(JSON.stringify({ ...scienceRule, value: 0 }));
       if (levelRules.size > 1) {
         return fail(REASON.bonus);
+      }
+      // 과학Ⅰ·과학Ⅱ 비율이 다르면(과목마다 비율 가산일 때만) Ⅱ 과목 비율을 따로 둔다.
+      const previous = bonus.scienceInquiry;
+      if (previous) {
+        const [one, two] =
+          level === "Ⅰ"
+            ? [scienceRule.value, previous.value]
+            : [previous.value, scienceRule.value];
+        if (one !== two) {
+          if (
+            scienceRule.type !== "percent" ||
+            scienceRule.appliesTo !== "each"
+          ) {
+            return fail(REASON.bonus);
+          }
+          bonus.scienceInquiry = {
+            ...scienceRule,
+            value: one,
+            advancedValue: two,
+          };
+        }
+        continue;
       }
     } else if (bonus.scienceInquiry) {
       return fail(REASON.bonus);
@@ -1003,10 +1093,12 @@ interface FormulaOverride {
  * 산출식 원문만으로는 해석되지 않아 대학 공식 계산예시로 확정한 값.
  * 대학코드 단위로 적용한다. 항목을 늘릴 때는 근거를 함께 적는다.
  */
+// 엑셀 산출식 원문을 그대로 옮기는 보정만 둔다(사용자 결정 2026-12-13: 엑셀에 없는
+// 계산 방법 금지). 성균관대 ÷200 은 엑셀 산출식·계산예시 어디에도 없어 넣지 않는다.
 const FORMULA_OVERRIDES: Record<string, FormulaOverride> = {
-  // 경희대: [Y÷2×(수능반영총점÷100)], Y = Σ 표준점수×비율.
-  // 공식 예시 "국128·수136·탐 변표 65.45+63.03 → 390.504"(인문)에서
-  // 수능반영총점 = 600, 즉 표준점수 ÷ 200 × 비율 × 600 이다.
+  // 경희대: 엑셀 산출식 [Y÷2×(수능반영총점÷100)], Y = Σ 표준점수×비율.
+  // 엑셀 "대학 공식 계산예시" 칸 "국128·수136·탐 변표 65.45+63.03 → 390.504"(인문)가
+  // 수능반영총점 = 600 으로 정해 준다. 즉 표준점수 ÷ 200 × 비율 × 600 이다.
   KHU: { totalScore: 600, family: "fixed200" },
   // 서울대: 국어 + 수학×1.2 + 탐구 과목별 합×0.8 − 감점. 배율 없음.
   // 수능 환산 만점이 공시되지 않아 추정 최고점으로 만점을 산출한다.
@@ -1019,15 +1111,60 @@ const FORMULA_OVERRIDES: Record<string, FormulaOverride> = {
   // 2026 입결 환산점수(자율전공 자연 70% 133.1)가 이 척도와 같다.
   HIU: { scale: 1 },
   HIUS: { scale: 1 },
-  // 성균관대: 산출식 원문은 "높은 표준점수×0.45 + …"이고 만점은 1000.
-  // 표준점수 ÷ 200 × 비율 × 1000 (= 표준점수 × 비율 × 5) 이어야 2025·2026
-  // 입결 환산점수(자유전공계열 70% 656~659)와 척도가 맞는다.
-  SKKU: { family: "fixed200" },
-  SKKUS: { family: "fixed200" },
   // 경일대: 영역점수 = 백분위 × 비율 × 4 (400점 기준) 합 + 한국사 → × 0.9.
   // 배율 전 합계가 400점 기준이라 한국사 가산 배율은 3.6 이 아니라 0.9.
   // 공식 예시 "간호 297.00 × 0.9 = 267.30", "인문 309.97 × 0.9 = 278.97".
   KIU: { preScale: 0.9 },
+};
+
+/**
+ * 표준점수를 그대로 더하는 산출식의 배율 ("국어 + 수학 + 영어 환산표준점수 + 탐구 2과목 합",
+ * "[국어 + 수학 + 탐구 × 2 + 영어] × 1.25", "[…] × 10/8").
+ * 가장 작은 반영비율 영역의 계수가 1 이고, 원문 맨 뒤 배율을 곱한다.
+ * 정규화(÷·최고점·백분위) 서술이 있으면 이 형태가 아니라 null.
+ */
+const plainSumScaleOf = (
+  text: string,
+  weights: AreaWeights,
+  metrics: Metrics
+): number | null => {
+  // 맨 뒤 배율과 그 설명, 만점 표기("(최고 800점 기준)"), 제2외국어/한문 대체 안내는 정규화 서술이 아니다.
+  const body = text
+    .replace(
+      /\]\s*×\s*[\d.]+(?:\s*\/\s*\d+)?(?:\s*×\s*100%)?(?:\s*\([^)]*\))?/,
+      "]"
+    )
+    .replace(/\(최고\s*[\d,]+점\s*기준\)/, "")
+    .replace(/\(제2외국어\/한문[^)]*\)/, "");
+  if (
+    (body.match(/\+/g) ?? []).length < 3 ||
+    /÷|\/|최고|백분위|비율|평균|Σ|소계|상위\s*\d개\s*영역/.test(body) ||
+    (["korean", "math", "inquiry"] as const).some(
+      (area) => weights[area] > 0 && metrics[area] === "percentile"
+    )
+  ) {
+    return null;
+  }
+  const positive = Object.values(weights).filter((value) => value > 0);
+  if (positive.length < 3) {
+    return null;
+  }
+  const minWeight = Math.min(...positive);
+  // 비율이 다른 영역은 원문에 그 배수("× 2")가 적혀 있어야 한다.
+  const multiples = [...new Set(positive.map((value) => value / minWeight))];
+  if (
+    multiples.some(
+      (multiple) =>
+        multiple !== 1 && !new RegExp(`×\\s*${multiple}(?![\\d.])`).test(body)
+    )
+  ) {
+    return null;
+  }
+  const outer = text.match(/\]\s*×\s*([\d.]+)(?:\s*\/\s*(\d+))?/);
+  const outerScale = outer
+    ? Number(outer[1]) / (outer[2] ? Number(outer[2]) : 1)
+    : 1;
+  return (100 / minWeight) * outerScale;
 };
 
 /** 가중치형 배율: "× 1,000/800", "총점(800) × 반영점수/800", "합계 560점 … ×1,000" */
@@ -1283,67 +1420,223 @@ const SELECTION_AREA_RULES = new Set([
   "혼합",
 ]);
 
-/**
- * 엔진 규칙으로 옮길 수 없는 선택 반영 원문.
- * - 한국사·제2외국어/한문이 선택 후보 (엔진 영역이 아님)
- * - 탐구 과목 단위 선택 (탐구1·탐구2 를 각각 한 영역으로 셈)
- * - 가산점 포함 점수로 순위 결정
- * - 중첩 선택 ("1순위 제외 … 중", "나머지 … 중", 두 묶음 각각 순위)
- */
-const UNSUPPORTED_SELECTION_PATTERN =
-  /한국사|제2외국어|한문|가산|탐구\s*1\s*·|탐구1|탐구2|묶음|1순위\s*제외|나머지|필수\s*미반영|또는/;
-
 /** 두 묶음을 따로 줄 세우는 원문 (가천대 "국어·수학 중 … 40%·30% + 영어·탐구 중 … 20%·10%") */
-const TWO_GROUP_PATTERN = /\(두 묶음 각각 순위\)$/;
+const TWO_GROUP_PATTERN = /\s*\(두 묶음 각각 순위\)$/;
 
-const AREA_BY_NAME: [string, ScoreArea][] = [
-  ["국어", "korean"],
-  ["수학", "math"],
-  ["영어", "english"],
-  ["탐구", "inquiry"],
-];
+/** 앞 묶음에서 뽑히지 않은 대상을 다시 후보로 삼는 원문 ("나머지", "1순위 제외", "미반영 영역") */
+const REMAINDER_PATTERN = /나머지|미반영|1순위\s*제외/;
 
-type SelectionGroup = { areas: ScoreArea[]; rankRatios: number[] };
+/** 가산점을 더한 값으로 순위를 매기는 원문 */
+const RANK_WITH_BONUS_PATTERN = /가산점\s*(?:포함|부여\s*후|반영)/;
 
-/** "국어·수학 중 우수 영역 순 40%·30%" → { [korean, math], [40, 30] }. 영역 수와 비율 수가 다르면 null */
-const parseSelectionGroup = (part: string): SelectionGroup | null => {
-  const [targets, rest] = part.split(/\s중\s/);
-  if (rest === undefined) {
-    return null;
-  }
-  const areas = AREA_BY_NAME.filter(([name]) => targets.includes(name)).map(
-    ([, area]) => area
+type SelectionGroup = { areas: SelectionItem[]; rankRatios: number[] };
+
+const SELECTION_ITEM_NAME: Record<SelectionItem, string> = {
+  korean: "국어",
+  math: "수학",
+  english: "영어",
+  inquiry: "탐구",
+  inquiry2nd: "탐구2",
+  history: "한국사",
+};
+
+const isScoreArea = (item: SelectionItem): item is ScoreArea =>
+  item !== "history" && item !== "inquiry2nd";
+
+/**
+ * 선택 대상 원문 → 대상 목록.
+ * 탐구1·탐구2 를 따로 적으면 과목 단위 경쟁(inquiry, inquiry2nd)이다.
+ * 제2외국어/한문은 엔진 입력에 없는 과목이라 후보가 될 학생이 없다.
+ */
+const parseSelectionTargets = (text: string): SelectionItem[] => {
+  const items: SelectionItem[] = [];
+  if (text.includes("국어")) items.push("korean");
+  if (text.includes("수학")) items.push("math");
+  if (text.includes("영어")) items.push("english");
+  if (/탐구/.test(text)) items.push("inquiry");
+  if (/탐구\s*2(?!\s*과목)/.test(text)) items.push("inquiry2nd");
+  if (text.includes("한국사")) items.push("history");
+  return items;
+};
+
+/** "1순위 70%:", "필수영역:" 같은 머리말. 비율이 있으면 그 묶음의 비율이다 */
+const GROUP_LABEL_PATTERN =
+  /^\s*(?:\d순위\s*(\d+(?:\.\d+)?)%|[^:·]{1,8}영역)\s*:\s*/;
+
+/** 묶음 원문의 순위별 비율. 선택 수(count)를 알면 "각 X%"·"평균 X%" 를 펼친다 */
+const parseGroupRatios = (text: string, count: number | null): number[] => {
+  const list = text.match(
+    /(\d+(?:\.\d+)?(?:\s*[/·,]\s*\d+(?:\.\d+)?)+)\s*%?\)?/
   );
-  const rankRatios = [...rest.matchAll(/(\d+(?:\.\d+)?)%/g)].map((match) =>
+  if (list && /%|\(/.test(text)) {
+    const values = list[1].split(/[/·,]/).map((value) => Number(value.trim()));
+    if (
+      values.length >= 2 &&
+      values.every((value) => value > 0 && value <= 100)
+    ) {
+      return values;
+    }
+  }
+  const each = text.match(/각\s*(?:\d+점\s*=\s*)?(\d+(?:\.\d+)?)%/);
+  if (each && count) return Array(count).fill(Number(each[1]));
+  const average = text.match(/평균\s*(\d+(?:\.\d+)?)%/);
+  if (average && count) return Array(count).fill(Number(average[1]) / count);
+  return [...text.matchAll(/(?:=\s*)?(\d+(?:\.\d+)?)%/g)].map((match) =>
     Number(match[1])
   );
-  return areas.length >= 2 && rankRatios.length === areas.length
-    ? { areas, rankRatios }
-    : null;
 };
 
-/** 묶음끼리 영역이 겹치지 않고 합치면 대상 영역 전체여야 한다 */
-const parseSelectionGroups = (
+/**
+ * 선택 반영 원문 → 묶음 목록. 대상 앞에 " 중 " 이 있는 조각이 묶음이다.
+ * "+"·"/" 로 나뉜 조각 중 " 중 " 이 없는 것은 고정 영역("영어 20%")이거나
+ * 바로 앞 묶음의 다음 순위 비율("차상위 40%")이다.
+ * 원문으로 비율을 다 읽지 못하면 null.
+ */
+const parseSelectionText = (
   rule: string,
-  targets: ScoreArea[]
+  columnRatios: number[] | null
 ): SelectionGroup[] | null => {
-  const groups = rule
+  const groups: (SelectionGroup & { count: number | null })[] = [];
+  const parts = rule
     .replace(TWO_GROUP_PATTERN, "")
-    .split("+")
-    .map(parseSelectionGroup);
-  if (groups.length !== 2 || groups.some((group) => group === null)) {
+    .split(/\s\+\s|\s\/\s|(?<=%)\s*\+\s*/);
+  for (const raw of parts) {
+    const label = raw.match(GROUP_LABEL_PATTERN);
+    const part = raw.replace(GROUP_LABEL_PATTERN, "");
+    const [targetText, rest] = part.split(/\s중\s/);
+    if (rest === undefined) {
+      // 영역 이름이 없는 조각만 앞 묶음의 다음 순위다("차상위 영역 40%").
+      const previous = groups.at(-1);
+      if (
+        previous &&
+        /상위|순위/.test(part) &&
+        parseSelectionTargets(part).length === 0
+      ) {
+        previous.rankRatios.push(...parseGroupRatios(part, null));
+        previous.count = null;
+      }
+      continue;
+    }
+    const targets = parseSelectionTargets(targetText);
+    const remainder = REMAINDER_PATTERN.test(targetText)
+      ? groups.flatMap((group) => group.areas)
+      : [];
+    const areas = [...new Set([...remainder, ...targets])];
+    const countText = rest.match(/(\d)\s*(?:개|과목)/);
+    const count = countText ? Number(countText[1]) : null;
+    const rankRatios = label?.[1]
+      ? [Number(label[1])]
+      : parseGroupRatios(rest, count);
+    groups.push({ areas, rankRatios, count });
+  }
+  if (groups.length === 0) {
     return null;
   }
-  const valid = groups as SelectionGroup[];
-  const covered = valid.flatMap((group) => group.areas);
-  return covered.length === targets.length &&
-    targets.every((area) => covered.includes(area))
-    ? valid
+  // 한 묶음 규칙이 원문에 비율을 적지 않았으면("높은 3과목 각 100점") 칸의 순위별 비율을 쓴다.
+  if (
+    groups.length === 1 &&
+    groups[0].rankRatios.length === 0 &&
+    columnRatios
+  ) {
+    groups[0].rankRatios = columnRatios;
+  }
+  const valid = groups.every(
+    ({ areas, rankRatios, count }) =>
+      areas.length >= 1 &&
+      rankRatios.length >= 1 &&
+      rankRatios.length <= areas.length &&
+      (count === null || count === rankRatios.length)
+  );
+  return valid
+    ? groups.map(({ areas, rankRatios }) => ({ areas, rankRatios }))
     : null;
 };
 
-/** 선택 반영의 모든 묶음 영역 */
-const selectionAreas = (rule: AreaSelectionRule): ScoreArea[] => [
+/**
+ * "A: 국30·수35·영15·탐20 / B: 국20·수35·영15·탐30 중 상위 점수" (두 방식 중 높은 점수).
+ * 두 영역의 비율만 서로 바뀌면 "두 영역 중 영역 환산점수가 높은 쪽에 큰 비율"과
+ * 같은 값이라 한 묶음 선택으로 옮긴다. 그 밖의 형태는 null.
+ */
+const parseAlternativeRatios = (rule: string): SelectionGroup | null => {
+  const match = rule.match(/^A:\s*(.+?)\s*\/\s*B:\s*(.+?)\s*중\s*상위\s*점수$/);
+  if (!match) return null;
+  const parse = (text: string): Partial<Record<ScoreArea, number>> =>
+    Object.fromEntries(
+      [...text.matchAll(/(국|수|영|탐)\s*(\d+(?:\.\d+)?)/g)].map((entry) => [
+        { 국: "korean", 수: "math", 영: "english", 탐: "inquiry" }[entry[1]],
+        Number(entry[2]),
+      ])
+    );
+  const a = parse(match[1]);
+  const b = parse(match[2]);
+  const differing = (Object.keys(a) as ScoreArea[]).filter(
+    (area) => a[area] !== b[area]
+  );
+  if (differing.length !== 2) return null;
+  const [first, second] = differing;
+  if (a[first] !== b[second] || a[second] !== b[first]) return null;
+  const high = Math.max(a[first] ?? 0, a[second] ?? 0);
+  const low = Math.min(a[first] ?? 0, a[second] ?? 0);
+  return { areas: [first, second], rankRatios: [high, low] };
+};
+
+// 원문 파서 자기 점검: 엑셀 원문 형태별 기대 결과. 어긋나면 데이터 생성을 멈춘다.
+(() => {
+  const cases: [string, SelectionGroup[] | null][] = [
+    [
+      "국어·수학·영어·탐구1·탐구2·한국사 중 최우수 2개 영역(과목): 최상위 60% + 차상위 40%",
+      [
+        {
+          areas: [
+            "korean",
+            "math",
+            "english",
+            "inquiry",
+            "inquiry2nd",
+            "history",
+          ],
+          rankRatios: [60, 40],
+        },
+      ],
+    ],
+    [
+      "국어·영어·수학 중 백분위 상위 2개 영역 각 35% + 탐구(1과목)·한국사 중 상위 1개 30%",
+      [
+        { areas: ["korean", "math", "english"], rankRatios: [35, 35] },
+        { areas: ["inquiry", "history"], rankRatios: [30] },
+      ],
+    ],
+    [
+      "국어·수학·한국사 중 우수 2개 영역 평균 50% + 미반영 영역(영어·탐구 등) 중 우수 1개 영역 50%",
+      [
+        { areas: ["korean", "math", "history"], rankRatios: [25, 25] },
+        {
+          areas: ["korean", "math", "history", "english", "inquiry"],
+          rankRatios: [50],
+        },
+      ],
+    ],
+    [
+      "1순위 70%: 국어·영어·수학 중 최상위 1개 / 2순위 30%: 1순위 제외 국어·영어·수학·탐구(2과목 평균) 중 최상위 1개",
+      [
+        { areas: ["korean", "math", "english"], rankRatios: [70] },
+        { areas: ["korean", "math", "english", "inquiry"], rankRatios: [30] },
+      ],
+    ],
+    ["국어·수학·탐구(사회·과학·직업)·한국사 중 2과목(합 240점)", null],
+  ];
+  for (const [rule, expected] of cases) {
+    const actual = parseSelectionText(rule, null);
+    if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+      throw new Error(
+        `선택 반영 원문 해석이 기대와 다릅니다: ${rule} → ${JSON.stringify(actual)}`
+      );
+    }
+  }
+})();
+
+/** 선택 반영의 모든 묶음 대상 */
+const selectionAreas = (rule: AreaSelectionRule): SelectionItem[] => [
   ...rule.areas,
   ...(rule.extraGroups ?? []).flatMap((group) => group.areas),
 ];
@@ -1385,15 +1678,12 @@ const parseRankRatios = (
     return listed.slice(0, count);
   }
   const spelled = (selection.rule ?? "").match(
-    /(\d+(?:\.\d+)?)(?:\s*\/\s*(\d+(?:\.\d+)?))+\s*%/
+    /(\d+(?:\.\d+)?)(?:\s*[/·,]\s*(\d+(?:\.\d+)?))+/
   );
   if (!spelled) {
     return null;
   }
-  const values = spelled[0]
-    .replace("%", "")
-    .split("/")
-    .map((value) => Number(value.trim()));
+  const values = spelled[0].split(/[/·,]/).map((value) => Number(value.trim()));
   return values.length === count ? values : null;
 };
 
@@ -1409,59 +1699,113 @@ const resolveSelection = (
     return fail(REASON.areaRule);
   }
   const rule = selection.rule ?? "";
-  const twoGroups = TWO_GROUP_PATTERN.test(rule);
-  if (UNSUPPORTED_SELECTION_PATTERN.test(rule.replace(TWO_GROUP_PATTERN, ""))) {
-    return fail(REASON.areaRule);
-  }
 
-  const areas = SELECTION_AREAS.filter(
+  const alternative = parseAlternativeRatios(rule);
+  const columnCount = toNumber(selection.count);
+  const columnRatios =
+    columnCount !== null && Number.isInteger(columnCount) && columnCount >= 1
+      ? parseRankRatios(selection, columnCount)
+      : null;
+  // 한 묶음 규칙은 엑셀 선택 칸(대상·영역 수·순위별 비율)을 쓴다. 원문은 칸에 없는
+  // 대상(탐구1·탐구2, 한국사)과 여러 묶음 구조를 읽을 때만 쓴다.
+  const columnAreas = SELECTION_AREAS.filter(
     (area) => selection.targets?.[area] === true
   );
-  const count = toNumber(selection.count);
-  const rankBasis = RANK_BASIS_BY_LABEL[String(selection.rankBasis)];
-  if (twoGroups) {
-    const groups = parseSelectionGroups(rule, areas);
-    if (!groups || !rankBasis || rankBasis === "standard") {
-      return fail(REASON.areaRule);
-    }
-    if (areas.includes("english") && formula.english.mode !== "비율포함") {
-      return fail(REASON.areaRule);
-    }
-    const [first, ...extraGroups] = groups;
-    return ok({ ...first, rankBasis, extraGroups });
+  const columnGroup =
+    columnRatios && columnAreas.length >= 2
+      ? { areas: columnAreas as SelectionItem[], rankRatios: columnRatios }
+      : null;
+  const textGroups = parseSelectionText(rule, columnRatios);
+  const extendsColumns =
+    textGroups?.length === 1 &&
+    textGroups[0].areas.some((item) => !isScoreArea(item));
+  let groups: SelectionGroup[] | null;
+  if (alternative) {
+    groups = [alternative];
+  } else if (textGroups && textGroups.length >= 2) {
+    groups = textGroups;
+  } else if (textGroups && extendsColumns) {
+    groups = [
+      {
+        areas: textGroups[0].areas,
+        rankRatios: columnRatios ?? textGroups[0].rankRatios,
+      },
+    ];
+  } else {
+    groups = columnGroup ? [columnGroup] : textGroups;
   }
-  if (
-    areas.length < 2 ||
-    count === null ||
-    !Number.isInteger(count) ||
-    count < 1 ||
-    count > areas.length ||
-    !rankBasis
-  ) {
+  const rankBasis = alternative
+    ? "areaScore"
+    : RANK_BASIS_BY_LABEL[String(selection.rankBasis)];
+  if (!groups || !rankBasis) {
     return fail(REASON.areaRule);
   }
-  const listedRatios = parseRankRatios(selection, count);
-  if (!listedRatios) {
+  const literalThird = LITERAL_THIRD_PATTERN.test(formula.formulaText ?? "");
+  const [first, ...extraGroups] = groups.map((group) => ({
+    ...group,
+    rankRatios: literalThird
+      ? group.rankRatios
+      : group.rankRatios.map(snapThirds),
+  }));
+  const items = [...new Set(groups.flatMap((group) => group.areas))];
+  if (items.length < 2) {
     return fail(REASON.areaRule);
   }
-  const rankRatios = LITERAL_THIRD_PATTERN.test(formula.formulaText ?? "")
-    ? listedRatios
-    : listedRatios.map(snapThirds);
 
-  // 순위 비교값이 대상 영역끼리 같은 척도여야 한다.
+  // 순위 비교값이 대상끼리 같은 척도여야 한다.
   if (rankBasis === "standard") {
-    const allStandard = areas.every(
-      (area) => area !== "english" && metrics[area] === "standard"
+    const allStandard = items.every(
+      (item) =>
+        (item === "korean" ||
+          item === "math" ||
+          item === "inquiry" ||
+          item === "inquiry2nd") &&
+        metrics[item === "inquiry2nd" ? "inquiry" : item] === "standard"
     );
     if (!allStandard) {
       return fail(REASON.areaRule);
     }
   }
-  if (areas.includes("english") && formula.english.mode !== "비율포함") {
+  if (items.includes("english") && formula.english.mode !== "비율포함") {
     return fail(REASON.areaRule);
   }
 
-  return ok({ areas, rankRatios, rankBasis });
+  // "수학 필수 + …" 처럼 선택 대상 중 늘 반영하는 영역
+  const requiredItems = items.filter((item) =>
+    new RegExp(`${SELECTION_ITEM_NAME[item]}\\s*필수`).test(rule)
+  );
+
+  // 한국사 후보: 엑셀 한국사 등급점수표(100점 기준)를 백분위 자리에 쓴다.
+  let historyScoreByGrade: GradeScoreTable | undefined;
+  if (items.includes("history")) {
+    const allPercentile = items.every(
+      (item) =>
+        item === "english" ||
+        item === "history" ||
+        metrics[item === "inquiry2nd" ? "inquiry" : item] === "percentile"
+    );
+    const table = toGradeTable(
+      historyTableById.get(formula.history.tableId ?? ""),
+      (value) => value
+    );
+    if (
+      !allPercentile ||
+      !table ||
+      Object.values(table).some((value) => value < 0 || value > 100)
+    ) {
+      return fail(REASON.areaRule);
+    }
+    historyScoreByGrade = table;
+  }
+
+  return ok({
+    ...first,
+    rankBasis,
+    ...(extraGroups.length > 0 ? { extraGroups } : {}),
+    ...(RANK_WITH_BONUS_PATTERN.test(rule) ? { rankIncludesBonus: true } : {}),
+    ...(requiredItems.length > 0 ? { requiredItems } : {}),
+    ...(historyScoreByGrade ? { historyScoreByGrade } : {}),
+  });
 };
 
 /**
@@ -1477,7 +1821,7 @@ const scaleSelection = (
   ratios: AreaWeights,
   family: DenominatorFamily
 ): Outcome<AreaSelectionRule> => {
-  const allAreas = selectionAreas(rule);
+  const allAreas = selectionAreas(rule).filter(isScoreArea);
   const placed = allAreas.filter((area) => weights[area] > 0);
   if (family === "weighted" && placed.length !== allAreas.length) {
     return fail(REASON.areaRule);
@@ -1509,8 +1853,23 @@ const convertFormula = (
   track: string | undefined,
   department?: string
 ): Outcome<ConvertedFormula> => {
-  const korean = METRIC_BY_LABEL[String(formula.korean.metric)];
-  const math = METRIC_BY_LABEL[String(formula.math.metric)];
+  // 국어·수학 "미반영"은 비율 0 인 영역이다. 지표는 반영하는 쪽과 같게 둬
+  // 분모 판정에 영향을 주지 않는다.
+  const unreflected = {
+    korean: formula.korean.metric === "미반영",
+    math: formula.math.metric === "미반영",
+  };
+  if (unreflected.korean && unreflected.math) {
+    return fail(REASON.metric);
+  }
+  const korean =
+    METRIC_BY_LABEL[
+      String(unreflected.korean ? formula.math.metric : formula.korean.metric)
+    ];
+  const math =
+    METRIC_BY_LABEL[
+      String(unreflected.math ? formula.korean.metric : formula.math.metric)
+    ];
   const inquiry = METRIC_BY_LABEL[String(formula.inquiry.metric)];
   if (
     !korean ||
@@ -1524,9 +1883,19 @@ const convertFormula = (
 
   const override = FORMULA_OVERRIDES[formula.universityCode];
   const text = formula.formulaText ?? "";
-  if (BASE_CONSTANT_PATTERN.test(text)) {
+  // 기본점수는 빼고 남은 범위로 영역 배점을 풀고, 엔진 환산식에 baseScore 로 다시 더한다.
+  const sourceTotal = toNumber(formula.totalScore);
+  const baseScore =
+    BASE_CONSTANT_PATTERN.test(text) && sourceTotal !== null
+      ? resolveBaseScore(text, sourceTotal)
+      : null;
+  if (BASE_CONSTANT_PATTERN.test(text) && baseScore === null) {
     return fail(REASON.baseConstant);
   }
+  const scoringFormula =
+    baseScore !== null && sourceTotal !== null
+      ? { ...formula, totalScore: sourceTotal - baseScore }
+      : formula;
   const selection = resolveSelection(formula, { korean, math, inquiry });
   if (!selection.ok) {
     return fail(selection.reason);
@@ -1540,8 +1909,11 @@ const convertFormula = (
   }
 
   const { combine } = formula.inquiry;
+  const competesBySubject =
+    selection.value !== undefined &&
+    selectionAreas(selection.value).includes("inquiry2nd");
   let inquiryCount: 1 | 2;
-  if (combine === "상위 1과목") {
+  if (competesBySubject || combine === "상위 1과목") {
     inquiryCount = 1;
   } else if (
     (combine === "합" || combine === "평균") &&
@@ -1572,8 +1944,8 @@ const convertFormula = (
       : null;
 
   const ratios: Record<ScoreArea, number | null> = {
-    korean: toNumber(formula.korean.ratio),
-    math: toNumber(formula.math.ratio),
+    korean: unreflected.korean ? 0 : toNumber(formula.korean.ratio),
+    math: unreflected.math ? 0 : toNumber(formula.math.ratio),
     english:
       formula.english.mode === "비율포함" ? toNumber(formula.english.ratio) : 0,
     inquiry: toNumber(formula.inquiry.ratio),
@@ -1583,11 +1955,37 @@ const convertFormula = (
   const placedGroups = selection.value
     ? [selection.value, ...(selection.value.extraGroups ?? [])]
     : [];
-  placedGroups.forEach((group) => {
-    group.areas.forEach((area, index) => {
-      ratios[area] = group.rankRatios[index] ?? 0;
+  // 순위별 비율을 아직 자리값이 없는 영역에 차례로 놓고(합이 100 이 되도록),
+  // 남은 대상 영역은 0 이다. 한국사·탐구 둘째 과목은 엔진 영역이 아니라 건너뛴다.
+  const placedAreas = new Set<ScoreArea>();
+  for (const group of placedGroups) {
+    const open = group.areas
+      .filter(isScoreArea)
+      .filter((area) => !placedAreas.has(area));
+    group.rankRatios.forEach((value, index) => {
+      const area = open[index];
+      if (area) {
+        ratios[area] = value;
+        placedAreas.add(area);
+      }
     });
-  });
+  }
+  placedGroups
+    .flatMap((group) => group.areas.filter(isScoreArea))
+    .filter((area) => !placedAreas.has(area))
+    .forEach((area) => {
+      ratios[area] = 0;
+    });
+  const placedSum = placedGroups
+    .flatMap((group) => group.rankRatios)
+    .reduce((sum, value) => sum + value, 0);
+  const areaPlacedSum = [...placedAreas].reduce(
+    (sum, area) => sum + (ratios[area] ?? 0),
+    0
+  );
+  if (!nearlyEqual(placedSum, areaPlacedSum)) {
+    return fail(REASON.areaRule);
+  }
   if (Object.values(ratios).some((value) => value === null)) {
     return fail(REASON.ratioSum);
   }
@@ -1608,17 +2006,10 @@ const convertFormula = (
   const isWeighted =
     override?.scale !== undefined ||
     (!nearlyEqual(weightSum, 100) && explicitScaleOf(text) !== null);
-  const scaling = isWeighted
-    ? resolveWeightedScaling(
-        formula,
-        metrics,
-        weights,
-        combine,
-        tableMax,
-        override
-      )
+  const percentScaling = isWeighted
+    ? null
     : resolvePercentScaling(
-        formula,
+        scoringFormula,
         metrics,
         weights,
         tableMax,
@@ -1627,6 +2018,25 @@ const convertFormula = (
           ? Math.max(...Object.values(inquiryMaxBySubject))
           : null
       );
+  // 정규화 분모가 없는 산출식이면 표준점수를 그대로 더하는 원문인지 본다.
+  const plainScale =
+    percentScaling &&
+    !percentScaling.ok &&
+    percentScaling.reason === REASON.denominator &&
+    !selection.value
+      ? plainSumScaleOf(text, weights, metrics)
+      : null;
+  const scaling =
+    percentScaling && plainScale === null
+      ? percentScaling
+      : resolveWeightedScaling(
+          scoringFormula,
+          metrics,
+          weights,
+          combine,
+          tableMax,
+          plainScale !== null ? { ...override, scale: plainScale } : override
+        );
   if (!scaling.ok) {
     return fail(scaling.reason);
   }
@@ -1668,9 +2078,9 @@ const convertFormula = (
     !engineSelection.value.extraGroups
   ) {
     const [first] = engineSelection.value.areas;
-    if (first !== "english") {
+    if (first !== "english" && isScoreArea(first)) {
       for (const area of engineSelection.value.areas) {
-        if (area !== "english") {
+        if (area !== "english" && isScoreArea(area)) {
           baseMax[area] = baseMax[first];
         }
       }
@@ -1689,7 +2099,10 @@ const convertFormula = (
   if (!english.ok) {
     return fail(english.reason);
   }
-  const history = resolveHistory(formula, family, scaling.value.areaBase);
+  // 한국사가 선택 후보면 한국사 점수는 선택 반영이 넣는다.
+  const history = selection.value?.historyScoreByGrade
+    ? ok<HistoryPolicy>({ type: "add", scoreByGrade: ZERO_TABLE })
+    : resolveHistory(formula, family, scaling.value.areaBase);
   if (!history.ok) {
     return fail(history.reason);
   }
@@ -1698,7 +2111,7 @@ const convertFormula = (
   const bonus = resolveBonus(
     formula,
     base,
-    selection.value && selectionAreas(selection.value),
+    selection.value && selectionAreas(selection.value).filter(isScoreArea),
     {
       track,
       department,
@@ -1707,6 +2120,13 @@ const convertFormula = (
   if (!bonus.ok) {
     return fail(bonus.reason);
   }
+  // 탐구 두 번째 과목에 붙는 계열 가산은 엔진이 계산하지 않는다.
+  if (
+    competesBySubject &&
+    (bonus.value?.scienceInquiry || bonus.value?.socialInquiry)
+  ) {
+    return fail(REASON.bonus);
+  }
   const restrictions = resolveRestrictions(formula, inquiryCount);
   if (!restrictions.ok) {
     return fail(restrictions.reason);
@@ -1714,7 +2134,8 @@ const convertFormula = (
 
   const result: ConversionFormula = {
     formulaVersion: 1,
-    totalScore,
+    totalScore: totalScore + (baseScore ?? 0),
+    ...(baseScore !== null ? { baseScore } : {}),
     ratios: ratioValues,
     metric: metrics,
     inquiryCount,
@@ -1799,7 +2220,8 @@ const withSuffixVariants = (name: string): string[] => {
 };
 
 /**
- * 학과명 → 표준 카테고리. 맵에 없으면 표기 변형을 차례로 시도한다.
+ * 학과명 → 표준 카테고리. 맵에 없으면 표기 변형을 차례로 시도하고,
+ * 그래도 없으면 학과명의 전공 키워드로 분류한다(department-keywords.ts).
  * "정치행정학부 정치외교학" 처럼 학부 뒤에 전공이 붙으면 전공 쪽이
  * 더 구체적이므로 뒤 토큰부터 본다.
  */
@@ -1824,7 +2246,7 @@ const resolveCategory = (department: string): string | null => {
       return category;
     }
   }
-  return null;
+  return classifyDepartmentByKeyword(department);
 };
 
 // ─── 입결 ───

@@ -216,7 +216,9 @@ const JudgementBlock = ({ judgement }: { judgement: UnitJudgement }) => {
       "차이",
       `${formatGapPoints(judgement.gapPoints)}${
         judgement.metric === "convertedScore"
-          ? ` (만점 ${judgement.totalScore}점의 ${formatGapRatio(judgement.gapRatio)}%)`
+          ? judgement.baseScore
+            ? ` (기본점수 ${judgement.baseScore}점을 뺀 ${judgement.totalScore - judgement.baseScore}점의 ${formatGapRatio(judgement.gapRatio)}%)`
+            : ` (만점 ${judgement.totalScore}점의 ${formatGapRatio(judgement.gapRatio)}%)`
           : ""
       }`,
     ],

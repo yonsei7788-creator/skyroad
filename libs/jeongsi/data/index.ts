@@ -153,6 +153,15 @@ const readSource = async (
 
 const gradeScoreTableSchema = z.record(z.string(), z.number());
 
+const SELECTION_ITEM_SCHEMA = z.enum([
+  "korean",
+  "math",
+  "english",
+  "inquiry",
+  "inquiry2nd",
+  "history",
+]);
+
 const bonusRuleSchema = z.object({
   type: z.enum(["percent", "point", "rawPercent"]),
   value: z.number(),
@@ -162,11 +171,14 @@ const bonusRuleSchema = z.object({
 const inquiryBonusRuleSchema = bonusRuleSchema.extend({
   appliesTo: z.enum(["each", "total"]),
   minCount: z.literal(2).optional(),
+  minAdvanced: z.literal(1).optional(),
+  advancedValue: z.number().positive().optional(),
 });
 
 const conversionFormulaSchema = z.object({
   formulaVersion: z.literal(1),
   totalScore: z.number().positive(),
+  baseScore: z.number().positive().optional(),
   ratios: z.object({
     korean: z.number(),
     math: z.number(),
@@ -241,19 +253,20 @@ const conversionFormulaSchema = z.object({
   }),
   selection: z
     .object({
-      areas: z.array(z.enum(["korean", "math", "english", "inquiry"])).min(2),
+      areas: z.array(SELECTION_ITEM_SCHEMA).min(1),
       rankRatios: z.array(z.number().nonnegative()).min(1),
       rankBasis: z.enum(["standard", "percentile", "areaScore"]),
       extraGroups: z
         .array(
           z.object({
-            areas: z
-              .array(z.enum(["korean", "math", "english", "inquiry"]))
-              .min(2),
+            areas: z.array(SELECTION_ITEM_SCHEMA).min(1),
             rankRatios: z.array(z.number().nonnegative()).min(1),
           })
         )
         .optional(),
+      rankIncludesBonus: z.boolean().optional(),
+      requiredItems: z.array(SELECTION_ITEM_SCHEMA).optional(),
+      historyScoreByGrade: gradeScoreTableSchema.optional(),
     })
     .refine((rule) => rule.rankRatios.length <= rule.areas.length, {
       message: "선택 영역 수가 대상 영역 수보다 많습니다.",

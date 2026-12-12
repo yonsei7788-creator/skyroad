@@ -44,6 +44,7 @@ import {
   convertScore,
   resolveAreaRatios,
   roundTo3,
+  scoringRange,
 } from "./convert-score";
 import { diagnoseScore } from "./diagnose";
 import {
@@ -243,7 +244,7 @@ const createCutEstimator = (
           conversion.convertedScore - conversion.bonusAdjustment
         ),
         percentileByBasis: calcPercentileByBasis(score, plan),
-        totalScore: plan.formula.totalScore,
+        totalScore: scoringRange(plan.formula),
         quota: plan.quota,
         results,
         group: plan.group,
@@ -337,7 +338,7 @@ export const classifyForStudent = (
       conversion.convertedScore - conversion.bonusAdjustment
     ),
     percentileByBasis: calcPercentileByBasis(score, plan),
-    totalScore: plan.formula.totalScore,
+    totalScore: scoringRange(plan.formula),
     quota: plan.quota,
     results,
     group: plan.group,

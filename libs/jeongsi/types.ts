@@ -206,6 +206,10 @@ export type InquiryBonusRule = BonusRule & {
   appliesTo: "each" | "total";
   /** 반영 과목 중 그 계열이 이 수 이상일 때만 가산. 미지정이면 1 */
   minCount?: 2;
+  /** 반영한 그 계열 과목 중 Ⅱ 과목이 이 수 이상일 때만 가산 ("과탐Ⅰ·Ⅱ 또는 과탐Ⅱ·Ⅱ 2과목") */
+  minAdvanced?: 1;
+  /** percent·each 에서 Ⅱ 과목에 주는 비율. 미지정이면 value ("과학Ⅰ 3%, 과학Ⅱ 5%") */
+  advancedValue?: number;
 };
 
 /** 가산점 묶음 */
@@ -256,18 +260,41 @@ export type SelectionRankBasis = "standard" | "percentile" | "areaScore";
  *     → areas 4개, rankRatios [33.33, 33.33, 33.33]
  */
 export interface AreaSelectionRule {
-  /** 순위를 매길 대상 영역 (2개 이상) */
-  areas: ScoreArea[];
+  /** 순위를 매길 대상 (2개 이상) */
+  areas: SelectionItem[];
   /** 순위별 반영비율 (ratios 와 같은 단위). 길이 = 선택 영역 수 */
   rankRatios: number[];
   rankBasis: SelectionRankBasis;
   /**
-   * 따로 순위를 매기는 추가 묶음 (rankBasis 는 같다).
+   * 차례로 순위를 매기는 추가 묶음 (rankBasis 는 같다). 앞 묶음에서 이미 뽑힌
+   * 대상은 뒤 묶음 후보에서 빠진다("1순위 제외", "나머지 … 중").
    * 예) 가천대 "국·수 중 우수 순 40·30 + 영·탐 중 우수 순 20·10"
    *     → areas [korean, math] [40, 30], extraGroups [{ [english, inquiry], [20, 10] }]
+   *     대진대 "국·수·영 중 상위 1개 60% + (나머지 2개·탐구·한국사 중 상위 1개) 40%"
+   *     → areas [korean, math, english] [60], extraGroups [{ [korean, math, english, inquiry, history], [40] }]
    */
-  extraGroups?: { areas: ScoreArea[]; rankRatios: number[] }[];
+  extraGroups?: { areas: SelectionItem[]; rankRatios: number[] }[];
+  /** 순위를 가산점(비율 가산)을 더한 값으로 매긴다 ("백분위(가산점 포함) 우수 순") */
+  rankIncludesBonus?: boolean;
+  /**
+   * 늘 뽑히는 대상 ("수학 필수 + 국어·영어·탐구 중 상위 2개 → 3개 영역을 성적 순으로").
+   * 나머지 자리만 순위로 채우고, 뽑힌 대상끼리 다시 순위를 매겨 비율을 준다.
+   */
+  requiredItems?: SelectionItem[];
+  /**
+   * 한국사를 선택 대상으로 쓸 때의 등급별 점수 (엑셀 한국사 환산표, 100점 만점).
+   * areas 나 extraGroups 에 history 가 있으면 반드시 있다.
+   */
+  historyScoreByGrade?: GradeScoreTable;
 }
+
+/**
+ * 선택 반영 대상.
+ * - ScoreArea: 영역 (inquiry 는 환산식의 탐구 반영값: 상위 1과목 또는 2과목 평균)
+ * - inquiry2nd: 탐구 두 번째 과목 (탐구1·탐구2 를 따로 경쟁시키는 대학, inquiryCount 1)
+ * - history: 한국사 (historyScoreByGrade 점수)
+ */
+export type SelectionItem = ScoreArea | "inquiry2nd" | "history";
 
 /**
  * 대학별 수능 환산식.
@@ -284,8 +311,14 @@ export interface AreaSelectionRule {
 export interface ConversionFormula {
   /** 환산식 스키마 버전. 데이터 구조 변경 시 마이그레이션 기준 */
   formulaVersion: 1;
-  /** 수능 환산 총점 만점 (예: 1000) */
+  /** 수능 환산 총점 만점 (예: 1000). 기본점수 포함 */
   totalScore: number;
+  /**
+   * 모든 지원자에게 똑같이 주는 기본점수 (예: 순천향대 "800 + [...] × 2" → 800).
+   * 영역 점수는 만점 − 기본점수 안에서 계산하고, 만점 대비 % 판정도 이 범위로 잰다
+   * (scoringRange). 기본점수를 넣은 만점으로 재면 격차가 작게 보여 안정이 적정으로 밀린다.
+   */
+  baseScore?: number;
   ratios: AreaRatios;
   metric: MetricByArea;
   /** 탐구 반영 과목 수. 1이면 상위 1과목, 2면 두 과목 평균 */
