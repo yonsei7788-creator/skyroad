@@ -23,6 +23,7 @@ import {
   calcEnglishLoss,
   convertScore,
   resolveAreaRatios,
+  selectionGroups,
 } from "../engine/convert-score.ts";
 import {
   JEONGSI_SECTION_ORDER,
@@ -307,14 +308,22 @@ export const formatRatioSummary = (
       .map((area) => `${AREA_SHORT_LABEL[area]}${formatRatio(ratios[area])}`)
       .join(", ");
   }
+  const groups = selectionGroups(selection);
   const fixed = (Object.keys(AREA_SHORT_LABEL) as ScoreArea[])
-    .filter((area) => !selection.areas.includes(area) && ratios[area] > 0)
+    .filter(
+      (area) =>
+        !groups.some((group) => group.areas.includes(area)) && ratios[area] > 0
+    )
     .map((area) => `${AREA_SHORT_LABEL[area]}${formatRatio(ratios[area])}`)
     .join(", ");
-  const targets = selection.areas
-    .map((area) => AREA_SHORT_LABEL[area])
-    .join(", ");
-  const rule = `${targets} 중 상위순 ${selection.rankRatios.map(formatRatio).join(", ")}`;
+  const rule = groups
+    .map((group) => {
+      const targets = group.areas
+        .map((area) => AREA_SHORT_LABEL[area])
+        .join(", ");
+      return `${targets} 중 상위순 ${group.rankRatios.map(formatRatio).join(", ")}`;
+    })
+    .join(" / ");
   return fixed ? `${fixed} / ${rule}` : rule;
 };
 
@@ -391,6 +400,10 @@ export const formatBonusSummary = (bonus?: BonusPolicy): string | null => {
     const scope = rule.appliesTo === "each" ? "과목별" : "합산";
     const condition = rule.minCount ? "(2과목 응시 시)" : "";
     parts.push(`${label}${condition} ${scope} ${formatBonusRule(rule)}`);
+  }
+  if (bonus.scienceAdvanced) {
+    const { oneTwo, twoTwo } = bonus.scienceAdvanced;
+    parts.push(`과탐 Ⅰ+Ⅱ 응시 +${oneTwo}점, Ⅱ+Ⅱ 응시 +${twoTwo}점`);
   }
 
   return parts.length > 0 ? parts.join(" / ") : null;

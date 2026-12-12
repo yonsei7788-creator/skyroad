@@ -2,62 +2,62 @@
   "generatedAt": "2026-12-12",
   "summary": {
     "sourceUnits": 15160,
-    "plans": 1446,
-    "plansWithResults": 1446,
+    "plans": 1578,
+    "plansWithResults": 1578,
     "plansWithoutResults": 0,
-    "results": 1862,
-    "excluded": 13714
+    "results": 2024,
+    "excluded": 13582
   },
   "plansByGroup": {
-    "가": 651,
-    "나": 527,
-    "다": 268
+    "가": 671,
+    "나": 605,
+    "다": 302
   },
   "plansByRegion": {
-    "지방": 733,
-    "서울": 516,
-    "수도권": 197
+    "지방": 765,
+    "서울": 611,
+    "수도권": 202
   },
   "plansByMetric": {
-    "percentile/percentile/percentile": 733,
-    "standard/standard/convertedStandard": 584,
-    "standard/standard/standard": 129
+    "percentile/percentile/percentile": 772,
+    "standard/standard/convertedStandard": 608,
+    "standard/standard/standard": 198
   },
   "plansByFamily": {
-    "percentile": 733,
-    "fixed200": 310,
-    "highest": 236,
-    "weighted": 167
+    "percentile": 768,
+    "fixed200": 317,
+    "weighted": 257,
+    "highest": 236
   },
   "plansByConfidence": {
-    "exact": 1446
+    "exact": 1578
   },
   "resultsByMetric": {
-    "convertedScore": 1222,
-    "percentile": 640
+    "convertedScore": 1332,
+    "percentile": 692
   },
-  "universities": 73,
+  "universities": 80,
   "excludedByReason": {
     "특별전형(일반전형 아님)": 6992,
     "2027 미모집": 2708,
-    "공개 입결 없음(근거 없는 대학은 노출하지 않음)": 538,
+    "공개 입결 없음(근거 없는 대학은 노출하지 않음)": 580,
     "기본점수 상수 포함(엔진 미지원)": 478,
-    "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)": 448,
-    "2027 모집인원 미공개·0명": 428,
+    "2027 모집인원 미공개·0명": 447,
+    "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)": 408,
+    "표준 카테고리 매칭 실패": 401,
     "수능 비율 80% 미만": 375,
-    "표준 카테고리 매칭 실패": 372,
-    "가산점 유형 미지원": 344,
-    "정규화 분모를 산출식에서 확정할 수 없음": 251,
-    "수능 환산 만점 미기재": 180,
+    "가산점 유형 미지원": 316,
+    "정규화 분모를 산출식에서 확정할 수 없음": 239,
     "활용지표 미지원(등급점수·미반영)": 168,
-    "원문에 없는 최고점·만점이 필요한 환산식": 162,
-    "영어 환산표 스케일과 산출식 불일치": 89,
+    "수능 환산 만점 미기재": 143,
+    "원문에 없는 최고점·만점이 필요한 환산식": 138,
     "탐구 지정 원문 확인 필요": 58,
     "한국사 반영방식 미지원": 37,
     "공통 분모형 산출식(엔진 미지원)": 29,
     "산출식에 순위·가중치 규칙": 19,
     "탐구 반영방식 미지원": 19,
     "반영비율 합 100 아님(가중치형)": 10,
+    "영어 환산표 스케일과 산출식 불일치": 8,
     "모집군 가·나·다 아님": 7,
     "탐구 변환표준점수표 없음·불완전": 2
   },
@@ -65,12 +65,12 @@
     "description": "백분위 70%컷 수준 가상 학생의 환산점수 vs 공시 환산점수 70%컷. 컷 학생의 영역 편차가 있어 0 이 되지는 않는다.",
     "byFamily": {
       "percentile": {
-        "samples": 447,
-        "medianAbsDeviationPercent": 3.24
+        "samples": 472,
+        "medianAbsDeviationPercent": 3.548
       },
       "fixed200": {
-        "samples": 213,
-        "medianAbsDeviationPercent": 5.446
+        "samples": 220,
+        "medianAbsDeviationPercent": 5.215
       },
       "highest": {
         "samples": 217,
@@ -101,6 +101,11 @@
         "family": "percentile",
         "samples": 2,
         "medianDeviationPercent": -16.751
+      },
+      "동국대학교(WISE캠퍼스(경주))": {
+        "family": "percentile",
+        "samples": 25,
+        "medianDeviationPercent": -16.293
       },
       "건양대학교": {
         "family": "percentile",
@@ -282,6 +287,11 @@
         "samples": 15,
         "medianDeviationPercent": -3.131
       },
+      "성균관대학교(자연과학캠퍼스)": {
+        "family": "fixed200",
+        "samples": 5,
+        "medianDeviationPercent": -2.951
+      },
       "경인교육대학교": {
         "family": "percentile",
         "samples": 1,
@@ -361,6 +371,11 @@
         "family": "percentile",
         "samples": 21,
         "medianDeviationPercent": -0.289
+      },
+      "성균관대학교": {
+        "family": "fixed200",
+        "samples": 2,
+        "medianDeviationPercent": 0.211
       },
       "인천대학교": {
         "family": "percentile",
@@ -552,6 +567,15 @@
         "deviationPercent": -26.002
       },
       {
+        "planId": "동국대학교(WISE캠퍼스(경주))-조경·정원디자인학과-다",
+        "year": 2026,
+        "family": "percentile",
+        "percentileCut": 50,
+        "convertedCut": 689,
+        "simulated": 510,
+        "deviationPercent": -25.98
+      },
+      {
         "planId": "나사렛대학교-유아특수교육과-가",
         "year": 2026,
         "family": "percentile",
@@ -559,6 +583,33 @@
         "convertedCut": 680.5,
         "simulated": 504,
         "deviationPercent": -25.937
+      },
+      {
+        "planId": "동국대학교(WISE캠퍼스(경주))-가정교육과-다",
+        "year": 2026,
+        "family": "percentile",
+        "percentileCut": 58,
+        "convertedCut": 784,
+        "simulated": 590,
+        "deviationPercent": -24.745
+      },
+      {
+        "planId": "동국대학교(WISE캠퍼스(경주))-영어영문학과-가",
+        "year": 2026,
+        "family": "percentile",
+        "percentileCut": 52,
+        "convertedCut": 704,
+        "simulated": 530,
+        "deviationPercent": -24.716
+      },
+      {
+        "planId": "동국대학교(WISE캠퍼스(경주))-소방방재전공-가",
+        "year": 2026,
+        "family": "percentile",
+        "percentileCut": 50,
+        "convertedCut": 675,
+        "simulated": 510,
+        "deviationPercent": -24.444
       },
       {
         "planId": "백석대학교-관광학부(글로벌호텔비즈니스)-나",
@@ -588,6 +639,15 @@
         "deviationPercent": -24
       },
       {
+        "planId": "동국대학교(WISE캠퍼스(경주))-안전보건전공-가",
+        "year": 2026,
+        "family": "percentile",
+        "percentileCut": 54,
+        "convertedCut": 720,
+        "simulated": 550,
+        "deviationPercent": -23.611
+      },
+      {
         "planId": "국립경국대학교-간호학부-가",
         "year": 2026,
         "family": "percentile",
@@ -597,6 +657,33 @@
         "deviationPercent": -23.168
       },
       {
+        "planId": "동국대학교(WISE캠퍼스(경주))-정보경영학과-다",
+        "year": 2026,
+        "family": "percentile",
+        "percentileCut": 52,
+        "convertedCut": 685,
+        "simulated": 530,
+        "deviationPercent": -22.628
+      },
+      {
+        "planId": "동국대학교(WISE캠퍼스(경주))-호텔관광경영학전공-다",
+        "year": 2026,
+        "family": "percentile",
+        "percentileCut": 51,
+        "convertedCut": 670,
+        "simulated": 520,
+        "deviationPercent": -22.388
+      },
+      {
+        "planId": "동국대학교(WISE캠퍼스(경주))-사회복지학과-다",
+        "year": 2026,
+        "family": "percentile",
+        "percentileCut": 53,
+        "convertedCut": 694,
+        "simulated": 540,
+        "deviationPercent": -22.19
+      },
+      {
         "planId": "국립한국교통대학교-행정정보융합학과-가",
         "year": 2026,
         "family": "percentile",
@@ -604,6 +691,15 @@
         "convertedCut": 803.33,
         "simulated": 626.667,
         "deviationPercent": -21.991
+      },
+      {
+        "planId": "동국대학교(WISE캠퍼스(경주))-글로컬인재학부(자유전공학부)-다",
+        "year": 2026,
+        "family": "percentile",
+        "percentileCut": 55,
+        "convertedCut": 714,
+        "simulated": 560,
+        "deviationPercent": -21.569
       },
       {
         "planId": "국립한국교통대학교(증평캠퍼스)-응급구조학과-가",
@@ -642,6 +738,15 @@
         "deviationPercent": -20.253
       },
       {
+        "planId": "동국대학교(WISE캠퍼스(경주))-중어중문학과-가",
+        "year": 2026,
+        "family": "percentile",
+        "percentileCut": 54,
+        "convertedCut": 679,
+        "simulated": 550,
+        "deviationPercent": -18.999
+      },
+      {
         "planId": "국립한국교통대학교-영어영문학과-가",
         "year": 2026,
         "family": "percentile",
@@ -660,6 +765,15 @@
         "deviationPercent": -18.93
       },
       {
+        "planId": "동국대학교(WISE캠퍼스(경주))-경영학과-다",
+        "year": 2026,
+        "family": "percentile",
+        "percentileCut": 51,
+        "convertedCut": 640,
+        "simulated": 520,
+        "deviationPercent": -18.75
+      },
+      {
         "planId": "백석대학교-어문학부-나",
         "year": 2026,
         "family": "percentile",
@@ -667,6 +781,15 @@
         "convertedCut": 664,
         "simulated": 540,
         "deviationPercent": -18.675
+      },
+      {
+        "planId": "동국대학교(WISE캠퍼스(경주))-국사학과-가",
+        "year": 2026,
+        "family": "percentile",
+        "percentileCut": 58,
+        "convertedCut": 725,
+        "simulated": 590,
+        "deviationPercent": -18.621
       },
       {
         "planId": "나사렛대학교-간호학과-가",
@@ -721,125 +844,18 @@
         "convertedCut": 243,
         "simulated": 199,
         "deviationPercent": -18.107
-      },
-      {
-        "planId": "국립한국교통대학교-산업디자인학과-다",
-        "year": 2026,
-        "family": "percentile",
-        "percentileCut": 55,
-        "convertedCut": 773.33,
-        "simulated": 633.333,
-        "deviationPercent": -18.103
-      },
-      {
-        "planId": "한남대학교-사회복지학과-가",
-        "year": 2026,
-        "family": "percentile",
-        "percentileCut": 59,
-        "convertedCut": 245,
-        "simulated": 201,
-        "deviationPercent": -17.959
-      },
-      {
-        "planId": "나사렛대학교-응급구조학과-가",
-        "year": 2026,
-        "family": "percentile",
-        "percentileCut": 52,
-        "convertedCut": 670,
-        "simulated": 552,
-        "deviationPercent": -17.612
-      },
-      {
-        "planId": "한남대학교-화학과-다",
-        "year": 2026,
-        "family": "percentile",
-        "percentileCut": 55,
-        "convertedCut": 234,
-        "simulated": 193,
-        "deviationPercent": -17.521
-      },
-      {
-        "planId": "건양대학교-국방경찰행정학부-가",
-        "year": 2026,
-        "family": "percentile",
-        "percentileCut": 52,
-        "convertedCut": 872.5,
-        "simulated": 720,
-        "deviationPercent": -17.479
-      },
-      {
-        "planId": "한남대학교-역사교육과-나",
-        "year": 2026,
-        "family": "percentile",
-        "percentileCut": 64,
-        "convertedCut": 264,
-        "simulated": 219,
-        "deviationPercent": -17.045
-      },
-      {
-        "planId": "한남대학교-생명시스템과학과-가",
-        "year": 2026,
-        "family": "percentile",
-        "percentileCut": 54,
-        "convertedCut": 229,
-        "simulated": 191,
-        "deviationPercent": -16.594
-      },
-      {
-        "planId": "국립한국교통대학교-중국어학과-가",
-        "year": 2026,
-        "family": "percentile",
-        "percentileCut": 57,
-        "convertedCut": 773.33,
-        "simulated": 646.667,
-        "deviationPercent": -16.379
-      },
-      {
-        "planId": "계명대학교-기계공학과-가",
-        "year": 2026,
-        "family": "percentile",
-        "percentileCut": 49,
-        "convertedCut": 284.38,
-        "simulated": 238,
-        "deviationPercent": -16.309
-      },
-      {
-        "planId": "계명대학교-국제통상학과-가",
-        "year": 2026,
-        "family": "percentile",
-        "percentileCut": 47,
-        "convertedCut": 275.5,
-        "simulated": 232,
-        "deviationPercent": -15.789
-      },
-      {
-        "planId": "한남대학교-교육학과-나",
-        "year": 2026,
-        "family": "percentile",
-        "percentileCut": 61,
-        "convertedCut": 252,
-        "simulated": 213,
-        "deviationPercent": -15.476
-      },
-      {
-        "planId": "동덕여자대학교-앙트러프러너십전공-가",
-        "year": 2026,
-        "family": "percentile",
-        "percentileCut": 71,
-        "convertedCut": 876,
-        "simulated": 741,
-        "deviationPercent": -15.411
       }
     ]
   },
   "unresolvedDepartments": {
     "인문사회계열": 3,
+    "인공지능시스템학과": 3,
     "영화영상학과": 2,
     "공과계열": 2,
-    "인공지능시스템학과": 2,
     "원자력공학과": 2,
     "자연공학계열": 2,
     "경영공학대학": 2,
+    "글로벌무역학과": 2,
     "화공·생명·에너지공학부": 1,
     "식품융합학부": 1,
     "환경생태과학부": 1,
@@ -884,6 +900,7 @@
     "열린전공학부(자연)": 1,
     "인문사회문화학부": 1,
     "자연정보융합학부": 1,
+    "창의융합자유전공학부": 1,
     "자유전공(인문계열)": 1,
     "지능·데이터융합학부 휴먼AI공학전공": 1,
     "SCIENCE기반자유전공학부": 1,
@@ -895,6 +912,9 @@
     "산업공학부(ITM전공)_인문": 1,
     "미래에너지학과": 1,
     "ST자유전공학부_자연": 1,
+    "학부대학 광역": 1,
+    "물리·천문학부 천문학전공": 1,
+    "건설환경도시공학부": 1,
     "글로벌ICT인문융합학부 AI융합콘텐츠전공": 1,
     "글로벌ICT인문융합학부 프랑스문화콘텐츠전공": 1,
     "원예생명조경학과": 1,
@@ -956,6 +976,18 @@
     "유기나노공학과": 1,
     "연극영화학과(영화)": 1,
     "스포츠산업과학부(스포츠매니지먼트전공)": 1,
+    "의료산업경영학과": 1,
+    "금융·빅데이터학부": 1,
+    "AI인문대학": 1,
+    "법과대학": 1,
+    "도시계획·조경학부": 1,
+    "화공생명배터리공학부": 1,
+    "스마트팩토리학과": 1,
+    "바이오나노학과": 1,
+    "반도체대학": 1,
+    "시스템반도체학과": 1,
+    "운동재활학과": 1,
+    "바이오로직스학과": 1,
     "바이오로직스공학부": 1,
     "AI의공학과": 1,
     "사회복지·청소년학과": 1,
@@ -973,6 +1005,9 @@
     "반도체·ICT대학[광역]": 1,
     "화학·생명과학대학[광역]": 1,
     "건축대학[광역]": 1,
+    "전자전기정보공학부": 1,
+    "배터리학과": 1,
+    "바이오신약·규제과학과": 1,
     "생명자원공학부 동물생명공학전공": 1,
     "언어인지과학과": 1,
     "폴란드학과": 1,
@@ -1001,6 +1036,11 @@
     "AI데이터융합학부": 1,
     "기후변화융합학부": 1,
     "글로벌바이오 & 비즈니스융합학부": 1,
+    "AID융합과학기술대학자율전공": 1,
+    "나노반도체공학과": 1,
+    "AI기계융합공학과": 1,
+    "조선해양모빌리티공학과": 1,
+    "바이오화학융합공학과": 1,
     "경찰범죄심리학과": 1,
     "디지털트윈소프트웨어학과": 1,
     "e스포츠학과": 1,
@@ -1070,7 +1110,6 @@
     "데이터의학과": 1,
     "국방XR학부": 1,
     "국방산업경영학부": 1,
-    "글로벌무역학과": 1,
     "율곡혁신칼리지(광역)": 1,
     "몽골학전공": 1,
     "중동학전공": 1,
@@ -1132,6 +1171,9 @@
     "광시스템공학과": 1,
     "전기전자교육과": 1,
     "기계·기술교육학부 기계교육전공": 1,
+    "바이오·화학융합학부": 1,
+    "원자력·에너지·전기공학과": 1,
+    "자동차소재부품공학과": 1,
     "보건바이오계열": 1,
     "IT·공과계열": 1,
     "재활과학계열": 1,
@@ -6051,7 +6093,7 @@
       "unitId": "SYU-001",
       "university": "삼육대학교",
       "department": "창의융합자유전공학부",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "SYU-002",
@@ -6060,22 +6102,10 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
-      "unitId": "SYU-003",
-      "university": "삼육대학교",
-      "department": "영어영문학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
       "unitId": "SYU-004",
       "university": "삼육대학교",
       "department": "영어영문학과",
       "reason": "2027 미모집"
-    },
-    {
-      "unitId": "SYU-005",
-      "university": "삼육대학교",
-      "department": "항공관광외국어학부",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
     },
     {
       "unitId": "SYU-006",
@@ -6084,22 +6114,10 @@
       "reason": "2027 미모집"
     },
     {
-      "unitId": "SYU-007",
-      "university": "삼육대학교",
-      "department": "글로벌한국학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
       "unitId": "SYU-008",
       "university": "삼육대학교",
       "department": "글로벌한국학과",
       "reason": "2027 미모집"
-    },
-    {
-      "unitId": "SYU-009",
-      "university": "삼육대학교",
-      "department": "경영학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
     },
     {
       "unitId": "SYU-010",
@@ -6108,34 +6126,16 @@
       "reason": "2027 미모집"
     },
     {
-      "unitId": "SYU-011",
-      "university": "삼육대학교",
-      "department": "유아교육과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
       "unitId": "SYU-012",
       "university": "삼육대학교",
       "department": "유아교육과",
       "reason": "특별전형(일반전형 아님)"
     },
     {
-      "unitId": "SYU-013",
-      "university": "삼육대학교",
-      "department": "사회복지학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
       "unitId": "SYU-014",
       "university": "삼육대학교",
       "department": "사회복지학과",
       "reason": "2027 미모집"
-    },
-    {
-      "unitId": "SYU-015",
-      "university": "삼육대학교",
-      "department": "상담심리학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
     },
     {
       "unitId": "SYU-016",
@@ -6177,7 +6177,7 @@
       "unitId": "SYU-022",
       "university": "삼육대학교",
       "department": "미래융합자유전공학부",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "가산점 유형 미지원"
     },
     {
       "unitId": "SYU-023",
@@ -6189,7 +6189,7 @@
       "unitId": "SYU-024",
       "university": "삼육대학교",
       "department": "물리치료학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "가산점 유형 미지원"
     },
     {
       "unitId": "SYU-025",
@@ -6201,7 +6201,7 @@
       "unitId": "SYU-026",
       "university": "삼육대학교",
       "department": "보건관리학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "가산점 유형 미지원"
     },
     {
       "unitId": "SYU-027",
@@ -6213,7 +6213,7 @@
       "unitId": "SYU-028",
       "university": "삼육대학교",
       "department": "식품영양학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "가산점 유형 미지원"
     },
     {
       "unitId": "SYU-029",
@@ -6225,7 +6225,7 @@
       "unitId": "SYU-030",
       "university": "삼육대학교",
       "department": "컴퓨터공학부",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "가산점 유형 미지원"
     },
     {
       "unitId": "SYU-031",
@@ -6237,7 +6237,7 @@
       "unitId": "SYU-032",
       "university": "삼육대학교",
       "department": "인공지능융합학부",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "가산점 유형 미지원"
     },
     {
       "unitId": "SYU-033",
@@ -6249,7 +6249,7 @@
       "unitId": "SYU-034",
       "university": "삼육대학교",
       "department": "바이오융합공학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "가산점 유형 미지원"
     },
     {
       "unitId": "SYU-035",
@@ -6261,7 +6261,7 @@
       "unitId": "SYU-036",
       "university": "삼육대학교",
       "department": "화학생명과학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "가산점 유형 미지원"
     },
     {
       "unitId": "SYU-037",
@@ -6273,7 +6273,7 @@
       "unitId": "SYU-038",
       "university": "삼육대학교",
       "department": "동물자원과학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "가산점 유형 미지원"
     },
     {
       "unitId": "SYU-039",
@@ -6285,7 +6285,7 @@
       "unitId": "SYU-040",
       "university": "삼육대학교",
       "department": "환경디자인원예학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "가산점 유형 미지원"
     },
     {
       "unitId": "SYU-041",
@@ -6297,13 +6297,13 @@
       "unitId": "SYU-042",
       "university": "삼육대학교",
       "department": "데이터클라우드공학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "가산점 유형 미지원"
     },
     {
       "unitId": "SYU-043",
       "university": "삼육대학교",
       "department": "건축학과(5년제)",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "가산점 유형 미지원"
     },
     {
       "unitId": "SYU-044",
@@ -6327,7 +6327,7 @@
       "unitId": "SYU-047",
       "university": "삼육대학교",
       "department": "간호학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "가산점 유형 미지원"
     },
     {
       "unitId": "SYU-048",
@@ -6747,13 +6747,7 @@
       "unitId": "SNU-001",
       "university": "서울대학교",
       "department": "학부대학 광역",
-      "reason": "원문에 없는 최고점·만점이 필요한 환산식"
-    },
-    {
-      "unitId": "SNU-002",
-      "university": "서울대학교",
-      "department": "자유전공학부",
-      "reason": "원문에 없는 최고점·만점이 필요한 환산식"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "SNU-003",
@@ -6774,12 +6768,6 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
-      "unitId": "SNU-006",
-      "university": "서울대학교",
-      "department": "인문계열",
-      "reason": "원문에 없는 최고점·만점이 필요한 환산식"
-    },
-    {
       "unitId": "SNU-007",
       "university": "서울대학교",
       "department": "인문계열",
@@ -6792,22 +6780,10 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
-      "unitId": "SNU-009",
-      "university": "서울대학교",
-      "department": "역사학부",
-      "reason": "원문에 없는 최고점·만점이 필요한 환산식"
-    },
-    {
       "unitId": "SNU-010",
       "university": "서울대학교",
       "department": "정치외교학부",
       "reason": "특별전형(일반전형 아님)"
-    },
-    {
-      "unitId": "SNU-011",
-      "university": "서울대학교",
-      "department": "정치외교학부",
-      "reason": "원문에 없는 최고점·만점이 필요한 환산식"
     },
     {
       "unitId": "SNU-012",
@@ -6816,34 +6792,10 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
-      "unitId": "SNU-013",
-      "university": "서울대학교",
-      "department": "경제학부",
-      "reason": "원문에 없는 최고점·만점이 필요한 환산식"
-    },
-    {
-      "unitId": "SNU-014",
-      "university": "서울대학교",
-      "department": "사회학과",
-      "reason": "원문에 없는 최고점·만점이 필요한 환산식"
-    },
-    {
       "unitId": "SNU-015",
       "university": "서울대학교",
       "department": "인류학과",
       "reason": "특별전형(일반전형 아님)"
-    },
-    {
-      "unitId": "SNU-016",
-      "university": "서울대학교",
-      "department": "심리학과",
-      "reason": "원문에 없는 최고점·만점이 필요한 환산식"
-    },
-    {
-      "unitId": "SNU-017",
-      "university": "서울대학교",
-      "department": "지리학과",
-      "reason": "원문에 없는 최고점·만점이 필요한 환산식"
     },
     {
       "unitId": "SNU-018",
@@ -6858,12 +6810,6 @@
       "reason": "2027 미모집"
     },
     {
-      "unitId": "SNU-020",
-      "university": "서울대학교",
-      "department": "언론정보학과",
-      "reason": "원문에 없는 최고점·만점이 필요한 환산식"
-    },
-    {
       "unitId": "SNU-021",
       "university": "서울대학교",
       "department": "사회과학대학 모집단위(통합선발)",
@@ -6876,46 +6822,10 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
-      "unitId": "SNU-023",
-      "university": "서울대학교",
-      "department": "수리과학부",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-024",
-      "university": "서울대학교",
-      "department": "통계학과",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-025",
-      "university": "서울대학교",
-      "department": "물리·천문학부 물리학전공",
-      "reason": "가산점 유형 미지원"
-    },
-    {
       "unitId": "SNU-026",
       "university": "서울대학교",
       "department": "물리·천문학부 천문학전공",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-027",
-      "university": "서울대학교",
-      "department": "화학부",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-028",
-      "university": "서울대학교",
-      "department": "생명과학부",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-029",
-      "university": "서울대학교",
-      "department": "지구환경과학부",
-      "reason": "가산점 유형 미지원"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "SNU-030",
@@ -6930,12 +6840,6 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
-      "unitId": "SNU-032",
-      "university": "서울대학교",
-      "department": "간호대학",
-      "reason": "원문에 없는 최고점·만점이 필요한 환산식"
-    },
-    {
       "unitId": "SNU-033",
       "university": "서울대학교",
       "department": "간호대학",
@@ -6946,12 +6850,6 @@
       "university": "서울대학교",
       "department": "간호대학",
       "reason": "특별전형(일반전형 아님)"
-    },
-    {
-      "unitId": "SNU-035",
-      "university": "서울대학교",
-      "department": "경영대학",
-      "reason": "원문에 없는 최고점·만점이 필요한 환산식"
     },
     {
       "unitId": "SNU-036",
@@ -6975,73 +6873,7 @@
       "unitId": "SNU-039",
       "university": "서울대학교",
       "department": "건설환경도시공학부",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-040",
-      "university": "서울대학교",
-      "department": "기계공학부",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-041",
-      "university": "서울대학교",
-      "department": "재료공학부",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-042",
-      "university": "서울대학교",
-      "department": "전기·정보공학부",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-043",
-      "university": "서울대학교",
-      "department": "컴퓨터공학부",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-044",
-      "university": "서울대학교",
-      "department": "화학생물공학부",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-045",
-      "university": "서울대학교",
-      "department": "건축학과",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-046",
-      "university": "서울대학교",
-      "department": "산업공학과",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-047",
-      "university": "서울대학교",
-      "department": "에너지자원공학과",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-048",
-      "university": "서울대학교",
-      "department": "원자핵공학과",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-049",
-      "university": "서울대학교",
-      "department": "조선해양공학과",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-050",
-      "university": "서울대학교",
-      "department": "항공우주공학과",
-      "reason": "가산점 유형 미지원"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "SNU-051",
@@ -7054,54 +6886,6 @@
       "university": "서울대학교",
       "department": "공과대학 모집단위(통합선발)",
       "reason": "특별전형(일반전형 아님)"
-    },
-    {
-      "unitId": "SNU-053",
-      "university": "서울대학교",
-      "department": "농경제사회학부",
-      "reason": "원문에 없는 최고점·만점이 필요한 환산식"
-    },
-    {
-      "unitId": "SNU-054",
-      "university": "서울대학교",
-      "department": "식물생산과학부",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-055",
-      "university": "서울대학교",
-      "department": "산림과학부",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-056",
-      "university": "서울대학교",
-      "department": "식품·동물생명공학부",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-057",
-      "university": "서울대학교",
-      "department": "응용생물화학부",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-058",
-      "university": "서울대학교",
-      "department": "조경·지역시스템공학부",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-059",
-      "university": "서울대학교",
-      "department": "바이오시스템·소재학부",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-060",
-      "university": "서울대학교",
-      "department": "스마트시스템과학과",
-      "reason": "가산점 유형 미지원"
     },
     {
       "unitId": "SNU-061",
@@ -7158,72 +6942,6 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
-      "unitId": "SNU-070",
-      "university": "서울대학교",
-      "department": "국어교육과",
-      "reason": "원문에 없는 최고점·만점이 필요한 환산식"
-    },
-    {
-      "unitId": "SNU-071",
-      "university": "서울대학교",
-      "department": "영어교육과",
-      "reason": "원문에 없는 최고점·만점이 필요한 환산식"
-    },
-    {
-      "unitId": "SNU-072",
-      "university": "서울대학교",
-      "department": "사회교육과",
-      "reason": "원문에 없는 최고점·만점이 필요한 환산식"
-    },
-    {
-      "unitId": "SNU-073",
-      "university": "서울대학교",
-      "department": "역사교육과",
-      "reason": "원문에 없는 최고점·만점이 필요한 환산식"
-    },
-    {
-      "unitId": "SNU-074",
-      "university": "서울대학교",
-      "department": "지리교육과",
-      "reason": "원문에 없는 최고점·만점이 필요한 환산식"
-    },
-    {
-      "unitId": "SNU-075",
-      "university": "서울대학교",
-      "department": "윤리교육과",
-      "reason": "원문에 없는 최고점·만점이 필요한 환산식"
-    },
-    {
-      "unitId": "SNU-076",
-      "university": "서울대학교",
-      "department": "수학교육과",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-077",
-      "university": "서울대학교",
-      "department": "물리교육과",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-078",
-      "university": "서울대학교",
-      "department": "화학교육과",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-079",
-      "university": "서울대학교",
-      "department": "생물교육과",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SNU-080",
-      "university": "서울대학교",
-      "department": "지구과학교육과",
-      "reason": "가산점 유형 미지원"
-    },
-    {
       "unitId": "SNU-081",
       "university": "서울대학교",
       "department": "사범대학(체육교육과 제외) 모집단위(통합선발)",
@@ -7234,12 +6952,6 @@
       "university": "서울대학교",
       "department": "사범대학(체육교육과 제외) 모집단위(통합선발)",
       "reason": "특별전형(일반전형 아님)"
-    },
-    {
-      "unitId": "SNU-083",
-      "university": "서울대학교",
-      "department": "체육교육과",
-      "reason": "원문에 없는 최고점·만점이 필요한 환산식"
     },
     {
       "unitId": "SNU-084",
@@ -7254,30 +6966,6 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
-      "unitId": "SNU-086",
-      "university": "서울대학교",
-      "department": "소비자아동학부 소비자학전공",
-      "reason": "원문에 없는 최고점·만점이 필요한 환산식"
-    },
-    {
-      "unitId": "SNU-087",
-      "university": "서울대학교",
-      "department": "소비자아동학부 아동가족학전공",
-      "reason": "원문에 없는 최고점·만점이 필요한 환산식"
-    },
-    {
-      "unitId": "SNU-088",
-      "university": "서울대학교",
-      "department": "식품영양학과",
-      "reason": "원문에 없는 최고점·만점이 필요한 환산식"
-    },
-    {
-      "unitId": "SNU-089",
-      "university": "서울대학교",
-      "department": "의류학과",
-      "reason": "원문에 없는 최고점·만점이 필요한 환산식"
-    },
-    {
       "unitId": "SNU-090",
       "university": "서울대학교",
       "department": "생활과학대학 모집단위(통합선발)",
@@ -7288,12 +6976,6 @@
       "university": "서울대학교",
       "department": "생활과학대학 모집단위(통합선발)",
       "reason": "특별전형(일반전형 아님)"
-    },
-    {
-      "unitId": "SNU-092",
-      "university": "서울대학교",
-      "department": "수의예과",
-      "reason": "가산점 유형 미지원"
     },
     {
       "unitId": "SNU-093",
@@ -7312,12 +6994,6 @@
       "university": "서울대학교",
       "department": "약학계열",
       "reason": "특별전형(일반전형 아님)"
-    },
-    {
-      "unitId": "SNU-096",
-      "university": "서울대학교",
-      "department": "약학계열",
-      "reason": "가산점 유형 미지원"
     },
     {
       "unitId": "SNU-097",
@@ -7386,12 +7062,6 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
-      "unitId": "SNU-108",
-      "university": "서울대학교",
-      "department": "의학과",
-      "reason": "가산점 유형 미지원"
-    },
-    {
       "unitId": "SNU-109",
       "university": "서울대학교",
       "department": "의학과",
@@ -7410,12 +7080,6 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
-      "unitId": "SNU-112",
-      "university": "서울대학교",
-      "department": "첨단융합학부",
-      "reason": "가산점 유형 미지원"
-    },
-    {
       "unitId": "SNU-113",
       "university": "서울대학교",
       "department": "첨단융합학부",
@@ -7432,12 +7096,6 @@
       "university": "서울대학교",
       "department": "치의학과",
       "reason": "특별전형(일반전형 아님)"
-    },
-    {
-      "unitId": "SNU-116",
-      "university": "서울대학교",
-      "department": "치의학과",
-      "reason": "가산점 유형 미지원"
     },
     {
       "unitId": "UOS-002",
@@ -8178,22 +7836,10 @@
       "reason": "가산점 유형 미지원"
     },
     {
-      "unitId": "SKKU-001",
-      "university": "성균관대학교",
-      "department": "자유전공계열",
-      "reason": "정규화 분모를 산출식에서 확정할 수 없음"
-    },
-    {
-      "unitId": "SKKU-002",
-      "university": "성균관대학교",
-      "department": "인문과학계열",
-      "reason": "가산점 유형 미지원"
-    },
-    {
       "unitId": "SKKU-003",
       "university": "성균관대학교",
       "department": "사회과학계열",
-      "reason": "정규화 분모를 산출식에서 확정할 수 없음"
+      "reason": "가산점 유형 미지원"
     },
     {
       "unitId": "SKKU-004",
@@ -8202,22 +7848,16 @@
       "reason": "가산점 유형 미지원"
     },
     {
-      "unitId": "SKKU-005",
-      "university": "성균관대학교",
-      "department": "글로벌리더학부",
-      "reason": "가산점 유형 미지원"
-    },
-    {
       "unitId": "SKKU-006",
       "university": "성균관대학교",
       "department": "글로벌경제학과",
-      "reason": "정규화 분모를 산출식에서 확정할 수 없음"
+      "reason": "가산점 유형 미지원"
     },
     {
       "unitId": "SKKU-007",
       "university": "성균관대학교",
       "department": "글로벌경영학과",
-      "reason": "정규화 분모를 산출식에서 확정할 수 없음"
+      "reason": "가산점 유형 미지원"
     },
     {
       "unitId": "SKKU-008",
@@ -8266,12 +7906,6 @@
       "university": "성균관대학교",
       "department": "컴퓨터교육과",
       "reason": "2027 미모집"
-    },
-    {
-      "unitId": "SKKU-016",
-      "university": "성균관대학교",
-      "department": "영상학과",
-      "reason": "가산점 유형 미지원"
     },
     {
       "unitId": "SKKU-017",
@@ -11328,24 +10962,6 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
-      "unitId": "HIU-001",
-      "university": "홍익대학교",
-      "department": "서울캠퍼스자율전공(자연·예능)",
-      "reason": "수능 환산 만점 미기재"
-    },
-    {
-      "unitId": "HIU-002",
-      "university": "홍익대학교",
-      "department": "서울캠퍼스자율전공(인문·예능)",
-      "reason": "수능 환산 만점 미기재"
-    },
-    {
-      "unitId": "HIU-003",
-      "university": "홍익대학교",
-      "department": "전자·전기공학부",
-      "reason": "수능 환산 만점 미기재"
-    },
-    {
       "unitId": "HIU-004",
       "university": "홍익대학교",
       "department": "전자·전기공학부",
@@ -11356,12 +10972,6 @@
       "university": "홍익대학교",
       "department": "전자·전기공학부",
       "reason": "특별전형(일반전형 아님)"
-    },
-    {
-      "unitId": "HIU-006",
-      "university": "홍익대학교",
-      "department": "신소재·화공시스템공학부",
-      "reason": "수능 환산 만점 미기재"
     },
     {
       "unitId": "HIU-007",
@@ -11376,12 +10986,6 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
-      "unitId": "HIU-009",
-      "university": "홍익대학교",
-      "department": "컴퓨터공학과",
-      "reason": "수능 환산 만점 미기재"
-    },
-    {
       "unitId": "HIU-010",
       "university": "홍익대학교",
       "department": "컴퓨터공학과",
@@ -11392,12 +10996,6 @@
       "university": "홍익대학교",
       "department": "컴퓨터공학과",
       "reason": "특별전형(일반전형 아님)"
-    },
-    {
-      "unitId": "HIU-012",
-      "university": "홍익대학교",
-      "department": "산업·데이터공학과",
-      "reason": "수능 환산 만점 미기재"
     },
     {
       "unitId": "HIU-013",
@@ -11412,12 +11010,6 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
-      "unitId": "HIU-015",
-      "university": "홍익대학교",
-      "department": "기계·시스템디자인공학과",
-      "reason": "수능 환산 만점 미기재"
-    },
-    {
       "unitId": "HIU-016",
       "university": "홍익대학교",
       "department": "기계·시스템디자인공학과",
@@ -11428,12 +11020,6 @@
       "university": "홍익대학교",
       "department": "기계·시스템디자인공학과",
       "reason": "특별전형(일반전형 아님)"
-    },
-    {
-      "unitId": "HIU-018",
-      "university": "홍익대학교",
-      "department": "건설환경공학과",
-      "reason": "수능 환산 만점 미기재"
     },
     {
       "unitId": "HIU-019",
@@ -11448,12 +11034,6 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
-      "unitId": "HIU-021",
-      "university": "홍익대학교",
-      "department": "건축학부 건축학전공(5년제)",
-      "reason": "수능 환산 만점 미기재"
-    },
-    {
       "unitId": "HIU-022",
       "university": "홍익대학교",
       "department": "건축학부 건축학전공(5년제)",
@@ -11466,22 +11046,10 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
-      "unitId": "HIU-024",
-      "university": "홍익대학교",
-      "department": "건축학부 실내건축학전공",
-      "reason": "수능 환산 만점 미기재"
-    },
-    {
       "unitId": "HIU-025",
       "university": "홍익대학교",
       "department": "건축학부 실내건축학전공",
       "reason": "특별전형(일반전형 아님)"
-    },
-    {
-      "unitId": "HIU-026",
-      "university": "홍익대학교",
-      "department": "도시공학과",
-      "reason": "수능 환산 만점 미기재"
     },
     {
       "unitId": "HIU-027",
@@ -11496,42 +11064,6 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
-      "unitId": "HIU-029",
-      "university": "홍익대학교",
-      "department": "수학교육과",
-      "reason": "수능 환산 만점 미기재"
-    },
-    {
-      "unitId": "HIU-030",
-      "university": "홍익대학교",
-      "department": "국어교육과",
-      "reason": "수능 환산 만점 미기재"
-    },
-    {
-      "unitId": "HIU-031",
-      "university": "홍익대학교",
-      "department": "영어교육과",
-      "reason": "수능 환산 만점 미기재"
-    },
-    {
-      "unitId": "HIU-032",
-      "university": "홍익대학교",
-      "department": "역사교육과",
-      "reason": "수능 환산 만점 미기재"
-    },
-    {
-      "unitId": "HIU-033",
-      "university": "홍익대학교",
-      "department": "교육학과",
-      "reason": "수능 환산 만점 미기재"
-    },
-    {
-      "unitId": "HIU-034",
-      "university": "홍익대학교",
-      "department": "경영학부",
-      "reason": "수능 환산 만점 미기재"
-    },
-    {
       "unitId": "HIU-035",
       "university": "홍익대학교",
       "department": "경영학부",
@@ -11544,22 +11076,10 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
-      "unitId": "HIU-037",
-      "university": "홍익대학교",
-      "department": "영어영문학과",
-      "reason": "수능 환산 만점 미기재"
-    },
-    {
       "unitId": "HIU-038",
       "university": "홍익대학교",
       "department": "영어영문학과",
       "reason": "특별전형(일반전형 아님)"
-    },
-    {
-      "unitId": "HIU-039",
-      "university": "홍익대학교",
-      "department": "독어독문학과",
-      "reason": "수능 환산 만점 미기재"
     },
     {
       "unitId": "HIU-040",
@@ -11568,22 +11088,10 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
-      "unitId": "HIU-041",
-      "university": "홍익대학교",
-      "department": "불어불문학과",
-      "reason": "수능 환산 만점 미기재"
-    },
-    {
       "unitId": "HIU-042",
       "university": "홍익대학교",
       "department": "불어불문학과",
       "reason": "특별전형(일반전형 아님)"
-    },
-    {
-      "unitId": "HIU-043",
-      "university": "홍익대학교",
-      "department": "국어국문학과",
-      "reason": "수능 환산 만점 미기재"
     },
     {
       "unitId": "HIU-044",
@@ -11592,22 +11100,10 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
-      "unitId": "HIU-045",
-      "university": "홍익대학교",
-      "department": "법학부",
-      "reason": "수능 환산 만점 미기재"
-    },
-    {
       "unitId": "HIU-046",
       "university": "홍익대학교",
       "department": "법학부",
       "reason": "특별전형(일반전형 아님)"
-    },
-    {
-      "unitId": "HIU-047",
-      "university": "홍익대학교",
-      "department": "경제학부",
-      "reason": "수능 환산 만점 미기재"
     },
     {
       "unitId": "HIU-048",
@@ -11754,40 +11250,22 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
-      "unitId": "GCU-001",
-      "university": "가천대학교",
-      "department": "경영학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
       "unitId": "GCU-002",
       "university": "가천대학교",
       "department": "경영학과",
       "reason": "활용지표 미지원(등급점수·미반영)"
     },
     {
-      "unitId": "GCU-003",
-      "university": "가천대학교",
-      "department": "회계세무학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
-      "unitId": "GCU-004",
-      "university": "가천대학교",
-      "department": "관광경영학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
       "unitId": "GCU-005",
       "university": "가천대학교",
       "department": "의료산업경영학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "GCU-006",
       "university": "가천대학교",
       "department": "금융·빅데이터학부",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "GCU-007",
@@ -11796,52 +11274,10 @@
       "reason": "활용지표 미지원(등급점수·미반영)"
     },
     {
-      "unitId": "GCU-008",
-      "university": "가천대학교",
-      "department": "미디어커뮤니케이션학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
-      "unitId": "GCU-009",
-      "university": "가천대학교",
-      "department": "경제학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
-      "unitId": "GCU-010",
-      "university": "가천대학교",
-      "department": "응용통계학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
-      "unitId": "GCU-011",
-      "university": "가천대학교",
-      "department": "사회복지학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
-      "unitId": "GCU-012",
-      "university": "가천대학교",
-      "department": "유아교육학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
-      "unitId": "GCU-013",
-      "university": "가천대학교",
-      "department": "심리학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
-      "unitId": "GCU-014",
-      "university": "가천대학교",
-      "department": "패션산업학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
       "unitId": "GCU-015",
       "university": "가천대학교",
       "department": "AI인문대학",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "GCU-016",
@@ -11853,7 +11289,7 @@
       "unitId": "GCU-017",
       "university": "가천대학교",
       "department": "법과대학",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "GCU-018",
@@ -11865,13 +11301,7 @@
       "unitId": "GCU-019",
       "university": "가천대학교",
       "department": "도시계획·조경학부",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
-      "unitId": "GCU-020",
-      "university": "가천대학교",
-      "department": "건축학부",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "GCU-021",
@@ -11880,28 +11310,16 @@
       "reason": "2027 미모집"
     },
     {
-      "unitId": "GCU-022",
-      "university": "가천대학교",
-      "department": "건축공학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
       "unitId": "GCU-023",
       "university": "가천대학교",
       "department": "화공생명배터리공학부",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "GCU-024",
       "university": "가천대학교",
       "department": "화공생명배터리공학부",
       "reason": "활용지표 미지원(등급점수·미반영)"
-    },
-    {
-      "unitId": "GCU-025",
-      "university": "가천대학교",
-      "department": "기계공학부",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
     },
     {
       "unitId": "GCU-026",
@@ -11913,61 +11331,19 @@
       "unitId": "GCU-027",
       "university": "가천대학교",
       "department": "스마트팩토리학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
-      "unitId": "GCU-028",
-      "university": "가천대학교",
-      "department": "건설환경공학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
-      "unitId": "GCU-029",
-      "university": "가천대학교",
-      "department": "신소재공학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "GCU-030",
       "university": "가천대학교",
       "department": "바이오나노학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
-      "unitId": "GCU-031",
-      "university": "가천대학교",
-      "department": "식품생명공학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
-      "unitId": "GCU-032",
-      "university": "가천대학교",
-      "department": "식품영양학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
-      "unitId": "GCU-033",
-      "university": "가천대학교",
-      "department": "생명과학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
-      "unitId": "GCU-034",
-      "university": "가천대학교",
-      "department": "반도체물리학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
-      "unitId": "GCU-035",
-      "university": "가천대학교",
-      "department": "화학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "GCU-036",
       "university": "가천대학교",
       "department": "반도체대학",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "GCU-037",
@@ -11979,7 +11355,7 @@
       "unitId": "GCU-038",
       "university": "가천대학교",
       "department": "시스템반도체학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "GCU-039",
@@ -11988,22 +11364,10 @@
       "reason": "2027 미모집"
     },
     {
-      "unitId": "GCU-040",
-      "university": "가천대학교",
-      "department": "컴퓨터공학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
       "unitId": "GCU-041",
       "university": "가천대학교",
       "department": "컴퓨터공학과",
       "reason": "활용지표 미지원(등급점수·미반영)"
-    },
-    {
-      "unitId": "GCU-042",
-      "university": "가천대학교",
-      "department": "인공지능학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
     },
     {
       "unitId": "GCU-043",
@@ -12015,13 +11379,7 @@
       "unitId": "GCU-044",
       "university": "가천대학교",
       "department": "인공지능시스템학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
-      "unitId": "GCU-045",
-      "university": "가천대학교",
-      "department": "정보보호학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "GCU-046",
@@ -12030,34 +11388,10 @@
       "reason": "2027 미모집"
     },
     {
-      "unitId": "GCU-047",
-      "university": "가천대학교",
-      "department": "전기공학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
-      "unitId": "GCU-048",
-      "university": "가천대학교",
-      "department": "스마트시티학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
-      "unitId": "GCU-049",
-      "university": "가천대학교",
-      "department": "의공학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
       "unitId": "GCU-050",
       "university": "가천대학교",
       "department": "운동재활학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
-      "unitId": "GCU-051",
-      "university": "가천대학교",
-      "department": "한의예과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "GCU-052",
@@ -12078,58 +11412,16 @@
       "reason": "2027 미모집"
     },
     {
-      "unitId": "GCUM-001",
-      "university": "가천대학교",
-      "department": "간호학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
       "unitId": "GCUM-002",
       "university": "가천대학교",
       "department": "간호학과",
       "reason": "활용지표 미지원(등급점수·미반영)"
     },
     {
-      "unitId": "GCUM-003",
-      "university": "가천대학교",
-      "department": "치위생학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
-      "unitId": "GCUM-004",
-      "university": "가천대학교",
-      "department": "응급구조학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
-      "unitId": "GCUM-005",
-      "university": "가천대학교",
-      "department": "물리치료학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
-      "unitId": "GCUM-006",
-      "university": "가천대학교",
-      "department": "방사선학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
-    },
-    {
-      "unitId": "GCUM-007",
-      "university": "가천대학교",
-      "department": "의예과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "GCUM-008",
-      "university": "가천대학교",
-      "department": "약학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
       "unitId": "GCUM-009",
       "university": "가천대학교",
       "department": "바이오로직스학과",
-      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "GCUM-010",
@@ -12939,19 +12231,7 @@
       "unitId": "SKKUS-002",
       "university": "성균관대학교",
       "department": "전자전기정보공학부",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SKKUS-003",
-      "university": "성균관대학교",
-      "department": "공학계열",
-      "reason": "가산점 유형 미지원"
-    },
-    {
-      "unitId": "SKKUS-004",
-      "university": "성균관대학교",
-      "department": "컴퓨터공학과",
-      "reason": "가산점 유형 미지원"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "SKKUS-005",
@@ -12960,52 +12240,16 @@
       "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
     },
     {
-      "unitId": "SKKUS-006",
-      "university": "성균관대학교",
-      "department": "지능형소프트웨어학과",
-      "reason": "가산점 유형 미지원"
-    },
-    {
       "unitId": "SKKUS-007",
       "university": "성균관대학교",
       "department": "배터리학과",
-      "reason": "정규화 분모를 산출식에서 확정할 수 없음"
-    },
-    {
-      "unitId": "SKKUS-008",
-      "university": "성균관대학교",
-      "department": "글로벌바이오메디컬공학과",
-      "reason": "정규화 분모를 산출식에서 확정할 수 없음"
-    },
-    {
-      "unitId": "SKKUS-009",
-      "university": "성균관대학교",
-      "department": "반도체융합공학과",
-      "reason": "정규화 분모를 산출식에서 확정할 수 없음"
-    },
-    {
-      "unitId": "SKKUS-010",
-      "university": "성균관대학교",
-      "department": "에너지학과",
-      "reason": "정규화 분모를 산출식에서 확정할 수 없음"
-    },
-    {
-      "unitId": "SKKUS-011",
-      "university": "성균관대학교",
-      "department": "양자정보공학과",
-      "reason": "정규화 분모를 산출식에서 확정할 수 없음"
-    },
-    {
-      "unitId": "SKKUS-012",
-      "university": "성균관대학교",
-      "department": "인공지능학과",
-      "reason": "정규화 분모를 산출식에서 확정할 수 없음"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "SKKUS-013",
       "university": "성균관대학교",
       "department": "바이오신약·규제과학과",
-      "reason": "가산점 유형 미지원"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "SKKUS-014",
@@ -13024,18 +12268,6 @@
       "university": "성균관대학교",
       "department": "약학과",
       "reason": "특별전형(일반전형 아님)"
-    },
-    {
-      "unitId": "SKKUS-017",
-      "university": "성균관대학교",
-      "department": "의예과",
-      "reason": "정규화 분모를 산출식에서 확정할 수 없음"
-    },
-    {
-      "unitId": "SKKUS-018",
-      "university": "성균관대학교",
-      "department": "건설환경공학부(전공예약)",
-      "reason": "정규화 분모를 산출식에서 확정할 수 없음"
     },
     {
       "unitId": "SKKUS-019",
@@ -13350,28 +12582,16 @@
       "reason": "표준 카테고리 매칭 실패"
     },
     {
-      "unitId": "HIUS-001",
-      "university": "홍익대학교",
-      "department": "세종캠퍼스자율전공(자연·예능)",
-      "reason": "수능 환산 만점 미기재"
-    },
-    {
       "unitId": "HIUS-002",
       "university": "홍익대학교",
       "department": "세종캠퍼스자율전공(인문·예능)",
-      "reason": "수능 환산 만점 미기재"
+      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
     },
     {
       "unitId": "HIUS-003",
       "university": "홍익대학교",
       "department": "AID융합과학기술대학자율전공",
-      "reason": "수능 환산 만점 미기재"
-    },
-    {
-      "unitId": "HIUS-004",
-      "university": "홍익대학교",
-      "department": "전자전기융합공학과",
-      "reason": "수능 환산 만점 미기재"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "HIUS-005",
@@ -13384,12 +12604,6 @@
       "university": "홍익대학교",
       "department": "전자전기융합공학과",
       "reason": "특별전형(일반전형 아님)"
-    },
-    {
-      "unitId": "HIUS-007",
-      "university": "홍익대학교",
-      "department": "소프트웨어융합학과",
-      "reason": "수능 환산 만점 미기재"
     },
     {
       "unitId": "HIUS-008",
@@ -13407,19 +12621,13 @@
       "unitId": "HIUS-010",
       "university": "홍익대학교",
       "department": "나노반도체공학과",
-      "reason": "수능 환산 만점 미기재"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "HIUS-011",
       "university": "홍익대학교",
       "department": "나노반도체공학과",
       "reason": "특별전형(일반전형 아님)"
-    },
-    {
-      "unitId": "HIUS-012",
-      "university": "홍익대학교",
-      "department": "건축공학부",
-      "reason": "수능 환산 만점 미기재"
     },
     {
       "unitId": "HIUS-013",
@@ -13431,7 +12639,7 @@
       "unitId": "HIUS-014",
       "university": "홍익대학교",
       "department": "AI기계융합공학과",
-      "reason": "수능 환산 만점 미기재"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "HIUS-015",
@@ -13449,7 +12657,7 @@
       "unitId": "HIUS-017",
       "university": "홍익대학교",
       "department": "조선해양모빌리티공학과",
-      "reason": "수능 환산 만점 미기재"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "HIUS-018",
@@ -13461,19 +12669,13 @@
       "unitId": "HIUS-019",
       "university": "홍익대학교",
       "department": "바이오화학융합공학과",
-      "reason": "수능 환산 만점 미기재"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "HIUS-020",
       "university": "홍익대학교",
       "department": "바이오화학융합공학과",
       "reason": "특별전형(일반전형 아님)"
-    },
-    {
-      "unitId": "HIUS-021",
-      "university": "홍익대학교",
-      "department": "게임학부 게임소프트웨어전공(공학계)",
-      "reason": "수능 환산 만점 미기재"
     },
     {
       "unitId": "HIUS-022",
@@ -13485,7 +12687,7 @@
       "unitId": "HIUS-023",
       "university": "홍익대학교",
       "department": "상경학부",
-      "reason": "수능 환산 만점 미기재"
+      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
     },
     {
       "unitId": "HIUS-024",
@@ -13503,7 +12705,7 @@
       "unitId": "HIUS-026",
       "university": "홍익대학교",
       "department": "광고홍보학부",
-      "reason": "수능 환산 만점 미기재"
+      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
     },
     {
       "unitId": "HIUS-027",
@@ -19140,16 +18342,10 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
-      "unitId": "KKDU-001",
-      "university": "가톨릭꽃동네대학교",
-      "department": "간호학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
       "unitId": "KKDU-002",
       "university": "가톨릭꽃동네대학교",
       "department": "자율전공학부",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "2027 모집인원 미공개·0명"
     },
     {
       "unitId": "KKUG-001",
@@ -22834,30 +22030,6 @@
       "university": "선문대학교",
       "department": "신학과",
       "reason": "활용지표 미지원(등급점수·미반영)"
-    },
-    {
-      "unitId": "SUNU-008",
-      "university": "선문대학교",
-      "department": "간호학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "SUNU-009",
-      "university": "선문대학교",
-      "department": "물리치료학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "SUNU-010",
-      "university": "선문대학교",
-      "department": "치위생학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "SUNU-011",
-      "university": "선문대학교",
-      "department": "응급구조학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
     },
     {
       "unitId": "SUNU-012",
@@ -32484,60 +31656,6 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
-      "unitId": "DGUW-001",
-      "university": "동국대학교",
-      "department": "불교학부 불교학전공",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "DGUW-002",
-      "university": "동국대학교",
-      "department": "불교학부 불교문화콘텐츠전공",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "DGUW-003",
-      "university": "동국대학교",
-      "department": "명상심리상담학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "DGUW-004",
-      "university": "동국대학교",
-      "department": "웹문예학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "DGUW-005",
-      "university": "동국대학교",
-      "department": "국사학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "DGUW-006",
-      "university": "동국대학교",
-      "department": "고고미술사학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "DGUW-007",
-      "university": "동국대학교",
-      "department": "영어영문학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "DGUW-008",
-      "university": "동국대학교",
-      "department": "일어일문학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "DGUW-009",
-      "university": "동국대학교",
-      "department": "중어중문학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
       "unitId": "DGUW-010",
       "university": "동국대학교",
       "department": "디자인미술학과",
@@ -32562,88 +31680,10 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
-      "unitId": "DGUW-014",
-      "university": "동국대학교",
-      "department": "조경·정원디자인학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "DGUW-015",
-      "university": "동국대학교",
-      "department": "행정·경찰공공학부",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "DGUW-016",
-      "university": "동국대학교",
-      "department": "사회복지학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "DGUW-017",
-      "university": "동국대학교",
-      "department": "아동청소년교육학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
       "unitId": "DGUW-018",
       "university": "동국대학교",
       "department": "글로벌무역학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "DGUW-019",
-      "university": "동국대학교",
-      "department": "경영학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "DGUW-020",
-      "university": "동국대학교",
-      "department": "회계세무학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "DGUW-021",
-      "university": "동국대학교",
-      "department": "정보경영학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "DGUW-022",
-      "university": "동국대학교",
-      "department": "호텔관광경영학전공",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "DGUW-023",
-      "university": "동국대학교",
-      "department": "조리외식경영학전공",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "DGUW-024",
-      "university": "동국대학교",
-      "department": "유아교육과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "DGUW-025",
-      "university": "동국대학교",
-      "department": "가정교육과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "DGUW-026",
-      "university": "동국대학교",
-      "department": "수학교육과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "DGUW-027",
-      "university": "동국대학교",
-      "department": "보건의료정보학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "DGUW-028",
@@ -32667,7 +31707,7 @@
       "unitId": "DGUW-031",
       "university": "동국대학교",
       "department": "바이오·화학융합학부",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "DGUW-032",
@@ -32676,40 +31716,16 @@
       "reason": "2027 미모집"
     },
     {
-      "unitId": "DGUW-033",
-      "university": "동국대학교",
-      "department": "전자·정보통신공학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
       "unitId": "DGUW-034",
       "university": "동국대학교",
       "department": "원자력·에너지·전기공학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "DGUW-035",
-      "university": "동국대학교",
-      "department": "안전보건전공",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "DGUW-036",
-      "university": "동국대학교",
-      "department": "소방방재전공",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "DGUW-037",
       "university": "동국대학교",
       "department": "자동차소재부품공학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "DGUW-038",
-      "university": "동국대학교",
-      "department": "컴퓨터공학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "표준 카테고리 매칭 실패"
     },
     {
       "unitId": "DGUW-039",
@@ -32776,12 +31792,6 @@
       "university": "동국대학교",
       "department": "간호학과",
       "reason": "특별전형(일반전형 아님)"
-    },
-    {
-      "unitId": "DGUW-050",
-      "university": "동국대학교",
-      "department": "글로컬인재학부(자유전공학부)",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
     },
     {
       "unitId": "DAEGU-001",
@@ -39261,121 +38271,109 @@
       "unitId": "HLRU-001",
       "university": "한라대학교",
       "department": "컴퓨터공학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "2027 모집인원 미공개·0명"
     },
     {
       "unitId": "HLRU-002",
       "university": "한라대학교",
       "department": "전기전자공학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "HLRU-003",
-      "university": "한라대학교",
-      "department": "건축학과(4년제/5년제)",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "2027 모집인원 미공개·0명"
     },
     {
       "unitId": "HLRU-004",
       "university": "한라대학교",
       "department": "호텔항공외식경영학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "2027 모집인원 미공개·0명"
     },
     {
       "unitId": "HLRU-005",
       "university": "한라대학교",
       "department": "스포츠학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "2027 모집인원 미공개·0명"
     },
     {
       "unitId": "HLRU-006",
       "university": "한라대학교",
       "department": "자유전공학부",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "2027 모집인원 미공개·0명"
     },
     {
       "unitId": "HLRU-007",
       "university": "한라대학교",
       "department": "소방안전학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "2027 모집인원 미공개·0명"
     },
     {
       "unitId": "HLRU-008",
       "university": "한라대학교",
       "department": "기계자동차공학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "2027 모집인원 미공개·0명"
     },
     {
       "unitId": "HLRU-009",
       "university": "한라대학교",
       "department": "IT소프트웨어학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "2027 모집인원 미공개·0명"
     },
     {
       "unitId": "HLRU-010",
       "university": "한라대학교",
       "department": "철도시스템학부(철도운전시스템전공)",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "2027 모집인원 미공개·0명"
     },
     {
       "unitId": "HLRU-011",
       "university": "한라대학교",
       "department": "미디어광고콘텐츠학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "2027 모집인원 미공개·0명"
     },
     {
       "unitId": "HLRU-012",
       "university": "한라대학교",
       "department": "사회복지학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "2027 모집인원 미공개·0명"
     },
     {
       "unitId": "HLRU-013",
       "university": "한라대학교",
       "department": "문화관광경영학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
-    },
-    {
-      "unitId": "HLRU-014",
-      "university": "한라대학교",
-      "department": "미래모빌리티공학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "2027 모집인원 미공개·0명"
     },
     {
       "unitId": "HLRU-015",
       "university": "한라대학교",
       "department": "도시인프라공학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "2027 모집인원 미공개·0명"
     },
     {
       "unitId": "HLRU-016",
       "university": "한라대학교",
       "department": "AI정보보안학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "2027 모집인원 미공개·0명"
     },
     {
       "unitId": "HLRU-017",
       "university": "한라대학교",
       "department": "영상제작학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "2027 모집인원 미공개·0명"
     },
     {
       "unitId": "HLRU-018",
       "university": "한라대학교",
       "department": "경찰행정학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "2027 모집인원 미공개·0명"
     },
     {
       "unitId": "HLRU-019",
       "university": "한라대학교",
       "department": "경영학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "2027 모집인원 미공개·0명"
     },
     {
       "unitId": "HLRU-020",
       "university": "한라대학교",
       "department": "뷰티디자인학과",
-      "reason": "영어 환산표 스케일과 산출식 불일치"
+      "reason": "2027 모집인원 미공개·0명"
     },
     {
       "unitId": "GCU-055",
@@ -80211,7 +79209,7 @@
       "unitId": "HIU-096",
       "university": "홍익대학교",
       "department": "자율전공(미술대)",
-      "reason": "수능 환산 만점 미기재"
+      "reason": "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)"
     },
     {
       "unitId": "HIU-097",
@@ -80580,6 +79578,30 @@
       "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
     },
     {
+      "unitId": "SYU-005",
+      "university": "삼육대학교",
+      "department": "항공관광외국어학부",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "SYU-007",
+      "university": "삼육대학교",
+      "department": "글로벌한국학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "SYU-009",
+      "university": "삼육대학교",
+      "department": "경영학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "SYU-013",
+      "university": "삼육대학교",
+      "department": "사회복지학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
       "unitId": "SMU-005",
       "university": "상명대학교",
       "department": "자유전공(이공계열)",
@@ -80643,96 +79665,6 @@
       "unitId": "SMU-032",
       "university": "상명대학교",
       "department": "의류학과",
-      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
-    },
-    {
-      "unitId": "SGU-001",
-      "university": "서강대학교",
-      "department": "인문학부",
-      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
-    },
-    {
-      "unitId": "SGU-003",
-      "university": "서강대학교",
-      "department": "유럽문화학과",
-      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
-    },
-    {
-      "unitId": "SGU-004",
-      "university": "서강대학교",
-      "department": "중국문화학과",
-      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
-    },
-    {
-      "unitId": "SGU-005",
-      "university": "서강대학교",
-      "department": "사회과학부",
-      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
-    },
-    {
-      "unitId": "SGU-006",
-      "university": "서강대학교",
-      "department": "경제학과",
-      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
-    },
-    {
-      "unitId": "SGU-007",
-      "university": "서강대학교",
-      "department": "경영학부",
-      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
-    },
-    {
-      "unitId": "SGU-008",
-      "university": "서강대학교",
-      "department": "글로벌한국학부",
-      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
-    },
-    {
-      "unitId": "SGU-010",
-      "university": "서강대학교",
-      "department": "인문학기반자유전공학부",
-      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
-    },
-    {
-      "unitId": "SGU-014",
-      "university": "서강대학교",
-      "department": "화학과",
-      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
-    },
-    {
-      "unitId": "SGU-016",
-      "university": "서강대학교",
-      "department": "전자공학과",
-      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
-    },
-    {
-      "unitId": "SGU-017",
-      "university": "서강대학교",
-      "department": "화공생명공학과",
-      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
-    },
-    {
-      "unitId": "SGU-018",
-      "university": "서강대학교",
-      "department": "기계공학과",
-      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
-    },
-    {
-      "unitId": "SGU-019",
-      "university": "서강대학교",
-      "department": "반도체공학과",
-      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
-    },
-    {
-      "unitId": "SGU-020",
-      "university": "서강대학교",
-      "department": "컴퓨터공학과",
-      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
-    },
-    {
-      "unitId": "SGU-021",
-      "university": "서강대학교",
-      "department": "인공지능학과",
       "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
     },
     {
@@ -80871,6 +79803,18 @@
       "unitId": "SWU-034",
       "university": "서울여자대학교",
       "department": "AI융합학부 인공지능전공",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "SKKU-001",
+      "university": "성균관대학교",
+      "department": "자유전공계열",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "SKKU-016",
+      "university": "성균관대학교",
+      "department": "영상학과",
       "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
     },
     {
@@ -81072,12 +80016,6 @@
       "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
     },
     {
-      "unitId": "YSU-011",
-      "university": "연세대학교",
-      "department": "상경계열",
-      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
-    },
-    {
       "unitId": "YSU-018",
       "university": "연세대학교",
       "department": "지구시스템과학과",
@@ -81105,36 +80043,6 @@
       "unitId": "YSU-043",
       "university": "연세대학교",
       "department": "정치외교학과",
-      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
-    },
-    {
-      "unitId": "YSU-058",
-      "university": "연세대학교",
-      "department": "식품영양학과",
-      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
-    },
-    {
-      "unitId": "YSU-059",
-      "university": "연세대학교",
-      "department": "실내건축학과",
-      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
-    },
-    {
-      "unitId": "YSU-061",
-      "university": "연세대학교",
-      "department": "통합디자인학과",
-      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
-    },
-    {
-      "unitId": "YSU-063",
-      "university": "연세대학교",
-      "department": "체육교육학과",
-      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
-    },
-    {
-      "unitId": "YSU-070",
-      "university": "연세대학교",
-      "department": "융합인문사회과학부(HASS)",
       "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
     },
     {
@@ -81345,6 +80253,276 @@
       "unitId": "HYU-051",
       "university": "한양대학교",
       "department": "실내건축디자인학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "HIU-001",
+      "university": "홍익대학교",
+      "department": "서울캠퍼스자율전공(자연·예능)",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "HIU-003",
+      "university": "홍익대학교",
+      "department": "전자·전기공학부",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "HIU-006",
+      "university": "홍익대학교",
+      "department": "신소재·화공시스템공학부",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "HIU-009",
+      "university": "홍익대학교",
+      "department": "컴퓨터공학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "HIU-012",
+      "university": "홍익대학교",
+      "department": "산업·데이터공학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "HIU-015",
+      "university": "홍익대학교",
+      "department": "기계·시스템디자인공학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "HIU-018",
+      "university": "홍익대학교",
+      "department": "건설환경공학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "HIU-021",
+      "university": "홍익대학교",
+      "department": "건축학부 건축학전공(5년제)",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "HIU-024",
+      "university": "홍익대학교",
+      "department": "건축학부 실내건축학전공",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "HIU-026",
+      "university": "홍익대학교",
+      "department": "도시공학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "HIU-029",
+      "university": "홍익대학교",
+      "department": "수학교육과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-001",
+      "university": "가천대학교",
+      "department": "경영학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-003",
+      "university": "가천대학교",
+      "department": "회계세무학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-004",
+      "university": "가천대학교",
+      "department": "관광경영학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-008",
+      "university": "가천대학교",
+      "department": "미디어커뮤니케이션학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-009",
+      "university": "가천대학교",
+      "department": "경제학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-010",
+      "university": "가천대학교",
+      "department": "응용통계학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-011",
+      "university": "가천대학교",
+      "department": "사회복지학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-012",
+      "university": "가천대학교",
+      "department": "유아교육학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-013",
+      "university": "가천대학교",
+      "department": "심리학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-014",
+      "university": "가천대학교",
+      "department": "패션산업학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-020",
+      "university": "가천대학교",
+      "department": "건축학부",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-022",
+      "university": "가천대학교",
+      "department": "건축공학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-025",
+      "university": "가천대학교",
+      "department": "기계공학부",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-028",
+      "university": "가천대학교",
+      "department": "건설환경공학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-029",
+      "university": "가천대학교",
+      "department": "신소재공학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-031",
+      "university": "가천대학교",
+      "department": "식품생명공학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-032",
+      "university": "가천대학교",
+      "department": "식품영양학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-033",
+      "university": "가천대학교",
+      "department": "생명과학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-034",
+      "university": "가천대학교",
+      "department": "반도체물리학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-035",
+      "university": "가천대학교",
+      "department": "화학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-040",
+      "university": "가천대학교",
+      "department": "컴퓨터공학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-042",
+      "university": "가천대학교",
+      "department": "인공지능학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-045",
+      "university": "가천대학교",
+      "department": "정보보호학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-047",
+      "university": "가천대학교",
+      "department": "전기공학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-048",
+      "university": "가천대학교",
+      "department": "스마트시티학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-049",
+      "university": "가천대학교",
+      "department": "의공학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCU-051",
+      "university": "가천대학교",
+      "department": "한의예과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCUM-001",
+      "university": "가천대학교",
+      "department": "간호학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCUM-003",
+      "university": "가천대학교",
+      "department": "치위생학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCUM-004",
+      "university": "가천대학교",
+      "department": "응급구조학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCUM-005",
+      "university": "가천대학교",
+      "department": "물리치료학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCUM-006",
+      "university": "가천대학교",
+      "department": "방사선학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCUM-007",
+      "university": "가천대학교",
+      "department": "의예과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "GCUM-008",
+      "university": "가천대학교",
+      "department": "약학과",
       "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
     },
     {
@@ -81618,6 +80796,36 @@
       "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
     },
     {
+      "unitId": "SKKUS-006",
+      "university": "성균관대학교",
+      "department": "지능형소프트웨어학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "SKKUS-008",
+      "university": "성균관대학교",
+      "department": "글로벌바이오메디컬공학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "SKKUS-010",
+      "university": "성균관대학교",
+      "department": "에너지학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "SKKUS-012",
+      "university": "성균관대학교",
+      "department": "인공지능학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "SKKUS-018",
+      "university": "성균관대학교",
+      "department": "건설환경공학부(전공예약)",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
       "unitId": "CAUD-003",
       "university": "중앙대학교",
       "department": "생명자원공학부 식물생명공학전공",
@@ -81651,6 +80859,36 @@
       "unitId": "HUFSG-032",
       "university": "한국외국어대학교",
       "department": "바이오메디컬공학부",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "HIUS-001",
+      "university": "홍익대학교",
+      "department": "세종캠퍼스자율전공(자연·예능)",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "HIUS-004",
+      "university": "홍익대학교",
+      "department": "전자전기융합공학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "HIUS-007",
+      "university": "홍익대학교",
+      "department": "소프트웨어융합학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "HIUS-012",
+      "university": "홍익대학교",
+      "department": "건축공학부",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "HIUS-021",
+      "university": "홍익대학교",
+      "department": "게임학부 게임소프트웨어전공(공학계)",
       "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
     },
     {
@@ -82779,6 +82017,18 @@
       "unitId": "GKNU-014",
       "university": "국립경국대학교",
       "department": "기계·기술교육학부 기술교육전공",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "DGUW-004",
+      "university": "동국대학교",
+      "department": "웹문예학과",
+      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
+    },
+    {
+      "unitId": "DGUW-008",
+      "university": "동국대학교",
+      "department": "일어일문학과",
       "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
     },
     {

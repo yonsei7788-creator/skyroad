@@ -15,7 +15,10 @@
 
 import type {
   AreaRatios,
+  AreaSelectionRule,
+  BonusPolicy,
   ConversionFormula,
+  EnglishPolicy,
   InquiryBonusRule,
   JeongsiAdmissionPlan,
   PercentileBasis,
@@ -248,6 +251,20 @@ export const resolveInquiryUsage = (
   };
 };
 
+/** 영어 비율 포함 표의 만점. 원문 만점이 없으면 표 최댓값 */
+const englishTableMax = (
+  english: Extract<EnglishPolicy, { type: "ratioIncluded" }>
+): number =>
+  english.maxScore ?? Math.max(...Object.values(english.scoreByGrade));
+
+/** 선택 반영의 모든 묶음 (첫 묶음 + 추가 묶음) */
+export const selectionGroups = (
+  selection: AreaSelectionRule
+): { areas: ScoreArea[]; rankRatios: number[] }[] => [
+  selection,
+  ...(selection.extraGroups ?? []),
+];
+
 /**
  * 상위 영역 선택의 순위 비교값.
  * 영어는 표준점수·백분위가 없어 대학의 영어 점수표(원문)로 비교한다.
@@ -268,7 +285,7 @@ const selectionRankValue = (
       return Number.NEGATIVE_INFINITY;
     }
     const table = formula.english.scoreByGrade;
-    const max = Math.max(...Object.values(table));
+    const max = englishTableMax(formula.english);
     if (max <= 0) {
       return 0;
     }
@@ -312,17 +329,18 @@ export const resolveAreaRatios = (
     return formula.ratios;
   }
 
-  const ranked = selection.areas
-    .map((area, order) => ({
-      area,
-      order,
-      value: selectionRankValue(area, score, formula, usage),
-    }))
-    .sort((a, b) => b.value - a.value || a.order - b.order);
-
   const ratios: AreaRatios = { ...formula.ratios };
-  ranked.forEach(({ area }, rank) => {
-    ratios[area] = selection.rankRatios[rank] ?? 0;
+  selectionGroups(selection).forEach((group) => {
+    group.areas
+      .map((area, order) => ({
+        area,
+        order,
+        value: selectionRankValue(area, score, formula, usage),
+      }))
+      .sort((a, b) => b.value - a.value || a.order - b.order)
+      .forEach(({ area }, rank) => {
+        ratios[area] = group.rankRatios[rank] ?? 0;
+      });
   });
   return ratios;
 };
@@ -360,17 +378,16 @@ const normalize = (
  * 결과가 동일하고, 100점 기준이면 올바르게 축소된다.
  */
 const englishRatioScore = (
-  scoreByGrade: Record<SuneungGrade, number>,
+  english: Extract<EnglishPolicy, { type: "ratioIncluded" }>,
   grade: SuneungGrade,
   ratio: number,
   totalScore: number
 ): number => {
-  const values = Object.values(scoreByGrade);
-  const max = Math.max(...values);
+  const max = englishTableMax(english);
   if (max <= 0) {
     return 0;
   }
-  return (scoreByGrade[grade] / max) * (ratio / 100) * totalScore;
+  return (english.scoreByGrade[grade] / max) * (ratio / 100) * totalScore;
 };
 
 /** 수학 선택과목 가산점 */
@@ -403,6 +420,19 @@ const mathBonus = (
  * - appliesTo "total": 반영 과목 중 그 계열이 minCount 이상이면 탐구 영역 총점에 1회
  * - rawPercent: 그 계열 과목의 취득 점수 × value% 를 과목마다 총점에 더한다
  */
+/** 반영한 탐구가 모두 과탐일 때 Ⅱ 과목 수에 따른 조정점수 (서울대) */
+const scienceAdvancedBonus = (
+  rule: BonusPolicy["scienceAdvanced"],
+  usage: InquiryUsage
+): number => {
+  if (!rule || usage.subjects.length < 2) return 0;
+  if (!usage.subjects.every((subject) => isScienceInquiry(subject))) return 0;
+  const advanced = usage.subjects.filter((subject) =>
+    subject.endsWith("II")
+  ).length;
+  return advanced >= 2 ? rule.twoTwo : advanced === 1 ? rule.oneTwo : 0;
+};
+
 const inquiryTrackBonus = (
   rule: InquiryBonusRule | undefined,
   usage: InquiryUsage,
@@ -505,7 +535,10 @@ const usesStandardScore = (formula: ConversionFormula): boolean =>
     (area) =>
       formula.metric[area] === "standard" &&
       (formula.ratios[area] > 0 ||
-        (formula.selection?.areas.includes(area) ?? false))
+        (formula.selection !== undefined &&
+          selectionGroups(formula.selection).some((group) =>
+            group.areas.includes(area)
+          )))
   );
 
 /**
@@ -566,7 +599,7 @@ export const calcEnglishLoss = (
   const scale =
     english.type === "ratioIncluded"
       ? ((englishRatio / 100) * totalScore) /
-        Math.max(...Object.values(scoreByGrade), 1)
+        Math.max(englishTableMax(english), 1)
       : 1;
   return roundTo3(
     (((scoreByGrade[1] - scoreByGrade[grade]) * scale) / totalScore) * 100
@@ -657,13 +690,14 @@ export const convertScore = (
       inquiryUsage,
       inquiryScore,
       isSocialInquiry
-    );
+    ) +
+    scienceAdvancedBonus(formula.bonus?.scienceAdvanced, inquiryUsage);
 
   // 5. 영어
   const englishAreaScore =
     formula.english.type === "ratioIncluded"
       ? englishRatioScore(
-          formula.english.scoreByGrade,
+          formula.english,
           score.english.grade,
           ratios.english,
           totalScore

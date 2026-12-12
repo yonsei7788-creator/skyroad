@@ -174,7 +174,12 @@ export interface MetricByArea {
 
 /** 영어 반영 방식 */
 export type EnglishPolicy =
-  | { type: "ratioIncluded"; scoreByGrade: GradeScoreTable }
+  | {
+      type: "ratioIncluded";
+      scoreByGrade: GradeScoreTable;
+      /** 표 점수의 만점. 없으면 표 최댓값 (가천대처럼 1등급 98점·100점 만점이면 100) */
+      maxScore?: number;
+    }
   | { type: "add"; scoreByGrade: GradeScoreTable }
   | { type: "subtract"; penaltyByGrade: GradeScoreTable };
 
@@ -211,6 +216,8 @@ export interface BonusPolicy {
   scienceInquiry?: InquiryBonusRule;
   /** 사탐 응시 가산 (서울시립대 인문·숭실대 인문) */
   socialInquiry?: InquiryBonusRule;
+  /** 과탐 2과목 중 Ⅱ 과목 수에 따른 조정점수 (서울대: Ⅰ+Ⅱ 3점, Ⅱ+Ⅱ 5점) */
+  scienceAdvanced?: { oneTwo: number; twoTwo: number };
 }
 
 /** 영역별 기준 만점 (표준점수 정규화용) */
@@ -254,6 +261,12 @@ export interface AreaSelectionRule {
   /** 순위별 반영비율 (ratios 와 같은 단위). 길이 = 선택 영역 수 */
   rankRatios: number[];
   rankBasis: SelectionRankBasis;
+  /**
+   * 따로 순위를 매기는 추가 묶음 (rankBasis 는 같다).
+   * 예) 가천대 "국·수 중 우수 순 40·30 + 영·탐 중 우수 순 20·10"
+   *     → areas [korean, math] [40, 30], extraGroups [{ [english, inquiry], [20, 10] }]
+   */
+  extraGroups?: { areas: ScoreArea[]; rankRatios: number[] }[];
 }
 
 /**

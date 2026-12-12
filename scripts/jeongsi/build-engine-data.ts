@@ -561,6 +561,9 @@ const TOTAL_ADD_CONDITION =
 const TRACK_PAIR_CONDITION = /^(?:사회|과학)탐구 2과목 모두 선택 시/;
 /** 과학Ⅰ·과학Ⅱ 를 따로 적은 행. 두 행의 규칙이 같으면 과탐 전체 가산이다 */
 const SCIENCE_LEVEL_BONUS_TARGET = /^과학(Ⅰ|Ⅱ)\(물·화·생·지\)$/;
+/** "과학탐구Ⅰ+Ⅱ 조합" 3점, "과학탐구Ⅱ+Ⅱ 조합" 5점 (서울대 과탐 조정점수) */
+const SCIENCE_ADVANCED_TARGET = /^과학탐구(Ⅰ|Ⅱ)\+Ⅱ 조합$/;
+const SCIENCE_ADVANCED_CONDITION = /^과학탐구 (?:Ⅰ|Ⅱ)\+Ⅱ 조합 응시$/;
 
 const isSupportedBonusCondition = (condition: string): boolean => {
   if (condition.startsWith("없음")) {
@@ -580,6 +583,19 @@ const SCIENCE_TRACK_APPLICANT =
   /^자연계열?\s*지원자(?:가|의|중)?\s*(?:과탐|과학탐구|미적분 또는 기하)\s*응시(?:자|\s*시)?$/;
 /** "미래산업약학전공 제외"처럼 특정 모집단위만 빼는 조건 */
 const UNIT_EXCLUSION = /^(\S+?(?:전공|학과|학부))\s*제외$/;
+/**
+ * "대상 과목 응시 시 적용 — 2027 요강 … 주3: 공학계열·컴퓨터공학과만(경영학과는 대상 아님)"
+ * 처럼 가산을 받는 모집단위를 이름으로 나열한 조건 (성균관대)
+ */
+const UNIT_INCLUSION =
+  /^대상 과목 응시 시 적용 — .*?주\d+:\s*([^()]+?)(?:만)?(?:\(.*\))?$/;
+
+/** 나열된 이름 중 하나가 모집단위명에 들어 있는가. "바이오신약·규제과학과"처럼 이름에 ·가 있어도 조각 하나로 맞는다 */
+const isListedUnit = (list: string, department: string): boolean =>
+  list
+    .split("·")
+    .map((name) => name.trim())
+    .some((name) => name.length > 1 && department.includes(name));
 
 type BonusConditionResult = "apply" | "skip" | "unsupported";
 
@@ -595,7 +611,13 @@ const resolveBonusCondition = (
   condition: string,
   unit: { track?: string; department?: string }
 ): BonusConditionResult => {
+  const included = condition.match(UNIT_INCLUSION)?.[1];
+  if (included) {
+    if (!unit.department) return "unsupported";
+    return isListedUnit(included, unit.department) ? "apply" : "skip";
+  }
   if (
+    SCIENCE_ADVANCED_CONDITION.test(condition) ||
     isSupportedBonusCondition(condition) ||
     TOTAL_ADD_CONDITION.test(condition) ||
     TRACK_PAIR_CONDITION.test(condition)
@@ -678,11 +700,23 @@ const resolveBonus = (
 
   const bonus: BonusPolicy = {};
   const levelRules = new Set<string>();
+  const advanced: { oneTwo?: number; twoTwo?: number } = {};
   for (const row of rows) {
     const value = toNumber(row.value);
     const { unit } = row;
     if (value === null || (unit !== "%" && unit !== "점")) {
       return fail(REASON.bonus);
+    }
+    const advancedLevel = (row.targetSubjects ?? "").match(
+      SCIENCE_ADVANCED_TARGET
+    )?.[1];
+    if (advancedLevel) {
+      const key = advancedLevel === "Ⅰ" ? "oneTwo" : "twoTwo";
+      if (unit !== "점" || advanced[key] !== undefined) {
+        return fail(REASON.bonus);
+      }
+      advanced[key] = value;
+      continue;
     }
     const onRawScore = (row.appliesTo ?? "").startsWith("취득");
     const totalAdd = TOTAL_ADD_CONDITION.test(row.condition ?? "");
@@ -788,6 +822,16 @@ const resolveBonus = (
   if (levelTargets.length === 1) {
     return fail(REASON.bonus);
   }
+  // Ⅰ+Ⅱ·Ⅱ+Ⅱ 두 행이 모두 있어야 조정점수 규칙이다.
+  if (advanced.oneTwo !== undefined || advanced.twoTwo !== undefined) {
+    if (advanced.oneTwo === undefined || advanced.twoTwo === undefined) {
+      return fail(REASON.bonus);
+    }
+    bonus.scienceAdvanced = {
+      oneTwo: advanced.oneTwo,
+      twoTwo: advanced.twoTwo,
+    };
+  }
 
   return ok(Object.keys(bonus).length > 0 ? bonus : undefined);
 };
@@ -835,6 +879,18 @@ const resolveEnglish = (
     // 엔진은 표 최댓값으로 자기정규화한다. 대학 분모가 그 최댓값과
     // 같아야(100·200·배점 그대로) 같은 점수가 나온다.
     const max = Math.max(...Object.values(table));
+    // 영어도 "영어 변환표준점수×비율"로 국·수와 같은 ÷200 척도면 표 값 ÷ 200 × 비율 × 만점을
+    // 그대로 더한다. 엔진의 표 최댓값 정규화로는 이 분모를 낼 수 없다 (성균관대 최대 135.5).
+    if (
+      family === "fixed200" &&
+      /영어 변환표준점수\s*×/.test(formula.formulaText ?? "")
+    ) {
+      const points = (englishRatio / 100) * totalScore;
+      const added = toGradeTable(source, (value) => (value / 200) * points);
+      return added
+        ? ok({ type: "add", scoreByGrade: added })
+        : fail(REASON.englishTable);
+    }
     const allowed =
       family === "percentile"
         ? [100, (englishRatio / 100) * totalScore]
@@ -843,6 +899,10 @@ const resolveEnglish = (
     const statedDenominator = new RegExp(`영어[^,]*\\/\\s*${max}(?!\\d)`).test(
       formula.formulaText ?? ""
     );
+    // 백분위형은 국·수·탐이 100점 만점이라 1등급이 100 미만인 표(가천대 98점)도 100점 만점이다.
+    if (family === "percentile" && max < 100 && max >= 90) {
+      return ok({ type: "ratioIncluded", scoreByGrade: table, maxScore: 100 });
+    }
     if (
       !statedDenominator &&
       !allowed.some((value) => nearlyEqual(max, value))
@@ -955,6 +1015,15 @@ const FORMULA_OVERRIDES: Record<string, FormulaOverride> = {
   // 2과목 합×0.6 + 영어·한국사 가산. 배율 없음, 만점 미공시.
   // 공식 예시 "국128·수135·탐 64.3+67.4·영2(99.5)·한3(10) → 504.82" 재현.
   SGU: { scale: 1 },
+  // 홍익대: Σ(영역별 반영비율 × 표준점수) + 한국사 가산, 만점 150. 배율 없음.
+  // 2026 입결 환산점수(자율전공 자연 70% 133.1)가 이 척도와 같다.
+  HIU: { scale: 1 },
+  HIUS: { scale: 1 },
+  // 성균관대: 산출식 원문은 "높은 표준점수×0.45 + …"이고 만점은 1000.
+  // 표준점수 ÷ 200 × 비율 × 1000 (= 표준점수 × 비율 × 5) 이어야 2025·2026
+  // 입결 환산점수(자유전공계열 70% 656~659)와 척도가 맞는다.
+  SKKU: { family: "fixed200" },
+  SKKUS: { family: "fixed200" },
   // 경일대: 영역점수 = 백분위 × 비율 × 4 (400점 기준) 합 + 한국사 → × 0.9.
   // 배율 전 합계가 400점 기준이라 한국사 가산 배율은 3.6 이 아니라 0.9.
   // 공식 예시 "간호 297.00 × 0.9 = 267.30", "인문 309.97 × 0.9 = 278.97".
@@ -1224,6 +1293,61 @@ const SELECTION_AREA_RULES = new Set([
 const UNSUPPORTED_SELECTION_PATTERN =
   /한국사|제2외국어|한문|가산|탐구\s*1\s*·|탐구1|탐구2|묶음|1순위\s*제외|나머지|필수\s*미반영|또는/;
 
+/** 두 묶음을 따로 줄 세우는 원문 (가천대 "국어·수학 중 … 40%·30% + 영어·탐구 중 … 20%·10%") */
+const TWO_GROUP_PATTERN = /\(두 묶음 각각 순위\)$/;
+
+const AREA_BY_NAME: [string, ScoreArea][] = [
+  ["국어", "korean"],
+  ["수학", "math"],
+  ["영어", "english"],
+  ["탐구", "inquiry"],
+];
+
+type SelectionGroup = { areas: ScoreArea[]; rankRatios: number[] };
+
+/** "국어·수학 중 우수 영역 순 40%·30%" → { [korean, math], [40, 30] }. 영역 수와 비율 수가 다르면 null */
+const parseSelectionGroup = (part: string): SelectionGroup | null => {
+  const [targets, rest] = part.split(/\s중\s/);
+  if (rest === undefined) {
+    return null;
+  }
+  const areas = AREA_BY_NAME.filter(([name]) => targets.includes(name)).map(
+    ([, area]) => area
+  );
+  const rankRatios = [...rest.matchAll(/(\d+(?:\.\d+)?)%/g)].map((match) =>
+    Number(match[1])
+  );
+  return areas.length >= 2 && rankRatios.length === areas.length
+    ? { areas, rankRatios }
+    : null;
+};
+
+/** 묶음끼리 영역이 겹치지 않고 합치면 대상 영역 전체여야 한다 */
+const parseSelectionGroups = (
+  rule: string,
+  targets: ScoreArea[]
+): SelectionGroup[] | null => {
+  const groups = rule
+    .replace(TWO_GROUP_PATTERN, "")
+    .split("+")
+    .map(parseSelectionGroup);
+  if (groups.length !== 2 || groups.some((group) => group === null)) {
+    return null;
+  }
+  const valid = groups as SelectionGroup[];
+  const covered = valid.flatMap((group) => group.areas);
+  return covered.length === targets.length &&
+    targets.every((area) => covered.includes(area))
+    ? valid
+    : null;
+};
+
+/** 선택 반영의 모든 묶음 영역 */
+const selectionAreas = (rule: AreaSelectionRule): ScoreArea[] => [
+  ...rule.areas,
+  ...(rule.extraGroups ?? []).flatMap((group) => group.areas),
+];
+
 const RANK_BASIS_BY_LABEL: Record<string, SelectionRankBasis> = {
   표준점수: "standard",
   백분위: "percentile",
@@ -1284,7 +1408,9 @@ const resolveSelection = (
   if (!SELECTION_AREA_RULES.has(String(formula.areaRule)) || !selection) {
     return fail(REASON.areaRule);
   }
-  if (UNSUPPORTED_SELECTION_PATTERN.test(selection.rule ?? "")) {
+  const rule = selection.rule ?? "";
+  const twoGroups = TWO_GROUP_PATTERN.test(rule);
+  if (UNSUPPORTED_SELECTION_PATTERN.test(rule.replace(TWO_GROUP_PATTERN, ""))) {
     return fail(REASON.areaRule);
   }
 
@@ -1293,6 +1419,17 @@ const resolveSelection = (
   );
   const count = toNumber(selection.count);
   const rankBasis = RANK_BASIS_BY_LABEL[String(selection.rankBasis)];
+  if (twoGroups) {
+    const groups = parseSelectionGroups(rule, areas);
+    if (!groups || !rankBasis || rankBasis === "standard") {
+      return fail(REASON.areaRule);
+    }
+    if (areas.includes("english") && formula.english.mode !== "비율포함") {
+      return fail(REASON.areaRule);
+    }
+    const [first, ...extraGroups] = groups;
+    return ok({ ...first, rankBasis, extraGroups });
+  }
   if (
     areas.length < 2 ||
     count === null ||
@@ -1340,8 +1477,9 @@ const scaleSelection = (
   ratios: AreaWeights,
   family: DenominatorFamily
 ): Outcome<AreaSelectionRule> => {
-  const placed = rule.areas.filter((area) => weights[area] > 0);
-  if (family === "weighted" && placed.length !== rule.areas.length) {
+  const allAreas = selectionAreas(rule);
+  const placed = allAreas.filter((area) => weights[area] > 0);
+  if (family === "weighted" && placed.length !== allAreas.length) {
     return fail(REASON.areaRule);
   }
   const factors = placed.map((area) => ratios[area] / weights[area]);
@@ -1355,6 +1493,14 @@ const scaleSelection = (
   return ok({
     ...rule,
     rankRatios: rule.rankRatios.map((value) => value * factor),
+    ...(rule.extraGroups
+      ? {
+          extraGroups: rule.extraGroups.map((group) => ({
+            ...group,
+            rankRatios: group.rankRatios.map((value) => value * factor),
+          })),
+        }
+      : {}),
   });
 };
 
@@ -1434,8 +1580,13 @@ const convertFormula = (
   };
   // 선택 대상 영역은 원본 비율이 비어 있다. 순위별 비율을 대상 영역
   // 순서대로 채운 자리값을 넣는다(엔진이 학생 순위로 다시 배정한다).
-  selection.value?.areas.forEach((area, index) => {
-    ratios[area] = selection.value?.rankRatios[index] ?? 0;
+  const placedGroups = selection.value
+    ? [selection.value, ...(selection.value.extraGroups ?? [])]
+    : [];
+  placedGroups.forEach((group) => {
+    group.areas.forEach((area, index) => {
+      ratios[area] = group.rankRatios[index] ?? 0;
+    });
   });
   if (Object.values(ratios).some((value) => value === null)) {
     return fail(REASON.ratioSum);
@@ -1511,7 +1662,11 @@ const convertFormula = (
   }
   // 가중치형은 영역별 비율을 반올림한 뒤 baseMax 를 역산해 대상 영역끼리
   // 미세하게 어긋난다. 순위가 바뀌어도 1점당 점수가 같도록 맞춘다.
-  if (engineSelection.value && family === "weighted") {
+  if (
+    engineSelection.value &&
+    family === "weighted" &&
+    !engineSelection.value.extraGroups
+  ) {
     const [first] = engineSelection.value.areas;
     if (first !== "english") {
       for (const area of engineSelection.value.areas) {
@@ -1540,10 +1695,15 @@ const convertFormula = (
   }
 
   const base = { ratios: ratioValues, totalScore, baseMax, inquiryCount };
-  const bonus = resolveBonus(formula, base, selection.value?.areas, {
-    track,
-    department,
-  });
+  const bonus = resolveBonus(
+    formula,
+    base,
+    selection.value && selectionAreas(selection.value),
+    {
+      track,
+      department,
+    }
+  );
   if (!bonus.ok) {
     return fail(bonus.reason);
   }
@@ -1757,6 +1917,24 @@ const sameFormula = (
   b: ConversionFormula | null
 ): boolean => b !== null && JSON.stringify(a) === JSON.stringify(b);
 
+/**
+ * 가중치형은 환산점수 = 지표 × 계수라 만점(totalScore)·비중이 달라도 계수가 같으면
+ * 같은 점수가 나온다. 그해 만점이 원문에 없어도(홍익대 2026) 같은 척도로 본다.
+ */
+const weightedKey = (formula: ConversionFormula): string => {
+  const { totalScore, ratios, baseMax, ...rest } = formula;
+  const coefficient = (area: "korean" | "math" | "inquiry") =>
+    Number((((ratios[area] / 100) * totalScore) / baseMax[area]).toFixed(6));
+  return JSON.stringify({
+    ...rest,
+    coefficient: [
+      coefficient("korean"),
+      coefficient("math"),
+      coefficient("inquiry"),
+    ],
+  });
+};
+
 interface ResultRow {
   year: ResultYear;
   row: SourceResultScore;
@@ -1776,6 +1954,7 @@ const collectResultRows = (
   const formulaChangedYears: ResultYear[] = [];
   const allowConverted =
     converted.confidence === "exact" && !converted.formula.bonus;
+  const weighted = converted.family === "weighted";
 
   percentileRows.push(...collectPercentileRows(unit));
   for (const year of RESULT_YEARS) {
@@ -1788,7 +1967,8 @@ const collectResultRows = (
         (row) =>
           row.scoreType === "환산점수" &&
           row.basisGroup === "최종등록자" &&
-          toNumber(row.scaleMax) === converted.formula.totalScore
+          (toNumber(row.scaleMax) === converted.formula.totalScore ||
+            (weighted && toNumber(row.scaleMax) === null))
       ),
       unit
     );
@@ -1801,7 +1981,12 @@ const collectResultRows = (
       unit.track,
       unit.department
     );
-    if (sameFormula(converted.formula, yearFormula)) {
+    if (
+      weighted
+        ? yearFormula !== null &&
+          weightedKey(converted.formula) === weightedKey(yearFormula)
+        : sameFormula(converted.formula, yearFormula)
+    ) {
       convertedRows.push({ year, row: score });
       continue;
     }

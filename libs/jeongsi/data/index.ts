@@ -201,6 +201,7 @@ const conversionFormulaSchema = z.object({
   english: z.union([
     z.object({
       type: z.literal("ratioIncluded"),
+      maxScore: z.number().positive().optional(),
       scoreByGrade: gradeScoreTableSchema,
     }),
     z.object({ type: z.literal("add"), scoreByGrade: gradeScoreTableSchema }),
@@ -228,6 +229,9 @@ const conversionFormulaSchema = z.object({
         .optional(),
       scienceInquiry: inquiryBonusRuleSchema.optional(),
       socialInquiry: inquiryBonusRuleSchema.optional(),
+      scienceAdvanced: z
+        .object({ oneTwo: z.number(), twoTwo: z.number() })
+        .optional(),
     })
     .optional(),
   baseMax: z.object({
@@ -240,6 +244,16 @@ const conversionFormulaSchema = z.object({
       areas: z.array(z.enum(["korean", "math", "english", "inquiry"])).min(2),
       rankRatios: z.array(z.number().nonnegative()).min(1),
       rankBasis: z.enum(["standard", "percentile", "areaScore"]),
+      extraGroups: z
+        .array(
+          z.object({
+            areas: z
+              .array(z.enum(["korean", "math", "english", "inquiry"]))
+              .min(2),
+            rankRatios: z.array(z.number().nonnegative()).min(1),
+          })
+        )
+        .optional(),
     })
     .refine((rule) => rule.rankRatios.length <= rule.areas.length, {
       message: "선택 영역 수가 대상 영역 수보다 많습니다.",

@@ -225,6 +225,20 @@ const bonusAdjustment = (
     }
   }
 
+  if (bonus.scienceAdvanced) {
+    const { subjects } = resolveInquiryUsage(score, plan.formula);
+    const advanced = subjects.every((subject) => isScienceInquiry(subject))
+      ? subjects.filter((subject) => subject.endsWith("II")).length
+      : 0;
+    const points =
+      advanced >= 2
+        ? bonus.scienceAdvanced.twoTwo
+        : advanced === 1
+          ? bonus.scienceAdvanced.oneTwo
+          : 0;
+    adjustment += Math.min(points * BONUS_SCIENCE_FACTOR, BONUS_ITEM_LIMIT);
+  }
+
   return clamp(adjustment, -BONUS_ADJ_LIMIT, BONUS_ADJ_LIMIT);
 };
 

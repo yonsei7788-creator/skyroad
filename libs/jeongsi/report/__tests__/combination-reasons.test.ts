@@ -138,9 +138,11 @@ describe("composeRecommendedSlotReasons", () => {
 
     // Assert
     expect(reason).toContain("반영으로 환산점수");
-    expect(reason).toMatch(/다만 영어 3등급이라 1등급보다 환산점수 \d+\.\d점/);
+    expect(reason).toMatch(
+      /다만 테스트대학교에서는 영어 3등급이라 1등급보다 환산점수 \d+\.\d점/
+    );
     expect(reason).toContain(
-      "테스트대학교의 기준컷 대비 +20.0점은 이 손실까지 반영한 값입니다."
+      "기준컷 대비 +20.0점은 이 손실까지 반영한 값입니다."
     );
     expect(reason).not.toMatch(/강점|약점/);
   });

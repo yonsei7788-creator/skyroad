@@ -197,12 +197,14 @@ const describeKeyVariables = (slot: PlanEvaluation): string[] => {
  * 격차로 밝혀, 손실과 배치가 따로 노는 문장으로 읽히지 않게 한다.
  */
 const describeUnfavorable = (text: string, slot: PlanEvaluation): string => {
+  // 원서마다 같은 손실이면 문장이 겹치므로 어느 대학 이야기인지 밝힌다
+  const lead = `다만 ${slot.plan.university}에서는 ${text}`;
   if (text.includes("이 차이가 없었다면") || slot.gapPoints === null) {
-    return `다만 ${text}`;
+    return lead;
   }
   const rounded = Math.round(slot.gapPoints * 10) / 10;
   const sign = rounded > 0 ? "+" : rounded < 0 ? "−" : "±";
-  return `다만 ${text} ${slot.plan.university}의 기준컷 대비 ${sign}${fmt(Math.abs(rounded))}점은 이 손실까지 반영한 값입니다.`;
+  return `${lead} ${slot.plan.university}의 기준컷 대비 ${sign}${fmt(Math.abs(rounded))}점은 이 손실까지 반영한 값입니다.`;
 };
 
 /** 원서별 이유에 싣는 변수 수 */

@@ -574,6 +574,37 @@ describe("convertScore - 상위 영역 선택", () => {
     expect(result.convertedScore).toBe(expected);
   });
 
+  it("두 묶음은 묶음마다 따로 순위를 매기고, 영어 표는 원문 만점으로 나눈다", () => {
+    // Arrange
+    // 가천대형: 국·수 중 우수 순 40·30 + 영·탐 중 우수 순 20·10, 영어 1등급 98점(100점 만점)
+    const twoGroupFormula: ConversionFormula = {
+      ...topThreeFormula,
+      ratios: { korean: 40, math: 30, english: 20, inquiry: 10 },
+      english: {
+        type: "ratioIncluded",
+        scoreByGrade: gradeTable({ 1: 98, 2: 95, 3: 92, 4: 86, 5: 80 }),
+        maxScore: 100,
+      },
+      selection: {
+        areas: ["korean", "math"],
+        rankRatios: [40, 30],
+        rankBasis: "areaScore",
+        extraGroups: [{ areas: ["english", "inquiry"], rankRatios: [20, 10] }],
+      },
+    };
+    // 수학 96 > 국어 93 → 수학 40%, 국어 30%
+    // 영어 98/100 > 탐구 95/100 → 영어 20%, 탐구 10%
+
+    // Act
+    const result = convertScore(baseScore, twoGroupFormula);
+
+    // Assert
+    expect(result.areaScores.math).toBe(384);
+    expect(result.areaScores.korean).toBe(279);
+    expect(result.areaScores.english).toBe(196);
+    expect(result.areaScores.inquiry).toBe(95);
+  });
+
   it("규칙이 없으면 환산식의 반영비율을 그대로 쓴다", () => {
     // Arrange & Act
     const ratios = resolveAreaRatios(baseScore, standardFormula);
@@ -699,6 +730,34 @@ describe("사탐·과탐 열이 다른 변환표준점수표", () => {
 });
 
 describe("총점 가산·사탐 가산·과목별 최고점", () => {
+  it("과탐 조정점수는 Ⅱ 과목 수에 따라 붙고 사탐이 섞이면 붙지 않는다 (서울대형)", () => {
+    // Arrange
+    const formula: ConversionFormula = {
+      ...standardFormula,
+      bonus: { scienceAdvanced: { oneTwo: 3, twoTwo: 5 } },
+    };
+    const oneTwo: SuneungScore = {
+      ...baseScore,
+      inquiry2: { ...baseScore.inquiry2, subject: "화학II" },
+    };
+    const twoTwo: SuneungScore = {
+      ...oneTwo,
+      inquiry1: { ...baseScore.inquiry1, subject: "물리학II" },
+    };
+    const mixed: SuneungScore = {
+      ...oneTwo,
+      inquiry1: { ...baseScore.inquiry1, subject: "생활과윤리" },
+    };
+
+    // Act
+    const bonuses = [baseScore, oneTwo, twoTwo, mixed].map(
+      (score) => convertScore(score, formula).bonusAdjustment
+    );
+
+    // Assert
+    expect(bonuses).toEqual([0, 3, 5, 0]);
+  });
+
   it("rawPercent 는 취득 점수 × % 를 총점에 더한다 (숭실대형)", () => {
     // Arrange: 미적분 표준점수 140 × 7% = 9.8, 과탐 백분위 (95 + 90) × 3% = 5.55
     const formula: ConversionFormula = {

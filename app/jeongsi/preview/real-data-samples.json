@@ -37,7 +37,7 @@
             "risk": "균형"
           }
         },
-        "createdAt": "2026-12-12T06:00:12.304Z",
+        "createdAt": "2026-12-12T13:10:36.693Z",
         "version": 2
       },
       "sections": [
@@ -114,71 +114,123 @@
           "title": "나에게 유리한 대학 분석",
           "items": [
             {
-              "unitKey": "건국대학교-컴퓨터공학과-가",
-              "university": "건국대학교",
+              "unitKey": "성균관대학교(자연과학캠퍼스)-공학계열-나",
+              "university": "성균관대학교",
+              "department": "공학계열",
+              "group": "나",
+              "ratioSummary": "영10, 탐15 / 국, 수 중 상위순 45, 30",
+              "metricSummary": "국어 백분위 / 수학 백분위 / 탐구 백분위 2과목",
+              "advantageScore": 74,
+              "breakdown": {
+                "areas": [
+                  { "area": "korean", "ratio": 30, "earned": 288, "max": 300 },
+                  { "area": "math", "ratio": 45, "earned": 441, "max": 450 },
+                  { "area": "english", "ratio": 10, "earned": 100, "max": 100 },
+                  {
+                    "area": "inquiry",
+                    "ratio": 15,
+                    "earned": 135.75,
+                    "max": 150
+                  }
+                ],
+                "englishVsFirstGrade": 0,
+                "englishAdjustment": 0,
+                "historyAdjustment": 0,
+                "bonusAdjustment": 6.788,
+                "convertedScore": 971.538,
+                "totalScore": 1000
+              },
+              "judgement": {
+                "unitKey": "성균관대학교(자연과학캠퍼스)-공학계열-나",
+                "tier": "상향",
+                "chance": "낮음",
+                "metric": "percentile",
+                "studentValue": 94.833,
+                "referenceCut": 94,
+                "gapPoints": 0.833,
+                "gapRatio": 0.8329999999999984,
+                "totalScore": 1000,
+                "resultYears": [2026],
+                "safeCapped": false,
+                "safeCapReasons": ["1개년 입결", "백분위 입결"],
+                "pastGroups": [],
+                "finalQuotaChange": null,
+                "quotaChange": {
+                  "currentQuota": 272,
+                  "pastAverageQuota": 294,
+                  "cutAdjustment": 0
+                },
+                "additionalPass": null,
+                "historicalPassRate": null,
+                "latestAdmitCuts": { "year": 2026, "cut50": 94, "cut70": 94 }
+              },
+              "reason": "이 대학 환산식으로 내 점수는 971.5점(만점 1000점)입니다. 기준컷과 비교하면 평균 백분위 +0.8점으로 상향에 해당합니다. 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 45% 반영으로 8.6점을 더 받고, 탐구 15% 반영으로 8.4점을 덜 받습니다. 영어 2등급도 1등급과 같은 점수로 환산됩니다. 반영비율로 더 받는 점수는 목록 중간 수준이라, 기준컷 대비 차이와 함께 판단할 대학입니다."
+            },
+            {
+              "unitKey": "서강대학교-컴퓨터공학과-나",
+              "university": "서강대학교",
               "department": "컴퓨터공학과",
-              "group": "가",
-              "ratioSummary": "국30, 수40, 영10, 탐20",
+              "group": "나",
+              "ratioSummary": "영19.3, 탐16.3 / 국, 수 중 상위순 34.9, 29.5",
               "metricSummary": "국어 표준점수 / 수학 표준점수 / 탐구 변환표준점수 2과목",
-              "advantageScore": 61,
+              "advantageScore": 62,
               "breakdown": {
                 "areas": [
                   {
                     "area": "korean",
-                    "ratio": 30,
-                    "earned": 196.5,
-                    "max": 300
+                    "ratio": 29.506,
+                    "earned": 144.1,
+                    "max": 152.842
                   },
-                  { "area": "math", "ratio": 40, "earned": 274, "max": 400 },
                   {
-                    "area": "english",
-                    "ratio": 10,
-                    "earned": 98.5,
-                    "max": 100
+                    "area": "math",
+                    "ratio": 34.871,
+                    "earned": 178.1,
+                    "max": 180.632
                   },
                   {
                     "area": "inquiry",
-                    "ratio": 20,
-                    "earned": 128.36,
-                    "max": 200
+                    "ratio": 16.326,
+                    "earned": 80.868,
+                    "max": 84.569
                   }
                 ],
-                "englishVsFirstGrade": -1.5,
-                "englishAdjustment": 0,
-                "historyAdjustment": 0,
+                "englishVsFirstGrade": -0.502,
+                "englishAdjustment": 99.5,
+                "historyAdjustment": 10,
                 "bonusAdjustment": 0,
-                "convertedScore": 697.36,
-                "totalScore": 1000
+                "convertedScore": 512.568,
+                "totalScore": 518
               },
               "judgement": {
-                "unitKey": "건국대학교-컴퓨터공학과-가",
-                "tier": "적정",
-                "chance": "보통",
+                "unitKey": "서강대학교-컴퓨터공학과-나",
+                "tier": "상향",
+                "chance": "낮음",
                 "metric": "convertedScore",
-                "studentValue": 697.36,
-                "referenceCut": 674.133,
-                "gapPoints": 23.227,
-                "gapRatio": 2.3226734693877575,
-                "totalScore": 1000,
+                "studentValue": 512.568,
+                "referenceCut": 506.72,
+                "gapPoints": 5.848,
+                "gapRatio": 1.1289575289575207,
+                "totalScore": 518,
                 "resultYears": [2026],
                 "safeCapped": false,
-                "safeCapReasons": ["1개년 입결", "모집군 변경"],
-                "pastGroups": [{ "year": 2026, "group": "다" }],
+                "safeCapReasons": ["1개년 입결"],
+                "pastGroups": [],
                 "finalQuotaChange": null,
                 "quotaChange": {
                   "currentQuota": 32,
-                  "pastAverageQuota": 49,
-                  "cutAdjustment": 4.163
+                  "pastAverageQuota": 33,
+                  "cutAdjustment": 0
                 },
-                "additionalPass": { "year": 2026, "quota": 49, "count": 131 },
-                "historicalPassRate": 0.55,
+                "additionalPass": { "year": 2026, "quota": 33, "count": 40 },
+                "historicalPassRate": 0.342,
                 "latestAdmitCuts": {
                   "year": 2026,
-                  "cut50": 671.08,
-                  "cut70": 669.97
+                  "cut50": 507.51,
+                  "cut70": 506.72
                 }
               },
-              "reason": "이 대학 환산식으로 내 점수는 697.4점(만점 1000점)입니다. 기준컷과 비교하면 환산점수 +23.2점으로 적정에 해당합니다. 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 40% 반영으로 7.8점을 더 받고, 탐구 20% 반영으로 4.7점을 덜 받습니다. 영어 2등급이라 1등급보다 1.5점 낮게 환산되며, 목록에서 영어로 잃는 점수가 가장 작은 대학입니다. 반영비율로 더 받는 점수는 목록 중간 수준이라, 기준컷 대비 차이와 함께 판단할 대학입니다."
+              "reason": "이 대학 환산식으로 내 점수는 512.6점(만점 518점)입니다. 기준컷과 비교하면 환산점수 +5.8점으로 상향에 해당합니다. 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 34.9% 반영으로 3.9점을 더 받고, 국어 29.5% 반영으로 3.3점을 덜 받습니다. 영어 2등급이라 1등급보다 0.5점 낮게 환산됩니다."
             },
             {
               "unitKey": "서울시립대학교-컴퓨터과학부-나",
@@ -241,69 +293,74 @@
                 "historicalPassRate": null,
                 "latestAdmitCuts": { "year": 2026, "cut50": null, "cut70": 92 }
               },
-              "reason": "이 대학 환산식으로 내 점수는 961.9점(만점 1000점)입니다. 기준컷과 비교하면 평균 백분위 +2.8점으로 적정에 해당합니다. 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 40% 반영으로 12.3점을 더 받고, 탐구 20% 반영으로 8.5점을 덜 받습니다. 영어 2등급이라 1등급보다 3점 낮게 환산됩니다. 반영비율로 더 받는 점수가 목록에서 가장 커, 같은 성적이 가장 유리하게 환산되는 대학입니다."
+              "reason": "이 대학 환산식으로 내 점수는 961.9점(만점 1000점)입니다. 기준컷과 비교하면 평균 백분위 +2.8점으로 적정에 해당합니다. 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 40% 반영으로 12.3점을 더 받고, 탐구 20% 반영으로 8.5점을 덜 받습니다. 영어 2등급이라 1등급보다 3점 낮게 환산되며, 목록에서 영어로 잃는 점수가 가장 큰 대학입니다. 반영비율로 더 받는 점수가 목록에서 가장 커, 같은 성적이 가장 유리하게 환산되는 대학입니다."
             },
             {
-              "unitKey": "한양대학교-한양인터칼리지학부-다",
-              "university": "한양대학교",
-              "department": "한양인터칼리지학부",
-              "group": "다",
-              "ratioSummary": "국35, 수35, 영10, 탐20",
+              "unitKey": "건국대학교-컴퓨터공학과-가",
+              "university": "건국대학교",
+              "department": "컴퓨터공학과",
+              "group": "가",
+              "ratioSummary": "국30, 수40, 영10, 탐20",
               "metricSummary": "국어 표준점수 / 수학 표준점수 / 탐구 변환표준점수 2과목",
-              "advantageScore": 57,
+              "advantageScore": 60,
               "breakdown": {
                 "areas": [
                   {
                     "area": "korean",
-                    "ratio": 35,
-                    "earned": 329.856,
-                    "max": 350
+                    "ratio": 30,
+                    "earned": 196.5,
+                    "max": 300
                   },
+                  { "area": "math", "ratio": 40, "earned": 274, "max": 400 },
                   {
-                    "area": "math",
-                    "ratio": 35,
-                    "earned": 344.964,
-                    "max": 350
+                    "area": "english",
+                    "ratio": 10,
+                    "earned": 98.5,
+                    "max": 100
                   },
                   {
                     "area": "inquiry",
                     "ratio": 20,
-                    "earned": 184.879,
+                    "earned": 128.36,
                     "max": 200
                   }
                 ],
-                "englishVsFirstGrade": -4,
-                "englishAdjustment": 96,
+                "englishVsFirstGrade": -1.5,
+                "englishAdjustment": 0,
                 "historyAdjustment": 0,
                 "bonusAdjustment": 0,
-                "convertedScore": 955.699,
+                "convertedScore": 697.36,
                 "totalScore": 1000
               },
               "judgement": {
-                "unitKey": "한양대학교-한양인터칼리지학부-다",
+                "unitKey": "건국대학교-컴퓨터공학과-가",
                 "tier": "적정",
                 "chance": "보통",
-                "metric": "percentile",
-                "studentValue": 94.833,
-                "referenceCut": 92.2,
-                "gapPoints": 2.633,
-                "gapRatio": 2.6329999999999956,
+                "metric": "convertedScore",
+                "studentValue": 697.36,
+                "referenceCut": 674.133,
+                "gapPoints": 23.227,
+                "gapRatio": 2.3226734693877575,
                 "totalScore": 1000,
                 "resultYears": [2026],
                 "safeCapped": false,
-                "safeCapReasons": ["1개년 입결", "백분위 입결"],
-                "pastGroups": [],
+                "safeCapReasons": ["1개년 입결", "모집군 변경"],
+                "pastGroups": [{ "year": 2026, "group": "다" }],
                 "finalQuotaChange": null,
                 "quotaChange": {
-                  "currentQuota": 50,
-                  "pastAverageQuota": 60,
-                  "cutAdjustment": 0.2
+                  "currentQuota": 32,
+                  "pastAverageQuota": 49,
+                  "cutAdjustment": 4.163
                 },
-                "additionalPass": { "year": 2026, "quota": 60, "count": 788 },
-                "historicalPassRate": null,
-                "latestAdmitCuts": { "year": 2026, "cut50": 95, "cut70": 92 }
+                "additionalPass": { "year": 2026, "quota": 49, "count": 131 },
+                "historicalPassRate": 0.582,
+                "latestAdmitCuts": {
+                  "year": 2026,
+                  "cut50": 671.08,
+                  "cut70": 669.97
+                }
               },
-              "reason": "이 대학 환산식으로 내 점수는 955.7점(만점 1000점)입니다. 기준컷과 비교하면 평균 백분위 +2.6점으로 적정에 해당합니다. 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 35% 반영으로 10.6점을 더 받고, 탐구 20% 반영으로 6.2점을 덜 받습니다. 영어 2등급이라 1등급보다 4점 낮게 환산되며, 목록에서 영어로 잃는 점수가 가장 큰 대학입니다."
+              "reason": "이 대학 환산식으로 내 점수는 697.4점(만점 1000점)입니다. 기준컷과 비교하면 환산점수 +23.2점으로 적정에 해당합니다. 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 40% 반영으로 7.8점을 더 받고, 탐구 20% 반영으로 4.7점을 덜 받습니다. 영어 2등급이라 1등급보다 1.5점 낮게 환산됩니다."
             },
             {
               "unitKey": "중앙대학교-산업보안학과(자연)-나",
@@ -361,75 +418,9 @@
                 "latestAdmitCuts": { "year": 2026, "cut50": 92, "cut70": 92 }
               },
               "reason": "이 대학 환산식으로 내 점수는 787.5점(만점 1000점)입니다. 기준컷과 비교하면 평균 백분위 +3.3점으로 적정에 해당합니다. 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 35% 반영으로 6점을 더 받고, 국어 30% 반영으로 3.9점을 덜 받습니다. 영어 2등급이라 1등급보다 2점 낮게 환산됩니다. 반영비율로 더 받는 점수가 목록에서 가장 작아, 반영방식보다 기준컷 대비 차이를 보고 고를 대학입니다."
-            },
-            {
-              "unitKey": "고려대학교-데이터과학과-가",
-              "university": "고려대학교",
-              "department": "데이터과학과",
-              "group": "가",
-              "ratioSummary": "국100, 수120, 탐100(탐구 과목별 합) 가중합",
-              "metricSummary": "국어 표준점수 / 수학 표준점수 / 탐구 변환표준점수 2과목",
-              "advantageScore": 52,
-              "breakdown": {
-                "areas": [
-                  {
-                    "area": "korean",
-                    "ratio": 31.165,
-                    "earned": 204.688,
-                    "max": 311.65
-                  },
-                  {
-                    "area": "math",
-                    "ratio": 37.397,
-                    "earned": 256.875,
-                    "max": 373.97
-                  },
-                  {
-                    "area": "inquiry",
-                    "ratio": 31.438,
-                    "earned": 200.563,
-                    "max": 314.38
-                  }
-                ],
-                "englishVsFirstGrade": -3,
-                "englishAdjustment": -3,
-                "historyAdjustment": 0,
-                "bonusAdjustment": 0,
-                "convertedScore": 659.125,
-                "totalScore": 1000
-              },
-              "judgement": {
-                "unitKey": "고려대학교-데이터과학과-가",
-                "tier": "상향",
-                "chance": "낮음",
-                "metric": "convertedScore",
-                "studentValue": 659.125,
-                "referenceCut": 656.31,
-                "gapPoints": 2.815,
-                "gapRatio": 0.2814999999999941,
-                "totalScore": 1000,
-                "resultYears": [2026],
-                "safeCapped": false,
-                "safeCapReasons": ["1개년 입결"],
-                "pastGroups": [],
-                "finalQuotaChange": null,
-                "quotaChange": {
-                  "currentQuota": 9,
-                  "pastAverageQuota": 10,
-                  "cutAdjustment": 1.2
-                },
-                "additionalPass": { "year": 2026, "quota": 10, "count": 7 },
-                "historicalPassRate": 0.162,
-                "latestAdmitCuts": {
-                  "year": 2026,
-                  "cut50": 655.72,
-                  "cut70": 655.11
-                }
-              },
-              "reason": "이 대학 환산식으로 내 점수는 659.1점(만점 1000점)입니다. 기준컷과 비교하면 환산점수 +2.8점으로 상향에 해당합니다. 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 37.4% 반영으로 9.3점을 더 받고, 탐구 31.4% 반영으로 7.6점을 덜 받습니다. 고려대학교도 영어 2등급이라 1등급보다 3점 낮게 환산됩니다."
             }
           ],
-          "overallComment": "목록 5곳 중 반영비율로 더 받는 점수가 가장 큰 곳은 서울시립대학교(12.3점)이고, 가장 작은 곳은 중앙대학교(6점)입니다. 영어 2등급으로 1등급보다 낮게 환산되는 점수는 한양대학교가 4점으로 가장 크고, 건국대학교가 1.5점으로 가장 작습니다. 이 득실은 기준컷 대비 차이(PART 2)와 함께 보고, 기준컷 대비 차이가 비슷한 대학 사이에서 고르는 기준으로 쓰는 편이 합리적입니다."
+          "overallComment": "목록 5곳 중 반영비율로 더 받는 점수가 가장 큰 곳은 서울시립대학교(12.3점)이고, 가장 작은 곳은 중앙대학교(6점)입니다. 영어 2등급으로 1등급보다 낮게 환산되는 점수는 서울시립대학교가 3점으로 가장 크고, 성균관대학교가 0점으로 가장 작습니다. 이 득실은 기준컷 대비 차이(PART 2)와 함께 보고, 기준컷 대비 차이가 비슷한 대학 사이에서 고르는 기준으로 쓰는 편이 합리적입니다."
         },
         {
           "sectionId": "jeongsiRecommendation",
@@ -438,6 +429,107 @@
             {
               "tier": "상향",
               "items": [
+                {
+                  "university": "서강대학교",
+                  "department": "컴퓨터공학과",
+                  "group": "나",
+                  "quota": 32,
+                  "convertedScore": 512.568,
+                  "referenceCut": 506.72,
+                  "gapRatio": 1.1289575289575207,
+                  "cutComparison": {
+                    "metric": "convertedScore",
+                    "studentValue": 512.568,
+                    "referenceCut": 506.72,
+                    "previousYear": { "year": 2026, "cut": 506.72 }
+                  },
+                  "conversionNote": "전년도 변환표 적용 추정치",
+                  "chance": "낮음",
+                  "judgement": {
+                    "unitKey": "서강대학교-컴퓨터공학과-나",
+                    "tier": "상향",
+                    "chance": "낮음",
+                    "metric": "convertedScore",
+                    "studentValue": 512.568,
+                    "referenceCut": 506.72,
+                    "gapPoints": 5.848,
+                    "gapRatio": 1.1289575289575207,
+                    "totalScore": 518,
+                    "resultYears": [2026],
+                    "safeCapped": false,
+                    "safeCapReasons": ["1개년 입결"],
+                    "pastGroups": [],
+                    "finalQuotaChange": null,
+                    "quotaChange": {
+                      "currentQuota": 32,
+                      "pastAverageQuota": 33,
+                      "cutAdjustment": 0
+                    },
+                    "additionalPass": {
+                      "year": 2026,
+                      "quota": 33,
+                      "count": 40
+                    },
+                    "historicalPassRate": 0.342,
+                    "latestAdmitCuts": {
+                      "year": 2026,
+                      "cut50": 507.51,
+                      "cut70": 506.72
+                    }
+                  },
+                  "comment": "상향 4곳 중 여유가 가장 큰 곳으로 기준컷보다 환산점수 5.8점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 34%라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다."
+                },
+                {
+                  "university": "서울대학교",
+                  "department": "컴퓨터공학부",
+                  "group": "나",
+                  "quota": 36,
+                  "convertedScore": 401.3,
+                  "referenceCut": 94,
+                  "gapRatio": 0.8329999999999984,
+                  "cutComparison": {
+                    "metric": "percentile",
+                    "studentValue": 94.833,
+                    "referenceCut": 94,
+                    "previousYear": { "year": 2026, "cut": 94 }
+                  },
+                  "suneungWeight": 80,
+                  "selectionNote": "학생부 20%, 1단계 수능 100%(2배수) → 2단계 1단계성적 80 + 교과평가 20",
+                  "chance": "낮음",
+                  "judgement": {
+                    "unitKey": "서울대학교-컴퓨터공학부-나",
+                    "tier": "상향",
+                    "chance": "낮음",
+                    "metric": "percentile",
+                    "studentValue": 94.833,
+                    "referenceCut": 94,
+                    "gapPoints": 0.833,
+                    "gapRatio": 0.8329999999999984,
+                    "totalScore": 430,
+                    "resultYears": [2026],
+                    "safeCapped": false,
+                    "safeCapReasons": ["1개년 입결", "백분위 입결"],
+                    "pastGroups": [],
+                    "finalQuotaChange": null,
+                    "quotaChange": {
+                      "currentQuota": 36,
+                      "pastAverageQuota": 38,
+                      "cutAdjustment": 0
+                    },
+                    "additionalPass": {
+                      "year": 2026,
+                      "quota": 38,
+                      "count": 10
+                    },
+                    "historicalPassRate": null,
+                    "latestAdmitCuts": {
+                      "year": 2026,
+                      "cut50": 96,
+                      "cut70": 94
+                    }
+                  },
+                  "comment": "나군 상향 원서로 기준컷보다 평균 백분위 0.8점 높지만 판정 기준상 상향 구간이라, 다른 원서와 함께 신중히 검토해야 하는 라인입니다."
+                },
                 {
                   "university": "고려대학교",
                   "department": "데이터과학과",
@@ -475,7 +567,7 @@
                       "cutAdjustment": 1.2
                     },
                     "additionalPass": { "year": 2026, "quota": 10, "count": 7 },
-                    "historicalPassRate": 0.162,
+                    "historicalPassRate": 0.167,
                     "latestAdmitCuts": {
                       "year": 2026,
                       "cut50": 655.72,
@@ -483,7 +575,53 @@
                     }
                   },
                   "outsideTargetCategory": true,
-                  "comment": "가군 상향 원서로 기준컷보다 환산점수 2.8점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 16%라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다."
+                  "comment": "9명을 뽑는 모집단위로 기준컷보다 환산점수 2.8점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 17%라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다."
+                },
+                {
+                  "university": "성균관대학교",
+                  "department": "공학계열",
+                  "group": "나",
+                  "quota": 272,
+                  "convertedScore": 971.538,
+                  "referenceCut": 94,
+                  "gapRatio": 0.8329999999999984,
+                  "cutComparison": {
+                    "metric": "percentile",
+                    "studentValue": 94.833,
+                    "referenceCut": 94,
+                    "previousYear": { "year": 2026, "cut": 94 }
+                  },
+                  "chance": "낮음",
+                  "judgement": {
+                    "unitKey": "성균관대학교(자연과학캠퍼스)-공학계열-나",
+                    "tier": "상향",
+                    "chance": "낮음",
+                    "metric": "percentile",
+                    "studentValue": 94.833,
+                    "referenceCut": 94,
+                    "gapPoints": 0.833,
+                    "gapRatio": 0.8329999999999984,
+                    "totalScore": 1000,
+                    "resultYears": [2026],
+                    "safeCapped": false,
+                    "safeCapReasons": ["1개년 입결", "백분위 입결"],
+                    "pastGroups": [],
+                    "finalQuotaChange": null,
+                    "quotaChange": {
+                      "currentQuota": 272,
+                      "pastAverageQuota": 294,
+                      "cutAdjustment": 0
+                    },
+                    "additionalPass": null,
+                    "historicalPassRate": null,
+                    "latestAdmitCuts": {
+                      "year": 2026,
+                      "cut50": 94,
+                      "cut70": 94
+                    }
+                  },
+                  "outsideTargetCategory": true,
+                  "comment": "상향 4곳 중 여유가 2번째인 곳으로 기준컷보다 평균 백분위 0.8점 높지만 판정 기준상 상향 구간이라, 다른 원서와 함께 신중히 검토해야 하는 라인입니다."
                 }
               ]
             },
@@ -531,14 +669,14 @@
                       "quota": 49,
                       "count": 131
                     },
-                    "historicalPassRate": 0.55,
+                    "historicalPassRate": 0.582,
                     "latestAdmitCuts": {
                       "year": 2026,
                       "cut50": 671.08,
                       "cut70": 669.97
                     }
                   },
-                  "comment": "적정 4곳 중 여유가 가장 작은 곳으로 기준컷보다 환산점수 23.2점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 55%라, 당해 지원자 분포에 따라 결과가 갈리는 구조입니다."
+                  "comment": "가군 적정 원서로 기준컷보다 환산점수 23.2점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 58%라, 당해 지원자 분포에 따라 결과가 갈리는 구조입니다."
                 },
                 {
                   "university": "서울시립대학교",
@@ -588,7 +726,54 @@
                       "cut70": 92
                     }
                   },
-                  "comment": "나군 적정 원서로 기준컷을 평균 백분위 2.8점 넘겨, 지원은 가능하나 결과를 단정하기 어려운 라인입니다."
+                  "comment": "적정 4곳 중 여유가 2번째인 곳으로 기준컷을 평균 백분위 2.8점 넘겨, 지원은 가능하나 결과를 단정하기 어려운 라인입니다."
+                },
+                {
+                  "university": "성균관대학교",
+                  "department": "양자정보공학과",
+                  "group": "다",
+                  "quota": 10,
+                  "convertedScore": 670.674,
+                  "referenceCut": 93,
+                  "gapRatio": 1.8329999999999984,
+                  "cutComparison": {
+                    "metric": "percentile",
+                    "studentValue": 94.833,
+                    "referenceCut": 93,
+                    "previousYear": { "year": 2026, "cut": 93 }
+                  },
+                  "conversionNote": "전년도 변환표 적용 추정치",
+                  "chance": "보통",
+                  "judgement": {
+                    "unitKey": "성균관대학교(자연과학캠퍼스)-양자정보공학과-다",
+                    "tier": "적정",
+                    "chance": "보통",
+                    "metric": "percentile",
+                    "studentValue": 94.833,
+                    "referenceCut": 93,
+                    "gapPoints": 1.833,
+                    "gapRatio": 1.8329999999999984,
+                    "totalScore": 1000,
+                    "resultYears": [2026],
+                    "safeCapped": false,
+                    "safeCapReasons": ["1개년 입결", "백분위 입결"],
+                    "pastGroups": [],
+                    "finalQuotaChange": null,
+                    "quotaChange": {
+                      "currentQuota": 10,
+                      "pastAverageQuota": 10,
+                      "cutAdjustment": 0
+                    },
+                    "additionalPass": null,
+                    "historicalPassRate": null,
+                    "latestAdmitCuts": {
+                      "year": 2026,
+                      "cut50": 97,
+                      "cut70": 93
+                    }
+                  },
+                  "outsideTargetCategory": true,
+                  "comment": "다군 적정 원서로 기준컷을 평균 백분위 1.8점 넘겨, 당해 지원자 분포에 따라 결과가 갈리는 구조입니다."
                 },
                 {
                   "university": "중앙대학교",
@@ -641,60 +826,7 @@
                     }
                   },
                   "outsideTargetCategory": true,
-                  "comment": "28명을 뽑는 모집단위로 기준컷을 평균 백분위 3.3점 넘겨, 당해 지원자 분포에 따라 결과가 갈리는 구조입니다."
-                },
-                {
-                  "university": "한양대학교",
-                  "department": "한양인터칼리지학부",
-                  "group": "다",
-                  "quota": 50,
-                  "convertedScore": 955.699,
-                  "referenceCut": 92.2,
-                  "gapRatio": 2.6329999999999956,
-                  "cutComparison": {
-                    "metric": "percentile",
-                    "studentValue": 94.833,
-                    "referenceCut": 92.2,
-                    "previousYear": { "year": 2026, "cut": 92 }
-                  },
-                  "suneungWeight": 90,
-                  "selectionNote": "학생부 10%, 학생부종합평가 10%(정성평가)",
-                  "conversionNote": "전년도 변환표 적용 추정치",
-                  "chance": "보통",
-                  "judgement": {
-                    "unitKey": "한양대학교-한양인터칼리지학부-다",
-                    "tier": "적정",
-                    "chance": "보통",
-                    "metric": "percentile",
-                    "studentValue": 94.833,
-                    "referenceCut": 92.2,
-                    "gapPoints": 2.633,
-                    "gapRatio": 2.6329999999999956,
-                    "totalScore": 1000,
-                    "resultYears": [2026],
-                    "safeCapped": false,
-                    "safeCapReasons": ["1개년 입결", "백분위 입결"],
-                    "pastGroups": [],
-                    "finalQuotaChange": null,
-                    "quotaChange": {
-                      "currentQuota": 50,
-                      "pastAverageQuota": 60,
-                      "cutAdjustment": 0.2
-                    },
-                    "additionalPass": {
-                      "year": 2026,
-                      "quota": 60,
-                      "count": 788
-                    },
-                    "historicalPassRate": null,
-                    "latestAdmitCuts": {
-                      "year": 2026,
-                      "cut50": 95,
-                      "cut70": 92
-                    }
-                  },
-                  "outsideTargetCategory": true,
-                  "comment": "적정 4곳 중 여유가 3번째인 곳으로 기준컷을 평균 백분위 2.6점 넘겨, 지원은 가능하나 결과를 단정하기 어려운 라인입니다."
+                  "comment": "28명을 뽑는 모집단위로 기준컷을 평균 백분위 3.3점 넘겨, 지원은 가능하나 결과를 단정하기 어려운 라인입니다."
                 }
               ]
             },
@@ -743,7 +875,7 @@
                       "quota": 43,
                       "count": 17
                     },
-                    "historicalPassRate": 0.093,
+                    "historicalPassRate": 0.091,
                     "latestAdmitCuts": {
                       "year": 2026,
                       "cut50": 662.49,
@@ -755,12 +887,18 @@
               ]
             }
           ],
-          "overallComment": "지원 가능 목록은 5개 대학, 6개 모집단위(상향 1곳, 적정 4곳, 소신 1곳)로, 안정 선택지가 없어, 그 자리는 다른 구분의 원서로 채워야 하는 구성입니다. 균형 성향의 기본 배분은 상향 1장, 적정 1장, 안정 1장이지만, 지원 가능 목록으로는 이 배분을 그대로 채울 수 없어, 원서 조합에서는 가장 가까운 구성을 대표로 보여 드립니다. 신중히 볼 곳은 고려대학교 데이터과학과(환산점수 +2.8점), 고려대학교 컴퓨터학과(환산점수 −5.5점)이며, 과거 유사 모집단위의 70%컷 초과 비율이 40% 미만인 곳이라, 원서로 둘 때는 나머지 두 장으로 결과를 받쳐 두는 편이 합리적입니다.",
+          "overallComment": "지원 가능 목록은 7개 대학, 9개 모집단위(상향 4곳, 적정 4곳, 소신 1곳)로, 안정 선택지가 없어, 그 자리는 다른 구분의 원서로 채워야 하는 구성입니다. 균형 성향의 기본 배분은 상향 1장, 적정 1장, 안정 1장이지만, 지원 가능 목록으로는 이 배분을 그대로 채울 수 없어, 원서 조합에서는 가장 가까운 구성을 대표로 보여 드립니다. 신중히 볼 곳은 서강대학교 컴퓨터공학과(환산점수 +5.8점), 서울대학교 컴퓨터공학부(평균 백분위 +0.8점) 외 3곳이며, 과거 유사 모집단위의 70%컷 초과 비율이 40% 미만인 곳이라, 원서로 둘 때는 나머지 두 장으로 결과를 받쳐 두는 편이 합리적입니다.",
           "notices": [
             "과거 입결이 다른 모집군에서 나온 곳: 건국대학교 컴퓨터공학과(2027 가군, 2026 입결은 다군 모집 때 값). 군이 바뀌면 함께 지원하는 대학이 달라져 합격선이 달라질 수 있습니다.",
             "희망하신 컴퓨터공학과 외에 컴퓨터와 IT 계열(소프트웨어, 인공지능 등)까지 함께 비교했습니다. 희망 학과와 같은 분류만으로는 현재 성적에 맞는 지원처를 고루 찾기 어려워 비교 범위를 넓혔습니다."
           ],
           "notListed": [
+            {
+              "university": "성균관대학교",
+              "department": "컴퓨터공학과",
+              "group": "나",
+              "reason": "기준컷보다 만점 대비 0.43% 낮은 소신 구간이지만, 소신 후보는 2곳까지 담아 먼저 고른 곳이 있었습니다."
+            },
             {
               "university": "동국대학교",
               "department": "컴퓨터·AI학부(자연)",
@@ -814,12 +952,6 @@
               "department": "컴퓨터공학과",
               "group": "나",
               "reason": "기준컷보다 만점 대비 14.0% 높은 곳으로, 안정 상한(+6.3%)보다 여유가 커 성적보다 크게 낮은 곳이라 넣지 않았습니다."
-            },
-            {
-              "university": "인천대학교",
-              "department": "컴퓨터공학부",
-              "group": "다",
-              "reason": "기준컷보다 만점 대비 14.5% 높은 곳으로, 안정 상한(+6.3%)보다 여유가 커 성적보다 크게 낮은 곳이라 넣지 않았습니다."
             }
           ],
           "notCompared": [
@@ -848,24 +980,25 @@
                 "부산대학교 AI컴퓨터공학부(인공지능전공)(가군)",
                 "부산대학교 AI컴퓨터공학부(인터랙티브컴퓨팅전공)(가군)"
               ],
-              "moreCount": 9
+              "moreCount": 7
             },
             {
               "reason": "공개 입결이 없어 점수 차이와 지원 판정은 제시하기 어렵습니다.",
               "units": [
+                "가천대학교 컴퓨터공학과(가군)",
                 "강남대학교 컴퓨터공학부(가군)",
                 "경기대학교 AI컴퓨터공학부(다군)",
                 "경기대학교 AI컴퓨터공학부 SW안전보안전공(다군)",
                 "광운대학교 컴퓨터정보공학부(가군)",
                 "국립금오공과대학교 컴퓨터공학부(나군)",
                 "상명대학교 SW융합학부 컴퓨터과학전공(나군)",
-                "서강대학교 컴퓨터공학과(나군)",
                 "세종대학교 컴퓨터공학과(나군)",
                 "숙명여자대학교 소프트웨어학부 컴퓨터과학전공(가군)",
                 "아주대학교 AI컴퓨터공학부(다군)",
                 "제주대학교 컴퓨터공학과(다군)",
                 "한양대학교(ERICA캠퍼스) 컴퓨터학부(컴퓨터전공)(가군)"
-              ]
+              ],
+              "moreCount": 1
             },
             {
               "reason": "전형 총점에서 수능 비율이 80% 미만이라 수능 성적만으로 위치를 판정하지 않았습니다.",
@@ -879,7 +1012,8 @@
                 "대전대학교 컴퓨터공학과(가군)",
                 "동덕여자대학교 컴퓨터학전공(가군)",
                 "상지대학교 컴퓨터공학과(다군)",
-                "서원대학교 컴퓨터공학과(다군)"
+                "서원대학교 컴퓨터공학과(다군)",
+                "한라대학교 컴퓨터공학과(가군)"
               ]
             }
           ],
@@ -905,23 +1039,13 @@
               "latestCut": { "year": 2026, "cut": 93 }
             },
             {
-              "unitKey": "excluded:서울대학교||컴퓨터공학부|나",
-              "university": "서울대학교",
-              "department": "컴퓨터공학부",
-              "group": "나",
-              "studentValue": 94.833,
-              "referenceCut": 94,
-              "gap": 0.833,
-              "latestCut": { "year": 2026, "cut": 94 }
-            },
-            {
-              "unitKey": "excluded:성균관대학교|자연과학캠퍼스|컴퓨터공학과|나",
+              "unitKey": "성균관대학교(자연과학캠퍼스)-컴퓨터공학과-나",
               "university": "성균관대학교(자연과학캠퍼스)",
               "department": "컴퓨터공학과",
               "group": "나",
               "studentValue": 94.833,
-              "referenceCut": 95,
-              "gap": -0.167,
+              "referenceCut": 95.267,
+              "gap": -0.434,
               "latestCut": { "year": 2026, "cut": 95 }
             }
           ]
@@ -936,26 +1060,26 @@
               "label": "희망 우선형",
               "slots": [
                 {
-                  "unitKey": "고려대학교-데이터과학과-가",
+                  "unitKey": "건국대학교-컴퓨터공학과-가",
                   "group": "가",
-                  "university": "고려대학교",
-                  "department": "데이터과학과",
-                  "tier": "상향",
-                  "chance": "낮음"
-                },
-                {
-                  "unitKey": "서울시립대학교-컴퓨터과학부-나",
-                  "group": "나",
-                  "university": "서울시립대학교",
-                  "department": "컴퓨터과학부",
+                  "university": "건국대학교",
+                  "department": "컴퓨터공학과",
                   "tier": "적정",
                   "chance": "보통"
                 },
                 {
-                  "unitKey": "한양대학교-한양인터칼리지학부-다",
+                  "unitKey": "서강대학교-컴퓨터공학과-나",
+                  "group": "나",
+                  "university": "서강대학교",
+                  "department": "컴퓨터공학과",
+                  "tier": "상향",
+                  "chance": "낮음"
+                },
+                {
+                  "unitKey": "성균관대학교(자연과학캠퍼스)-양자정보공학과-다",
                   "group": "다",
-                  "university": "한양대학교",
-                  "department": "한양인터칼리지학부",
+                  "university": "성균관대학교",
+                  "department": "양자정보공학과",
                   "tier": "적정",
                   "chance": "보통"
                 }
@@ -965,15 +1089,15 @@
               "slotReasons": [
                 {
                   "group": "가",
-                  "reason": "고려대학교 데이터과학과는 내 환산점수가 기준컷보다 2.8점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 16%라 한 단계 위를 노리는 상향 원서로 배치했습니다. 고려대학교 환산식에서는 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 37.4% 반영으로 환산점수 9.3점(만점 대비 0.9%)을 더 받습니다. 이 점수가 없었다면 고려대학교는 소신 구간입니다. 다만 탐구 31.4% 반영으로 환산점수 7.6점(만점 대비 0.8%)을 덜 받습니다. 고려대학교의 기준컷 대비 +2.8점은 이 손실까지 반영한 값입니다. 2025 입결은 2027과 반영방식이 달라, 기준컷은 2026 70%컷 655.1점을 바탕으로 정했습니다. 2027 모집인원 9명이 입결 학년도 평균(10명)보다 적어 기준컷을 1.2점 높여 잡았습니다. 고려대학교는 희망 학과와 같은 계열의 모집단위이며, 추천 목록에서 가군 상향 후보는 이곳뿐입니다."
+                  "reason": "건국대학교 컴퓨터공학과는 내 환산점수가 기준컷보다 23.2점 높고 과거 유사 모집단위의 70%컷 초과 비율이 58%라 합격을 목표로 하는 적정 원서로 배치했습니다. 건국대학교 환산식에서는 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 40% 반영으로 환산점수 7.8점(만점 대비 0.8%)을 더 받습니다. 다만 건국대학교에서는 탐구 20% 반영으로 환산점수 4.7점(만점 대비 0.5%)을 덜 받습니다. 건국대학교의 기준컷 대비 +23.2점은 이 손실까지 반영한 값입니다. 2026 입결은 다군 모집 때 값이라 함께 지원하는 대학이 달라질 수 있습니다. 경쟁률이 2025 4.8대 1에서 2026 7.1대 1로 올랐고, 2026 충원율은 267.3%였습니다. 건국대학교는 희망 학과와 같은 학과이며, 추천 목록에서 가군 적정 후보는 이곳뿐입니다."
                 },
                 {
                   "group": "나",
-                  "reason": "서울시립대학교 컴퓨터과학부는 내 환산점수가 기준컷보다 2.8점 높고 평균 백분위 +2.8점 격차라 합격을 목표로 하는 적정 원서로 배치했습니다. 서울시립대학교 환산식에서는 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 40% 반영으로 환산점수 12.3점(만점 대비 1.2%)을 더 받습니다. 이 점수가 없었다면 서울시립대학교는 상향 구간입니다. 다만 탐구 20% 반영으로 환산점수 8.5점(만점 대비 0.9%)을 덜 받습니다. 서울시립대학교의 기준컷 대비 +2.8점은 이 손실까지 반영한 값입니다. 서울시립대학교는 희망 학과와 같은 분야이며, 추천 목록의 나군 적정 후보 2곳 중 이곳을 골랐습니다."
+                  "reason": "서강대학교 컴퓨터공학과는 내 환산점수가 기준컷보다 5.8점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 34%라 한 단계 위를 노리는 상향 원서로 배치했습니다. 서강대학교 환산식에서는 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 34.9% 반영으로 환산점수 3.9점(만점 대비 0.8%)을 더 받습니다. 다만 서강대학교에서는 국어 29.5% 반영으로 환산점수 3.3점(만점 대비 0.6%)을 덜 받습니다. 이 차이가 없었다면 적정 구간입니다. 서강대학교는 희망 학과와 같은 학과이며, 추천 목록의 나군 상향 후보 3곳 중 이곳을 골랐습니다."
                 },
                 {
                   "group": "다",
-                  "reason": "한양대학교 한양인터칼리지학부는 내 환산점수가 기준컷보다 2.6점 높고 평균 백분위 +2.6점 격차라 합격을 목표로 하는 적정 원서로 배치했습니다. 한양대학교 환산식에서는 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 35% 반영으로 환산점수 10.6점(만점 대비 1.1%)을 더 받습니다. 이 점수가 없었다면 한양대학교는 상향 구간입니다. 다만 탐구 20% 반영으로 환산점수 6.2점(만점 대비 0.6%)을 덜 받습니다. 한양대학교의 기준컷 대비 +2.6점은 이 손실까지 반영한 값입니다. 2025 입결은 2027과 반영방식이 달라, 기준컷은 2026 70%컷 92.0점을 바탕으로 정했습니다. 2027 모집인원 50명이 입결 학년도 평균(60명)보다 적어 기준컷을 0.2점 높여 잡았습니다. 한양대학교는 희망 학과와 같은 계열의 모집단위이며, 추천 목록에서 다군 적정 후보는 이곳뿐입니다."
+                  "reason": "성균관대학교 양자정보공학과는 내 환산점수가 기준컷보다 1.8점 높고 평균 백분위 +1.8점 격차라 합격을 목표로 하는 적정 원서로 배치했습니다. 성균관대학교 환산식에서는 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 35% 반영으로 환산점수 8.3점(만점 대비 0.8%)을 더 받습니다. 이 점수가 없었다면 성균관대학교는 상향 구간입니다. 다만 성균관대학교에서는 탐구 25% 반영으로 환산점수 6.4점(만점 대비 0.6%)을 덜 받습니다. 성균관대학교의 기준컷 대비 +1.8점은 이 손실까지 반영한 값입니다. 성균관대학교는 희망 학과와 같은 계열의 모집단위이며, 추천 목록에서 다군 적정 후보는 이곳뿐입니다."
                 }
               ],
               "outlook": {
@@ -981,18 +1105,18 @@
                 "slots": [
                   {
                     "group": "가",
-                    "gain": "기준컷 근처에서 한 단계 위 대학에 도전합니다.",
-                    "risk": "기준컷 근처의 상향 원서라, 이 원서가 어렵게 되면 나군 서울시립대학교(적정)가 받쳐 줍니다."
+                    "gain": "성적과 기준컷이 비슷한 대학에서 합격을 노립니다.",
+                    "risk": "2027 70%컷이 기준컷보다 23.2점 넘게 오르면 내 점수가 70%컷 아래가 됩니다."
                   },
                   {
                     "group": "나",
-                    "gain": "성적과 기준컷이 비슷한 대학에서 합격을 노립니다.",
-                    "risk": "2027 70%컷이 기준컷보다 2.8점 넘게 오르면 내 점수가 70%컷 아래가 됩니다."
+                    "gain": "기준컷 근처에서 한 단계 위 대학에 도전합니다.",
+                    "risk": "기준컷 근처의 상향 원서라, 이 원서가 어렵게 되면 가군 건국대학교(적정)가 받쳐 줍니다."
                   },
                   {
                     "group": "다",
                     "gain": "성적과 기준컷이 비슷한 대학에서 합격을 노립니다.",
-                    "risk": "2027 70%컷이 기준컷보다 2.6점 넘게 오르면 내 점수가 70%컷 아래가 됩니다."
+                    "risk": "2027 70%컷이 기준컷보다 1.8점 넘게 오르면 내 점수가 70%컷 아래가 됩니다."
                   }
                 ],
                 "swaps": [
@@ -1004,14 +1128,14 @@
                         "university": "고려대학교",
                         "department": "컴퓨터학과",
                         "tier": "소신",
-                        "text": "바꾸면 적정 2장, 소신 1장이 됩니다. 가군 원서의 기준컷 대비 여유가 줄어 더 어려운 곳을 노리게 되고, 적정 이상 원서는 2장 그대로입니다."
+                        "text": "바꾸면 상향 1장, 적정 1장, 소신 1장이 됩니다. 가군 원서의 기준컷 대비 여유가 줄어 더 어려운 곳을 노리게 되고, 적정 이상 원서가 2장에서 1장으로 줄어듭니다."
                       },
                       {
-                        "unitKey": "건국대학교-컴퓨터공학과-가",
-                        "university": "건국대학교",
-                        "department": "컴퓨터공학과",
-                        "tier": "적정",
-                        "text": "바꾸면 적정 3장이 됩니다. 가군 원서의 기준컷 대비 여유가 커져 한 단계 위를 노리는 기회는 줄고, 적정 이상 원서가 2장에서 3장으로 늘어납니다."
+                        "unitKey": "고려대학교-데이터과학과-가",
+                        "university": "고려대학교",
+                        "department": "데이터과학과",
+                        "tier": "상향",
+                        "text": "바꾸면 상향 2장, 적정 1장이 됩니다. 가군 원서의 기준컷 대비 여유가 줄어 더 어려운 곳을 노리게 되고, 적정 이상 원서가 2장에서 1장으로 줄어듭니다."
                       }
                     ]
                   },
@@ -1019,11 +1143,18 @@
                     "group": "나",
                     "options": [
                       {
-                        "unitKey": "중앙대학교-산업보안학과(자연)-나",
-                        "university": "중앙대학교",
-                        "department": "산업보안학과(자연)",
+                        "unitKey": "서울시립대학교-컴퓨터과학부-나",
+                        "university": "서울시립대학교",
+                        "department": "컴퓨터과학부",
                         "tier": "적정",
-                        "text": "바꾸면 상향 1장, 적정 2장이 됩니다. 구분은 같은 적정이고, 기준컷 대비 격차가 만점 대비 +2.8%에서 +3.3%로 바뀝니다."
+                        "text": "바꾸면 적정 3장이 됩니다. 나군 원서의 기준컷 대비 여유가 커져 한 단계 위를 노리는 기회는 줄고, 적정 이상 원서가 2장에서 3장으로 늘어납니다."
+                      },
+                      {
+                        "unitKey": "서울대학교-컴퓨터공학부-나",
+                        "university": "서울대학교",
+                        "department": "컴퓨터공학부",
+                        "tier": "상향",
+                        "text": "바꾸면 상향 1장, 적정 2장이 됩니다. 구분은 같은 상향이고, 기준컷 대비 격차가 만점 대비 +1.1%에서 +0.8%로 바뀝니다."
                       }
                     ]
                   },
@@ -1034,40 +1165,68 @@
                   }
                 ]
               },
-              "strategy": "희망 학과나 계열에 가장 가까운 학과를 먼저 고른 조합입니다. 나군 적정 원서(서울시립대학교 컴퓨터과학부)가 다른 조합과 갈리는 칸이라, 이 칸의 선택이 조합의 성격을 정합니다. 원하는 전공으로 진학할 가능성을 얻는 대신, 대학 선호도나 합격 여유는 덜 따지는 선택입니다."
+              "strategy": "희망 학과나 계열에 가장 가까운 학과를 먼저 고른 조합입니다. 나군 상향 원서(서강대학교 컴퓨터공학과)가 다른 조합과 갈리는 칸이라, 이 칸의 선택이 조합의 성격을 정합니다. 원하는 전공으로 진학할 가능성을 얻는 대신, 대학 선호도나 합격 여유는 덜 따지는 선택입니다."
             },
             {
               "id": "jeongsi-combo-2",
-              "label": "대학 우선형",
+              "label": "반영방식 우선형 (다군 남은 후보 없음)",
               "slots": [
                 {
-                  "unitKey": "고려대학교-데이터과학과-가",
+                  "unitKey": "건국대학교-컴퓨터공학과-가",
                   "group": "가",
-                  "university": "고려대학교",
-                  "department": "데이터과학과",
-                  "tier": "상향",
-                  "chance": "낮음"
-                },
-                {
-                  "unitKey": "중앙대학교-산업보안학과(자연)-나",
-                  "group": "나",
-                  "university": "중앙대학교",
-                  "department": "산업보안학과(자연)",
+                  "university": "건국대학교",
+                  "department": "컴퓨터공학과",
                   "tier": "적정",
                   "chance": "보통"
                 },
                 {
-                  "unitKey": "한양대학교-한양인터칼리지학부-다",
+                  "unitKey": "성균관대학교(자연과학캠퍼스)-공학계열-나",
+                  "group": "나",
+                  "university": "성균관대학교",
+                  "department": "공학계열",
+                  "tier": "상향",
+                  "chance": "낮음"
+                }
+              ],
+              "emptySlots": [
+                { "group": "다", "reason": "다른 조합과 중복되어 제외" }
+              ],
+              "recommended": false,
+              "matchesRiskAllocation": false,
+              "strategy": "학생 성적이 유리하게 반영되는 대학을 먼저 고른 조합입니다. 나군 상향 원서(성균관대학교 공학계열)가 다른 조합과 갈리는 칸이라, 이 칸의 선택이 조합의 성격을 정합니다. 환산점수상의 이점을 얻는 대신, 희망 학과와의 일치도는 덜 따지는 선택입니다."
+            },
+            {
+              "id": "jeongsi-combo-3",
+              "label": "대학 우선형",
+              "slots": [
+                {
+                  "unitKey": "건국대학교-컴퓨터공학과-가",
+                  "group": "가",
+                  "university": "건국대학교",
+                  "department": "컴퓨터공학과",
+                  "tier": "적정",
+                  "chance": "보통"
+                },
+                {
+                  "unitKey": "서울대학교-컴퓨터공학부-나",
+                  "group": "나",
+                  "university": "서울대학교",
+                  "department": "컴퓨터공학부",
+                  "tier": "상향",
+                  "chance": "낮음"
+                },
+                {
+                  "unitKey": "성균관대학교(자연과학캠퍼스)-양자정보공학과-다",
                   "group": "다",
-                  "university": "한양대학교",
-                  "department": "한양인터칼리지학부",
+                  "university": "성균관대학교",
+                  "department": "양자정보공학과",
                   "tier": "적정",
                   "chance": "보통"
                 }
               ],
               "recommended": false,
               "matchesRiskAllocation": false,
-              "strategy": "대학 선호도가 높은 곳을 먼저 고른 조합입니다. 나군 적정 원서(중앙대학교 산업보안학과(자연))가 다른 조합과 갈리는 칸이라, 이 칸의 선택이 조합의 성격을 정합니다. 선호도 높은 대학에 진학할 가능성을 얻는 대신, 희망 학과와의 일치도나 합격 여유는 덜 따지는 선택입니다."
+              "strategy": "대학 선호도가 높은 곳을 먼저 고른 조합입니다. 나군 상향 원서(서울대학교 컴퓨터공학부)가 다른 조합과 갈리는 칸이라, 이 칸의 선택이 조합의 성격을 정합니다. 선호도 높은 대학에 진학할 가능성을 얻는 대신, 희망 학과와의 일치도나 합격 여유는 덜 따지는 선택입니다."
             }
           ],
           "recommendationNote": "균형 성향의 기본 배분(상향, 적정, 안정)을 모두 지키는 조합이 없어, 원서를 가장 많이 채운 조합 중 구분 구성이 기본 배분에 가장 가깝고, 그다음 희망 학과에 가장 가까운 조합을 대표로 골랐습니다.",
@@ -1077,6 +1236,271 @@
           "sectionId": "jeongsiUniversityDetail",
           "title": "대학별 상세 분석",
           "items": [
+            {
+              "university": "서강대학교",
+              "department": "컴퓨터공학과",
+              "group": "나",
+              "quota": 32,
+              "competitionRate": 5.39,
+              "ratioSummary": "영19.3, 탐16.3 / 국, 수 중 상위순 34.9, 29.5",
+              "metricSummary": "국어 표준점수 / 수학 표준점수 / 탐구 변환표준점수 2과목",
+              "englishHistorySummary": "영어 가산(1등급 100, 2등급 99.5, 3등급 98.5) / 한국사 가산(1등급 10, 2등급 10, 3등급 10)",
+              "bonusSummary": null,
+              "restrictionSummary": null,
+              "convertedScore": 512.568,
+              "totalScore": 518,
+              "referenceCut": 506.72,
+              "cutHistory": [
+                { "year": 2025, "cut": null },
+                { "year": 2026, "cut": 506.72 }
+              ],
+              "cutComparison": {
+                "metric": "convertedScore",
+                "studentValue": 512.568,
+                "referenceCut": 506.72,
+                "previousYear": { "year": 2026, "cut": 506.72 }
+              },
+              "admissionsUrl": "https://admission.sogang.ac.kr",
+              "guidePages": "p.8, 11",
+              "conversionTable": {
+                "label": "전년도 변환표 적용 추정치",
+                "estimated": true,
+                "year": 2026,
+                "scope": "자연계열",
+                "doc": "사용자 제공 '2026 탐구 변환표준점수' 모음 xlsx(대학별 시트, 각 대학 공지 취합) '서강대' 시트 2열",
+                "url": "사용자 제공 파일",
+                "rows": [
+                  {
+                    "subject": "물리학I",
+                    "percentile": 93,
+                    "converted": 68.01
+                  },
+                  {
+                    "subject": "지구과학I",
+                    "percentile": 88,
+                    "converted": 66.77
+                  }
+                ]
+              },
+              "breakdown": {
+                "areas": [
+                  {
+                    "area": "korean",
+                    "ratio": 29.506,
+                    "earned": 144.1,
+                    "max": 152.842
+                  },
+                  {
+                    "area": "math",
+                    "ratio": 34.871,
+                    "earned": 178.1,
+                    "max": 180.632
+                  },
+                  {
+                    "area": "inquiry",
+                    "ratio": 16.326,
+                    "earned": 80.868,
+                    "max": 84.569
+                  }
+                ],
+                "englishVsFirstGrade": -0.502,
+                "englishAdjustment": 99.5,
+                "historyAdjustment": 10,
+                "bonusAdjustment": 0,
+                "convertedScore": 512.568,
+                "totalScore": 518
+              },
+              "scoreNotes": [
+                "국어, 수학, 탐구 중 상대적으로 높은 영역은 수학입니다. 이 대학에서는 해당 영역을 34.9% 반영합니다.",
+                "이 대학이 점수 계산에 사용한 영역은 국어, 수학, 탐구이고, 반영한 탐구 과목은 물리학I, 지구과학I입니다.",
+                "영어 2등급은 이 대학 기준 99.5점이며, 1등급과의 차이는 최종 환산점수 기준 0.5점입니다."
+              ],
+              "tier": "상향",
+              "chance": "낮음",
+              "judgement": {
+                "unitKey": "서강대학교-컴퓨터공학과-나",
+                "tier": "상향",
+                "chance": "낮음",
+                "metric": "convertedScore",
+                "studentValue": 512.568,
+                "referenceCut": 506.72,
+                "gapPoints": 5.848,
+                "gapRatio": 1.1289575289575207,
+                "totalScore": 518,
+                "resultYears": [2026],
+                "safeCapped": false,
+                "safeCapReasons": ["1개년 입결"],
+                "pastGroups": [],
+                "finalQuotaChange": null,
+                "quotaChange": {
+                  "currentQuota": 32,
+                  "pastAverageQuota": 33,
+                  "cutAdjustment": 0
+                },
+                "additionalPass": { "year": 2026, "quota": 33, "count": 40 },
+                "historicalPassRate": 0.342,
+                "latestAdmitCuts": {
+                  "year": 2026,
+                  "cut50": 507.51,
+                  "cut70": 506.72
+                }
+              },
+              "explanation": {
+                "tierReason": [
+                  "기준컷 506.7점은 대학이 공개한 2026 70%컷 506.7점입니다. 최근 비교 가능한 공개 입결은 2026학년도 자료입니다.",
+                  "내 환산점수 512.6점은 기준컷보다 5.8점 높아, 만점 대비 +1.1%입니다. 상향 구간(만점 대비 −0.4% 이상 +1.5% 미만)에 듭니다.",
+                  "기준컷보다 높아도 상향인 것은 컷이 해마다 움직이기 때문입니다. 과거 유사 모집단위의 70%컷 초과 비율은 34%였습니다.",
+                  "2026 70%컷 506.7점보다는 5.8점 높지만, 판정은 한 해 컷이 아니라 위 기준컷과 실측 비율로 합니다."
+                ],
+                "factors": [
+                  {
+                    "effect": "유리",
+                    "text": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 34.9% 반영으로 환산점수 3.9점(만점 대비 0.8%)을 더 받습니다.",
+                    "points": 3.9385405903220487
+                  },
+                  {
+                    "effect": "불리",
+                    "text": "국어 29.5% 반영으로 환산점수 3.3점(만점 대비 0.6%)을 덜 받습니다. 이 차이가 없었다면 적정 구간입니다.",
+                    "points": 3.2669437258846585
+                  },
+                  {
+                    "effect": "불리",
+                    "text": "영어 2등급이라 1등급보다 환산점수 0.5점(만점 대비 0.1%) 덜 받습니다.",
+                    "points": 0.50246
+                  }
+                ],
+                "conditions": [
+                  "2027 70%컷이 기준컷보다 5.8점 넘게 오르지 않으면 내 환산점수가 70%컷 위에 있습니다.",
+                  "2025 70%컷이 같은 기준으로 공개되지 않아, 이 모집단위의 컷 변동 폭은 견줄 수 없습니다."
+                ],
+                "variables": [
+                  "경쟁률은 2025 5.9대 1, 2026 5.4대 1, 2026 충원율 121.2%입니다."
+                ]
+              },
+              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 34.9% 반영으로 3.9점을 더 받고, 국어 29.5% 반영으로 3.3점을 덜 받습니다. 기준컷보다 환산점수 5.8점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 34%라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다. 나군 상향 원서로 둔다면, 나머지 가군과 다군에는 적정이나 안정 원서를 두어 결과를 받쳐야 합니다."
+            },
+            {
+              "university": "서울대학교",
+              "department": "컴퓨터공학부",
+              "group": "나",
+              "quota": 36,
+              "competitionRate": 3.76,
+              "ratioSummary": "국100, 수120, 탐80(탐구 과목별 합) 가중합",
+              "metricSummary": "국어 표준점수 / 수학 표준점수 / 탐구 표준점수 2과목",
+              "englishHistorySummary": "영어 감산(1등급 0, 2등급 0.5, 3등급 2) / 한국사 감산(1등급 0, 2등급 0, 3등급 0)",
+              "bonusSummary": "과탐 Ⅰ+Ⅱ 응시 +3점, Ⅱ+Ⅱ 응시 +5점",
+              "restrictionSummary": "수학 미적분, 기하 중 응시 필수 / 탐구 과탐필수",
+              "convertedScore": 401.3,
+              "totalScore": 430,
+              "referenceCut": 94,
+              "cutHistory": [
+                { "year": 2025, "cut": null },
+                { "year": 2026, "cut": 94 }
+              ],
+              "cutComparison": {
+                "metric": "percentile",
+                "studentValue": 94.833,
+                "referenceCut": 94,
+                "previousYear": { "year": 2026, "cut": 94 }
+              },
+              "suneungWeight": 80,
+              "selectionNote": "학생부 20%, 1단계 수능 100%(2배수) → 2단계 1단계성적 80 + 교과평가 20",
+              "admissionsUrl": "https://admission.snu.ac.kr",
+              "guidePages": "p.9~11",
+              "breakdown": {
+                "areas": [
+                  {
+                    "area": "korean",
+                    "ratio": 33.017,
+                    "earned": 131,
+                    "max": 141.973
+                  },
+                  {
+                    "area": "math",
+                    "ratio": 39.62,
+                    "earned": 164.4,
+                    "max": 170.366
+                  },
+                  {
+                    "area": "inquiry",
+                    "ratio": 27.363,
+                    "earned": 106.4,
+                    "max": 117.661
+                  }
+                ],
+                "englishVsFirstGrade": -0.499,
+                "englishAdjustment": -0.5,
+                "historyAdjustment": 0,
+                "bonusAdjustment": 0,
+                "convertedScore": 401.3,
+                "totalScore": 430
+              },
+              "scoreNotes": [
+                "국어, 수학, 탐구 중 상대적으로 높은 영역은 수학입니다. 이 대학에서는 해당 영역을 39.6% 반영합니다.",
+                "이 대학이 점수 계산에 사용한 영역은 국어, 수학, 탐구이고, 반영한 탐구 과목은 물리학I, 지구과학I입니다.",
+                "영어 2등급은 이 대학 기준 감점 0.5점이며, 1등급과의 차이는 최종 환산점수 기준 0.5점입니다."
+              ],
+              "tier": "상향",
+              "chance": "낮음",
+              "judgement": {
+                "unitKey": "서울대학교-컴퓨터공학부-나",
+                "tier": "상향",
+                "chance": "낮음",
+                "metric": "percentile",
+                "studentValue": 94.833,
+                "referenceCut": 94,
+                "gapPoints": 0.833,
+                "gapRatio": 0.8329999999999984,
+                "totalScore": 430,
+                "resultYears": [2026],
+                "safeCapped": false,
+                "safeCapReasons": ["1개년 입결", "백분위 입결"],
+                "pastGroups": [],
+                "finalQuotaChange": null,
+                "quotaChange": {
+                  "currentQuota": 36,
+                  "pastAverageQuota": 38,
+                  "cutAdjustment": 0
+                },
+                "additionalPass": { "year": 2026, "quota": 38, "count": 10 },
+                "historicalPassRate": null,
+                "latestAdmitCuts": { "year": 2026, "cut50": 96, "cut70": 94 }
+              },
+              "explanation": {
+                "tierReason": [
+                  "기준컷 94.0점은 대학이 공개한 2026 70%컷 94.0점입니다. 최근 비교 가능한 공개 입결은 2026학년도 자료입니다.",
+                  "내 환산점수 401.3점은 기준컷보다 0.8점 높아, 만점 대비 +0.8%입니다. 상향 구간(만점 대비 −0.4% 이상 +1.5% 미만)에 듭니다.",
+                  "2026 70%컷 94.0점보다는 307.3점 높지만, 판정은 한 해 컷이 아니라 위 기준컷과 실측 비율로 합니다."
+                ],
+                "factors": [
+                  {
+                    "effect": "유리",
+                    "text": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 39.6% 반영으로 환산점수 5.2점(만점 대비 1.2%)을 더 받습니다.",
+                    "points": 5.206840000000028
+                  },
+                  {
+                    "effect": "불리",
+                    "text": "탐구 27.4% 반영으로 환산점수 3.5점(만점 대비 0.8%)을 덜 받습니다. 이 차이가 없었다면 적정 구간입니다.",
+                    "points": 3.5446274418604276
+                  },
+                  {
+                    "effect": "불리",
+                    "text": "영어 2등급이라 1등급보다 환산점수 0.5점(만점 대비 0.1%) 덜 받습니다.",
+                    "points": 0.4988
+                  }
+                ],
+                "conditions": [
+                  "2027 70%컷이 기준컷보다 0.8점 넘게 오르지 않으면 내 환산점수가 70%컷 위에 있습니다.",
+                  "2025 70%컷이 같은 기준으로 공개되지 않아, 이 모집단위의 컷 변동 폭은 견줄 수 없습니다."
+                ],
+                "variables": [
+                  "경쟁률은 2025 4.1대 1, 2026 3.8대 1, 2026 충원율 26.3%입니다.",
+                  "수능 80% 전형(학생부 20%, 1단계 수능 100%(2배수) → 2단계 1단계성적 80 + 교과평가 20)이라, 이 판정은 수능 성적만으로 본 위치입니다."
+                ]
+              },
+              "groupNote": "같은 나군 후보 성균관대학교 공학계열도 기준컷 대비 여유가 비슷합니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
+              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 39.6% 반영으로 5.2점을 더 받고, 탐구 27.4% 반영으로 3.5점을 덜 받습니다. 기준컷보다 평균 백분위 0.8점 높지만 판정 기준상 상향 구간이라, 다른 원서와 함께 신중히 검토해야 하는 라인입니다. 나군에서 도전해 볼 만한 원서로, 가군과 다군은 합격 여유가 있는 곳으로 고르는 편이 합리적입니다."
+            },
             {
               "university": "고려대학교",
               "department": "데이터과학과",
@@ -1179,7 +1603,7 @@
                   "cutAdjustment": 1.2
                 },
                 "additionalPass": { "year": 2026, "quota": 10, "count": 7 },
-                "historicalPassRate": 0.162,
+                "historicalPassRate": 0.167,
                 "latestAdmitCuts": {
                   "year": 2026,
                   "cut50": 655.72,
@@ -1189,8 +1613,8 @@
               "explanation": {
                 "tierReason": [
                   "리포트 추정 기준컷 656.3점은 대학이 공개한 2026 70%컷 655.1점에 2027 모집인원 변화를 반영해 +1.2점 보정한 값입니다. 최근 비교 가능한 공개 입결은 2026학년도 자료입니다.",
-                  "내 환산점수 659.1점은 기준컷보다 2.8점 높아, 만점 대비 +0.3%입니다. 상향 구간(만점 대비 −0.4% 이상 +1.7% 미만)에 듭니다.",
-                  "기준컷보다 높아도 상향인 것은 컷이 해마다 움직이기 때문입니다. 과거 유사 모집단위의 70%컷 초과 비율은 16%였습니다.",
+                  "내 환산점수 659.1점은 기준컷보다 2.8점 높아, 만점 대비 +0.3%입니다. 상향 구간(만점 대비 −0.4% 이상 +1.5% 미만)에 듭니다.",
+                  "기준컷보다 높아도 상향인 것은 컷이 해마다 움직이기 때문입니다. 과거 유사 모집단위의 70%컷 초과 비율은 17%였습니다.",
                   "2026 70%컷 655.1점보다는 4.0점 높지만, 판정은 한 해 컷이 아니라 위 기준컷과 실측 비율로 합니다."
                 ],
                 "factors": [
@@ -1222,7 +1646,116 @@
                 "fitNote": "희망 학과(컴퓨터공학과)와 다른 분류인 데이터사이언스입니다. 같은 분류만으로 상향, 적정, 안정 목록을 채우지 못해 컴퓨터와 IT 계열까지 넓혀 담았습니다. 이 학과의 교육과정과 입학 후 전공 선택 제도는 원문 자료에 없어 판정에 넣지 않았으니, 지원 전에 대학의 학과 안내에서 확인하세요."
               },
               "groupNote": "같은 가군 후보 건국대학교 컴퓨터공학과보다 기준컷 대비 여유가 만점 대비 2.0% 작습니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
-              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 37.4% 반영으로 9.3점을 더 받고, 탐구 31.4% 반영으로 7.6점을 덜 받습니다. 기준컷보다 환산점수 2.8점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 16%라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다. 가군 상향 원서로 둔다면, 나머지 나군과 다군에는 적정이나 안정 원서를 두어 결과를 받쳐야 합니다."
+              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 37.4% 반영으로 9.3점을 더 받고, 탐구 31.4% 반영으로 7.6점을 덜 받습니다. 기준컷보다 환산점수 2.8점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 17%라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다. 가군 상향 카드로 검토할 수 있으며, 이때 나군과 다군 중 한 곳 이상은 안정 원서로 두는 편이 합리적입니다."
+            },
+            {
+              "university": "성균관대학교",
+              "department": "공학계열",
+              "group": "나",
+              "quota": 272,
+              "competitionRate": null,
+              "ratioSummary": "영10, 탐15 / 국, 수 중 상위순 45, 30",
+              "metricSummary": "국어 백분위 / 수학 백분위 / 탐구 백분위 2과목",
+              "englishHistorySummary": "영어 반영비율 포함(1등급 100, 2등급 100, 3등급 99) / 한국사 감산(1등급 0, 2등급 0, 3등급 0)",
+              "bonusSummary": "과탐 과목별 +5%",
+              "restrictionSummary": null,
+              "convertedScore": 971.538,
+              "totalScore": 1000,
+              "referenceCut": 94,
+              "cutHistory": [
+                { "year": 2025, "cut": null },
+                { "year": 2026, "cut": 94 }
+              ],
+              "cutComparison": {
+                "metric": "percentile",
+                "studentValue": 94.833,
+                "referenceCut": 94,
+                "previousYear": { "year": 2026, "cut": 94 }
+              },
+              "admissionsUrl": "https://admission.skku.edu",
+              "guidePages": "p.7",
+              "breakdown": {
+                "areas": [
+                  { "area": "korean", "ratio": 30, "earned": 288, "max": 300 },
+                  { "area": "math", "ratio": 45, "earned": 441, "max": 450 },
+                  { "area": "english", "ratio": 10, "earned": 100, "max": 100 },
+                  {
+                    "area": "inquiry",
+                    "ratio": 15,
+                    "earned": 135.75,
+                    "max": 150
+                  }
+                ],
+                "englishVsFirstGrade": 0,
+                "englishAdjustment": 0,
+                "historyAdjustment": 0,
+                "bonusAdjustment": 6.788,
+                "convertedScore": 971.538,
+                "totalScore": 1000
+              },
+              "scoreNotes": [
+                "국어, 수학, 탐구 중 상대적으로 높은 영역은 수학입니다. 이 대학에서는 해당 영역을 45% 반영합니다.",
+                "이 대학이 점수 계산에 사용한 영역은 국어, 수학, 영어, 탐구이고, 반영한 탐구 과목은 물리학I, 지구과학I입니다.",
+                "영어 2등급은 이 대학 기준 100점이며, 1등급과의 차이는 최종 환산점수 기준 0점입니다."
+              ],
+              "tier": "상향",
+              "chance": "낮음",
+              "judgement": {
+                "unitKey": "성균관대학교(자연과학캠퍼스)-공학계열-나",
+                "tier": "상향",
+                "chance": "낮음",
+                "metric": "percentile",
+                "studentValue": 94.833,
+                "referenceCut": 94,
+                "gapPoints": 0.833,
+                "gapRatio": 0.8329999999999984,
+                "totalScore": 1000,
+                "resultYears": [2026],
+                "safeCapped": false,
+                "safeCapReasons": ["1개년 입결", "백분위 입결"],
+                "pastGroups": [],
+                "finalQuotaChange": null,
+                "quotaChange": {
+                  "currentQuota": 272,
+                  "pastAverageQuota": 294,
+                  "cutAdjustment": 0
+                },
+                "additionalPass": null,
+                "historicalPassRate": null,
+                "latestAdmitCuts": { "year": 2026, "cut50": 94, "cut70": 94 }
+              },
+              "explanation": {
+                "tierReason": [
+                  "기준컷 94.0점은 대학이 공개한 2026 70%컷 94.0점입니다. 최근 비교 가능한 공개 입결은 2026학년도 자료입니다.",
+                  "내 환산점수 971.5점은 기준컷보다 0.8점 높아, 만점 대비 +0.8%입니다. 상향 구간(만점 대비 −0.4% 이상 +1.5% 미만)에 듭니다.",
+                  "2026 70%컷 94.0점보다는 877.5점 높지만, 판정은 한 해 컷이 아니라 위 기준컷과 실측 비율로 합니다."
+                ],
+                "factors": [
+                  {
+                    "effect": "유리",
+                    "text": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 45% 반영으로 환산점수 8.6점(만점 대비 0.9%)을 더 받습니다.",
+                    "points": 8.625
+                  },
+                  {
+                    "effect": "불리",
+                    "text": "탐구 15% 반영으로 환산점수 8.4점(만점 대비 0.8%)을 덜 받습니다. 이 차이가 없었다면 적정 구간입니다.",
+                    "points": 8.375
+                  },
+                  {
+                    "effect": "유리",
+                    "text": "영어 2등급이어도 1등급과 같은 점수를 받아 영어에서 잃는 점수가 없습니다.",
+                    "points": 0
+                  }
+                ],
+                "conditions": [
+                  "2027 70%컷이 기준컷보다 0.8점 넘게 오르지 않으면 내 환산점수가 70%컷 위에 있습니다.",
+                  "2025 70%컷이 같은 기준으로 공개되지 않아, 이 모집단위의 컷 변동 폭은 견줄 수 없습니다."
+                ],
+                "variables": [],
+                "fitNote": "희망 학과(컴퓨터공학과)와 다른 분류인 공학계열입니다. 같은 분류만으로 상향, 적정, 안정 목록을 채우지 못해 컴퓨터와 IT 계열까지 넓혀 담았습니다. 이 학과의 교육과정과 입학 후 전공 선택 제도는 원문 자료에 없어 판정에 넣지 않았으니, 지원 전에 대학의 학과 안내에서 확인하세요."
+              },
+              "groupNote": "같은 나군 후보 서울대학교 컴퓨터공학부도 기준컷 대비 여유가 비슷합니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
+              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 45% 반영으로 8.6점을 더 받고, 탐구 15% 반영으로 8.4점을 덜 받습니다. 나군 상향 카드로 검토할 수 있으며, 이때 가군과 다군 중 한 곳 이상은 안정 원서로 두는 편이 합리적입니다."
             },
             {
               "university": "건국대학교",
@@ -1327,7 +1860,7 @@
                   "cutAdjustment": 4.163
                 },
                 "additionalPass": { "year": 2026, "quota": 49, "count": 131 },
-                "historicalPassRate": 0.55,
+                "historicalPassRate": 0.582,
                 "latestAdmitCuts": {
                   "year": 2026,
                   "cut50": 671.08,
@@ -1337,13 +1870,13 @@
               "explanation": {
                 "tierReason": [
                   "리포트 추정 기준컷 674.1점은 대학이 공개한 2026 70%컷 670.0점에 2027 모집인원 변화를 반영해 +4.2점 보정한 값입니다. 최근 비교 가능한 공개 입결은 2026학년도 자료입니다.",
-                  "내 환산점수 697.4점은 기준컷보다 23.2점 높아, 만점 대비 +2.3%입니다. 적정 구간(만점 대비 +1.7% 이상 +4.0% 미만)에 듭니다.",
-                  "과거 유사 모집단위의 70%컷 초과 비율은 55%였습니다."
+                  "내 환산점수 697.4점은 기준컷보다 23.2점 높아, 만점 대비 +2.3%입니다. 적정 구간(만점 대비 +1.5% 이상 +4.0% 미만)에 듭니다.",
+                  "과거 유사 모집단위의 70%컷 초과 비율은 58%였습니다."
                 ],
                 "factors": [
                   {
                     "effect": "유리",
-                    "text": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 40% 반영으로 환산점수 7.8점(만점 대비 0.8%)을 더 받습니다. 이 점수가 없었다면 상향 구간입니다.",
+                    "text": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 40% 반영으로 환산점수 7.8점(만점 대비 0.8%)을 더 받습니다.",
                     "points": 7.840000000000032
                   },
                   {
@@ -1369,7 +1902,7 @@
                 ]
               },
               "groupNote": "같은 가군 후보 고려대학교 데이터과학과보다 기준컷 대비 여유가 만점 대비 2.0% 큽니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
-              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 40% 반영으로 7.8점을 더 받고, 탐구 20% 반영으로 4.7점을 덜 받습니다. 기준컷보다 환산점수 23.2점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 55%라, 당해 지원자 분포에 따라 결과가 갈리는 구조입니다. 가군 적정 원서로 두되, 같은 군의 다른 후보와 기준컷 여유를 비교해 고르는 편이 좋습니다."
+              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 40% 반영으로 7.8점을 더 받고, 탐구 20% 반영으로 4.7점을 덜 받습니다. 기준컷보다 환산점수 23.2점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 58%라, 당해 지원자 분포에 따라 결과가 갈리는 구조입니다. 가군 적정 원서로 두되, 같은 군의 다른 후보와 기준컷 여유를 비교해 고르는 편이 좋습니다."
             },
             {
               "university": "서울시립대학교",
@@ -1480,12 +2013,12 @@
               "explanation": {
                 "tierReason": [
                   "기준컷 92.0점은 대학이 공개한 2026 70%컷 92.0점입니다. 최근 비교 가능한 공개 입결은 2026학년도 자료입니다.",
-                  "내 환산점수 961.9점은 기준컷보다 2.8점 높아, 만점 대비 +2.8%입니다. 적정 구간(만점 대비 +1.7% 이상 +4.0% 미만)에 듭니다."
+                  "내 환산점수 961.9점은 기준컷보다 2.8점 높아, 만점 대비 +2.8%입니다. 적정 구간(만점 대비 +1.5% 이상 +4.0% 미만)에 듭니다."
                 ],
                 "factors": [
                   {
                     "effect": "유리",
-                    "text": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 40% 반영으로 환산점수 12.3점(만점 대비 1.2%)을 더 받습니다. 이 점수가 없었다면 상향 구간입니다.",
+                    "text": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 40% 반영으로 환산점수 12.3점(만점 대비 1.2%)을 더 받습니다.",
                     "points": 12.267666666666685
                   },
                   {
@@ -1507,8 +2040,139 @@
                   "경쟁률은 2025 4.4대 1, 2026 3.9대 1, 2026 충원율 109.5%입니다."
                 ]
               },
-              "groupNote": "같은 나군 후보 중앙대학교 산업보안학과(자연)보다 기준컷 대비 여유가 백분위 0.5점 작습니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
+              "groupNote": "같은 나군 후보 서울대학교 컴퓨터공학부보다 기준컷 대비 여유가 백분위 2.0점 큽니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
               "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 40% 반영으로 12.3점을 더 받고, 탐구 20% 반영으로 8.5점을 덜 받습니다. 기준컷을 평균 백분위 2.8점 넘겨, 지원은 가능하나 결과를 단정하기 어려운 라인입니다. 나군에 둘 수 있는 원서지만 결과가 당해 경쟁에 따라 갈릴 수 있어, 가군과 다군에 안정 원서를 함께 두는 편이 좋습니다."
+            },
+            {
+              "university": "성균관대학교",
+              "department": "양자정보공학과",
+              "group": "다",
+              "quota": 10,
+              "competitionRate": null,
+              "ratioSummary": "영10, 탐25 / 국, 수 중 상위순 35, 30",
+              "metricSummary": "국어 표준점수 / 수학 표준점수 / 탐구 변환표준점수 1과목",
+              "englishHistorySummary": "영어 가산(1등급 67.75, 2등급 67.5, 3등급 67) / 한국사 감산(1등급 0, 2등급 0, 3등급 0)",
+              "bonusSummary": "과탐 과목별 +5%",
+              "restrictionSummary": null,
+              "convertedScore": 670.674,
+              "totalScore": 1000,
+              "referenceCut": 93,
+              "cutHistory": [
+                { "year": 2025, "cut": null },
+                { "year": 2026, "cut": 93 }
+              ],
+              "cutComparison": {
+                "metric": "percentile",
+                "studentValue": 94.833,
+                "referenceCut": 93,
+                "previousYear": { "year": 2026, "cut": 93 }
+              },
+              "admissionsUrl": "https://admission.skku.edu",
+              "guidePages": "p.7",
+              "conversionTable": {
+                "label": "전년도 변환표 적용 추정치",
+                "estimated": true,
+                "year": 2026,
+                "scope": "다군(기본: 과탐 5% 가산은 34)",
+                "doc": "사용자 제공 '2026 탐구 변환표준점수' 모음 xlsx(대학별 시트, 각 대학 공지 취합) '성균관대(탐구)' 시트 다군 기본",
+                "url": "사용자 제공 파일",
+                "rows": [
+                  {
+                    "subject": "물리학I",
+                    "percentile": 93,
+                    "converted": 63.59
+                  },
+                  {
+                    "subject": "지구과학I",
+                    "percentile": 88,
+                    "converted": 61.59
+                  }
+                ]
+              },
+              "breakdown": {
+                "areas": [
+                  {
+                    "area": "korean",
+                    "ratio": 30,
+                    "earned": 196.5,
+                    "max": 300
+                  },
+                  { "area": "math", "ratio": 35, "earned": 239.75, "max": 350 },
+                  {
+                    "area": "inquiry",
+                    "ratio": 25,
+                    "earned": 158.975,
+                    "max": 250
+                  }
+                ],
+                "englishVsFirstGrade": -0.25,
+                "englishAdjustment": 67.5,
+                "historyAdjustment": 0,
+                "bonusAdjustment": 7.949,
+                "convertedScore": 670.674,
+                "totalScore": 1000
+              },
+              "scoreNotes": [
+                "국어, 수학, 탐구 중 상대적으로 높은 영역은 수학입니다. 이 대학에서는 해당 영역을 35% 반영합니다.",
+                "이 대학이 점수 계산에 사용한 영역은 국어, 수학, 탐구이고, 반영한 탐구 과목은 물리학I입니다.",
+                "영어 2등급은 이 대학 기준 67.5점이며, 1등급과의 차이는 최종 환산점수 기준 0.3점입니다."
+              ],
+              "tier": "적정",
+              "chance": "보통",
+              "judgement": {
+                "unitKey": "성균관대학교(자연과학캠퍼스)-양자정보공학과-다",
+                "tier": "적정",
+                "chance": "보통",
+                "metric": "percentile",
+                "studentValue": 94.833,
+                "referenceCut": 93,
+                "gapPoints": 1.833,
+                "gapRatio": 1.8329999999999984,
+                "totalScore": 1000,
+                "resultYears": [2026],
+                "safeCapped": false,
+                "safeCapReasons": ["1개년 입결", "백분위 입결"],
+                "pastGroups": [],
+                "finalQuotaChange": null,
+                "quotaChange": {
+                  "currentQuota": 10,
+                  "pastAverageQuota": 10,
+                  "cutAdjustment": 0
+                },
+                "additionalPass": null,
+                "historicalPassRate": null,
+                "latestAdmitCuts": { "year": 2026, "cut50": 97, "cut70": 93 }
+              },
+              "explanation": {
+                "tierReason": [
+                  "기준컷 93.0점은 대학이 공개한 2026 70%컷 93.0점입니다. 최근 비교 가능한 공개 입결은 2026학년도 자료입니다.",
+                  "내 환산점수 670.7점은 기준컷보다 1.8점 높아, 만점 대비 +1.8%입니다. 적정 구간(만점 대비 +1.5% 이상 +4.0% 미만)에 듭니다."
+                ],
+                "factors": [
+                  {
+                    "effect": "유리",
+                    "text": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 35% 반영으로 환산점수 8.3점(만점 대비 0.8%)을 더 받습니다. 이 점수가 없었다면 상향 구간입니다.",
+                    "points": 8.27361111111108
+                  },
+                  {
+                    "effect": "불리",
+                    "text": "탐구 25% 반영으로 환산점수 6.4점(만점 대비 0.6%)을 덜 받습니다.",
+                    "points": 6.365277777777806
+                  },
+                  {
+                    "effect": "불리",
+                    "text": "영어 2등급이라 1등급보다 환산점수 0.3점(만점 대비 0.0%) 덜 받습니다.",
+                    "points": 0.25
+                  }
+                ],
+                "conditions": [
+                  "2027 70%컷이 기준컷보다 1.8점 넘게 오르지 않으면 내 환산점수가 70%컷 위에 있습니다.",
+                  "2025 70%컷이 같은 기준으로 공개되지 않아, 이 모집단위의 컷 변동 폭은 견줄 수 없습니다."
+                ],
+                "variables": [],
+                "fitNote": "희망 학과(컴퓨터공학과)와 다른 분류인 정보통신공학입니다. 같은 분류만으로 상향, 적정, 안정 목록을 채우지 못해 컴퓨터와 IT 계열까지 넓혀 담았습니다. 이 학과의 교육과정과 입학 후 전공 선택 제도는 원문 자료에 없어 판정에 넣지 않았으니, 지원 전에 대학의 학과 안내에서 확인하세요."
+              },
+              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 35% 반영으로 8.3점을 더 받고, 탐구 25% 반영으로 6.4점을 덜 받습니다. 기준컷을 평균 백분위 1.8점 넘겨, 당해 지원자 분포에 따라 결과가 갈리는 구조입니다. 다군 적정 후보로 검토하되, 원서 접수 직전의 경쟁률 흐름을 함께 보고 확정하는 편이 좋습니다."
             },
             {
               "university": "중앙대학교",
@@ -1615,7 +2279,7 @@
               "explanation": {
                 "tierReason": [
                   "리포트 추정 기준컷 91.5점은 대학이 공개한 2026 70%컷 92.0점에 2027 모집인원 변화를 반영해 −0.5점 보정한 값입니다. 최근 비교 가능한 공개 입결은 2026학년도 자료입니다.",
-                  "내 환산점수 787.5점은 기준컷보다 3.3점 높아, 만점 대비 +3.3%입니다. 적정 구간(만점 대비 +1.7% 이상 +4.0% 미만)에 듭니다."
+                  "내 환산점수 787.5점은 기준컷보다 3.3점 높아, 만점 대비 +3.3%입니다. 적정 구간(만점 대비 +1.5% 이상 +4.0% 미만)에 듭니다."
                 ],
                 "factors": [
                   {
@@ -1645,151 +2309,8 @@
                 ],
                 "fitNote": "희망 학과(컴퓨터공학과)와 다른 분류인 산업보안입니다. 같은 분류만으로 상향, 적정, 안정 목록을 채우지 못해 컴퓨터와 IT 계열까지 넓혀 담았습니다. 이 학과의 교육과정과 입학 후 전공 선택 제도는 원문 자료에 없어 판정에 넣지 않았으니, 지원 전에 대학의 학과 안내에서 확인하세요."
               },
-              "groupNote": "같은 나군 후보 서울시립대학교 컴퓨터과학부보다 기준컷 대비 여유가 백분위 0.5점 큽니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
-              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 35% 반영으로 6점을 더 받고, 국어 30% 반영으로 3.9점을 덜 받습니다. 기준컷을 평균 백분위 3.3점 넘겨, 당해 지원자 분포에 따라 결과가 갈리는 구조입니다. 나군 적정 후보로 검토하되, 원서 접수 직전의 경쟁률 흐름을 함께 보고 확정하는 편이 좋습니다."
-            },
-            {
-              "university": "한양대학교",
-              "department": "한양인터칼리지학부",
-              "group": "다",
-              "quota": 50,
-              "competitionRate": 26.2,
-              "ratioSummary": "국35, 수35, 영10, 탐20",
-              "metricSummary": "국어 표준점수 / 수학 표준점수 / 탐구 변환표준점수 2과목",
-              "englishHistorySummary": "영어 가산(1등급 100, 2등급 96, 3등급 90) / 한국사 감산(1등급 0, 2등급 0, 3등급 0)",
-              "bonusSummary": null,
-              "restrictionSummary": null,
-              "convertedScore": 955.699,
-              "totalScore": 1000,
-              "referenceCut": 92.2,
-              "cutHistory": [
-                { "year": 2025, "cut": null },
-                { "year": 2026, "cut": 92 }
-              ],
-              "cutComparison": {
-                "metric": "percentile",
-                "studentValue": 94.833,
-                "referenceCut": 92.2,
-                "previousYear": { "year": 2026, "cut": 92 }
-              },
-              "suneungWeight": 90,
-              "selectionNote": "학생부 10%, 학생부종합평가 10%(정성평가)",
-              "admissionsUrl": "https://go.hanyang.ac.kr",
-              "guidePages": "p.9~11",
-              "conversionTable": {
-                "label": "전년도 변환표 적용 추정치",
-                "estimated": true,
-                "year": 2026,
-                "scope": "전 선발계열(과학탐구Ⅰ/과학탐구Ⅱ/사회탐구/직업탐구 공통, 직업탐구는 특성화고교졸업자 특별전형)",
-                "doc": "1. 2026학년도 한양대학교 신입학 정시 모집요강(최종).pdf(2025-12-26) p.48 \"카. 탐구영역 변환표준점수표\"",
-                "url": "https://go.hanyang.ac.kr/file/download.do?menu=mojib&file_no=441&type=pdf",
-                "rows": [
-                  {
-                    "subject": "물리학I",
-                    "percentile": 93,
-                    "converted": 65.19
-                  },
-                  {
-                    "subject": "지구과학I",
-                    "percentile": 88,
-                    "converted": 63.19
-                  }
-                ]
-              },
-              "breakdown": {
-                "areas": [
-                  {
-                    "area": "korean",
-                    "ratio": 35,
-                    "earned": 329.856,
-                    "max": 350
-                  },
-                  {
-                    "area": "math",
-                    "ratio": 35,
-                    "earned": 344.964,
-                    "max": 350
-                  },
-                  {
-                    "area": "inquiry",
-                    "ratio": 20,
-                    "earned": 184.879,
-                    "max": 200
-                  }
-                ],
-                "englishVsFirstGrade": -4,
-                "englishAdjustment": 96,
-                "historyAdjustment": 0,
-                "bonusAdjustment": 0,
-                "convertedScore": 955.699,
-                "totalScore": 1000
-              },
-              "scoreNotes": [
-                "국어, 수학, 탐구 중 상대적으로 높은 영역은 수학입니다. 이 대학에서는 해당 영역을 35% 반영합니다.",
-                "이 대학이 점수 계산에 사용한 영역은 국어, 수학, 탐구이고, 반영한 탐구 과목은 물리학I, 지구과학I입니다.",
-                "영어 2등급은 이 대학 기준 96점이며, 1등급과의 차이는 최종 환산점수 기준 4점입니다."
-              ],
-              "tier": "적정",
-              "chance": "보통",
-              "judgement": {
-                "unitKey": "한양대학교-한양인터칼리지학부-다",
-                "tier": "적정",
-                "chance": "보통",
-                "metric": "percentile",
-                "studentValue": 94.833,
-                "referenceCut": 92.2,
-                "gapPoints": 2.633,
-                "gapRatio": 2.6329999999999956,
-                "totalScore": 1000,
-                "resultYears": [2026],
-                "safeCapped": false,
-                "safeCapReasons": ["1개년 입결", "백분위 입결"],
-                "pastGroups": [],
-                "finalQuotaChange": null,
-                "quotaChange": {
-                  "currentQuota": 50,
-                  "pastAverageQuota": 60,
-                  "cutAdjustment": 0.2
-                },
-                "additionalPass": { "year": 2026, "quota": 60, "count": 788 },
-                "historicalPassRate": null,
-                "latestAdmitCuts": { "year": 2026, "cut50": 95, "cut70": 92 }
-              },
-              "explanation": {
-                "tierReason": [
-                  "리포트 추정 기준컷 92.2점은 대학이 공개한 2026 70%컷 92.0점에 2027 모집인원 변화를 반영해 +0.2점 보정한 값입니다. 최근 비교 가능한 공개 입결은 2026학년도 자료입니다.",
-                  "내 환산점수 955.7점은 기준컷보다 2.6점 높아, 만점 대비 +2.6%입니다. 적정 구간(만점 대비 +1.7% 이상 +4.0% 미만)에 듭니다."
-                ],
-                "factors": [
-                  {
-                    "effect": "유리",
-                    "text": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 35% 반영으로 환산점수 10.6점(만점 대비 1.1%)을 더 받습니다. 이 점수가 없었다면 상향 구간입니다.",
-                    "points": 10.636611111111108
-                  },
-                  {
-                    "effect": "불리",
-                    "text": "탐구 20% 반영으로 환산점수 6.2점(만점 대비 0.6%)을 덜 받습니다.",
-                    "points": 6.165222222222212
-                  },
-                  {
-                    "effect": "불리",
-                    "text": "영어 2등급이라 1등급보다 환산점수 4.0점(만점 대비 0.4%) 덜 받습니다.",
-                    "points": 4
-                  }
-                ],
-                "conditions": [
-                  "2027 70%컷이 기준컷보다 2.6점 넘게 오르지 않으면 내 환산점수가 70%컷 위에 있습니다.",
-                  "비교할 2025 입결이 없어(아래 반영방식 변경), 이 모집단위의 컷 변동 폭은 견줄 수 없습니다."
-                ],
-                "variables": [
-                  "2027 모집인원 50명은 입결 학년도 평균 60명보다 적어, 기준컷을 0.2점 높여 잡았습니다.",
-                  "경쟁률은 2025 21.4대 1, 2026 26.2대 1, 2026 충원율 1313.3%입니다.",
-                  "2027 반영방식이 2025 학년도와 달라, 그해 입결은 기준컷에 쓰지 않았습니다.",
-                  "수능 90% 전형(학생부 10%, 학생부종합평가 10%(정성평가))이라, 이 판정은 수능 성적만으로 본 위치입니다."
-                ],
-                "fitNote": "희망 학과(컴퓨터공학과)와 다른 분류인 한양인터칼리지입니다. 같은 분류만으로 상향, 적정, 안정 목록을 채우지 못해 컴퓨터와 IT 계열까지 넓혀 담았습니다. 이 학과의 교육과정과 입학 후 전공 선택 제도는 원문 자료에 없어 판정에 넣지 않았으니, 지원 전에 대학의 학과 안내에서 확인하세요."
-              },
-              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 35% 반영으로 10.6점을 더 받고, 탐구 20% 반영으로 6.2점을 덜 받습니다. 기준컷을 평균 백분위 2.6점 넘겨, 지원은 가능하나 결과를 단정하기 어려운 라인입니다. 다군 적정 원서로 두되, 같은 군의 다른 후보와 기준컷 여유를 비교해 고르는 편이 좋습니다."
+              "groupNote": "같은 나군 후보 서울대학교 컴퓨터공학부보다 기준컷 대비 여유가 백분위 2.5점 큽니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
+              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 35% 반영으로 6점을 더 받고, 국어 30% 반영으로 3.9점을 덜 받습니다. 기준컷을 평균 백분위 3.3점 넘겨, 지원은 가능하나 결과를 단정하기 어려운 라인입니다. 나군 적정 원서로 두되, 같은 군의 다른 후보와 기준컷 여유를 비교해 고르는 편이 좋습니다."
             },
             {
               "university": "고려대학교",
@@ -1893,7 +2414,7 @@
                   "cutAdjustment": 4.8
                 },
                 "additionalPass": { "year": 2026, "quota": 43, "count": 17 },
-                "historicalPassRate": 0.093,
+                "historicalPassRate": 0.091,
                 "latestAdmitCuts": {
                   "year": 2026,
                   "cut50": 662.49,
@@ -1979,7 +2500,7 @@
             "risk": "안정"
           }
         },
-        "createdAt": "2026-12-12T06:00:12.352Z",
+        "createdAt": "2026-12-12T13:10:36.747Z",
         "version": 2
       },
       "sections": [
@@ -2062,7 +2583,7 @@
               "group": "나",
               "ratioSummary": "탐20 / 국, 수, 영 중 상위순 40, 40",
               "metricSummary": "국어 백분위 / 수학 백분위 / 탐구 백분위 1과목",
-              "advantageScore": 73,
+              "advantageScore": 72,
               "breakdown": {
                 "areas": [
                   { "area": "math", "ratio": 40, "earned": 336, "max": 400 },
@@ -2097,7 +2618,7 @@
                   "cutAdjustment": 0
                 },
                 "additionalPass": { "year": 2026, "quota": 23, "count": 18 },
-                "historicalPassRate": 0.795,
+                "historicalPassRate": 0.812,
                 "latestAdmitCuts": { "year": 2026, "cut50": 862, "cut70": 854 }
               },
               "reason": "이 대학 환산식으로 내 점수는 900점(만점 1000점)입니다. 기준컷과 비교하면 환산점수 +44.5점으로 안정에 해당합니다. 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 20% 반영으로 1.3점을 더 받고, 수학 40% 반영으로 1.3점을 덜 받습니다. 영어 3등급이라 1등급보다 16점 낮게 환산됩니다. 반영비율로 더 받는 점수가 목록에서 가장 작아, 반영방식보다 기준컷 대비 차이를 보고 고를 대학입니다."
@@ -2109,7 +2630,7 @@
               "group": "다",
               "ratioSummary": "영33.3, 탐33.3 / 국, 수 중 상위순 33.4",
               "metricSummary": "국어 백분위 / 수학 백분위 / 탐구 백분위 1과목",
-              "advantageScore": 72,
+              "advantageScore": 71,
               "breakdown": {
                 "areas": [
                   {
@@ -2159,7 +2680,7 @@
                   "cutAdjustment": 1.5
                 },
                 "additionalPass": { "year": 2026, "quota": 6, "count": 8 },
-                "historicalPassRate": 0.119,
+                "historicalPassRate": 0.115,
                 "latestAdmitCuts": {
                   "year": 2026,
                   "cut50": 447.31,
@@ -2225,7 +2746,7 @@
                   "cutAdjustment": 4.8
                 },
                 "additionalPass": { "year": 2026, "quota": 5, "count": 2 },
-                "historicalPassRate": 0.653,
+                "historicalPassRate": 0.66,
                 "latestAdmitCuts": {
                   "year": 2026,
                   "cut50": 816.67,
@@ -2273,8 +2794,8 @@
               },
               "judgement": {
                 "unitKey": "한양대학교(ERICA캠퍼스)-경영학부-나",
-                "tier": "상향",
-                "chance": "낮음",
+                "tier": "적정",
+                "chance": "보통",
                 "metric": "percentile",
                 "studentValue": 82.833,
                 "referenceCut": 81.17,
@@ -2295,7 +2816,7 @@
                 "historicalPassRate": null,
                 "latestAdmitCuts": { "year": 2026, "cut50": 82, "cut70": 81.17 }
               },
-              "reason": "이 대학 환산식으로 내 점수는 886.7점(만점 1000점)입니다. 기준컷과 비교하면 평균 백분위 +1.7점으로 상향에 해당합니다. 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 25% 반영으로 2.8점을 더 받고, 국어 25% 반영으로 3.3점을 덜 받습니다. 영어 3등급이라 1등급보다 6점 낮게 환산됩니다."
+              "reason": "이 대학 환산식으로 내 점수는 886.7점(만점 1000점)입니다. 기준컷과 비교하면 평균 백분위 +1.7점으로 적정에 해당합니다. 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 25% 반영으로 2.8점을 더 받고, 국어 25% 반영으로 3.3점을 덜 받습니다. 영어 3등급이라 1등급보다 6점 낮게 환산됩니다."
             },
             {
               "unitKey": "인천대학교-경영학부-가",
@@ -2304,7 +2825,7 @@
               "group": "가",
               "ratioSummary": "국35, 수30, 영10, 탐25",
               "metricSummary": "국어 백분위 / 수학 백분위 / 탐구 백분위 2과목",
-              "advantageScore": 58,
+              "advantageScore": 57,
               "breakdown": {
                 "areas": [
                   { "area": "korean", "ratio": 35, "earned": 287, "max": 350 },
@@ -2345,7 +2866,7 @@
                   "cutAdjustment": 0
                 },
                 "additionalPass": { "year": 2026, "quota": 30, "count": 20 },
-                "historicalPassRate": 0.755,
+                "historicalPassRate": 0.776,
                 "latestAdmitCuts": {
                   "year": 2026,
                   "cut50": 807,
@@ -2400,7 +2921,7 @@
                       "cutAdjustment": -2.4
                     },
                     "additionalPass": { "year": 2026, "quota": 17, "count": 9 },
-                    "historicalPassRate": 0.129,
+                    "historicalPassRate": 0.13,
                     "latestAdmitCuts": {
                       "year": 2026,
                       "cut50": 433,
@@ -2408,56 +2929,6 @@
                     }
                   },
                   "comment": "컷 흐름이 하락(2025 430.5 → 2026 428.38)인 곳으로 기준컷보다 환산점수 0.6점 낮고 과거 유사 모집단위의 70%컷 초과 비율이 13%라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다."
-                },
-                {
-                  "university": "한양대학교",
-                  "department": "경영학부",
-                  "group": "나",
-                  "quota": 40,
-                  "convertedScore": 886.657,
-                  "referenceCut": 81.17,
-                  "gapRatio": 1.6629999999999967,
-                  "cutComparison": {
-                    "metric": "percentile",
-                    "studentValue": 82.833,
-                    "referenceCut": 81.17,
-                    "previousYear": { "year": 2026, "cut": 81.17 }
-                  },
-                  "conversionNote": "전년도 변환표 적용 추정치",
-                  "chance": "낮음",
-                  "judgement": {
-                    "unitKey": "한양대학교(ERICA캠퍼스)-경영학부-나",
-                    "tier": "상향",
-                    "chance": "낮음",
-                    "metric": "percentile",
-                    "studentValue": 82.833,
-                    "referenceCut": 81.17,
-                    "gapPoints": 1.663,
-                    "gapRatio": 1.6629999999999967,
-                    "totalScore": 1000,
-                    "resultYears": [2026],
-                    "safeCapped": false,
-                    "safeCapReasons": ["1개년 입결", "백분위 입결"],
-                    "pastGroups": [],
-                    "finalQuotaChange": null,
-                    "quotaChange": {
-                      "currentQuota": 40,
-                      "pastAverageQuota": 39,
-                      "cutAdjustment": 0
-                    },
-                    "additionalPass": {
-                      "year": 2026,
-                      "quota": 39,
-                      "count": 21
-                    },
-                    "historicalPassRate": null,
-                    "latestAdmitCuts": {
-                      "year": 2026,
-                      "cut50": 82,
-                      "cut70": 81.17
-                    }
-                  },
-                  "comment": "상향 4곳 중 여유가 가장 큰 곳으로 기준컷보다 평균 백분위 1.7점 높지만 판정 기준상 상향 구간이라, 다른 원서와 함께 신중히 검토해야 하는 라인입니다."
                 },
                 {
                   "university": "서울과학기술대학교",
@@ -2495,14 +2966,14 @@
                       "cutAdjustment": 2.182
                     },
                     "additionalPass": { "year": 2026, "quota": 11, "count": 5 },
-                    "historicalPassRate": 0.103,
+                    "historicalPassRate": 0.1,
                     "latestAdmitCuts": {
                       "year": 2026,
                       "cut50": 893.31,
                       "cut70": 892.57
                     }
                   },
-                  "comment": "가군 상향 원서로 기준컷보다 환산점수 3.6점 낮고 과거 유사 모집단위의 70%컷 초과 비율이 10%라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다."
+                  "comment": "상향 4곳 중 기준컷 아래 3곳 중 컷과 가장 먼 곳으로 기준컷보다 환산점수 3.6점 낮고 과거 유사 모집단위의 70%컷 초과 비율이 10%라, 다른 원서와 함께 신중히 검토해야 하는 라인입니다."
                 },
                 {
                   "university": "성공회대학교",
@@ -2540,14 +3011,59 @@
                       "cutAdjustment": 1.5
                     },
                     "additionalPass": { "year": 2026, "quota": 6, "count": 8 },
-                    "historicalPassRate": 0.119,
+                    "historicalPassRate": 0.115,
                     "latestAdmitCuts": {
                       "year": 2026,
                       "cut50": 447.31,
                       "cut70": 445
                     }
                   },
-                  "comment": "6명을 뽑는 모집단위로 기준컷보다 환산점수 1.1점 낮고 과거 유사 모집단위의 70%컷 초과 비율이 12%라, 다른 원서와 함께 신중히 검토해야 하는 라인입니다."
+                  "comment": "다군 상향 원서로 기준컷보다 환산점수 1.1점 낮고 과거 유사 모집단위의 70%컷 초과 비율이 12%라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다."
+                },
+                {
+                  "university": "국립부경대학교",
+                  "department": "경영학부",
+                  "group": "가",
+                  "quota": 20,
+                  "convertedScore": 675.5,
+                  "referenceCut": 668.012,
+                  "gapRatio": 0.7487500000000068,
+                  "cutComparison": {
+                    "metric": "convertedScore",
+                    "studentValue": 675.5,
+                    "referenceCut": 668.012,
+                    "previousYear": { "year": 2026, "cut": 669.97 }
+                  },
+                  "chance": "낮음",
+                  "judgement": {
+                    "unitKey": "국립부경대학교-경영학부-가",
+                    "tier": "상향",
+                    "chance": "낮음",
+                    "metric": "convertedScore",
+                    "studentValue": 675.5,
+                    "referenceCut": 668.012,
+                    "gapPoints": 7.488,
+                    "gapRatio": 0.7487500000000068,
+                    "totalScore": 1000,
+                    "resultYears": [2025, 2026],
+                    "safeCapped": false,
+                    "safeCapReasons": [],
+                    "pastGroups": [],
+                    "finalQuotaChange": null,
+                    "quotaChange": {
+                      "currentQuota": 20,
+                      "pastAverageQuota": 20,
+                      "cutAdjustment": 0
+                    },
+                    "additionalPass": null,
+                    "historicalPassRate": 0.27,
+                    "latestAdmitCuts": {
+                      "year": 2026,
+                      "cut50": 671,
+                      "cut70": 669.97
+                    }
+                  },
+                  "comment": "20명을 뽑는 모집단위로 기준컷보다 환산점수 7.5점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 27%라, 다른 원서와 함께 신중히 검토해야 하는 라인입니다."
                 }
               ]
             },
@@ -2594,14 +3110,14 @@
                       "quota": 28,
                       "count": 25
                     },
-                    "historicalPassRate": 0.576,
+                    "historicalPassRate": 0.606,
                     "latestAdmitCuts": {
                       "year": 2026,
                       "cut50": 347.4,
                       "cut70": 344
                     }
                   },
-                  "comment": "적정 4곳 중 여유가 3번째인 곳으로 기준컷보다 환산점수 9.6점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 58%라, 당해 지원자 분포에 따라 결과가 갈리는 구조입니다."
+                  "comment": "적정 4곳 중 여유가 3번째인 곳으로 기준컷보다 환산점수 9.6점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 61%라, 당해 지원자 분포에 따라 결과가 갈리는 구조입니다."
                 },
                 {
                   "university": "국립한국교통대학교",
@@ -2639,14 +3155,64 @@
                       "cutAdjustment": 4.8
                     },
                     "additionalPass": { "year": 2026, "quota": 5, "count": 2 },
-                    "historicalPassRate": 0.653,
+                    "historicalPassRate": 0.66,
                     "latestAdmitCuts": {
                       "year": 2026,
                       "cut50": 816.67,
                       "cut70": 803.33
                     }
                   },
-                  "comment": "가군 적정 원서로 기준컷보다 환산점수 40.2점 높고 과거 유사 모집단위의 70%컷 초과 비율이 65%지만, 모집인원이 5명 이하라 합격선이 해마다 크게 움직이는 곳이라 안정 대신 적정으로 판단해, 지원은 가능하나 결과를 단정하기 어려운 라인입니다."
+                  "comment": "가군 적정 원서로 기준컷보다 환산점수 40.2점 높고 과거 유사 모집단위의 70%컷 초과 비율이 66%지만, 모집인원이 5명 이하라 합격선이 해마다 크게 움직이는 곳이라 안정 대신 적정으로 판단해, 지원은 가능하나 결과를 단정하기 어려운 라인입니다."
+                },
+                {
+                  "university": "한양대학교",
+                  "department": "경영학부",
+                  "group": "나",
+                  "quota": 40,
+                  "convertedScore": 886.657,
+                  "referenceCut": 81.17,
+                  "gapRatio": 1.6629999999999967,
+                  "cutComparison": {
+                    "metric": "percentile",
+                    "studentValue": 82.833,
+                    "referenceCut": 81.17,
+                    "previousYear": { "year": 2026, "cut": 81.17 }
+                  },
+                  "conversionNote": "전년도 변환표 적용 추정치",
+                  "chance": "보통",
+                  "judgement": {
+                    "unitKey": "한양대학교(ERICA캠퍼스)-경영학부-나",
+                    "tier": "적정",
+                    "chance": "보통",
+                    "metric": "percentile",
+                    "studentValue": 82.833,
+                    "referenceCut": 81.17,
+                    "gapPoints": 1.663,
+                    "gapRatio": 1.6629999999999967,
+                    "totalScore": 1000,
+                    "resultYears": [2026],
+                    "safeCapped": false,
+                    "safeCapReasons": ["1개년 입결", "백분위 입결"],
+                    "pastGroups": [],
+                    "finalQuotaChange": null,
+                    "quotaChange": {
+                      "currentQuota": 40,
+                      "pastAverageQuota": 39,
+                      "cutAdjustment": 0
+                    },
+                    "additionalPass": {
+                      "year": 2026,
+                      "quota": 39,
+                      "count": 21
+                    },
+                    "historicalPassRate": null,
+                    "latestAdmitCuts": {
+                      "year": 2026,
+                      "cut50": 82,
+                      "cut70": 81.17
+                    }
+                  },
+                  "comment": "40명을 뽑는 모집단위로 기준컷을 평균 백분위 1.7점 넘겨, 당해 지원자 분포에 따라 결과가 갈리는 구조입니다."
                 },
                 {
                   "university": "한국외국어대학교",
@@ -2698,57 +3264,7 @@
                     }
                   },
                   "outsideTargetCategory": true,
-                  "comment": "102명을 뽑는 모집단위로 기준컷보다 평균 백분위 4.3점 높지만 공개 입결이 적은 곳이고, 대학 환산점수 입결이 없어 평균 백분위로 비교한 곳이라 안정 대신 적정으로 판단해, 당해 지원자 분포에 따라 결과가 갈리는 구조입니다."
-                },
-                {
-                  "university": "숙명여자대학교",
-                  "department": "자유전공학부",
-                  "group": "나",
-                  "quota": 264,
-                  "convertedScore": 878.094,
-                  "referenceCut": 81.122,
-                  "gapRatio": 1.710551020408161,
-                  "cutComparison": {
-                    "metric": "percentile",
-                    "studentValue": 82.833,
-                    "referenceCut": 81.122,
-                    "previousYear": { "year": 2026, "cut": 81 }
-                  },
-                  "chance": "보통",
-                  "judgement": {
-                    "unitKey": "숙명여자대학교-자유전공학부-나",
-                    "tier": "적정",
-                    "chance": "보통",
-                    "metric": "percentile",
-                    "studentValue": 82.833,
-                    "referenceCut": 81.122,
-                    "gapPoints": 1.711,
-                    "gapRatio": 1.710551020408161,
-                    "totalScore": 1000,
-                    "resultYears": [2026],
-                    "safeCapped": false,
-                    "safeCapReasons": ["1개년 입결", "백분위 입결"],
-                    "pastGroups": [],
-                    "finalQuotaChange": null,
-                    "quotaChange": {
-                      "currentQuota": 264,
-                      "pastAverageQuota": 294,
-                      "cutAdjustment": 0.122
-                    },
-                    "additionalPass": {
-                      "year": 2026,
-                      "quota": 294,
-                      "count": 132
-                    },
-                    "historicalPassRate": null,
-                    "latestAdmitCuts": {
-                      "year": 2026,
-                      "cut50": 88,
-                      "cut70": 81
-                    }
-                  },
-                  "outsideTargetCategory": true,
-                  "comment": "적정 4곳 중 여유가 가장 작은 곳으로 기준컷을 평균 백분위 1.7점 넘겨, 지원은 가능하나 결과를 단정하기 어려운 라인입니다."
+                  "comment": "적정 4곳 중 여유가 가장 큰 곳으로 기준컷보다 평균 백분위 4.3점 높지만 공개 입결이 적은 곳이고, 대학 환산점수 입결이 없어 평균 백분위로 비교한 곳이라 안정 대신 적정으로 판단해, 지원은 가능하나 결과를 단정하기 어려운 라인입니다."
                 }
               ]
             },
@@ -2795,14 +3311,14 @@
                       "quota": 30,
                       "count": 20
                     },
-                    "historicalPassRate": 0.755,
+                    "historicalPassRate": 0.776,
                     "latestAdmitCuts": {
                       "year": 2026,
                       "cut50": 807,
                       "cut70": 802.5
                     }
                   },
-                  "comment": "컷 흐름이 상승(2025 793.75 → 2026 802.5)인 곳으로 기준컷보다 환산점수 41.0점 높고 과거 유사 모집단위의 70%컷 초과 비율이 76%라, 비교적 높은 확률로 결과를 기대할 수 있는 라인입니다."
+                  "comment": "컷 흐름이 상승(2025 793.75 → 2026 802.5)인 곳으로 기준컷보다 환산점수 41.0점 높고 과거 유사 모집단위의 70%컷 초과 비율이 78%라, 비교적 높은 확률로 결과를 기대할 수 있는 라인입니다."
                 },
                 {
                   "university": "상명대학교",
@@ -2844,7 +3360,7 @@
                       "quota": 23,
                       "count": 18
                     },
-                    "historicalPassRate": 0.795,
+                    "historicalPassRate": 0.812,
                     "latestAdmitCuts": {
                       "year": 2026,
                       "cut50": 862,
@@ -2852,7 +3368,7 @@
                     }
                   },
                   "outsideTargetCategory": true,
-                  "comment": "안정 3곳 중 여유가 2번째인 곳으로 기준컷보다 환산점수 44.5점 높고 과거 유사 모집단위의 70%컷 초과 비율이 80%라, 결과를 비교적 높은 확률로 기대할 수 있는 위치입니다."
+                  "comment": "안정 3곳 중 여유가 2번째인 곳으로 기준컷보다 환산점수 44.5점 높고 과거 유사 모집단위의 70%컷 초과 비율이 81%라, 결과를 비교적 높은 확률로 기대할 수 있는 위치입니다."
                 },
                 {
                   "university": "수원대학교",
@@ -2894,7 +3410,7 @@
                       "quota": 50,
                       "count": 21
                     },
-                    "historicalPassRate": 0.801,
+                    "historicalPassRate": 0.818,
                     "latestAdmitCuts": {
                       "year": 2026,
                       "cut50": 831,
@@ -2902,7 +3418,7 @@
                     }
                   },
                   "outsideTargetCategory": true,
-                  "comment": "나군 안정 원서로 기준컷보다 환산점수 45.4점 높고 과거 유사 모집단위의 70%컷 초과 비율이 80%라, 비교적 높은 확률로 결과를 기대할 수 있는 라인입니다."
+                  "comment": "나군 안정 원서로 기준컷보다 환산점수 45.4점 높고 과거 유사 모집단위의 70%컷 초과 비율이 82%라, 비교적 높은 확률로 결과를 기대할 수 있는 라인입니다."
                 }
               ]
             },
@@ -2991,19 +3507,19 @@
                       "cutAdjustment": 1.333
                     },
                     "additionalPass": { "year": 2026, "quota": 9, "count": 8 },
-                    "historicalPassRate": 0.096,
+                    "historicalPassRate": 0.094,
                     "latestAdmitCuts": {
                       "year": 2026,
                       "cut50": 896.67,
                       "cut70": 894.16
                     }
                   },
-                  "comment": "소신 2곳 중 기준컷에 가장 가까운 곳으로 기준컷보다 환산점수 4.3점 낮고 과거 유사 모집단위의 70%컷 초과 비율이 10%라, 결과를 기대하기보다 다른 두 원서로 결과를 받쳐 두고 시도해 볼 수 있는 라인입니다."
+                  "comment": "소신 2곳 중 기준컷에 가장 가까운 곳으로 기준컷보다 환산점수 4.3점 낮고 과거 유사 모집단위의 70%컷 초과 비율이 9%라, 결과를 기대하기보다 다른 두 원서로 결과를 받쳐 두고 시도해 볼 수 있는 라인입니다."
                 }
               ]
             }
           ],
-          "overallComment": "지원 가능 목록은 12개 대학, 13개 모집단위(상향 4곳, 적정 4곳, 안정 3곳, 소신 2곳)로, 세 구분에 선택지가 고루 있어, 성향에 맞춰 원서를 배분하기 수월한 구성입니다. 안정 성향의 기본 배분은 적정 2장, 안정 1장으로, 결과를 받쳐 줄 원서를 두 장 이상 두어, 한 곳의 결과에 덜 흔들리는 구조를 만드는 배분입니다. 신중히 볼 곳은 성신여자대학교 경영학과(환산점수 −0.6점), 한양대학교 경영학부(평균 백분위 +1.7점) 외 4곳이며, 과거 유사 모집단위의 70%컷 초과 비율이 40% 미만인 곳이라, 원서로 둘 때는 나머지 두 장으로 결과를 받쳐 두는 편이 합리적입니다.",
+          "overallComment": "지원 가능 목록은 12개 대학, 13개 모집단위(상향 4곳, 적정 4곳, 안정 3곳, 소신 2곳)로, 세 구분에 선택지가 고루 있어, 성향에 맞춰 원서를 배분하기 수월한 구성입니다. 안정 성향의 기본 배분은 적정 2장, 안정 1장으로, 결과를 받쳐 줄 원서를 두 장 이상 두어, 한 곳의 결과에 덜 흔들리는 구조를 만드는 배분입니다. 신중히 볼 곳은 성신여자대학교 경영학과(환산점수 −0.6점), 서울과학기술대학교 경영학과(경영학전공)(환산점수 −3.6점) 외 4곳이며, 과거 유사 모집단위의 70%컷 초과 비율이 40% 미만인 곳이라, 원서로 둘 때는 나머지 두 장으로 결과를 받쳐 두는 편이 합리적입니다.",
           "notices": [
             "기준컷보다 여유가 안정 구간만큼 있지만 근거가 부족해 '안정'이 아닌 '적정'으로 표시한 곳: 국립한국교통대학교 경영학과(모집인원이 5명 이하라 합격선이 해마다 크게 움직이는 곳), 한국외국어대학교 자유전공학부(글로벌)(공개 입결이 적은 곳이고, 대학 환산점수 입결이 없어 평균 백분위로 비교한 곳).",
             "희망하신 경영학과 외에 경상계열(경제, 회계, 무역 등)까지 함께 비교했습니다. 희망 학과와 같은 분류만으로는 현재 성적에 맞는 지원처를 고루 찾기 어려워 비교 범위를 넓혔습니다."
@@ -3014,12 +3530,6 @@
               "department": "경영·회계학부",
               "group": "가",
               "reason": "기준컷보다 만점 대비 5.8% 높은 적정 구간이지만, 적정 목록은 4곳까지 담고 희망 학과에 더 가까운 곳, 적정 구간 가운데에 더 가까운 곳을 먼저 골라 들지 않았습니다."
-            },
-            {
-              "university": "국립부경대학교",
-              "department": "경영학부",
-              "group": "가",
-              "reason": "기준컷보다 만점 대비 0.7% 높은 상향 구간이지만, 상향 목록은 4곳까지 담고 희망 학과에 더 가까운 곳, 적정 구간에 더 가까운 곳을 먼저 골라 들지 않았습니다."
             },
             {
               "university": "상명대학교",
@@ -3068,6 +3578,12 @@
               "department": "경영학과",
               "group": "다",
               "reason": "기준컷보다 만점 대비 1.3% 낮은 소신 구간이지만, 같은 대학의 다른 모집단위가 소신 후보에 있어 대학당 한 곳만 담았습니다."
+            },
+            {
+              "university": "광운대학교",
+              "department": "경영학부 경영학전공",
+              "group": "나",
+              "reason": "기준컷보다 만점 대비 1.5% 낮은 소신 구간이지만, 소신 후보는 2곳까지 담아 먼저 고른 곳이 있었습니다."
             }
           ],
           "notCompared": [
@@ -3101,24 +3617,25 @@
                 "동의대학교 경영학과(다군)",
                 "동의대학교 금융경영학과(나군)"
               ],
-              "moreCount": 19
+              "moreCount": 17
             },
             {
               "reason": "공개 입결이 없어 점수 차이와 지원 판정은 제시하기 어렵습니다.",
               "units": [
+                "가천대학교 경영학과(다군)",
                 "경기대학교 경영학부(다군)",
                 "계명대학교 경영학과(야)(나군)",
                 "국민대학교 경영정보학부(자연)(다군)",
                 "단국대학교(천안캠퍼스) 경영공학과(가군)",
                 "명지대학교 경영대학[광역](다군)",
+                "삼육대학교 경영학과(가군)",
                 "상명대학교(천안캠퍼스) 경영공학과(나군)",
-                "서강대학교 경영학부(나군)",
                 "서울시립대학교 경영학부(나군)",
                 "성결대학교 경영학과(가군)",
                 "세종대학교 경영학부(다군)",
-                "중앙대학교 경영학부 경영학전공(다군)",
-                "한국공학대학교 경영학부 (IT경영전공)(나군)"
-              ]
+                "중앙대학교 경영학부 경영학전공(다군)"
+              ],
+              "moreCount": 1
             },
             {
               "reason": "전형 총점에서 수능 비율이 80% 미만이라 수능 성적만으로 위치를 판정하지 않았습니다.",
@@ -3140,7 +3657,8 @@
                 "상지대학교 경영학과(가군)",
                 "상지대학교 국제경영학과(가군)",
                 "서원대학교 경영학부(다군)",
-                "조선대학교 경영학부(나군)"
+                "조선대학교 경영학부(나군)",
+                "한라대학교 경영학과(다군)"
               ]
             }
           ],
@@ -3205,12 +3723,12 @@
                   "chance": "보통"
                 },
                 {
-                  "unitKey": "상명대학교(천안캠퍼스)-글로벌금융경영학부-나",
+                  "unitKey": "한양대학교(ERICA캠퍼스)-경영학부-나",
                   "group": "나",
-                  "university": "상명대학교",
-                  "department": "글로벌금융경영학부",
-                  "tier": "안정",
-                  "chance": "높음"
+                  "university": "한양대학교",
+                  "department": "경영학부",
+                  "tier": "적정",
+                  "chance": "보통"
                 },
                 {
                   "unitKey": "한국외국어대학교(글로벌캠퍼스)-자유전공학부(글로벌)-다",
@@ -3222,8 +3740,8 @@
                 }
               ],
               "recommended": false,
-              "matchesRiskAllocation": true,
-              "strategy": "희망 학과나 계열에 가장 가까운 학과를 먼저 고른 조합입니다. 나군 안정 원서(상명대학교 글로벌금융경영학부)가 다른 조합과 갈리는 칸이라, 이 칸의 선택이 조합의 성격을 정합니다. 원하는 전공으로 진학할 가능성을 얻는 대신, 대학 선호도나 합격 여유는 덜 따지는 선택입니다."
+              "matchesRiskAllocation": false,
+              "strategy": "희망 학과나 계열에 가장 가까운 학과를 먼저 고른 조합입니다. 대학 우선형과 비교하면 가군(국립한국교통대학교 경영학과) 칸만 다르고, 나머지 칸은 같습니다. 원하는 전공으로 진학할 가능성을 얻는 대신, 대학 선호도나 합격 여유는 덜 따지는 선택입니다."
             },
             {
               "id": "jeongsi-combo-2",
@@ -3238,10 +3756,10 @@
                   "chance": "높음"
                 },
                 {
-                  "unitKey": "숙명여자대학교-자유전공학부-나",
+                  "unitKey": "한양대학교(ERICA캠퍼스)-경영학부-나",
                   "group": "나",
-                  "university": "숙명여자대학교",
-                  "department": "자유전공학부",
+                  "university": "한양대학교",
+                  "department": "경영학부",
                   "tier": "적정",
                   "chance": "보통"
                 },
@@ -3254,8 +3772,108 @@
                   "chance": "보통"
                 }
               ],
-              "recommended": false,
+              "recommended": true,
               "matchesRiskAllocation": true,
+              "slotReasons": [
+                {
+                  "group": "가",
+                  "reason": "인천대학교 경영학부는 내 환산점수가 기준컷보다 41.0점 높고 과거 유사 모집단위의 70%컷 초과 비율이 78%라 합격을 받쳐 주는 안정 원서로 배치했습니다. 인천대학교 환산식에서는 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 30% 반영으로 환산점수 3.6점(만점 대비 0.4%)을 더 받습니다. 이 점수가 없었다면 인천대학교는 적정 구간입니다. 두 학년도 70%컷 중 높았던 2026 컷 802.5점보다도 37.8점 높습니다. 다만 인천대학교에서는 영어 3등급이라 1등급보다 환산점수 5.0점(만점 대비 0.5%) 덜 받습니다. 인천대학교의 기준컷 대비 +41.0점은 이 손실까지 반영한 값입니다. 인천대학교는 희망 학과와 같은 분야이며, 추천 목록에서 가군 안정 후보는 이곳뿐입니다."
+                },
+                {
+                  "group": "나",
+                  "reason": "한양대학교 경영학부는 내 환산점수가 기준컷보다 1.7점 높고 평균 백분위 +1.7점 격차라 합격을 목표로 하는 적정 원서로 배치했습니다. 한양대학교 환산식에서는 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 25% 반영으로 환산점수 2.8점(만점 대비 0.3%)을 더 받습니다. 이 점수가 없었다면 한양대학교는 상향 구간입니다. 다만 한양대학교에서는 영어 3등급이라 1등급보다 환산점수 6.0점(만점 대비 0.6%) 덜 받습니다. 한양대학교의 기준컷 대비 +1.7점은 이 손실까지 반영한 값입니다. 2025, 2026 입결은 2027과 반영방식이 달라, 기준컷은 2026 70%컷 81.2점을 바탕으로 정했습니다. 한양대학교는 희망 학과와 같은 분야이며, 추천 목록에서 나군 적정 후보는 이곳뿐입니다."
+                },
+                {
+                  "group": "다",
+                  "reason": "한국외국어대학교 자유전공학부(글로벌)은 내 환산점수가 기준컷보다 4.3점 높아 격차만 보면 안정 구간이지만, 공개 입결이 적은 곳이고, 대학 환산점수 입결이 없어 평균 백분위로 비교한 곳이라 합격을 목표로 하는 적정 원서로 배치했습니다. 한국외국어대학교 환산식에서는 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 20% 반영으로 환산점수 7.2점(만점 대비 0.7%)을 더 받습니다. 다만 한국외국어대학교에서는 영어 3등급이라 1등급보다 환산점수 6.0점(만점 대비 0.6%) 덜 받습니다. 한국외국어대학교의 기준컷 대비 +4.3점은 이 손실까지 반영한 값입니다. 2027 모집인원 102명이 입결 학년도 평균(66명)보다 많아 기준컷을 0.5점 낮춰 잡았습니다. 한국외국어대학교는 희망 학과와 같은 계열의 모집단위이며, 추천 목록에서 다군 적정 후보는 이곳뿐입니다."
+                }
+              ],
+              "outlook": {
+                "summary": "적정 2장, 안정 1장입니다. 적정 이상 원서만 3장이라, 한 단계 위를 노리는 원서는 없습니다.",
+                "slots": [
+                  {
+                    "group": "가",
+                    "gain": "기준컷보다 여유 있는 곳으로 전체 불합격 위험을 줄입니다.",
+                    "risk": "2027 70%컷이 기준컷보다 41.0점 넘게 오르면 내 점수가 70%컷 아래가 됩니다."
+                  },
+                  {
+                    "group": "나",
+                    "gain": "성적과 기준컷이 비슷한 대학에서 합격을 노립니다.",
+                    "risk": "2027 70%컷이 기준컷보다 1.7점 넘게 오르면 내 점수가 70%컷 아래가 됩니다."
+                  },
+                  {
+                    "group": "다",
+                    "gain": "성적과 기준컷이 비슷한 대학에서 합격을 노립니다.",
+                    "risk": "2027 70%컷이 기준컷보다 4.3점 넘게 오르면 내 점수가 70%컷 아래가 됩니다."
+                  }
+                ],
+                "swaps": [
+                  {
+                    "group": "가",
+                    "options": [
+                      {
+                        "unitKey": "서울과학기술대학교-경영학과(글로벌테크노경영전공)_인문-가",
+                        "university": "서울과학기술대학교",
+                        "department": "경영학과(글로벌테크노경영전공)_인문",
+                        "tier": "소신",
+                        "text": "바꾸면 적정 2장, 소신 1장이 됩니다. 가군 원서의 기준컷 대비 여유가 줄어 더 어려운 곳을 노리게 되고, 적정 이상 원서가 3장에서 2장으로 줄어듭니다."
+                      },
+                      {
+                        "unitKey": "국립부경대학교-경영학부-가",
+                        "university": "국립부경대학교",
+                        "department": "경영학부",
+                        "tier": "상향",
+                        "text": "바꾸면 상향 1장, 적정 2장이 됩니다. 가군 원서의 기준컷 대비 여유가 줄어 더 어려운 곳을 노리게 되고, 적정 이상 원서가 3장에서 2장으로 줄어듭니다."
+                      },
+                      {
+                        "unitKey": "국립한국교통대학교-경영학과-가",
+                        "university": "국립한국교통대학교",
+                        "department": "경영학과",
+                        "tier": "적정",
+                        "text": "바꾸면 적정 3장이 됩니다. 가군 원서의 기준컷 대비 여유가 줄어 더 어려운 곳을 노리게 되고, 적정 이상 원서는 3장 그대로입니다."
+                      }
+                    ]
+                  },
+                  {
+                    "group": "나",
+                    "options": [
+                      {
+                        "unitKey": "성신여자대학교-경영학과-나",
+                        "university": "성신여자대학교",
+                        "department": "경영학과",
+                        "tier": "상향",
+                        "text": "바꾸면 상향 1장, 적정 1장, 안정 1장이 됩니다. 나군 원서의 기준컷 대비 여유가 줄어 더 어려운 곳을 노리게 되고, 적정 이상 원서가 3장에서 2장으로 줄어듭니다."
+                      },
+                      {
+                        "unitKey": "상명대학교(천안캠퍼스)-글로벌금융경영학부-나",
+                        "university": "상명대학교",
+                        "department": "글로벌금융경영학부",
+                        "tier": "안정",
+                        "text": "바꾸면 적정 1장, 안정 2장이 됩니다. 나군 원서의 기준컷 대비 여유가 커져 한 단계 위를 노리는 기회는 줄고, 적정 이상 원서는 3장 그대로입니다."
+                      }
+                    ]
+                  },
+                  {
+                    "group": "다",
+                    "options": [
+                      {
+                        "unitKey": "아주대학교-경영인텔리전스학과-다",
+                        "university": "아주대학교",
+                        "department": "경영인텔리전스학과",
+                        "tier": "소신",
+                        "text": "바꾸면 적정 1장, 안정 1장, 소신 1장이 됩니다. 다군 원서의 기준컷 대비 여유가 줄어 더 어려운 곳을 노리게 되고, 적정 이상 원서가 3장에서 2장으로 줄어듭니다."
+                      },
+                      {
+                        "unitKey": "성공회대학교-경영학부-다",
+                        "university": "성공회대학교",
+                        "department": "경영학부",
+                        "tier": "상향",
+                        "text": "바꾸면 상향 1장, 적정 1장, 안정 1장이 됩니다. 다군 원서의 기준컷 대비 여유가 줄어 더 어려운 곳을 노리게 되고, 적정 이상 원서가 3장에서 2장으로 줄어듭니다."
+                      }
+                    ]
+                  }
+                ]
+              },
               "strategy": "대학 선호도가 높은 곳을 먼저 고른 조합입니다. 가군 안정 원서(인천대학교 경영학부)가 다른 조합과 갈리는 칸이라, 이 칸의 선택이 조합의 성격을 정합니다. 선호도 높은 대학에 진학할 가능성을 얻는 대신, 희망 학과와의 일치도나 합격 여유는 덜 따지는 선택입니다."
             },
             {
@@ -3287,120 +3905,13 @@
                   "chance": "보통"
                 }
               ],
-              "recommended": true,
+              "recommended": false,
               "matchesRiskAllocation": true,
-              "slotReasons": [
-                {
-                  "group": "가",
-                  "reason": "국립한국교통대학교 경영학과는 내 환산점수가 기준컷보다 40.2점 높아 격차만 보면 안정 구간이지만, 모집인원이 5명 이하라 합격선이 해마다 크게 움직이는 곳이라 합격을 목표로 하는 적정 원서로 배치했습니다. 과거 유사 모집단위의 70%컷 초과 비율은 65%였습니다. 국립한국교통대학교 환산식에서는 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 33.3% 반영으로 환산점수 1.7점(만점 대비 0.2%)을 더 받습니다. 두 학년도 70%컷 중 높았던 2025 컷 843.3점보다도 20.0점 높습니다. 다만 영어 3등급이라 1등급보다 환산점수 33.3점(만점 대비 3.3%) 덜 받습니다. 국립한국교통대학교의 기준컷 대비 +40.2점은 이 손실까지 반영한 값입니다. 경쟁률이 2025 11.5대 1에서 2026 15대 1로 올랐고, 2026 충원율은 40%였습니다. 2027 모집인원 2명이 입결 학년도 평균(3.5명)보다 적어 기준컷을 4.8점 높여 잡았습니다. 국립한국교통대학교는 희망 학과와 같은 학과이며, 추천 목록의 가군 적정 후보 2곳 중 이곳을 골랐습니다."
-                },
-                {
-                  "group": "나",
-                  "reason": "수원대학교 인문사회융합대학 (수능일반전형1)은 내 환산점수가 기준컷보다 45.4점 높고 과거 유사 모집단위의 70%컷 초과 비율이 80%라 합격을 받쳐 주는 안정 원서로 배치했습니다. 수원대학교 환산식에서는 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 25% 반영으로 환산점수 3.8점(만점 대비 0.4%)을 더 받습니다. 두 학년도 70%컷 중 높았던 2026 컷 830.0점보다도 41.5점 높습니다. 다만 영어 3등급이라 1등급보다 환산점수 18.0점(만점 대비 1.8%) 덜 받습니다. 수원대학교의 기준컷 대비 +45.4점은 이 손실까지 반영한 값입니다. 2027 모집인원 40명이 입결 학년도 평균(52.5명)보다 적어 기준컷을 2.9점 높여 잡았습니다. 수원대학교는 희망 학과와 같은 계열의 모집단위이며, 추천 목록의 나군 안정 후보 2곳 중 이곳을 골랐습니다."
-                },
-                {
-                  "group": "다",
-                  "reason": "한국외국어대학교 자유전공학부(글로벌)은 내 환산점수가 기준컷보다 4.3점 높아 격차만 보면 안정 구간이지만, 공개 입결이 적은 곳이고, 대학 환산점수 입결이 없어 평균 백분위로 비교한 곳이라 합격을 목표로 하는 적정 원서로 배치했습니다. 한국외국어대학교 환산식에서는 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 20% 반영으로 환산점수 7.2점(만점 대비 0.7%)을 더 받습니다. 다만 영어 3등급이라 1등급보다 환산점수 6.0점(만점 대비 0.6%) 덜 받습니다. 한국외국어대학교의 기준컷 대비 +4.3점은 이 손실까지 반영한 값입니다. 2027 모집인원 102명이 입결 학년도 평균(66명)보다 많아 기준컷을 0.5점 낮춰 잡았습니다. 한국외국어대학교는 희망 학과와 같은 계열의 모집단위이며, 추천 목록에서 다군 적정 후보는 이곳뿐입니다."
-                }
-              ],
-              "outlook": {
-                "summary": "적정 2장, 안정 1장입니다. 적정 이상 원서만 3장이라, 한 단계 위를 노리는 원서는 없습니다.",
-                "slots": [
-                  {
-                    "group": "가",
-                    "gain": "성적과 기준컷이 비슷한 대학에서 합격을 노립니다.",
-                    "risk": "2027 70%컷이 기준컷보다 40.2점 넘게 오르면 내 점수가 70%컷 아래가 됩니다."
-                  },
-                  {
-                    "group": "나",
-                    "gain": "기준컷보다 여유 있는 곳으로 전체 불합격 위험을 줄입니다.",
-                    "risk": "2027 70%컷이 기준컷보다 45.4점 넘게 오르면 내 점수가 70%컷 아래가 됩니다."
-                  },
-                  {
-                    "group": "다",
-                    "gain": "성적과 기준컷이 비슷한 대학에서 합격을 노립니다.",
-                    "risk": "2027 70%컷이 기준컷보다 4.3점 넘게 오르면 내 점수가 70%컷 아래가 됩니다."
-                  }
-                ],
-                "swaps": [
-                  {
-                    "group": "가",
-                    "options": [
-                      {
-                        "unitKey": "서울과학기술대학교-경영학과(글로벌테크노경영전공)_인문-가",
-                        "university": "서울과학기술대학교",
-                        "department": "경영학과(글로벌테크노경영전공)_인문",
-                        "tier": "소신",
-                        "text": "바꾸면 적정 1장, 안정 1장, 소신 1장이 됩니다. 가군 원서의 기준컷 대비 여유가 줄어 더 어려운 곳을 노리게 되고, 적정 이상 원서가 3장에서 2장으로 줄어듭니다."
-                      },
-                      {
-                        "unitKey": "서울과학기술대학교-경영학과(경영학전공)-가",
-                        "university": "서울과학기술대학교",
-                        "department": "경영학과(경영학전공)",
-                        "tier": "상향",
-                        "text": "바꾸면 상향 1장, 적정 1장, 안정 1장이 됩니다. 가군 원서의 기준컷 대비 여유가 줄어 더 어려운 곳을 노리게 되고, 적정 이상 원서가 3장에서 2장으로 줄어듭니다."
-                      },
-                      {
-                        "unitKey": "인천대학교-경영학부-가",
-                        "university": "인천대학교",
-                        "department": "경영학부",
-                        "tier": "안정",
-                        "text": "바꾸면 적정 1장, 안정 2장이 됩니다. 가군 원서의 기준컷 대비 여유가 커져 한 단계 위를 노리는 기회는 줄고, 적정 이상 원서는 3장 그대로입니다."
-                      }
-                    ]
-                  },
-                  {
-                    "group": "나",
-                    "options": [
-                      {
-                        "unitKey": "성신여자대학교-경영학과-나",
-                        "university": "성신여자대학교",
-                        "department": "경영학과",
-                        "tier": "상향",
-                        "text": "바꾸면 상향 1장, 적정 2장이 됩니다. 나군 원서의 기준컷 대비 여유가 줄어 더 어려운 곳을 노리게 되고, 적정 이상 원서가 3장에서 2장으로 줄어듭니다."
-                      },
-                      {
-                        "unitKey": "숙명여자대학교-자유전공학부-나",
-                        "university": "숙명여자대학교",
-                        "department": "자유전공학부",
-                        "tier": "적정",
-                        "text": "바꾸면 적정 3장이 됩니다. 나군 원서의 기준컷 대비 여유가 줄어 더 어려운 곳을 노리게 되고, 적정 이상 원서는 3장 그대로입니다."
-                      },
-                      {
-                        "unitKey": "상명대학교(천안캠퍼스)-글로벌금융경영학부-나",
-                        "university": "상명대학교",
-                        "department": "글로벌금융경영학부",
-                        "tier": "안정",
-                        "text": "바꾸면 적정 2장, 안정 1장이 됩니다. 구분은 같은 안정이고, 기준컷 대비 격차가 만점 대비 +4.5%에서 +4.5%로 바뀝니다."
-                      }
-                    ]
-                  },
-                  {
-                    "group": "다",
-                    "options": [
-                      {
-                        "unitKey": "아주대학교-경영인텔리전스학과-다",
-                        "university": "아주대학교",
-                        "department": "경영인텔리전스학과",
-                        "tier": "소신",
-                        "text": "바꾸면 적정 1장, 안정 1장, 소신 1장이 됩니다. 다군 원서의 기준컷 대비 여유가 줄어 더 어려운 곳을 노리게 되고, 적정 이상 원서가 3장에서 2장으로 줄어듭니다."
-                      },
-                      {
-                        "unitKey": "성공회대학교-경영학부-다",
-                        "university": "성공회대학교",
-                        "department": "경영학부",
-                        "tier": "상향",
-                        "text": "바꾸면 상향 1장, 적정 1장, 안정 1장이 됩니다. 다군 원서의 기준컷 대비 여유가 줄어 더 어려운 곳을 노리게 되고, 적정 이상 원서가 3장에서 2장으로 줄어듭니다."
-                      }
-                    ]
-                  }
-                ]
-              },
               "strategy": "기준컷 대비 여유가 큰 곳을 먼저 고른 조합입니다. 나군 안정 원서(수원대학교 인문사회융합대학 (수능일반전형1))가 다른 조합과 갈리는 칸이라, 이 칸의 선택이 조합의 성격을 정합니다. 합격 안정성을 얻는 대신, 대학과 학과 선호는 덜 따지는 선택입니다."
             }
           ],
           "recommendationNote": "안정 성향의 기본 배분(적정, 적정, 안정)을 지키는 조합 중 세 원서가 희망 학과에 가장 가깝고, 같으면 안정 원서의 여유가 큰 조합을 대표로 골랐습니다.",
-          "overallComment": "가군, 나군, 다군에서 한 장씩 쓰는 정시 구조라, 조합은 군마다 어떤 구분의 원서를 두느냐로 성격이 갈립니다. 3개 조합 모두 기본 배분(적정 2장, 안정 1장)과 같아, 배분보다 무엇을 앞세울지로 조합을 고르면 됩니다. 조합 사이에서 고민된다면 희망 학과, 대학 선호, 합격 여유 중 무엇을 앞세울지를 먼저 정하는 편이 합리적입니다."
+          "overallComment": "가군, 나군, 다군에서 한 장씩 쓰는 정시 구조라, 조합은 군마다 어떤 구분의 원서를 두느냐로 성격이 갈립니다. 기본 배분(적정 2장, 안정 1장)과 같은 조합은 대학 우선형, 합격 여유형이라, 성향을 그대로 따르려면 이 조합부터 살피는 편이 합리적입니다. 조합 사이에서 고민된다면 희망 학과, 대학 선호, 합격 여유 중 무엇을 앞세울지를 먼저 정하는 편이 합리적입니다."
         },
         {
           "sectionId": "jeongsiUniversityDetail",
@@ -3479,7 +3990,7 @@
                   "cutAdjustment": -2.4
                 },
                 "additionalPass": { "year": 2026, "quota": 17, "count": 9 },
-                "historicalPassRate": 0.129,
+                "historicalPassRate": 0.13,
                 "latestAdmitCuts": {
                   "year": 2026,
                   "cut50": 433,
@@ -3489,7 +4000,7 @@
               "explanation": {
                 "tierReason": [
                   "리포트 추정 기준컷 426.8점은 대학이 공개한 2025 70%컷 430.5점과 2026 70%컷 428.4점을 3:5 비중으로 묶은 값에 2027 모집인원 변화를 반영해 −2.4점 보정한 값입니다.",
-                  "내 환산점수 426.1점은 기준컷보다 0.7점 낮아, 만점 대비 −0.1%입니다. 상향 구간(만점 대비 −0.4% 이상 +1.7% 미만)에 듭니다.",
+                  "내 환산점수 426.1점은 기준컷보다 0.7점 낮아, 만점 대비 −0.1%입니다. 상향 구간(만점 대비 −0.4% 이상 +1.5% 미만)에 듭니다.",
                   "과거 유사 모집단위의 70%컷 초과 비율은 13%였습니다."
                 ],
                 "factors": [
@@ -3521,147 +4032,6 @@
               },
               "groupNote": "같은 나군 후보 상명대학교 글로벌금융경영학부보다 기준컷 대비 여유가 만점 대비 4.6% 작습니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
               "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 25% 반영으로 1.5점을 더 받고, 국어 30% 반영으로 1.2점을 덜 받습니다. 기준컷보다 환산점수 0.6점 낮고 과거 유사 모집단위의 70%컷 초과 비율이 13%라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다. 나군 상향 원서로 둔다면, 나머지 가군과 다군에는 적정이나 안정 원서를 두어 결과를 받쳐야 합니다."
-            },
-            {
-              "university": "한양대학교",
-              "department": "경영학부",
-              "group": "나",
-              "quota": 40,
-              "competitionRate": 5.1,
-              "ratioSummary": "국25, 수35, 영15, 탐25",
-              "metricSummary": "국어 표준점수 / 수학 표준점수 / 탐구 변환표준점수 2과목",
-              "englishHistorySummary": "영어 반영비율 포함(1등급 100, 2등급 99, 3등급 96) / 한국사 가산(1등급 10, 2등급 10, 3등급 10)",
-              "bonusSummary": null,
-              "restrictionSummary": null,
-              "convertedScore": 886.657,
-              "totalScore": 1000,
-              "referenceCut": 81.17,
-              "cutHistory": [
-                { "year": 2025, "cut": null },
-                { "year": 2026, "cut": 81.17 }
-              ],
-              "cutComparison": {
-                "metric": "percentile",
-                "studentValue": 82.833,
-                "referenceCut": 81.17,
-                "previousYear": { "year": 2026, "cut": 81.17 }
-              },
-              "admissionsUrl": "https://goerica.hanyang.ac.kr",
-              "guidePages": "p.23",
-              "conversionTable": {
-                "label": "전년도 변환표 적용 추정치",
-                "estimated": true,
-                "year": 2026,
-                "scope": "전 모집단위(사회/과학탐구)",
-                "doc": "한양대학교 ERICA 2026학년도 추가모집 모집요강 p.11 \"7. 탐구영역 변환표준점수\"",
-                "url": "https://goerica.hanyang.ac.kr/upload/BBS0061/20260219150904HY4KCG.PDF",
-                "rows": [
-                  {
-                    "subject": "사회문화",
-                    "percentile": 85,
-                    "converted": 62.08
-                  },
-                  {
-                    "subject": "생활과윤리",
-                    "percentile": 80,
-                    "converted": 60.36
-                  }
-                ]
-              },
-              "breakdown": {
-                "areas": [
-                  {
-                    "area": "korean",
-                    "ratio": 25,
-                    "earned": 212.23,
-                    "max": 250
-                  },
-                  {
-                    "area": "math",
-                    "ratio": 35,
-                    "earned": 302.158,
-                    "max": 350
-                  },
-                  { "area": "english", "ratio": 15, "earned": 144, "max": 150 },
-                  {
-                    "area": "inquiry",
-                    "ratio": 25,
-                    "earned": 218.269,
-                    "max": 250
-                  }
-                ],
-                "englishVsFirstGrade": -6,
-                "englishAdjustment": 0,
-                "historyAdjustment": 10,
-                "bonusAdjustment": 0,
-                "convertedScore": 886.657,
-                "totalScore": 1000
-              },
-              "scoreNotes": [
-                "국어, 수학, 탐구 중 상대적으로 높은 영역은 수학입니다. 이 대학에서는 해당 영역을 35% 반영합니다.",
-                "이 대학이 점수 계산에 사용한 영역은 국어, 수학, 영어, 탐구이고, 반영한 탐구 과목은 사회문화, 생활과윤리입니다.",
-                "영어 3등급은 이 대학 기준 96점이며, 1등급과의 차이는 최종 환산점수 기준 6점입니다."
-              ],
-              "tier": "상향",
-              "chance": "낮음",
-              "judgement": {
-                "unitKey": "한양대학교(ERICA캠퍼스)-경영학부-나",
-                "tier": "상향",
-                "chance": "낮음",
-                "metric": "percentile",
-                "studentValue": 82.833,
-                "referenceCut": 81.17,
-                "gapPoints": 1.663,
-                "gapRatio": 1.6629999999999967,
-                "totalScore": 1000,
-                "resultYears": [2026],
-                "safeCapped": false,
-                "safeCapReasons": ["1개년 입결", "백분위 입결"],
-                "pastGroups": [],
-                "finalQuotaChange": null,
-                "quotaChange": {
-                  "currentQuota": 40,
-                  "pastAverageQuota": 39,
-                  "cutAdjustment": 0
-                },
-                "additionalPass": { "year": 2026, "quota": 39, "count": 21 },
-                "historicalPassRate": null,
-                "latestAdmitCuts": { "year": 2026, "cut50": 82, "cut70": 81.17 }
-              },
-              "explanation": {
-                "tierReason": [
-                  "기준컷 81.2점은 대학이 공개한 2026 70%컷 81.2점입니다. 최근 비교 가능한 공개 입결은 2026학년도 자료입니다.",
-                  "내 환산점수 886.7점은 기준컷보다 1.7점 높아, 만점 대비 +1.66%입니다. 상향 구간(만점 대비 −0.4% 이상 +1.7% 미만)에 듭니다.",
-                  "2026 70%컷 81.2점보다는 805.5점 높지만, 판정은 한 해 컷이 아니라 위 기준컷과 실측 비율로 합니다."
-                ],
-                "factors": [
-                  {
-                    "effect": "유리",
-                    "text": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 25% 반영으로 환산점수 2.8점(만점 대비 0.3%)을 더 받습니다.",
-                    "points": 2.7816470588235234
-                  },
-                  {
-                    "effect": "불리",
-                    "text": "국어 25% 반영으로 환산점수 3.3점(만점 대비 0.3%)을 덜 받습니다. 이 차이가 없었다면 적정 구간입니다.",
-                    "points": 3.2573529411764923
-                  },
-                  {
-                    "effect": "불리",
-                    "text": "영어 3등급이라 1등급보다 환산점수 6.0점(만점 대비 0.6%) 덜 받습니다. 이 차이가 없었다면 적정 구간입니다.",
-                    "points": 6
-                  }
-                ],
-                "conditions": [
-                  "2027 70%컷이 기준컷보다 1.7점 넘게 오르지 않으면 내 환산점수가 70%컷 위에 있습니다.",
-                  "비교할 2025 입결이 없어(아래 반영방식 변경), 이 모집단위의 컷 변동 폭은 견줄 수 없습니다."
-                ],
-                "variables": [
-                  "경쟁률은 2025 5.3대 1, 2026 5.1대 1, 2026 충원율 53.8%입니다.",
-                  "2027 반영방식이 2025, 2026 학년도와 달라, 그해 입결은 기준컷에 쓰지 않았습니다."
-                ]
-              },
-              "groupNote": "같은 나군 후보 숙명여자대학교 자유전공학부도 기준컷 대비 여유가 비슷합니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
-              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 25% 반영으로 2.8점을 더 받고, 국어 25% 반영으로 3.3점을 덜 받습니다. 기준컷보다 평균 백분위 1.7점 높지만 판정 기준상 상향 구간이라, 다른 원서와 함께 신중히 검토해야 하는 라인입니다. 나군에서 도전해 볼 만한 원서로, 가군과 다군은 합격 여유가 있는 곳으로 고르는 편이 합리적입니다."
             },
             {
               "university": "서울과학기술대학교",
@@ -3751,7 +4121,7 @@
                   "cutAdjustment": 2.182
                 },
                 "additionalPass": { "year": 2026, "quota": 11, "count": 5 },
-                "historicalPassRate": 0.103,
+                "historicalPassRate": 0.1,
                 "latestAdmitCuts": {
                   "year": 2026,
                   "cut50": 893.31,
@@ -3761,7 +4131,7 @@
               "explanation": {
                 "tierReason": [
                   "리포트 추정 기준컷 894.8점은 대학이 공개한 2026 70%컷 892.6점에 2027 모집인원 변화를 반영해 +2.2점 보정한 값입니다. 최근 비교 가능한 공개 입결은 2026학년도 자료입니다.",
-                  "내 환산점수 891.2점은 기준컷보다 3.6점 낮아, 만점 대비 −0.4%입니다. 상향 구간(만점 대비 −0.4% 이상 +1.7% 미만)에 듭니다.",
+                  "내 환산점수 891.2점은 기준컷보다 3.6점 낮아, 만점 대비 −0.4%입니다. 상향 구간(만점 대비 −0.4% 이상 +1.5% 미만)에 듭니다.",
                   "과거 유사 모집단위의 70%컷 초과 비율은 10%였습니다."
                 ],
                 "factors": [
@@ -3791,8 +4161,8 @@
                   "2027 반영방식이 2025 학년도와 달라, 그해 입결은 기준컷에 쓰지 않았습니다."
                 ]
               },
-              "groupNote": "같은 가군 후보 서울여자대학교 경영학과보다 기준컷 대비 여유가 만점 대비 2.8% 작습니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
-              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 25% 반영으로 11.8점을 더 받고, 국어 30% 반영으로 8.4점을 덜 받습니다. 기준컷보다 환산점수 3.6점 낮고 과거 유사 모집단위의 70%컷 초과 비율이 10%라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다. 가군 상향 카드로 검토할 수 있으며, 이때 나군과 다군 중 한 곳 이상은 안정 원서로 두는 편이 합리적입니다."
+              "groupNote": "같은 가군 후보 국립부경대학교 경영학부보다 기준컷 대비 여유가 만점 대비 1.1% 작습니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
+              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 25% 반영으로 11.8점을 더 받고, 국어 30% 반영으로 8.4점을 덜 받습니다. 기준컷보다 환산점수 3.6점 낮고 과거 유사 모집단위의 70%컷 초과 비율이 10%라, 다른 원서와 함께 신중히 검토해야 하는 라인입니다. 가군에서 도전해 볼 만한 원서로, 나군과 다군은 합격 여유가 있는 곳으로 고르는 편이 합리적입니다."
             },
             {
               "university": "성공회대학교",
@@ -3876,7 +4246,7 @@
                   "cutAdjustment": 1.5
                 },
                 "additionalPass": { "year": 2026, "quota": 6, "count": 8 },
-                "historicalPassRate": 0.119,
+                "historicalPassRate": 0.115,
                 "latestAdmitCuts": {
                   "year": 2026,
                   "cut50": 447.31,
@@ -3886,7 +4256,7 @@
               "explanation": {
                 "tierReason": [
                   "리포트 추정 기준컷 442.7점은 대학이 공개한 2025 70%컷 434.9점과 2026 70%컷 445.0점을 3:5 비중으로 묶은 값에 2027 모집인원 변화를 반영해 +1.5점 보정한 값입니다.",
-                  "내 환산점수 441.7점은 기준컷보다 1.1점 낮아, 만점 대비 −0.2%입니다. 상향 구간(만점 대비 −0.4% 이상 +1.7% 미만)에 듭니다.",
+                  "내 환산점수 441.7점은 기준컷보다 1.1점 낮아, 만점 대비 −0.2%입니다. 상향 구간(만점 대비 −0.4% 이상 +1.5% 미만)에 듭니다.",
                   "과거 유사 모집단위의 70%컷 초과 비율은 12%였습니다."
                 ],
                 "factors": [
@@ -3917,7 +4287,121 @@
                 ]
               },
               "groupNote": "같은 다군 후보 아주대학교 경영인텔리전스학과보다 기준컷 대비 여유가 만점 대비 0.8% 큽니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
-              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 33.3% 반영으로 0.8점을 더 받고, 수학 33.4% 반영으로 0.8점을 덜 받습니다. 기준컷보다 환산점수 1.1점 낮고 과거 유사 모집단위의 70%컷 초과 비율이 12%라, 다른 원서와 함께 신중히 검토해야 하는 라인입니다. 다군 상향 원서로 둔다면, 나머지 가군과 나군에는 적정이나 안정 원서를 두어 결과를 받쳐야 합니다."
+              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 33.3% 반영으로 0.8점을 더 받고, 수학 33.4% 반영으로 0.8점을 덜 받습니다. 기준컷보다 환산점수 1.1점 낮고 과거 유사 모집단위의 70%컷 초과 비율이 12%라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다. 다군 상향 카드로 검토할 수 있으며, 이때 가군과 나군 중 한 곳 이상은 안정 원서로 두는 편이 합리적입니다."
+            },
+            {
+              "university": "국립부경대학교",
+              "department": "경영학부",
+              "group": "가",
+              "quota": 20,
+              "competitionRate": null,
+              "ratioSummary": "국30, 수25, 영20, 탐25",
+              "metricSummary": "국어 표준점수 / 수학 표준점수 / 탐구 표준점수 2과목",
+              "englishHistorySummary": "영어 반영비율 포함(1등급 200, 2등급 194, 3등급 186) / 한국사 가산(1등급 10, 2등급 10, 3등급 10)",
+              "bonusSummary": null,
+              "restrictionSummary": null,
+              "convertedScore": 675.5,
+              "totalScore": 1000,
+              "referenceCut": 668.012,
+              "cutHistory": [
+                { "year": 2025, "cut": 664.75 },
+                { "year": 2026, "cut": 669.97 }
+              ],
+              "cutComparison": {
+                "metric": "convertedScore",
+                "studentValue": 675.5,
+                "referenceCut": 668.012,
+                "previousYear": { "year": 2026, "cut": 669.97 }
+              },
+              "admissionsUrl": "https://ipsi.pknu.ac.kr",
+              "guidePages": "p.10",
+              "breakdown": {
+                "areas": [
+                  { "area": "korean", "ratio": 30, "earned": 177, "max": 300 },
+                  { "area": "math", "ratio": 25, "earned": 150, "max": 250 },
+                  { "area": "english", "ratio": 20, "earned": 186, "max": 200 },
+                  {
+                    "area": "inquiry",
+                    "ratio": 25,
+                    "earned": 152.5,
+                    "max": 250
+                  }
+                ],
+                "englishVsFirstGrade": -14,
+                "englishAdjustment": 0,
+                "historyAdjustment": 10,
+                "bonusAdjustment": 0,
+                "convertedScore": 675.5,
+                "totalScore": 1000
+              },
+              "scoreNotes": [
+                "국어, 수학, 탐구 중 상대적으로 높은 영역은 수학입니다. 이 대학에서는 해당 영역을 25% 반영합니다.",
+                "이 대학이 점수 계산에 사용한 영역은 국어, 수학, 영어, 탐구이고, 반영한 탐구 과목은 사회문화, 생활과윤리입니다.",
+                "영어 3등급은 이 대학 기준 186점이며, 1등급과의 차이는 최종 환산점수 기준 14점입니다."
+              ],
+              "tier": "상향",
+              "chance": "낮음",
+              "judgement": {
+                "unitKey": "국립부경대학교-경영학부-가",
+                "tier": "상향",
+                "chance": "낮음",
+                "metric": "convertedScore",
+                "studentValue": 675.5,
+                "referenceCut": 668.012,
+                "gapPoints": 7.488,
+                "gapRatio": 0.7487500000000068,
+                "totalScore": 1000,
+                "resultYears": [2025, 2026],
+                "safeCapped": false,
+                "safeCapReasons": [],
+                "pastGroups": [],
+                "finalQuotaChange": null,
+                "quotaChange": {
+                  "currentQuota": 20,
+                  "pastAverageQuota": 20,
+                  "cutAdjustment": 0
+                },
+                "additionalPass": null,
+                "historicalPassRate": 0.27,
+                "latestAdmitCuts": {
+                  "year": 2026,
+                  "cut50": 671,
+                  "cut70": 669.97
+                }
+              },
+              "explanation": {
+                "tierReason": [
+                  "리포트 추정 기준컷 668.0점은 대학이 공개한 2025 70%컷 664.8점과 2026 70%컷 670.0점을 3:5 비중으로 묶은 값입니다.",
+                  "내 환산점수 675.5점은 기준컷보다 7.5점 높아, 만점 대비 +0.7%입니다. 상향 구간(만점 대비 −0.4% 이상 +1.5% 미만)에 듭니다.",
+                  "기준컷보다 높아도 상향인 것은 컷이 해마다 움직이기 때문입니다. 과거 유사 모집단위의 70%컷 초과 비율은 27%였습니다.",
+                  "2026 70%컷 670.0점보다는 5.5점 높지만, 판정은 한 해 컷이 아니라 위 기준컷과 실측 비율로 합니다."
+                ],
+                "factors": [
+                  {
+                    "effect": "유리",
+                    "text": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 25% 반영으로 환산점수 2.7점(만점 대비 0.3%)을 더 받습니다.",
+                    "points": 2.65625
+                  },
+                  {
+                    "effect": "불리",
+                    "text": "국어 30% 반영으로 환산점수 2.8점(만점 대비 0.3%)을 덜 받습니다.",
+                    "points": 2.8125
+                  },
+                  {
+                    "effect": "불리",
+                    "text": "영어 3등급이라 1등급보다 환산점수 14.0점(만점 대비 1.4%) 덜 받습니다. 이 차이가 없었다면 적정 구간입니다.",
+                    "points": 14
+                  }
+                ],
+                "conditions": [
+                  "2027 70%컷이 기준컷보다 7.5점 넘게 오르지 않으면 내 환산점수가 70%컷 위에 있습니다.",
+                  "이 모집단위의 70%컷은 2025 664.8점에서 2026 670.0점으로 +5.2점 움직였습니다.",
+                  "같은 폭(5.2점)만큼 올라도 내 점수가 70%컷 위에 남는 여유입니다."
+                ],
+                "variables": []
+              },
+              "groupNote": "같은 가군 후보 서울과학기술대학교 경영학과(경영학전공)보다 기준컷 대비 여유가 만점 대비 1.1% 큽니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
+              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 25% 반영으로 2.7점을 더 받고, 국어 30% 반영으로 2.8점을 덜 받습니다. 기준컷보다 환산점수 7.5점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 27%라, 다른 원서와 함께 신중히 검토해야 하는 라인입니다. 가군 상향 원서로 둔다면, 나머지 나군과 다군에는 적정이나 안정 원서를 두어 결과를 받쳐야 합니다."
             },
             {
               "university": "서울여자대학교",
@@ -3992,7 +4476,7 @@
                   "cutAdjustment": 0
                 },
                 "additionalPass": { "year": 2026, "quota": 28, "count": 25 },
-                "historicalPassRate": 0.576,
+                "historicalPassRate": 0.606,
                 "latestAdmitCuts": {
                   "year": 2026,
                   "cut50": 347.4,
@@ -4002,8 +4486,8 @@
               "explanation": {
                 "tierReason": [
                   "기준컷 344.0점은 대학이 공개한 2026 70%컷 344.0점입니다. 최근 비교 가능한 공개 입결은 2026학년도 자료입니다.",
-                  "내 환산점수 353.6점은 기준컷보다 9.6점 높아, 만점 대비 +2.4%입니다. 적정 구간(만점 대비 +1.7% 이상 +4.0% 미만)에 듭니다.",
-                  "과거 유사 모집단위의 70%컷 초과 비율은 58%였습니다."
+                  "내 환산점수 353.6점은 기준컷보다 9.6점 높아, 만점 대비 +2.4%입니다. 적정 구간(만점 대비 +1.5% 이상 +4.0% 미만)에 듭니다.",
+                  "과거 유사 모집단위의 70%컷 초과 비율은 61%였습니다."
                 ],
                 "factors": [
                   {
@@ -4031,7 +4515,7 @@
                 ]
               },
               "groupNote": "같은 가군 후보 서울과학기술대학교 경영학과(경영학전공)보다 기준컷 대비 여유가 만점 대비 2.8% 큽니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
-              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 30% 반영으로 1.2점을 더 받고, 국어 15% 반영으로 1.2점을 덜 받습니다. 기준컷보다 환산점수 9.6점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 58%라, 당해 지원자 분포에 따라 결과가 갈리는 구조입니다. 가군 적정 원서로 두되, 같은 군의 다른 후보와 기준컷 여유를 비교해 고르는 편이 좋습니다."
+              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 30% 반영으로 1.2점을 더 받고, 국어 15% 반영으로 1.2점을 덜 받습니다. 기준컷보다 환산점수 9.6점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 61%라, 당해 지원자 분포에 따라 결과가 갈리는 구조입니다. 가군 적정 원서로 두되, 같은 군의 다른 후보와 기준컷 여유를 비교해 고르는 편이 좋습니다."
             },
             {
               "university": "국립한국교통대학교",
@@ -4115,7 +4599,7 @@
                   "cutAdjustment": 4.8
                 },
                 "additionalPass": { "year": 2026, "quota": 5, "count": 2 },
-                "historicalPassRate": 0.653,
+                "historicalPassRate": 0.66,
                 "latestAdmitCuts": {
                   "year": 2026,
                   "cut50": 816.67,
@@ -4126,7 +4610,7 @@
                 "tierReason": [
                   "리포트 추정 기준컷 823.1점은 대학이 공개한 2025 70%컷 843.3점과 2026 70%컷 803.3점을 3:5 비중으로 묶은 값에 2027 모집인원 변화를 반영해 +4.8점 보정한 값입니다.",
                   "내 환산점수 863.3점은 기준컷보다 40.2점 높아, 만점 대비 +4.0%입니다. 격차만 보면 안정 구간(만점 대비 +4.0% 이상 +6.3% 이하)이지만, 모집인원이 5명 이하라 합격선이 해마다 크게 움직이는 곳이라 적정으로 판정했습니다.",
-                  "과거 유사 모집단위의 70%컷 초과 비율은 65%였습니다. 모집인원 5명 이하 모집단위끼리 잰 값입니다."
+                  "과거 유사 모집단위의 70%컷 초과 비율은 66%였습니다. 모집인원 5명 이하 모집단위끼리 잰 값입니다."
                 ],
                 "factors": [
                   {
@@ -4157,7 +4641,146 @@
                 ]
               },
               "groupNote": "같은 가군 후보 서울과학기술대학교 경영학과(경영학전공)보다 기준컷 대비 여유가 만점 대비 4.4% 큽니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
-              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 33.3% 반영으로 1.7점을 더 받고, 수학 33.3% 반영으로 1.7점을 덜 받습니다. 기준컷보다 환산점수 40.2점 높고 과거 유사 모집단위의 70%컷 초과 비율이 65%지만, 모집인원이 5명 이하라 합격선이 해마다 크게 움직이는 곳이라 안정 대신 적정으로 판단해, 지원은 가능하나 결과를 단정하기 어려운 라인입니다. 가군에 둘 수 있는 원서지만 결과가 당해 경쟁에 따라 갈릴 수 있어, 나군과 다군에 안정 원서를 함께 두는 편이 좋습니다."
+              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 33.3% 반영으로 1.7점을 더 받고, 수학 33.3% 반영으로 1.7점을 덜 받습니다. 기준컷보다 환산점수 40.2점 높고 과거 유사 모집단위의 70%컷 초과 비율이 66%지만, 모집인원이 5명 이하라 합격선이 해마다 크게 움직이는 곳이라 안정 대신 적정으로 판단해, 지원은 가능하나 결과를 단정하기 어려운 라인입니다. 가군에 둘 수 있는 원서지만 결과가 당해 경쟁에 따라 갈릴 수 있어, 나군과 다군에 안정 원서를 함께 두는 편이 좋습니다."
+            },
+            {
+              "university": "한양대학교",
+              "department": "경영학부",
+              "group": "나",
+              "quota": 40,
+              "competitionRate": 5.1,
+              "ratioSummary": "국25, 수35, 영15, 탐25",
+              "metricSummary": "국어 표준점수 / 수학 표준점수 / 탐구 변환표준점수 2과목",
+              "englishHistorySummary": "영어 반영비율 포함(1등급 100, 2등급 99, 3등급 96) / 한국사 가산(1등급 10, 2등급 10, 3등급 10)",
+              "bonusSummary": null,
+              "restrictionSummary": null,
+              "convertedScore": 886.657,
+              "totalScore": 1000,
+              "referenceCut": 81.17,
+              "cutHistory": [
+                { "year": 2025, "cut": null },
+                { "year": 2026, "cut": 81.17 }
+              ],
+              "cutComparison": {
+                "metric": "percentile",
+                "studentValue": 82.833,
+                "referenceCut": 81.17,
+                "previousYear": { "year": 2026, "cut": 81.17 }
+              },
+              "admissionsUrl": "https://goerica.hanyang.ac.kr",
+              "guidePages": "p.23",
+              "conversionTable": {
+                "label": "전년도 변환표 적용 추정치",
+                "estimated": true,
+                "year": 2026,
+                "scope": "전 모집단위(사회/과학탐구)",
+                "doc": "한양대학교 ERICA 2026학년도 추가모집 모집요강 p.11 \"7. 탐구영역 변환표준점수\"",
+                "url": "https://goerica.hanyang.ac.kr/upload/BBS0061/20260219150904HY4KCG.PDF",
+                "rows": [
+                  {
+                    "subject": "사회문화",
+                    "percentile": 85,
+                    "converted": 62.08
+                  },
+                  {
+                    "subject": "생활과윤리",
+                    "percentile": 80,
+                    "converted": 60.36
+                  }
+                ]
+              },
+              "breakdown": {
+                "areas": [
+                  {
+                    "area": "korean",
+                    "ratio": 25,
+                    "earned": 212.23,
+                    "max": 250
+                  },
+                  {
+                    "area": "math",
+                    "ratio": 35,
+                    "earned": 302.158,
+                    "max": 350
+                  },
+                  { "area": "english", "ratio": 15, "earned": 144, "max": 150 },
+                  {
+                    "area": "inquiry",
+                    "ratio": 25,
+                    "earned": 218.269,
+                    "max": 250
+                  }
+                ],
+                "englishVsFirstGrade": -6,
+                "englishAdjustment": 0,
+                "historyAdjustment": 10,
+                "bonusAdjustment": 0,
+                "convertedScore": 886.657,
+                "totalScore": 1000
+              },
+              "scoreNotes": [
+                "국어, 수학, 탐구 중 상대적으로 높은 영역은 수학입니다. 이 대학에서는 해당 영역을 35% 반영합니다.",
+                "이 대학이 점수 계산에 사용한 영역은 국어, 수학, 영어, 탐구이고, 반영한 탐구 과목은 사회문화, 생활과윤리입니다.",
+                "영어 3등급은 이 대학 기준 96점이며, 1등급과의 차이는 최종 환산점수 기준 6점입니다."
+              ],
+              "tier": "적정",
+              "chance": "보통",
+              "judgement": {
+                "unitKey": "한양대학교(ERICA캠퍼스)-경영학부-나",
+                "tier": "적정",
+                "chance": "보통",
+                "metric": "percentile",
+                "studentValue": 82.833,
+                "referenceCut": 81.17,
+                "gapPoints": 1.663,
+                "gapRatio": 1.6629999999999967,
+                "totalScore": 1000,
+                "resultYears": [2026],
+                "safeCapped": false,
+                "safeCapReasons": ["1개년 입결", "백분위 입결"],
+                "pastGroups": [],
+                "finalQuotaChange": null,
+                "quotaChange": {
+                  "currentQuota": 40,
+                  "pastAverageQuota": 39,
+                  "cutAdjustment": 0
+                },
+                "additionalPass": { "year": 2026, "quota": 39, "count": 21 },
+                "historicalPassRate": null,
+                "latestAdmitCuts": { "year": 2026, "cut50": 82, "cut70": 81.17 }
+              },
+              "explanation": {
+                "tierReason": [
+                  "기준컷 81.2점은 대학이 공개한 2026 70%컷 81.2점입니다. 최근 비교 가능한 공개 입결은 2026학년도 자료입니다.",
+                  "내 환산점수 886.7점은 기준컷보다 1.7점 높아, 만점 대비 +1.7%입니다. 적정 구간(만점 대비 +1.5% 이상 +4.0% 미만)에 듭니다."
+                ],
+                "factors": [
+                  {
+                    "effect": "유리",
+                    "text": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 25% 반영으로 환산점수 2.8점(만점 대비 0.3%)을 더 받습니다. 이 점수가 없었다면 상향 구간입니다.",
+                    "points": 2.7816470588235234
+                  },
+                  {
+                    "effect": "불리",
+                    "text": "국어 25% 반영으로 환산점수 3.3점(만점 대비 0.3%)을 덜 받습니다.",
+                    "points": 3.2573529411764923
+                  },
+                  {
+                    "effect": "불리",
+                    "text": "영어 3등급이라 1등급보다 환산점수 6.0점(만점 대비 0.6%) 덜 받습니다.",
+                    "points": 6
+                  }
+                ],
+                "conditions": [
+                  "2027 70%컷이 기준컷보다 1.7점 넘게 오르지 않으면 내 환산점수가 70%컷 위에 있습니다.",
+                  "비교할 2025 입결이 없어(아래 반영방식 변경), 이 모집단위의 컷 변동 폭은 견줄 수 없습니다."
+                ],
+                "variables": [
+                  "경쟁률은 2025 5.3대 1, 2026 5.1대 1, 2026 충원율 53.8%입니다.",
+                  "2027 반영방식이 2025, 2026 학년도와 달라, 그해 입결은 기준컷에 쓰지 않았습니다."
+                ]
+              },
+              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 25% 반영으로 2.8점을 더 받고, 국어 25% 반영으로 3.3점을 덜 받습니다. 기준컷을 평균 백분위 1.7점 넘겨, 당해 지원자 분포에 따라 결과가 갈리는 구조입니다. 나군 적정 후보로 검토하되, 원서 접수 직전의 경쟁률 흐름을 함께 보고 확정하는 편이 좋습니다."
             },
             {
               "university": "한국외국어대학교",
@@ -4298,149 +4921,7 @@
                 ],
                 "fitNote": "희망 학과(경영학과)와 다른 분류인 자유전공입니다. 같은 분류만으로 상향, 적정, 안정 목록을 채우지 못해 경상계열까지 넓혀 담았습니다. 이 학과의 교육과정과 입학 후 전공 선택 제도는 원문 자료에 없어 판정에 넣지 않았으니, 지원 전에 대학의 학과 안내에서 확인하세요."
               },
-              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 20% 반영으로 7.2점을 더 받고, 국어 30% 반영으로 5.7점을 덜 받습니다. 기준컷보다 평균 백분위 4.3점 높지만 공개 입결이 적은 곳이고, 대학 환산점수 입결이 없어 평균 백분위로 비교한 곳이라 안정 대신 적정으로 판단해, 당해 지원자 분포에 따라 결과가 갈리는 구조입니다. 다군 적정 후보로 검토하되, 원서 접수 직전의 경쟁률 흐름을 함께 보고 확정하는 편이 좋습니다."
-            },
-            {
-              "university": "숙명여자대학교",
-              "department": "자유전공학부",
-              "group": "나",
-              "quota": 264,
-              "competitionRate": 3.18,
-              "ratioSummary": "국30, 수30, 영15, 탐25",
-              "metricSummary": "국어 표준점수 / 수학 표준점수 / 탐구 변환표준점수 2과목",
-              "englishHistorySummary": "영어 반영비율 포함(1등급 100, 2등급 98, 3등급 94) / 한국사 가산(1등급 3, 2등급 3, 3등급 3)",
-              "bonusSummary": null,
-              "restrictionSummary": null,
-              "convertedScore": 878.094,
-              "totalScore": 1000,
-              "referenceCut": 81.122,
-              "cutHistory": [
-                { "year": 2025, "cut": null },
-                { "year": 2026, "cut": 81 }
-              ],
-              "cutComparison": {
-                "metric": "percentile",
-                "studentValue": 82.833,
-                "referenceCut": 81.122,
-                "previousYear": { "year": 2026, "cut": 81 }
-              },
-              "admissionsUrl": "https://admission.sookmyung.ac.kr",
-              "guidePages": "p.6~7",
-              "conversionTable": {
-                "label": "2027학년도 변환표 적용",
-                "estimated": false,
-                "year": 2027,
-                "scope": "탐구 반영 모집단위 전체(통합변환점수)",
-                "doc": "2027학년도 정시모집 탐구영역 변환표준점수 안내(숙명여대 입학처, 2026-12-11) 첨부 2027학년도 숙명여자대학교 정시 변환표준점수(홈페이지 공개용).pdf p.1~4 「통합변환점수(사회탐구/과학탐구)」",
-                "url": "https://admission.sookmyung.ac.kr/admission/html/counsel/noticeView.asp?p_board_idx=54906",
-                "rows": [
-                  {
-                    "subject": "사회문화",
-                    "percentile": 85,
-                    "converted": 61.81
-                  },
-                  {
-                    "subject": "생활과윤리",
-                    "percentile": 80,
-                    "converted": 60.27
-                  }
-                ]
-              },
-              "breakdown": {
-                "areas": [
-                  {
-                    "area": "korean",
-                    "ratio": 30,
-                    "earned": 254.676,
-                    "max": 300
-                  },
-                  {
-                    "area": "math",
-                    "ratio": 30,
-                    "earned": 258.993,
-                    "max": 300
-                  },
-                  { "area": "english", "ratio": 15, "earned": 141, "max": 150 },
-                  {
-                    "area": "inquiry",
-                    "ratio": 25,
-                    "earned": 220.425,
-                    "max": 250
-                  }
-                ],
-                "englishVsFirstGrade": -9,
-                "englishAdjustment": 0,
-                "historyAdjustment": 3,
-                "bonusAdjustment": 0,
-                "convertedScore": 878.094,
-                "totalScore": 1000
-              },
-              "scoreNotes": [
-                "국어, 수학, 탐구 중 상대적으로 높은 영역은 수학입니다. 이 대학에서는 해당 영역을 30% 반영합니다.",
-                "이 대학이 점수 계산에 사용한 영역은 국어, 수학, 영어, 탐구이고, 반영한 탐구 과목은 사회문화, 생활과윤리입니다.",
-                "영어 3등급은 이 대학 기준 94점이며, 1등급과의 차이는 최종 환산점수 기준 9점입니다."
-              ],
-              "tier": "적정",
-              "chance": "보통",
-              "judgement": {
-                "unitKey": "숙명여자대학교-자유전공학부-나",
-                "tier": "적정",
-                "chance": "보통",
-                "metric": "percentile",
-                "studentValue": 82.833,
-                "referenceCut": 81.122,
-                "gapPoints": 1.711,
-                "gapRatio": 1.710551020408161,
-                "totalScore": 1000,
-                "resultYears": [2026],
-                "safeCapped": false,
-                "safeCapReasons": ["1개년 입결", "백분위 입결"],
-                "pastGroups": [],
-                "finalQuotaChange": null,
-                "quotaChange": {
-                  "currentQuota": 264,
-                  "pastAverageQuota": 294,
-                  "cutAdjustment": 0.122
-                },
-                "additionalPass": { "year": 2026, "quota": 294, "count": 132 },
-                "historicalPassRate": null,
-                "latestAdmitCuts": { "year": 2026, "cut50": 88, "cut70": 81 }
-              },
-              "explanation": {
-                "tierReason": [
-                  "리포트 추정 기준컷 81.1점은 대학이 공개한 2026 70%컷 81.0점에 2027 모집인원 변화를 반영해 +0.1점 보정한 값입니다. 최근 비교 가능한 공개 입결은 2026학년도 자료입니다.",
-                  "내 환산점수 878.1점은 기준컷보다 1.7점 높아, 만점 대비 +1.7%입니다. 적정 구간(만점 대비 +1.7% 이상 +4.0% 미만)에 듭니다."
-                ],
-                "factors": [
-                  {
-                    "effect": "유리",
-                    "text": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 25% 반영으로 환산점수 4.5점(만점 대비 0.5%)을 더 받습니다. 이 점수가 없었다면 상향 구간입니다.",
-                    "points": 4.514999999999986
-                  },
-                  {
-                    "effect": "불리",
-                    "text": "국어 30% 반영으로 환산점수 4.4점(만점 대비 0.4%)을 덜 받습니다.",
-                    "points": 4.416000000000054
-                  },
-                  {
-                    "effect": "불리",
-                    "text": "영어 3등급이라 1등급보다 환산점수 9.0점(만점 대비 0.9%) 덜 받습니다.",
-                    "points": 9
-                  }
-                ],
-                "conditions": [
-                  "2027 70%컷이 기준컷보다 1.7점 넘게 오르지 않으면 내 환산점수가 70%컷 위에 있습니다.",
-                  "비교할 2025 입결이 없어(아래 반영방식 변경), 이 모집단위의 컷 변동 폭은 견줄 수 없습니다."
-                ],
-                "variables": [
-                  "2027 모집인원 264명은 입결 학년도 평균 294명보다 적어, 기준컷을 0.1점 높여 잡았습니다.",
-                  "경쟁률은 2025 3.8대 1, 2026 3.2대 1, 2026 충원율 44.9%입니다.",
-                  "2027 반영방식이 2025, 2026 학년도와 달라, 그해 입결은 기준컷에 쓰지 않았습니다."
-                ],
-                "fitNote": "희망 학과(경영학과)와 다른 분류인 자유전공입니다. 같은 분류만으로 상향, 적정, 안정 목록을 채우지 못해 경상계열까지 넓혀 담았습니다. 이 학과의 교육과정과 입학 후 전공 선택 제도는 원문 자료에 없어 판정에 넣지 않았으니, 지원 전에 대학의 학과 안내에서 확인하세요."
-              },
-              "groupNote": "같은 나군 후보 한양대학교 경영학부도 기준컷 대비 여유가 비슷합니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
-              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 25% 반영으로 4.5점을 더 받고, 국어 30% 반영으로 4.4점을 덜 받습니다. 기준컷을 평균 백분위 1.7점 넘겨, 지원은 가능하나 결과를 단정하기 어려운 라인입니다. 나군 적정 원서로 두되, 같은 군의 다른 후보와 기준컷 여유를 비교해 고르는 편이 좋습니다."
+              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 20% 반영으로 7.2점을 더 받고, 국어 30% 반영으로 5.7점을 덜 받습니다. 기준컷보다 평균 백분위 4.3점 높지만 공개 입결이 적은 곳이고, 대학 환산점수 입결이 없어 평균 백분위로 비교한 곳이라 안정 대신 적정으로 판단해, 지원은 가능하나 결과를 단정하기 어려운 라인입니다. 다군 적정 원서로 두되, 같은 군의 다른 후보와 기준컷 여유를 비교해 고르는 편이 좋습니다."
             },
             {
               "university": "인천대학교",
@@ -4515,7 +4996,7 @@
                   "cutAdjustment": 0
                 },
                 "additionalPass": { "year": 2026, "quota": 30, "count": 20 },
-                "historicalPassRate": 0.755,
+                "historicalPassRate": 0.776,
                 "latestAdmitCuts": {
                   "year": 2026,
                   "cut50": 807,
@@ -4526,7 +5007,7 @@
                 "tierReason": [
                   "리포트 추정 기준컷 799.2점은 대학이 공개한 2025 70%컷 793.8점과 2026 70%컷 802.5점을 3:5 비중으로 묶은 값입니다.",
                   "내 환산점수 840.3점은 기준컷보다 41.0점 높아, 만점 대비 +4.1%입니다. 안정 구간(만점 대비 +4.0% 이상 +6.3% 이하)에 듭니다.",
-                  "과거 유사 모집단위의 70%컷 초과 비율은 76%였습니다."
+                  "과거 유사 모집단위의 70%컷 초과 비율은 78%였습니다."
                 ],
                 "factors": [
                   {
@@ -4555,7 +5036,7 @@
                 ]
               },
               "groupNote": "같은 가군 후보 서울과학기술대학교 경영학과(경영학전공)보다 기준컷 대비 여유가 만점 대비 4.5% 큽니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
-              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 30% 반영으로 3.6점을 더 받고, 국어 35% 반영으로 2.8점을 덜 받습니다. 기준컷보다 환산점수 41.0점 높고 과거 유사 모집단위의 70%컷 초과 비율이 76%라, 비교적 높은 확률로 결과를 기대할 수 있는 라인입니다. 가군 안정 원서로 두면, 나군과 다군에서 상향을 시도할 여지가 생깁니다."
+              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 30% 반영으로 3.6점을 더 받고, 국어 35% 반영으로 2.8점을 덜 받습니다. 기준컷보다 환산점수 41.0점 높고 과거 유사 모집단위의 70%컷 초과 비율이 78%라, 비교적 높은 확률로 결과를 기대할 수 있는 라인입니다. 가군 안정 원서로 두면, 나군과 다군에서 상향을 시도할 여지가 생깁니다."
             },
             {
               "university": "상명대학교",
@@ -4624,14 +5105,14 @@
                   "cutAdjustment": 0
                 },
                 "additionalPass": { "year": 2026, "quota": 23, "count": 18 },
-                "historicalPassRate": 0.795,
+                "historicalPassRate": 0.812,
                 "latestAdmitCuts": { "year": 2026, "cut50": 862, "cut70": 854 }
               },
               "explanation": {
                 "tierReason": [
                   "리포트 추정 기준컷 855.5점은 대학이 공개한 2025 70%컷 858.0점과 2026 70%컷 854.0점을 3:5 비중으로 묶은 값입니다.",
                   "내 환산점수 900.0점은 기준컷보다 44.5점 높아, 만점 대비 +4.5%입니다. 안정 구간(만점 대비 +4.0% 이상 +6.3% 이하)에 듭니다.",
-                  "과거 유사 모집단위의 70%컷 초과 비율은 80%였습니다."
+                  "과거 유사 모집단위의 70%컷 초과 비율은 81%였습니다."
                 ],
                 "factors": [
                   {
@@ -4661,7 +5142,7 @@
                 "fitNote": "희망 학과(경영학과)와 다른 분류인 금융학입니다. 같은 분류만으로 상향, 적정, 안정 목록을 채우지 못해 경상계열까지 넓혀 담았습니다. 이 학과의 교육과정과 입학 후 전공 선택 제도는 원문 자료에 없어 판정에 넣지 않았으니, 지원 전에 대학의 학과 안내에서 확인하세요."
               },
               "groupNote": "같은 나군 후보 성신여자대학교 경영학과보다 기준컷 대비 여유가 만점 대비 4.6% 큽니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
-              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 20% 반영으로 1.3점을 더 받고, 수학 40% 반영으로 1.3점을 덜 받습니다. 기준컷보다 환산점수 44.5점 높고 과거 유사 모집단위의 70%컷 초과 비율이 80%라, 결과를 비교적 높은 확률로 기대할 수 있는 위치입니다. 나군에서 결과를 받쳐 주는 원서로, 세 장 중 한 장을 안정적으로 두고 싶을 때 적합합니다."
+              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 20% 반영으로 1.3점을 더 받고, 수학 40% 반영으로 1.3점을 덜 받습니다. 기준컷보다 환산점수 44.5점 높고 과거 유사 모집단위의 70%컷 초과 비율이 81%라, 결과를 비교적 높은 확률로 기대할 수 있는 위치입니다. 나군에서 결과를 받쳐 주는 원서로, 세 장 중 한 장을 안정적으로 두고 싶을 때 적합합니다."
             },
             {
               "university": "수원대학교",
@@ -4736,14 +5217,14 @@
                   "cutAdjustment": 2.857
                 },
                 "additionalPass": { "year": 2026, "quota": 50, "count": 21 },
-                "historicalPassRate": 0.801,
+                "historicalPassRate": 0.818,
                 "latestAdmitCuts": { "year": 2026, "cut50": 831, "cut70": 830 }
               },
               "explanation": {
                 "tierReason": [
                   "리포트 추정 기준컷 826.1점은 대학이 공개한 2025 70%컷 812.0점과 2026 70%컷 830.0점을 3:5 비중으로 묶은 값에 2027 모집인원 변화를 반영해 +2.9점 보정한 값입니다.",
                   "내 환산점수 871.5점은 기준컷보다 45.4점 높아, 만점 대비 +4.5%입니다. 안정 구간(만점 대비 +4.0% 이상 +6.3% 이하)에 듭니다.",
-                  "과거 유사 모집단위의 70%컷 초과 비율은 80%였습니다."
+                  "과거 유사 모집단위의 70%컷 초과 비율은 82%였습니다."
                 ],
                 "factors": [
                   {
@@ -4774,7 +5255,7 @@
                 "fitNote": "희망 학과(경영학과)와 다른 분류인 자유전공입니다. 같은 분류만으로 상향, 적정, 안정 목록을 채우지 못해 경상계열까지 넓혀 담았습니다. 이 학과의 교육과정과 입학 후 전공 선택 제도는 원문 자료에 없어 판정에 넣지 않았으니, 지원 전에 대학의 학과 안내에서 확인하세요."
               },
               "groupNote": "같은 나군 후보 성신여자대학교 경영학과보다 기준컷 대비 여유가 만점 대비 4.7% 큽니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
-              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 25% 반영으로 3.8점을 더 받고, 국어 30% 반영으로 4.5점을 덜 받습니다. 기준컷보다 환산점수 45.4점 높고 과거 유사 모집단위의 70%컷 초과 비율이 80%라, 비교적 높은 확률로 결과를 기대할 수 있는 라인입니다. 나군 안정 카드로 쓰면 원서 전체의 위험을 낮춰 줍니다."
+              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 탐구 25% 반영으로 3.8점을 더 받고, 국어 30% 반영으로 4.5점을 덜 받습니다. 기준컷보다 환산점수 45.4점 높고 과거 유사 모집단위의 70%컷 초과 비율이 82%라, 비교적 높은 확률로 결과를 기대할 수 있는 라인입니다. 나군 안정 카드로 쓰면 원서 전체의 위험을 낮춰 줍니다."
             },
             {
               "university": "아주대학교",
@@ -5008,7 +5489,7 @@
                   "cutAdjustment": 1.333
                 },
                 "additionalPass": { "year": 2026, "quota": 9, "count": 8 },
-                "historicalPassRate": 0.096,
+                "historicalPassRate": 0.094,
                 "latestAdmitCuts": {
                   "year": 2026,
                   "cut50": 896.67,
@@ -5019,7 +5500,7 @@
                 "tierReason": [
                   "리포트 추정 기준컷 895.5점은 대학이 공개한 2026 70%컷 894.2점에 2027 모집인원 변화를 반영해 +1.3점 보정한 값입니다. 최근 비교 가능한 공개 입결은 2026학년도 자료입니다.",
                   "내 환산점수 891.2점은 기준컷보다 4.3점 낮아, 만점 대비 −0.43%입니다. 소신 구간(만점 대비 −2.0% 이상 −0.4% 미만)에 듭니다.",
-                  "과거 유사 모집단위의 70%컷 초과 비율은 10%였습니다."
+                  "과거 유사 모집단위의 70%컷 초과 비율은 9%였습니다."
                 ],
                 "factors": [
                   {
@@ -5049,7 +5530,7 @@
                 ]
               },
               "groupNote": "같은 가군 후보 서울과학기술대학교 경영학과(경영학전공)보다 기준컷 대비 여유가 만점 대비 0.1% 작습니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
-              "reason": "기준컷보다 환산점수 4.3점 낮고 과거 유사 모집단위의 70%컷 초과 비율이 10%라, 결과를 기대하기보다 다른 두 원서로 결과를 받쳐 두고 시도해 볼 수 있는 라인입니다. 가군에 쓴다면 원서 한 장을 걸고 시도하는 카드이므로, 나군과 다군에는 적정이나 안정 원서를 두는 편이 합리적입니다."
+              "reason": "기준컷보다 환산점수 4.3점 낮고 과거 유사 모집단위의 70%컷 초과 비율이 9%라, 결과를 기대하기보다 다른 두 원서로 결과를 받쳐 두고 시도해 볼 수 있는 라인입니다. 가군에 쓴다면 원서 한 장을 걸고 시도하는 카드이므로, 나군과 다군에는 적정이나 안정 원서를 두는 편이 합리적입니다."
             }
           ]
         }
@@ -5094,7 +5575,7 @@
             "risk": "공격"
           }
         },
-        "createdAt": "2026-12-12T06:00:12.380Z",
+        "createdAt": "2026-12-12T13:10:36.779Z",
         "version": 2
       },
       "sections": [
@@ -5171,6 +5652,63 @@
           "title": "나에게 유리한 대학 분석",
           "items": [
             {
+              "unitKey": "성균관대학교(자연과학캠퍼스)-의예과-가",
+              "university": "성균관대학교",
+              "department": "의예과",
+              "group": "가",
+              "ratioSummary": "국30, 수30, 영20, 탐20",
+              "metricSummary": "국어 표준점수 / 수학 표준점수 / 탐구 변환표준점수 2과목",
+              "advantageScore": 63,
+              "breakdown": {
+                "areas": [
+                  {
+                    "area": "korean",
+                    "ratio": 30,
+                    "earned": 208.5,
+                    "max": 300
+                  },
+                  { "area": "math", "ratio": 30, "earned": 217.5, "max": 300 },
+                  {
+                    "area": "inquiry",
+                    "ratio": 20,
+                    "earned": 134.07,
+                    "max": 200
+                  }
+                ],
+                "englishVsFirstGrade": 0,
+                "englishAdjustment": 135.5,
+                "historyAdjustment": 0,
+                "bonusAdjustment": 6.704,
+                "convertedScore": 702.273,
+                "totalScore": 1000
+              },
+              "judgement": {
+                "unitKey": "성균관대학교(자연과학캠퍼스)-의예과-가",
+                "tier": "상향",
+                "chance": "낮음",
+                "metric": "percentile",
+                "studentValue": 99.167,
+                "referenceCut": 99,
+                "gapPoints": 0.167,
+                "gapRatio": 0.1670000000000016,
+                "totalScore": 1000,
+                "resultYears": [2026],
+                "safeCapped": false,
+                "safeCapReasons": ["1개년 입결", "백분위 입결"],
+                "pastGroups": [],
+                "finalQuotaChange": null,
+                "quotaChange": {
+                  "currentQuota": 16,
+                  "pastAverageQuota": 15,
+                  "cutAdjustment": 0
+                },
+                "additionalPass": { "year": 2026, "quota": 15, "count": 9 },
+                "historicalPassRate": null,
+                "latestAdmitCuts": { "year": 2026, "cut50": 100, "cut70": 99 }
+              },
+              "reason": "이 대학 환산식으로 내 점수는 702.3점(만점 1000점)입니다. 기준컷과 비교하면 평균 백분위 +0.2점으로 상향에 해당합니다. 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 30% 반영으로 7.5점을 더 받고, 탐구 20% 반영으로 5.9점을 덜 받습니다. 영어 1등급도 1등급과 같은 점수로 환산됩니다. 반영비율로 더 받는 점수는 목록 중간 수준이라, 기준컷 대비 차이와 함께 판단할 대학입니다."
+            },
+            {
               "unitKey": "조선대학교-의예과-가",
               "university": "조선대학교",
               "department": "의예과",
@@ -5217,10 +5755,10 @@
                   "cutAdjustment": 3.84
                 },
                 "additionalPass": { "year": 2026, "quota": 8, "count": 12 },
-                "historicalPassRate": 0.238,
+                "historicalPassRate": 0.285,
                 "latestAdmitCuts": { "year": 2026, "cut50": 796, "cut70": 794 }
               },
-              "reason": "이 대학 환산식으로 내 점수는 806.8점(만점 800점)입니다. 기준컷과 비교하면 환산점수 +6.6점으로 상향에 해당합니다. 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 35% 반영으로 1.5점을 더 받고, 국어 25% 반영으로 0.9점을 덜 받습니다. 영어 1등급도 1등급과 같은 점수로 환산됩니다. 반영비율로 더 받는 점수가 목록에서 가장 작아, 반영방식보다 기준컷 대비 차이를 보고 고를 대학입니다."
+              "reason": "이 대학 환산식으로 내 점수는 806.8점(만점 800점)입니다. 기준컷과 비교하면 환산점수 +6.6점으로 상향에 해당합니다. 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 35% 반영으로 1.5점을 더 받고, 국어 25% 반영으로 0.9점을 덜 받습니다. 조선대학교도 영어 1등급도 1등급과 같은 점수로 환산됩니다. 반영비율로 더 받는 점수가 목록에서 가장 작아, 반영방식보다 기준컷 대비 차이를 보고 고를 대학입니다."
             },
             {
               "unitKey": "부산대학교-의예과-나",
@@ -5278,69 +5816,7 @@
                 "historicalPassRate": null,
                 "latestAdmitCuts": { "year": 2026, "cut50": 98, "cut70": 98 }
               },
-              "reason": "이 대학 환산식으로 내 점수는 628.2점(만점 800점)입니다. 기준컷과 비교하면 평균 백분위 +1.2점으로 상향에 해당합니다. 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 30% 반영으로 5.3점을 더 받고, 탐구 30% 반영으로 4점을 덜 받습니다. 부산대학교도 영어 1등급도 1등급과 같은 점수로 환산됩니다. 반영비율로 더 받는 점수는 목록 중간 수준이라, 기준컷 대비 차이와 함께 판단할 대학입니다."
-            },
-            {
-              "unitKey": "연세대학교-의예과-가",
-              "university": "연세대학교",
-              "department": "의예과",
-              "group": "가",
-              "ratioSummary": "국100, 수150, 영100, 탐150(탐구 과목별 합) 가중합",
-              "metricSummary": "국어 표준점수 / 수학 표준점수 / 탐구 변환표준점수 2과목",
-              "advantageScore": 58,
-              "breakdown": {
-                "areas": [
-                  {
-                    "area": "korean",
-                    "ratio": 21.129,
-                    "earned": 154.444,
-                    "max": 211.29
-                  },
-                  {
-                    "area": "math",
-                    "ratio": 31.694,
-                    "earned": 241.667,
-                    "max": 316.94
-                  },
-                  {
-                    "area": "inquiry",
-                    "ratio": 31.976,
-                    "earned": 228.7,
-                    "max": 319.76
-                  }
-                ],
-                "englishVsFirstGrade": 0,
-                "englishAdjustment": 111.111,
-                "historyAdjustment": 0,
-                "bonusAdjustment": 6.861,
-                "convertedScore": 742.783,
-                "totalScore": 1000
-              },
-              "judgement": {
-                "unitKey": "연세대학교-의예과-가",
-                "tier": "상향",
-                "chance": "낮음",
-                "metric": "percentile",
-                "studentValue": 99.167,
-                "referenceCut": 99,
-                "gapPoints": 0.167,
-                "gapRatio": 0.1670000000000016,
-                "totalScore": 1000,
-                "resultYears": [2026],
-                "safeCapped": false,
-                "safeCapReasons": ["1개년 입결", "백분위 입결"],
-                "pastGroups": [],
-                "finalQuotaChange": null,
-                "quotaChange": {
-                  "currentQuota": 47,
-                  "pastAverageQuota": 48,
-                  "cutAdjustment": 0
-                },
-                "additionalPass": { "year": 2026, "quota": 48, "count": 19 },
-                "historicalPassRate": null,
-                "latestAdmitCuts": { "year": 2026, "cut50": 100, "cut70": 99 }
-              },
-              "reason": "이 대학 환산식으로 내 점수는 742.8점(만점 1000점)입니다. 기준컷과 비교하면 평균 백분위 +0.2점으로 상향에 해당합니다. 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 31.7% 반영으로 8.1점을 더 받고, 탐구 32% 반영으로 6.9점을 덜 받습니다. 연세대학교도 영어 1등급도 1등급과 같은 점수로 환산됩니다."
+              "reason": "이 대학 환산식으로 내 점수는 628.2점(만점 800점)입니다. 기준컷과 비교하면 평균 백분위 +1.2점으로 상향에 해당합니다. 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 30% 반영으로 5.3점을 더 받고, 탐구 30% 반영으로 4점을 덜 받습니다. 부산대학교도 영어 1등급도 1등급과 같은 점수로 환산됩니다."
             },
             {
               "unitKey": "전북대학교-의예과-나",
@@ -5394,7 +5870,7 @@
                   "cutAdjustment": 1.034
                 },
                 "additionalPass": { "year": 2026, "quota": 29, "count": 17 },
-                "historicalPassRate": 0.603,
+                "historicalPassRate": 0.63,
                 "latestAdmitCuts": {
                   "year": 2026,
                   "cut50": 373.76,
@@ -5453,7 +5929,7 @@
                   "cutAdjustment": 0.813
                 },
                 "additionalPass": { "year": 2026, "quota": 13, "count": 11 },
-                "historicalPassRate": 0.712,
+                "historicalPassRate": 0.733,
                 "latestAdmitCuts": {
                   "year": 2026,
                   "cut50": 203.5,
@@ -5508,14 +5984,14 @@
                       "cutAdjustment": 3.84
                     },
                     "additionalPass": { "year": 2026, "quota": 8, "count": 12 },
-                    "historicalPassRate": 0.238,
+                    "historicalPassRate": 0.285,
                     "latestAdmitCuts": {
                       "year": 2026,
                       "cut50": 796,
                       "cut70": 794
                     }
                   },
-                  "comment": "컷 흐름이 하락(2025 800.4 → 2026 794)인 곳으로 기준컷보다 환산점수 6.6점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 24%라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다."
+                  "comment": "컷 흐름이 하락(2025 800.4 → 2026 794)인 곳으로 기준컷보다 환산점수 6.6점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 28%라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다."
                 },
                 {
                   "university": "고려대학교",
@@ -5554,21 +6030,21 @@
                       "cutAdjustment": 0
                     },
                     "additionalPass": { "year": 2026, "quota": 22, "count": 4 },
-                    "historicalPassRate": 0.172,
+                    "historicalPassRate": 0.188,
                     "latestAdmitCuts": {
                       "year": 2026,
                       "cut50": 699.52,
                       "cut70": 698.74
                     }
                   },
-                  "comment": "상향 4곳 중 여유가 3번째인 곳으로 기준컷보다 환산점수 4.8점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 17%라, 다른 원서와 함께 신중히 검토해야 하는 라인입니다."
+                  "comment": "상향 4곳 중 여유가 3번째인 곳으로 기준컷보다 환산점수 4.8점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 19%라, 다른 원서와 함께 신중히 검토해야 하는 라인입니다."
                 },
                 {
-                  "university": "연세대학교",
+                  "university": "성균관대학교",
                   "department": "의예과",
                   "group": "가",
-                  "quota": 47,
-                  "convertedScore": 742.783,
+                  "quota": 16,
+                  "convertedScore": 702.273,
                   "referenceCut": 99,
                   "gapRatio": 0.1670000000000016,
                   "cutComparison": {
@@ -5577,12 +6053,11 @@
                     "referenceCut": 99,
                     "previousYear": { "year": 2026, "cut": 99 }
                   },
-                  "suneungWeight": 90,
-                  "selectionNote": "학생부 5%, 기타 5%, 1단계(수능900+학생부50, 2.5배수) → 2단계 면접 50 추가",
+                  "selectionNote": "인, 적성 면접(결격 판단)",
                   "conversionNote": "전년도 변환표 적용 추정치",
                   "chance": "낮음",
                   "judgement": {
-                    "unitKey": "연세대학교-의예과-가",
+                    "unitKey": "성균관대학교(자연과학캠퍼스)-의예과-가",
                     "tier": "상향",
                     "chance": "낮음",
                     "metric": "percentile",
@@ -5597,15 +6072,11 @@
                     "pastGroups": [],
                     "finalQuotaChange": null,
                     "quotaChange": {
-                      "currentQuota": 47,
-                      "pastAverageQuota": 48,
+                      "currentQuota": 16,
+                      "pastAverageQuota": 15,
                       "cutAdjustment": 0
                     },
-                    "additionalPass": {
-                      "year": 2026,
-                      "quota": 48,
-                      "count": 19
-                    },
+                    "additionalPass": { "year": 2026, "quota": 15, "count": 9 },
                     "historicalPassRate": null,
                     "latestAdmitCuts": {
                       "year": 2026,
@@ -5711,14 +6182,14 @@
                       "quota": 29,
                       "count": 17
                     },
-                    "historicalPassRate": 0.603,
+                    "historicalPassRate": 0.63,
                     "latestAdmitCuts": {
                       "year": 2026,
                       "cut50": 373.76,
                       "cut70": 373.02
                     }
                   },
-                  "comment": "적정 4곳 중 여유가 2번째인 곳으로 기준컷보다 환산점수 13.1점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 60%라, 당해 지원자 분포에 따라 결과가 갈리는 구조입니다."
+                  "comment": "적정 4곳 중 여유가 2번째인 곳으로 기준컷보다 환산점수 13.1점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 63%라, 당해 지원자 분포에 따라 결과가 갈리는 구조입니다."
                 },
                 {
                   "university": "충남대학교",
@@ -5763,14 +6234,14 @@
                       "quota": 13,
                       "count": 11
                     },
-                    "historicalPassRate": 0.712,
+                    "historicalPassRate": 0.733,
                     "latestAdmitCuts": {
                       "year": 2026,
                       "cut50": 203.5,
                       "cut70": 202.7
                     }
                   },
-                  "comment": "가군 적정 원서로 기준컷보다 환산점수 10.8점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 71%라, 지원은 가능하나 결과를 단정하기 어려운 라인입니다."
+                  "comment": "가군 적정 원서로 기준컷보다 환산점수 10.8점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 73%라, 지원은 가능하나 결과를 단정하기 어려운 라인입니다."
                 },
                 {
                   "university": "계명대학교",
@@ -5812,14 +6283,14 @@
                       "quota": 15,
                       "count": 81
                     },
-                    "historicalPassRate": 0.507,
+                    "historicalPassRate": 0.542,
                     "latestAdmitCuts": {
                       "year": 2026,
                       "cut50": 393.4,
                       "cut70": 393.2
                     }
                   },
-                  "comment": "12명을 뽑는 모집단위로 기준컷보다 환산점수 8.3점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 51%라, 당해 지원자 분포에 따라 결과가 갈리는 구조입니다."
+                  "comment": "12명을 뽑는 모집단위로 기준컷보다 환산점수 8.3점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 54%라, 당해 지원자 분포에 따라 결과가 갈리는 구조입니다."
                 },
                 {
                   "university": "영남대학교",
@@ -5857,14 +6328,14 @@
                       "cutAdjustment": 0
                     },
                     "additionalPass": { "year": 2026, "quota": 12, "count": 8 },
-                    "historicalPassRate": 0.338,
+                    "historicalPassRate": 0.388,
                     "latestAdmitCuts": {
                       "year": 2026,
                       "cut50": 793.8,
                       "cut70": 793.2
                     }
                   },
-                  "comment": "상향 판정이지만 적정 후보가 부족해 함께 담은 곳으로 기준컷보다 환산점수 11.2점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 34%라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다."
+                  "comment": "상향 판정이지만 적정 후보가 부족해 함께 담은 곳으로 기준컷보다 환산점수 11.2점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 39%라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다."
                 }
               ]
             },
@@ -5913,6 +6384,12 @@
               "reason": "기준컷보다 만점 대비 0.2% 높은 상향 구간이지만, 상향 목록은 4곳까지 담고 희망 학과에 더 가까운 곳, 적정 구간에 더 가까운 곳을 먼저 골라 들지 않았습니다."
             },
             {
+              "university": "연세대학교",
+              "department": "의예과",
+              "group": "가",
+              "reason": "기준컷보다 만점 대비 0.2% 높은 상향 구간이지만, 상향 목록은 4곳까지 담고 희망 학과에 더 가까운 곳, 적정 구간에 더 가까운 곳을 먼저 골라 들지 않았습니다."
+            },
+            {
               "university": "을지대학교",
               "department": "의예과",
               "group": "나",
@@ -5929,22 +6406,19 @@
               "department": "의예과",
               "group": "가",
               "reason": "기준컷보다 만점 대비 0.2% 높은 상향 구간이지만, 상향 목록은 4곳까지 담고 희망 학과에 더 가까운 곳, 적정 구간에 더 가까운 곳을 먼저 골라 들지 않았습니다."
-            },
-            {
-              "university": "제주대학교",
-              "department": "의예과",
-              "group": "나",
-              "reason": "기준컷보다 만점 대비 1.1% 높은 상향 구간이지만, 상향 목록은 4곳까지 담고 희망 학과에 더 가까운 곳, 적정 구간에 더 가까운 곳을 먼저 골라 들지 않았습니다."
             }
           ],
           "notCompared": [
             {
               "reason": "대학 환산식에 원문 자료만으로 정확히 계산할 수 없는 규칙이 있어 내 환산점수를 만들지 않았습니다.",
               "units": [
-                "가천대학교(메디컬캠퍼스(인천)) 의예과(가군)",
                 "동국대학교(WISE캠퍼스(경주)) 의예과(다군)",
                 "인제대학교 의예과(가군)"
               ]
+            },
+            {
+              "reason": "공개 입결이 없어 점수 차이와 지원 판정은 제시하기 어렵습니다.",
+              "units": ["가천대학교(메디컬캠퍼스(인천)) 의예과(가군)"]
             }
           ],
           "percentileReference": [
@@ -6040,9 +6514,9 @@
               "label": "희망 우선형",
               "slots": [
                 {
-                  "unitKey": "조선대학교-의예과-가",
+                  "unitKey": "성균관대학교(자연과학캠퍼스)-의예과-가",
                   "group": "가",
-                  "university": "조선대학교",
+                  "university": "성균관대학교",
                   "department": "의예과",
                   "tier": "상향",
                   "chance": "낮음"
@@ -6069,15 +6543,15 @@
               "slotReasons": [
                 {
                   "group": "가",
-                  "reason": "조선대학교 의예과는 내 환산점수가 기준컷보다 6.6점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 24%라 한 단계 위를 노리는 상향 원서로 배치했습니다. 조선대학교 환산식에서는 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 35% 반영으로 환산점수 1.5점(만점 대비 0.2%)을 더 받습니다. 다만 국어 25% 반영으로 환산점수 0.9점(만점 대비 0.1%)을 덜 받습니다. 조선대학교의 기준컷 대비 +6.6점은 이 손실까지 반영한 값입니다. 2025 입결은 나군 모집 때 값이라 함께 지원하는 대학이 달라질 수 있습니다. 경쟁률이 2025 5.6대 1에서 2026 9.1대 1로 올랐고, 2026 충원율은 150%였습니다. 조선대학교는 희망 학과와 같은 학과이며, 추천 목록의 가군 상향 후보 3곳 중 이곳을 골랐습니다."
+                  "reason": "성균관대학교 의예과는 내 환산점수가 기준컷보다 0.2점 높지만 평균 백분위 +0.2점 격차라 한 단계 위를 노리는 상향 원서로 배치했습니다. 성균관대학교 환산식에서는 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 30% 반영으로 환산점수 7.5점(만점 대비 0.7%)을 더 받습니다. 이 점수가 없었다면 성균관대학교는 소신 구간입니다. 다만 성균관대학교에서는 탐구 20% 반영으로 환산점수 5.9점(만점 대비 0.6%)을 덜 받습니다. 성균관대학교의 기준컷 대비 +0.2점은 이 손실까지 반영한 값입니다. 성균관대학교는 희망 학과와 같은 학과이며, 추천 목록의 가군 상향 후보 3곳 중 이곳을 골랐습니다."
                 },
                 {
                   "group": "나",
-                  "reason": "부산대학교 의예과는 내 환산점수가 기준컷보다 1.2점 높지만 평균 백분위 +1.2점 격차라 한 단계 위를 노리는 상향 원서로 배치했습니다. 부산대학교 환산식에서는 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 30% 반영으로 환산점수 5.3점(만점 대비 0.7%)을 더 받습니다. 다만 탐구 30% 반영으로 환산점수 4.0점(만점 대비 0.5%)을 덜 받습니다. 부산대학교의 기준컷 대비 +1.2점은 이 손실까지 반영한 값입니다. 부산대학교는 희망 학과와 같은 학과이며, 추천 목록의 나군 상향 후보 2곳 중 이곳을 골랐습니다."
+                  "reason": "부산대학교 의예과는 내 환산점수가 기준컷보다 1.2점 높지만 평균 백분위 +1.2점 격차라 한 단계 위를 노리는 상향 원서로 배치했습니다. 부산대학교 환산식에서는 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 30% 반영으로 환산점수 5.3점(만점 대비 0.7%)을 더 받습니다. 다만 부산대학교에서는 탐구 30% 반영으로 환산점수 4.0점(만점 대비 0.5%)을 덜 받습니다. 이 차이가 없었다면 적정 구간입니다. 부산대학교는 희망 학과와 같은 학과이며, 추천 목록의 나군 상향 후보 2곳 중 이곳을 골랐습니다."
                 },
                 {
                   "group": "다",
-                  "reason": "계명대학교 의예과는 내 환산점수가 기준컷보다 8.3점 높고 과거 유사 모집단위의 70%컷 초과 비율이 51%라 합격을 목표로 하는 적정 원서로 배치했습니다. 계명대학교 환산식에서는 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 30% 반영으로 환산점수 0.9점(만점 대비 0.2%)을 더 받습니다. 다만 탐구 25% 반영으로 환산점수 0.7점(만점 대비 0.2%)을 덜 받습니다. 계명대학교의 기준컷 대비 +8.3점은 이 손실까지 반영한 값입니다. 2027 모집인원 12명이 입결 학년도 평균(15명)보다 적어 기준컷을 1.0점 높여 잡았습니다. 계명대학교는 희망 학과와 같은 학과이며, 추천 목록에서 다군 적정 후보는 이곳뿐입니다."
+                  "reason": "계명대학교 의예과는 내 환산점수가 기준컷보다 8.3점 높고 과거 유사 모집단위의 70%컷 초과 비율이 54%라 합격을 목표로 하는 적정 원서로 배치했습니다. 계명대학교 환산식에서는 국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 30% 반영으로 환산점수 0.9점(만점 대비 0.2%)을 더 받습니다. 다만 계명대학교에서는 탐구 25% 반영으로 환산점수 0.7점(만점 대비 0.2%)을 덜 받습니다. 계명대학교의 기준컷 대비 +8.3점은 이 손실까지 반영한 값입니다. 2027 모집인원 12명이 입결 학년도 평균(15명)보다 적어 기준컷을 1.0점 높여 잡았습니다. 계명대학교는 희망 학과와 같은 학과이며, 추천 목록에서 다군 적정 후보는 이곳뿐입니다."
                 }
               ],
               "outlook": {
@@ -6115,7 +6589,7 @@
                         "university": "고려대학교",
                         "department": "의예과",
                         "tier": "상향",
-                        "text": "바꾸면 상향 2장, 적정 1장이 됩니다. 구분은 같은 상향이고, 기준컷 대비 격차가 만점 대비 +0.8%에서 +0.5%로 바뀝니다."
+                        "text": "바꾸면 상향 2장, 적정 1장이 됩니다. 구분은 같은 상향이고, 기준컷 대비 격차가 만점 대비 +0.2%에서 +0.5%로 바뀝니다."
                       }
                     ]
                   },
@@ -6145,10 +6619,43 @@
                   }
                 ]
               },
-              "strategy": "희망 학과나 계열에 가장 가까운 학과를 먼저 고른 조합입니다. 나군 상향 원서(부산대학교 의예과)가 다른 조합과 갈리는 칸이라, 이 칸의 선택이 조합의 성격을 정합니다. 원하는 전공으로 진학할 가능성을 얻는 대신, 대학 선호도나 합격 여유는 덜 따지는 선택입니다."
+              "strategy": "희망 학과나 계열에 가장 가까운 학과를 먼저 고른 조합입니다. 가군 상향 원서(성균관대학교 의예과)가 다른 조합과 갈리는 칸이라, 이 칸의 선택이 조합의 성격을 정합니다. 원하는 전공으로 진학할 가능성을 얻는 대신, 대학 선호도나 합격 여유는 덜 따지는 선택입니다."
             },
             {
               "id": "jeongsi-combo-2",
+              "label": "대학 우선형",
+              "slots": [
+                {
+                  "unitKey": "조선대학교-의예과-가",
+                  "group": "가",
+                  "university": "조선대학교",
+                  "department": "의예과",
+                  "tier": "상향",
+                  "chance": "낮음"
+                },
+                {
+                  "unitKey": "부산대학교-의예과-나",
+                  "group": "나",
+                  "university": "부산대학교",
+                  "department": "의예과",
+                  "tier": "상향",
+                  "chance": "낮음"
+                },
+                {
+                  "unitKey": "계명대학교-의예과-다",
+                  "group": "다",
+                  "university": "계명대학교",
+                  "department": "의예과",
+                  "tier": "적정",
+                  "chance": "보통"
+                }
+              ],
+              "recommended": false,
+              "matchesRiskAllocation": true,
+              "strategy": "대학 선호도가 높은 곳을 먼저 고른 조합입니다. 희망 우선형과 비교하면 가군(조선대학교 의예과) 칸만 다르고, 나머지 칸은 같습니다. 선호도 높은 대학에 진학할 가능성을 얻는 대신, 희망 학과와의 일치도나 합격 여유는 덜 따지는 선택입니다."
+            },
+            {
+              "id": "jeongsi-combo-3",
               "label": "합격 여유형",
               "slots": [
                 {
@@ -6179,38 +6686,10 @@
               "recommended": false,
               "matchesRiskAllocation": true,
               "strategy": "기준컷 대비 여유가 큰 곳을 먼저 고른 조합입니다. 나군 상향 원서(영남대학교 의예과)가 다른 조합과 갈리는 칸이라, 이 칸의 선택이 조합의 성격을 정합니다. 합격 안정성을 얻는 대신, 대학과 학과 선호는 덜 따지는 선택입니다."
-            },
-            {
-              "id": "jeongsi-combo-3",
-              "label": "희망 우선형 (다군 남은 후보 없음) 대안",
-              "slots": [
-                {
-                  "unitKey": "연세대학교-의예과-가",
-                  "group": "가",
-                  "university": "연세대학교",
-                  "department": "의예과",
-                  "tier": "상향",
-                  "chance": "낮음"
-                },
-                {
-                  "unitKey": "전북대학교-의예과-나",
-                  "group": "나",
-                  "university": "전북대학교",
-                  "department": "의예과",
-                  "tier": "적정",
-                  "chance": "보통"
-                }
-              ],
-              "emptySlots": [
-                { "group": "다", "reason": "다른 조합과 중복되어 제외" }
-              ],
-              "recommended": false,
-              "matchesRiskAllocation": false,
-              "strategy": "앞선 조합에 쓰인 대학을 빼고 희망 우선형 기준으로 다시 고른 조합입니다. 두 칸 모두 다른 조합과 겹치지 않아, 희망 우선형 대안 기준만으로 고른 별도의 선택지입니다. 앞선 조합과 다른 대학으로 비교할 선택지를 얻는 대신, 희망 우선형에서 먼저 고른 대학은 빠진 선택입니다."
             }
           ],
           "recommendationNote": "공격 성향의 기본 배분(상향, 상향, 적정)을 지키는 조합 중 세 원서가 희망 학과에 가장 가깝고, 같으면 안정 원서의 여유가 큰 조합을 대표로 골랐습니다.",
-          "overallComment": "가군, 나군, 다군에서 한 장씩 쓰는 정시 구조라, 조합은 군마다 어떤 구분의 원서를 두느냐로 성격이 갈립니다. 기본 배분(상향 2장, 적정 1장)과 같은 조합은 희망 우선형, 합격 여유형이라, 성향을 그대로 따르려면 이 조합부터 살피는 편이 합리적입니다. 조합 사이에서 고민된다면 희망 학과, 대학 선호, 합격 여유 중 무엇을 앞세울지를 먼저 정하는 편이 합리적입니다."
+          "overallComment": "가군, 나군, 다군에서 한 장씩 쓰는 정시 구조라, 조합은 군마다 어떤 구분의 원서를 두느냐로 성격이 갈립니다. 3개 조합 모두 기본 배분(상향 2장, 적정 1장)과 같아, 배분보다 무엇을 앞세울지로 조합을 고르면 됩니다. 조합 사이에서 고민된다면 희망 학과, 대학 선호, 합격 여유 중 무엇을 앞세울지를 먼저 정하는 편이 합리적입니다."
         },
         {
           "sectionId": "jeongsiUniversityDetail",
@@ -6288,14 +6767,14 @@
                   "cutAdjustment": 3.84
                 },
                 "additionalPass": { "year": 2026, "quota": 8, "count": 12 },
-                "historicalPassRate": 0.238,
+                "historicalPassRate": 0.285,
                 "latestAdmitCuts": { "year": 2026, "cut50": 796, "cut70": 794 }
               },
               "explanation": {
                 "tierReason": [
                   "리포트 추정 기준컷 800.2점은 대학이 공개한 2025 70%컷 800.4점과 2026 70%컷 794.0점을 3:5 비중으로 묶은 값에 2027 모집인원 변화를 반영해 +3.8점 보정한 값입니다.",
-                  "내 환산점수 806.8점은 기준컷보다 6.6점 높아, 만점 대비 +0.8%입니다. 상향 구간(만점 대비 −0.4% 이상 +1.7% 미만)에 듭니다.",
-                  "기준컷보다 높아도 상향인 것은 컷이 해마다 움직이기 때문입니다. 과거 유사 모집단위의 70%컷 초과 비율은 24%였습니다.",
+                  "내 환산점수 806.8점은 기준컷보다 6.6점 높아, 만점 대비 +0.8%입니다. 상향 구간(만점 대비 −0.4% 이상 +1.5% 미만)에 듭니다.",
+                  "기준컷보다 높아도 상향인 것은 컷이 해마다 움직이기 때문입니다. 과거 유사 모집단위의 70%컷 초과 비율은 28%였습니다.",
                   "2026 70%컷 794.0점보다는 12.8점 높지만, 판정은 한 해 컷이 아니라 위 기준컷과 실측 비율로 합니다."
                 ],
                 "factors": [
@@ -6322,7 +6801,7 @@
                 ]
               },
               "groupNote": "같은 가군 후보 고려대학교 의예과보다 기준컷 대비 여유가 만점 대비 0.3% 큽니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
-              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 35% 반영으로 1.5점을 더 받고, 국어 25% 반영으로 0.9점을 덜 받습니다. 기준컷보다 환산점수 6.6점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 24%라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다. 가군 상향 원서로 둔다면, 나머지 나군과 다군에는 적정이나 안정 원서를 두어 결과를 받쳐야 합니다."
+              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 35% 반영으로 1.5점을 더 받고, 국어 25% 반영으로 0.9점을 덜 받습니다. 기준컷보다 환산점수 6.6점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 28%라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다. 가군 상향 원서로 둔다면, 나머지 나군과 다군에는 적정이나 안정 원서를 두어 결과를 받쳐야 합니다."
             },
             {
               "university": "고려대학교",
@@ -6421,7 +6900,7 @@
                   "cutAdjustment": 0
                 },
                 "additionalPass": { "year": 2026, "quota": 22, "count": 4 },
-                "historicalPassRate": 0.172,
+                "historicalPassRate": 0.188,
                 "latestAdmitCuts": {
                   "year": 2026,
                   "cut50": 699.52,
@@ -6431,8 +6910,8 @@
               "explanation": {
                 "tierReason": [
                   "기준컷 698.7점은 대학이 공개한 2026 70%컷 698.7점입니다. 최근 비교 가능한 공개 입결은 2026학년도 자료입니다.",
-                  "내 환산점수 703.5점은 기준컷보다 4.8점 높아, 만점 대비 +0.5%입니다. 상향 구간(만점 대비 −0.4% 이상 +1.7% 미만)에 듭니다.",
-                  "기준컷보다 높아도 상향인 것은 컷이 해마다 움직이기 때문입니다. 과거 유사 모집단위의 70%컷 초과 비율은 17%였습니다.",
+                  "내 환산점수 703.5점은 기준컷보다 4.8점 높아, 만점 대비 +0.5%입니다. 상향 구간(만점 대비 −0.4% 이상 +1.5% 미만)에 듭니다.",
+                  "기준컷보다 높아도 상향인 것은 컷이 해마다 움직이기 때문입니다. 과거 유사 모집단위의 70%컷 초과 비율은 19%였습니다.",
                   "2026 70%컷 698.7점보다는 4.8점 높지만, 판정은 한 해 컷이 아니라 위 기준컷과 실측 비율로 합니다."
                 ],
                 "factors": [
@@ -6454,20 +6933,20 @@
                 "variables": ["경쟁률은 2026 3.9대 1, 2026 충원율 18.2%입니다."]
               },
               "groupNote": "같은 가군 후보 조선대학교 의예과보다 기준컷 대비 여유가 만점 대비 0.3% 작습니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
-              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 37.4% 반영으로 8.8점을 더 받고, 탐구 31.4% 반영으로 6.7점을 덜 받습니다. 기준컷보다 환산점수 4.8점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 17%라, 다른 원서와 함께 신중히 검토해야 하는 라인입니다. 가군에서 도전해 볼 만한 원서로, 나군과 다군은 합격 여유가 있는 곳으로 고르는 편이 합리적입니다."
+              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 37.4% 반영으로 8.8점을 더 받고, 탐구 31.4% 반영으로 6.7점을 덜 받습니다. 기준컷보다 환산점수 4.8점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 19%라, 다른 원서와 함께 신중히 검토해야 하는 라인입니다. 가군에서 도전해 볼 만한 원서로, 나군과 다군은 합격 여유가 있는 곳으로 고르는 편이 합리적입니다."
             },
             {
-              "university": "연세대학교",
+              "university": "성균관대학교",
               "department": "의예과",
               "group": "가",
-              "quota": 47,
-              "competitionRate": 3.92,
-              "ratioSummary": "국100, 수150, 영100, 탐150(탐구 과목별 합) 가중합",
+              "quota": 16,
+              "competitionRate": 4.87,
+              "ratioSummary": "국30, 수30, 영20, 탐20",
               "metricSummary": "국어 표준점수 / 수학 표준점수 / 탐구 변환표준점수 2과목",
-              "englishHistorySummary": "영어 가산(1등급 111.111, 2등급 105.556, 3등급 97.222) / 한국사 감산(1등급 0, 2등급 0, 3등급 0)",
-              "bonusSummary": "과탐 과목별 +3%",
+              "englishHistorySummary": "영어 가산(1등급 135.5, 2등급 135, 3등급 134) / 한국사 감산(1등급 0, 2등급 0, 3등급 0)",
+              "bonusSummary": "과탐 과목별 +5%",
               "restrictionSummary": null,
-              "convertedScore": 742.783,
+              "convertedScore": 702.273,
               "totalScore": 1000,
               "referenceCut": 99,
               "cutHistory": [
@@ -6480,23 +6959,22 @@
                 "referenceCut": 99,
                 "previousYear": { "year": 2026, "cut": 99 }
               },
-              "suneungWeight": 90,
-              "selectionNote": "학생부 5%, 기타 5%, 1단계(수능900+학생부50, 2.5배수) → 2단계 면접 50 추가",
-              "admissionsUrl": "https://admission.yonsei.ac.kr",
-              "guidePages": "p.6~7",
+              "selectionNote": "인, 적성 면접(결격 판단)",
+              "admissionsUrl": "https://admission.skku.edu",
+              "guidePages": "p.7",
               "conversionTable": {
                 "label": "전년도 변환표 적용 추정치",
                 "estimated": true,
                 "year": 2026,
-                "scope": "변환점수 반영 전 모집단위(전 계열)",
-                "doc": "2026학년도 연세대학교 정시모집 대학수학능력시험 성적 산출 방법 안내 p.5~6 [2026학년도 연세대학교 정시모집 대학수학능력시험 변환점수표]",
-                "url": "https://www2.yonsei.ac.kr/entrance/2026/jungsi/docu/2026ksat.pdf",
+                "scope": "가군 의예과(기본: 과탐 5% 가산은 34)",
+                "doc": "사용자 제공 '2026 탐구 변환표준점수' 모음 xlsx(대학별 시트, 각 대학 공지 취합) '성균관대(탐구)' 시트 가군 의예과 기본",
+                "url": "사용자 제공 파일",
                 "rows": [
-                  { "subject": "화학I", "percentile": 99, "converted": 69.13 },
+                  { "subject": "화학I", "percentile": 99, "converted": 67.58 },
                   {
                     "subject": "생명과학I",
                     "percentile": 98,
-                    "converted": 68.09
+                    "converted": 66.49
                   }
                 ]
               },
@@ -6504,39 +6982,34 @@
                 "areas": [
                   {
                     "area": "korean",
-                    "ratio": 21.129,
-                    "earned": 154.444,
-                    "max": 211.29
+                    "ratio": 30,
+                    "earned": 208.5,
+                    "max": 300
                   },
-                  {
-                    "area": "math",
-                    "ratio": 31.694,
-                    "earned": 241.667,
-                    "max": 316.94
-                  },
+                  { "area": "math", "ratio": 30, "earned": 217.5, "max": 300 },
                   {
                     "area": "inquiry",
-                    "ratio": 31.976,
-                    "earned": 228.7,
-                    "max": 319.76
+                    "ratio": 20,
+                    "earned": 134.07,
+                    "max": 200
                   }
                 ],
                 "englishVsFirstGrade": 0,
-                "englishAdjustment": 111.111,
+                "englishAdjustment": 135.5,
                 "historyAdjustment": 0,
-                "bonusAdjustment": 6.861,
-                "convertedScore": 742.783,
+                "bonusAdjustment": 6.704,
+                "convertedScore": 702.273,
                 "totalScore": 1000
               },
               "scoreNotes": [
-                "국어, 수학, 탐구 중 상대적으로 높은 영역은 수학입니다. 이 대학에서는 해당 영역을 31.7% 반영합니다.",
+                "국어, 수학, 탐구 중 상대적으로 높은 영역은 수학입니다. 이 대학에서는 해당 영역을 30% 반영합니다.",
                 "이 대학이 점수 계산에 사용한 영역은 국어, 수학, 탐구이고, 반영한 탐구 과목은 화학I, 생명과학I입니다.",
-                "영어 1등급은 이 대학 기준 111.1점이며, 1등급과의 차이는 최종 환산점수 기준 0점입니다."
+                "영어 1등급은 이 대학 기준 135.5점이며, 1등급과의 차이는 최종 환산점수 기준 0점입니다."
               ],
               "tier": "상향",
               "chance": "낮음",
               "judgement": {
-                "unitKey": "연세대학교-의예과-가",
+                "unitKey": "성균관대학교(자연과학캠퍼스)-의예과-가",
                 "tier": "상향",
                 "chance": "낮음",
                 "metric": "percentile",
@@ -6551,30 +7024,30 @@
                 "pastGroups": [],
                 "finalQuotaChange": null,
                 "quotaChange": {
-                  "currentQuota": 47,
-                  "pastAverageQuota": 48,
+                  "currentQuota": 16,
+                  "pastAverageQuota": 15,
                   "cutAdjustment": 0
                 },
-                "additionalPass": { "year": 2026, "quota": 48, "count": 19 },
+                "additionalPass": { "year": 2026, "quota": 15, "count": 9 },
                 "historicalPassRate": null,
                 "latestAdmitCuts": { "year": 2026, "cut50": 100, "cut70": 99 }
               },
               "explanation": {
                 "tierReason": [
                   "기준컷 99.0점은 대학이 공개한 2026 70%컷 99.0점입니다. 최근 비교 가능한 공개 입결은 2026학년도 자료입니다.",
-                  "내 환산점수 742.8점은 기준컷보다 0.2점 높아, 만점 대비 +0.2%입니다. 상향 구간(만점 대비 −0.4% 이상 +1.7% 미만)에 듭니다.",
-                  "2026 70%컷 99.0점보다는 643.8점 높지만, 판정은 한 해 컷이 아니라 위 기준컷과 실측 비율로 합니다."
+                  "내 환산점수 702.3점은 기준컷보다 0.2점 높아, 만점 대비 +0.2%입니다. 상향 구간(만점 대비 −0.4% 이상 +1.5% 미만)에 듭니다.",
+                  "2026 70%컷 99.0점보다는 603.3점 높지만, 판정은 한 해 컷이 아니라 위 기준컷과 실측 비율로 합니다."
                 ],
                 "factors": [
                   {
                     "effect": "유리",
-                    "text": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 31.7% 반영으로 환산점수 8.1점(만점 대비 0.8%)을 더 받습니다. 이 점수가 없었다면 소신 구간입니다.",
-                    "points": 8.141134907251285
+                    "text": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 30% 반영으로 환산점수 7.5점(만점 대비 0.7%)을 더 받습니다. 이 점수가 없었다면 소신 구간입니다.",
+                    "points": 7.4737499999999955
                   },
                   {
                     "effect": "불리",
-                    "text": "탐구 32% 반영으로 환산점수 6.9점(만점 대비 0.7%)을 덜 받습니다.",
-                    "points": 6.903680892463342
+                    "text": "탐구 20% 반영으로 환산점수 5.9점(만점 대비 0.6%)을 덜 받습니다.",
+                    "points": 5.947499999999991
                   }
                 ],
                 "conditions": [
@@ -6582,11 +7055,10 @@
                   "2025 70%컷이 같은 기준으로 공개되지 않아, 이 모집단위의 컷 변동 폭은 견줄 수 없습니다."
                 ],
                 "variables": [
-                  "경쟁률은 2025 3.5대 1, 2026 3.9대 1, 2026 충원율 39.6%입니다.",
-                  "수능 90% 전형(학생부 5%, 기타 5%, 1단계(수능900+학생부50, 2.5배수) → 2단계 면접 50 추가)이라, 이 판정은 수능 성적만으로 본 위치입니다."
+                  "경쟁률은 2025 3.8대 1, 2026 4.9대 1, 2026 충원율 60%입니다."
                 ]
               },
-              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 31.7% 반영으로 8.1점을 더 받고, 탐구 32% 반영으로 6.9점을 덜 받습니다. 기준컷보다 평균 백분위 0.2점 높지만 판정 기준상 상향 구간이라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다. 가군 상향 카드로 검토할 수 있으며, 이때 나군과 다군 중 한 곳 이상은 안정 원서로 두는 편이 합리적입니다."
+              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 30% 반영으로 7.5점을 더 받고, 탐구 20% 반영으로 5.9점을 덜 받습니다. 기준컷보다 평균 백분위 0.2점 높지만 판정 기준상 상향 구간이라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다. 가군 상향 카드로 검토할 수 있으며, 이때 나군과 다군 중 한 곳 이상은 안정 원서로 두는 편이 합리적입니다."
             },
             {
               "university": "부산대학교",
@@ -6692,7 +7164,7 @@
               "explanation": {
                 "tierReason": [
                   "기준컷 98.0점은 대학이 공개한 2026 70%컷 98.0점입니다. 최근 비교 가능한 공개 입결은 2026학년도 자료입니다.",
-                  "내 환산점수 628.2점은 기준컷보다 1.2점 높아, 만점 대비 +1.2%입니다. 상향 구간(만점 대비 −0.4% 이상 +1.7% 미만)에 듭니다.",
+                  "내 환산점수 628.2점은 기준컷보다 1.2점 높아, 만점 대비 +1.2%입니다. 상향 구간(만점 대비 −0.4% 이상 +1.5% 미만)에 듭니다.",
                   "2026 70%컷 98.0점보다는 530.2점 높지만, 판정은 한 해 컷이 아니라 위 기준컷과 실측 비율로 합니다."
                 ],
                 "factors": [
@@ -6703,7 +7175,7 @@
                   },
                   {
                     "effect": "불리",
-                    "text": "탐구 30% 반영으로 환산점수 4.0점(만점 대비 0.5%)을 덜 받습니다.",
+                    "text": "탐구 30% 반영으로 환산점수 4.0점(만점 대비 0.5%)을 덜 받습니다. 이 차이가 없었다면 적정 구간입니다.",
                     "points": 4.001249999999999
                   }
                 ],
@@ -6810,7 +7282,7 @@
                   "cutAdjustment": 1.034
                 },
                 "additionalPass": { "year": 2026, "quota": 29, "count": 17 },
-                "historicalPassRate": 0.603,
+                "historicalPassRate": 0.63,
                 "latestAdmitCuts": {
                   "year": 2026,
                   "cut50": 373.76,
@@ -6820,8 +7292,8 @@
               "explanation": {
                 "tierReason": [
                   "리포트 추정 기준컷 374.1점은 대학이 공개한 2026 70%컷 373.0점에 2027 모집인원 변화를 반영해 +1.0점 보정한 값입니다. 최근 비교 가능한 공개 입결은 2026학년도 자료입니다.",
-                  "내 환산점수 387.1점은 기준컷보다 13.1점 높아, 만점 대비 +2.6%입니다. 적정 구간(만점 대비 +1.7% 이상 +4.0% 미만)에 듭니다.",
-                  "과거 유사 모집단위의 70%컷 초과 비율은 60%였습니다."
+                  "내 환산점수 387.1점은 기준컷보다 13.1점 높아, 만점 대비 +2.6%입니다. 적정 구간(만점 대비 +1.5% 이상 +4.0% 미만)에 듭니다.",
+                  "과거 유사 모집단위의 70%컷 초과 비율은 63%였습니다."
                 ],
                 "factors": [
                   {
@@ -6845,7 +7317,7 @@
                 ]
               },
               "groupNote": "같은 나군 후보 영남대학교 의예과보다 기준컷 대비 여유가 만점 대비 1.2% 큽니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
-              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 40% 반영으로 4.1점을 더 받고, 탐구 30% 반영으로 2.8점을 덜 받습니다. 기준컷보다 환산점수 13.1점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 60%라, 당해 지원자 분포에 따라 결과가 갈리는 구조입니다. 나군 적정 원서로 두되, 같은 군의 다른 후보와 기준컷 여유를 비교해 고르는 편이 좋습니다."
+              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 40% 반영으로 4.1점을 더 받고, 탐구 30% 반영으로 2.8점을 덜 받습니다. 기준컷보다 환산점수 13.1점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 63%라, 당해 지원자 분포에 따라 결과가 갈리는 구조입니다. 나군 적정 원서로 두되, 같은 군의 다른 후보와 기준컷 여유를 비교해 고르는 편이 좋습니다."
             },
             {
               "university": "충남대학교",
@@ -6922,7 +7394,7 @@
                   "cutAdjustment": 0.813
                 },
                 "additionalPass": { "year": 2026, "quota": 13, "count": 11 },
-                "historicalPassRate": 0.712,
+                "historicalPassRate": 0.733,
                 "latestAdmitCuts": {
                   "year": 2026,
                   "cut50": 203.5,
@@ -6932,8 +7404,8 @@
               "explanation": {
                 "tierReason": [
                   "리포트 추정 기준컷 203.5점은 대학이 공개한 2025 70%컷 202.7점과 2026 70%컷 202.7점을 3:5 비중으로 묶은 값에 2027 모집인원 변화를 반영해 +0.8점 보정한 값입니다.",
-                  "내 환산점수 214.4점은 기준컷보다 10.8점 높아, 만점 대비 +3.6%입니다. 적정 구간(만점 대비 +1.7% 이상 +4.0% 미만)에 듭니다.",
-                  "과거 유사 모집단위의 70%컷 초과 비율은 71%였습니다."
+                  "내 환산점수 214.4점은 기준컷보다 10.8점 높아, 만점 대비 +3.6%입니다. 적정 구간(만점 대비 +1.5% 이상 +4.0% 미만)에 듭니다.",
+                  "과거 유사 모집단위의 70%컷 초과 비율은 73%였습니다."
                 ],
                 "factors": [
                   {
@@ -6959,7 +7431,7 @@
                 ]
               },
               "groupNote": "같은 가군 후보 조선대학교 의예과보다 기준컷 대비 여유가 만점 대비 2.8% 큽니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
-              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 45% 반영으로 1.4점을 더 받고, 국어 25% 반영으로 1.5점을 덜 받습니다. 기준컷보다 환산점수 10.8점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 71%라, 지원은 가능하나 결과를 단정하기 어려운 라인입니다. 가군에 둘 수 있는 원서지만 결과가 당해 경쟁에 따라 갈릴 수 있어, 나군과 다군에 안정 원서를 함께 두는 편이 좋습니다."
+              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 45% 반영으로 1.4점을 더 받고, 국어 25% 반영으로 1.5점을 덜 받습니다. 기준컷보다 환산점수 10.8점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 73%라, 지원은 가능하나 결과를 단정하기 어려운 라인입니다. 가군에 둘 수 있는 원서지만 결과가 당해 경쟁에 따라 갈릴 수 있어, 나군과 다군에 안정 원서를 함께 두는 편이 좋습니다."
             },
             {
               "university": "계명대학교",
@@ -7029,7 +7501,7 @@
                   "cutAdjustment": 0.96
                 },
                 "additionalPass": { "year": 2026, "quota": 15, "count": 81 },
-                "historicalPassRate": 0.507,
+                "historicalPassRate": 0.542,
                 "latestAdmitCuts": {
                   "year": 2026,
                   "cut50": 393.4,
@@ -7039,8 +7511,8 @@
               "explanation": {
                 "tierReason": [
                   "리포트 추정 기준컷 394.2점은 대학이 공개한 2026 70%컷 393.2점에 2027 모집인원 변화를 반영해 +1.0점 보정한 값입니다. 최근 비교 가능한 공개 입결은 2026학년도 자료입니다.",
-                  "내 환산점수 402.5점은 기준컷보다 8.3점 높아, 만점 대비 +2.1%입니다. 적정 구간(만점 대비 +1.7% 이상 +4.0% 미만)에 듭니다.",
-                  "과거 유사 모집단위의 70%컷 초과 비율은 51%였습니다."
+                  "내 환산점수 402.5점은 기준컷보다 8.3점 높아, 만점 대비 +2.1%입니다. 적정 구간(만점 대비 +1.5% 이상 +4.0% 미만)에 듭니다.",
+                  "과거 유사 모집단위의 70%컷 초과 비율은 54%였습니다."
                 ],
                 "factors": [
                   {
@@ -7063,7 +7535,7 @@
                   "경쟁률은 2025 15.2대 1, 2026 14.9대 1, 2026 충원율 540%입니다."
                 ]
               },
-              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 30% 반영으로 0.9점을 더 받고, 탐구 25% 반영으로 0.7점을 덜 받습니다. 기준컷보다 환산점수 8.3점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 51%라, 당해 지원자 분포에 따라 결과가 갈리는 구조입니다. 다군 적정 후보로 검토하되, 원서 접수 직전의 경쟁률 흐름을 함께 보고 확정하는 편이 좋습니다."
+              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 30% 반영으로 0.9점을 더 받고, 탐구 25% 반영으로 0.7점을 덜 받습니다. 기준컷보다 환산점수 8.3점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 54%라, 당해 지원자 분포에 따라 결과가 갈리는 구조입니다. 다군 적정 후보로 검토하되, 원서 접수 직전의 경쟁률 흐름을 함께 보고 확정하는 편이 좋습니다."
             },
             {
               "university": "영남대학교",
@@ -7138,7 +7610,7 @@
                   "cutAdjustment": 0
                 },
                 "additionalPass": { "year": 2026, "quota": 12, "count": 8 },
-                "historicalPassRate": 0.338,
+                "historicalPassRate": 0.388,
                 "latestAdmitCuts": {
                   "year": 2026,
                   "cut50": 793.8,
@@ -7148,8 +7620,8 @@
               "explanation": {
                 "tierReason": [
                   "기준컷 793.2점은 대학이 공개한 2026 70%컷 793.2점입니다. 최근 비교 가능한 공개 입결은 2026학년도 자료입니다.",
-                  "내 환산점수 804.4점은 기준컷보다 11.2점 높아, 만점 대비 +1.4%입니다. 상향 구간(만점 대비 −0.4% 이상 +1.7% 미만)에 듭니다.",
-                  "기준컷보다 높아도 상향인 것은 컷이 해마다 움직이기 때문입니다. 과거 유사 모집단위의 70%컷 초과 비율은 34%였습니다.",
+                  "내 환산점수 804.4점은 기준컷보다 11.2점 높아, 만점 대비 +1.4%입니다. 상향 구간(만점 대비 −0.4% 이상 +1.5% 미만)에 듭니다.",
+                  "기준컷보다 높아도 상향인 것은 컷이 해마다 움직이기 때문입니다. 과거 유사 모집단위의 70%컷 초과 비율은 39%였습니다.",
                   "2026 70%컷 793.2점보다는 11.2점 높지만, 판정은 한 해 컷이 아니라 위 기준컷과 실측 비율로 합니다."
                 ],
                 "factors": [
@@ -7160,7 +7632,7 @@
                   },
                   {
                     "effect": "불리",
-                    "text": "탐구 30% 반영으로 환산점수 1.7점(만점 대비 0.2%)을 덜 받습니다.",
+                    "text": "탐구 30% 반영으로 환산점수 1.7점(만점 대비 0.2%)을 덜 받습니다. 이 차이가 없었다면 적정 구간입니다.",
                     "points": 1.73333333333332
                   }
                 ],
@@ -7173,7 +7645,7 @@
                 ]
               },
               "groupNote": "같은 나군 후보 전북대학교 의예과보다 기준컷 대비 여유가 만점 대비 1.2% 작습니다. 같은 군에서는 한 곳만 지원하므로 둘 중 하나를 고릅니다.",
-              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 35% 반영으로 2.2점을 더 받고, 탐구 30% 반영으로 1.7점을 덜 받습니다. 기준컷보다 환산점수 11.2점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 34%라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다. 나군에서 도전해 볼 만한 원서로, 가군과 다군은 합격 여유가 있는 곳으로 고르는 편이 합리적입니다."
+              "reason": "국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 수학 35% 반영으로 2.2점을 더 받고, 탐구 30% 반영으로 1.7점을 덜 받습니다. 기준컷보다 환산점수 11.2점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 39%라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다. 나군에서 도전해 볼 만한 원서로, 가군과 다군은 합격 여유가 있는 곳으로 고르는 편이 합리적입니다."
             }
           ]
         }
