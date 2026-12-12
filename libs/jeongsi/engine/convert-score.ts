@@ -171,7 +171,19 @@ export const resolveInquiryUsage = (
       return percentile;
     }
     const table = convertedTableFor(formula, subject);
-    return table ? toConvertedStandard(table, percentile) : null;
+    if (!table) {
+      return null;
+    }
+    const value = toConvertedStandard(table, percentile);
+    // 계열마다 분모가 다르면 baseMax.inquiry 기준으로 맞춰 (값 ÷ 계열 최고점)을 보존한다
+    const byTrack = formula.inquiryBaseMaxByTrack;
+    if (!byTrack) {
+      return value;
+    }
+    const trackMax = isScienceInquiry(subject)
+      ? byTrack.science
+      : byTrack.social;
+    return (value * formula.baseMax.inquiry) / trackMax;
   };
 
   // 변표에 열이 없는 과목은 후보에서 뺀다(값을 만들지 않는다).

@@ -14671,206 +14671,115 @@
   },
   {
     "university": "서강대학교",
-    "department": "AI기반자유전공학부",
-    "category": "자유전공",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 90
-      }
-    ]
-  },
-  {
-    "university": "서강대학교",
     "department": "게페르트국제학부",
     "category": "국제학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "서강대학교",
     "department": "경영학부",
     "category": "경영학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "서강대학교",
     "department": "경제학과",
     "category": "경제학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "서강대학교",
     "department": "글로벌한국학부",
     "category": "글로벌한국",
     "group": "나",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "서강대학교",
     "department": "기계공학과",
     "category": "기계공학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "서강대학교",
-    "department": "물리학과",
-    "category": "물리학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 89
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "서강대학교",
     "department": "반도체공학과",
     "category": "반도체공학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "서강대학교",
     "department": "사회과학부",
     "category": "사회학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "서강대학교",
-    "department": "생명과학과",
-    "category": "생명과학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 89
-      }
-    ]
-  },
-  {
-    "university": "서강대학교",
-    "department": "수학과",
-    "category": "수학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 86
-      }
-    ]
-  },
-  {
-    "university": "서강대학교",
-    "department": "시스템반도체공학과",
-    "category": "반도체공학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 95
-      }
-    ]
-  },
-  {
-    "university": "서강대학교",
-    "department": "영문학부",
-    "category": "영어영문학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 93
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "서강대학교",
     "department": "유럽문화학과",
     "category": "유럽문화",
     "group": "나",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "서강대학교",
     "department": "인공지능학과",
     "category": "인공지능",
     "group": "나",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "서강대학교",
     "department": "인문학기반자유전공학부",
     "category": "자유전공",
     "group": "다",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "서강대학교",
     "department": "인문학부",
     "category": "인문학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "서강대학교",
     "department": "전자공학과",
     "category": "전자공학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "서강대학교",
     "department": "중국문화학과",
     "category": "중국학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "서강대학교",
-    "department": "지식융합미디어학부",
-    "category": "미디어학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 89
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "서강대학교",
     "department": "컴퓨터공학과",
     "category": "컴퓨터공학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "서강대학교",
     "department": "화공생명공학과",
     "category": "화학공학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "서강대학교",
     "department": "화학과",
     "category": "화학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "서울과학기술대학교",
@@ -17609,6 +17518,13 @@
   },
   {
     "university": "세종대학교",
+    "department": "자유전공학부",
+    "category": "자유전공",
+    "group": "다",
+    "reason": "noPublicResults"
+  },
+  {
+    "university": "세종대학교",
     "department": "정보보호학과",
     "category": "정보보안",
     "group": "나",
@@ -18015,7 +17931,7 @@
     "department": "기계시스템학부",
     "category": "기계공학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "숙명여자대학교",
@@ -18105,19 +18021,6 @@
   },
   {
     "university": "숙명여자대학교",
-    "department": "생명시스템학부",
-    "category": "생명과학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 85
-      }
-    ]
-  },
-  {
-    "university": "숙명여자대학교",
     "department": "소비자경제학과",
     "category": "소비자학",
     "group": "가",
@@ -18125,36 +18028,10 @@
   },
   {
     "university": "숙명여자대학교",
-    "department": "소프트웨어학부 데이터사이언스전공",
-    "category": "데이터사이언스",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 83
-      }
-    ]
-  },
-  {
-    "university": "숙명여자대학교",
     "department": "소프트웨어학부 컴퓨터과학전공",
     "category": "컴퓨터공학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "숙명여자대학교",
-    "department": "수학과",
-    "category": "수학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 85
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "숙명여자대학교",
@@ -18168,14 +18045,14 @@
     "department": "식품영양학과",
     "category": "식품영양학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "숙명여자대학교",
     "department": "신소재물리학부",
     "category": "신소재공학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "숙명여자대학교",
@@ -18195,7 +18072,7 @@
     "department": "약학부",
     "category": "약학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "숙명여자대학교",
@@ -18232,23 +18109,10 @@
   },
   {
     "university": "숙명여자대학교",
-    "department": "의류학과",
-    "category": "의류학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 88
-      }
-    ]
-  },
-  {
-    "university": "숙명여자대학교",
     "department": "인공지능공학부",
     "category": "인공지능",
     "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "숙명여자대학교",
@@ -18260,19 +18124,6 @@
       {
         "year": 2026,
         "cut70": 85
-      }
-    ]
-  },
-  {
-    "university": "숙명여자대학교",
-    "department": "자유전공학부",
-    "category": "자유전공",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 81
       }
     ]
   },
@@ -18307,7 +18158,7 @@
     "department": "지능형전자시스템학부",
     "category": "전자공학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "숙명여자대학교",
@@ -18321,7 +18172,7 @@
     "department": "통계학과",
     "category": "통계학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "숙명여자대학교",
@@ -18387,14 +18238,14 @@
     "department": "화공생명공학부",
     "category": "화학공학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "숙명여자대학교",
     "department": "화학과",
     "category": "화학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "순천향대학교",
@@ -19867,318 +19718,63 @@
     "department": "AI컴퓨터공학부",
     "category": "컴퓨터공학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "아주대학교",
-    "department": "간호학과",
-    "category": "간호학",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 87
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "아주대학교",
     "department": "건설시스템공학과",
     "category": "건설공학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "아주대학교",
     "department": "건축학과",
     "category": "건축학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "아주대학교",
-    "department": "경영인텔리전스학과",
-    "category": "경영학",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 85
-      }
-    ]
-  },
-  {
-    "university": "아주대학교",
-    "department": "경영학과",
-    "category": "경영학",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 86
-      }
-    ]
-  },
-  {
-    "university": "아주대학교",
-    "department": "경제정치사회융합학부",
-    "category": "경제학",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 82
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "아주대학교",
     "department": "교통시스템공학과",
     "category": "교통공학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "아주대학교",
-    "department": "국어국문학과",
-    "category": "국어국문학",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 83
-      }
-    ]
-  },
-  {
-    "university": "아주대학교",
-    "department": "금융공학과",
-    "category": "금융학",
-    "group": "다",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "아주대학교",
     "department": "기계공학과",
     "category": "기계공학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "아주대학교",
-    "department": "디지털미디어학과",
-    "category": "디지털미디어",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 82
-      }
-    ]
-  },
-  {
-    "university": "아주대학교",
-    "department": "문화콘텐츠학과",
-    "category": "문화콘텐츠학",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 83
-      }
-    ]
-  },
-  {
-    "university": "아주대학교",
-    "department": "미래모빌리티공학과",
-    "category": "자동차공학",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 86
-      }
-    ]
-  },
-  {
-    "university": "아주대학교",
-    "department": "불어불문학과",
-    "category": "불어불문학",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 82
-      }
-    ]
-  },
-  {
-    "university": "아주대학교",
-    "department": "사이버보안학과",
-    "category": "정보보안",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 90
-      }
-    ]
-  },
-  {
-    "university": "아주대학교",
-    "department": "사학과",
-    "category": "역사학",
-    "group": "다",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "아주대학교",
-    "department": "수학과",
-    "category": "수학",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 82
-      }
-    ]
-  },
-  {
-    "university": "아주대학교",
-    "department": "심리학과",
-    "category": "심리학",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 85
-      }
-    ]
-  },
-  {
-    "university": "아주대학교",
-    "department": "약학과",
-    "category": "약학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 95
-      }
-    ]
-  },
-  {
-    "university": "아주대학교",
-    "department": "영어영문학과",
-    "category": "영어영문학",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 85
-      }
-    ]
-  },
-  {
-    "university": "아주대학교",
-    "department": "의학과",
-    "category": "의학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 99
-      }
-    ]
-  },
-  {
-    "university": "아주대학교",
-    "department": "자유전공학부(인문)",
-    "category": "자유전공",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 89
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "아주대학교",
     "department": "자유전공학부(자연)",
     "category": "자유전공",
     "group": "나",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "아주대학교",
     "department": "전자공학과",
     "category": "전자공학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "아주대학교",
-    "department": "지능형반도체공학과",
-    "category": "반도체공학",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 90
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "아주대학교",
     "department": "첨단신소재공학과",
     "category": "신소재공학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "아주대학교",
     "department": "프런티어과학학부",
     "category": "자유전공",
     "group": "다",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "아주대학교",
-    "department": "행정학과",
-    "category": "행정학",
-    "group": "다",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "아주대학교",
-    "department": "화학공학과",
-    "category": "화학공학",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 85
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "안양대학교",
@@ -21884,221 +21480,77 @@
     "department": "간호학부",
     "category": "간호학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "이화여자대학교",
     "department": "계열별 통합선발(인문)",
     "category": "자유전공",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "이화여자대학교",
     "department": "계열별 통합선발(자연)",
     "category": "자유전공",
     "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "이화여자대학교",
-    "department": "과학교육과",
-    "category": "과학교육",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 89
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "이화여자대학교",
     "department": "교육공학과",
     "category": "교육공학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "이화여자대학교",
     "department": "교육학과",
     "category": "교육학",
     "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "이화여자대학교",
-    "department": "국어교육과",
-    "category": "국어교육",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 89
-      }
-    ]
-  },
-  {
-    "university": "이화여자대학교",
-    "department": "뇌·인지과학부(인문)",
-    "category": "뇌·인지과학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 91
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "이화여자대학교",
     "department": "뇌·인지과학부(자연)",
     "category": "뇌·인지과학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "이화여자대학교",
     "department": "사회과교육과",
     "category": "사회교육",
     "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "이화여자대학교",
-    "department": "수학교육과",
-    "category": "수학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 89
-      }
-    ]
-  },
-  {
-    "university": "이화여자대학교",
-    "department": "약학부 미래산업약학전공",
-    "category": "약학",
-    "group": "가",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "이화여자대학교",
-    "department": "약학부 약학전공",
-    "category": "약학",
-    "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "이화여자대학교",
     "department": "영어교육과",
     "category": "영어영문학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "이화여자대학교",
     "department": "유아교육과",
     "category": "유아교육",
     "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "이화여자대학교",
-    "department": "융합전자반도체공학부 지능형반도체공학전공",
-    "category": "반도체공학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 87
-      }
-    ]
-  },
-  {
-    "university": "이화여자대학교",
-    "department": "의예과(인문)",
-    "category": "의학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 98
-      }
-    ]
-  },
-  {
-    "university": "이화여자대학교",
-    "department": "의예과(자연)",
-    "category": "의학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 98
-      }
-    ]
-  },
-  {
-    "university": "이화여자대학교",
-    "department": "인공지능데이터사이언스학부(인문)",
-    "category": "인공지능",
-    "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 87
-      }
-    ]
-  },
-  {
-    "university": "이화여자대학교",
-    "department": "인공지능데이터사이언스학부(자연)",
-    "category": "인공지능",
-    "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 89
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "이화여자대학교",
     "department": "인문계열",
     "category": "자유전공",
     "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "이화여자대학교",
-    "department": "초등교육과",
-    "category": "초등교육",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 92
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "이화여자대학교",
     "department": "특수교육과",
     "category": "특수교육",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "인제대학교",
@@ -22285,14 +21737,14 @@
     "department": "간호학과",
     "category": "간호학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "인하대학교",
     "department": "건축학부",
     "category": "건축학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "인하대학교",
@@ -22323,30 +21775,17 @@
   },
   {
     "university": "인하대학교",
-    "department": "고분자공학과",
-    "category": "고분자공학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 83
-      }
-    ]
-  },
-  {
-    "university": "인하대학교",
     "department": "공간정보공학과",
     "category": "공간정보공학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "인하대학교",
     "department": "공학융합학부",
     "category": "자유전공",
     "group": "나",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "인하대학교",
@@ -22392,40 +21831,14 @@
     "department": "기계공학과",
     "category": "기계공학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "인하대학교",
-    "department": "데이터사이언스학과",
-    "category": "데이터사이언스",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 87
-      }
-    ]
-  },
-  {
-    "university": "인하대학교",
-    "department": "바이오식품공학과",
-    "category": "식품공학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 83
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "인하대학교",
     "department": "반도체시스템공학과",
     "category": "반도체공학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "인하대학교",
@@ -22442,82 +21855,17 @@
   },
   {
     "university": "인하대학교",
-    "department": "사회인프라공학과",
-    "category": "건설공학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 83
-      }
-    ]
-  },
-  {
-    "university": "인하대학교",
-    "department": "산업경영공학과",
-    "category": "산업공학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 85
-      }
-    ]
-  },
-  {
-    "university": "인하대학교",
-    "department": "생명공학과",
-    "category": "생명공학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 85
-      }
-    ]
-  },
-  {
-    "university": "인하대학교",
     "department": "생명과학과",
     "category": "생명과학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "인하대학교",
-    "department": "수학교육과",
-    "category": "수학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 85
-      }
-    ]
-  },
-  {
-    "university": "인하대학교",
-    "department": "스마트모빌리티공학과",
-    "category": "자동차공학",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 85
-      }
-    ]
+    "reason": "newUnit"
   },
   {
     "university": "인하대학교",
     "department": "신소재공학과",
     "category": "신소재공학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "인하대학교",
@@ -22537,7 +21885,7 @@
     "department": "에너지자원공학과",
     "category": "에너지공학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "인하대학교",
@@ -22554,23 +21902,10 @@
   },
   {
     "university": "인하대학교",
-    "department": "의예과",
-    "category": "의학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 99
-      }
-    ]
-  },
-  {
-    "university": "인하대학교",
     "department": "인공지능공학과",
     "category": "인공지능",
     "group": "다",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "인하대학교",
@@ -22581,64 +21916,31 @@
   },
   {
     "university": "인하대학교",
-    "department": "자유전공융합학부(자연)",
-    "category": "자유전공",
-    "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "인하대학교",
     "department": "전기전자공학부",
     "category": "전기전자공학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "인하대학교",
-    "department": "조선해양공학과",
-    "category": "조선공학",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 83
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "인하대학교",
     "department": "첨단바이오의약학과",
     "category": "약학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "인하대학교",
-    "department": "컴퓨터공학과",
-    "category": "컴퓨터공학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 81
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "인하대학교",
     "department": "항공우주공학과",
     "category": "항공우주공학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "인하대학교",
     "department": "환경공학과",
     "category": "환경공학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "전남대학교",
@@ -26999,185 +26301,52 @@
   },
   {
     "university": "한국외국어대학교",
-    "campus": "글로벌캠퍼스",
-    "department": "AI융합대학(글로벌)[통합모집]",
-    "category": "자유전공",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 77
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
     "department": "AI융합대학(서울)[통합모집]",
     "category": "자유전공",
     "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "newUnit"
   },
   {
     "university": "한국외국어대학교",
     "department": "ELLT학과",
     "category": "영어영문학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "한국외국어대학교",
-    "campus": "글로벌캠퍼스",
-    "department": "Finance & AI융합학부",
-    "category": "인공지능",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 77
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "한국외국어대학교",
     "department": "Language & AI융합학부",
     "category": "Language&AI융합",
     "group": "다",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "한국외국어대학교",
-    "department": "Language & Diplomacy학부",
-    "category": "Language&Diplomacy",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 91
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "한국외국어대학교",
     "department": "Language & Trade학부",
     "category": "Language&Trade",
     "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "한국외국어대학교",
     "department": "Social Science & AI융합학부",
     "category": "인공지능",
     "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "한국외국어대학교",
-    "department": "경영학부",
-    "category": "경영학",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 91
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "한국외국어대학교",
     "department": "경제학부",
     "category": "경제학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "한국외국어대학교",
-    "department": "국제통상학과",
-    "category": "국제통상학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 90
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "department": "국제학부",
-    "category": "국제학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 91
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "department": "네덜란드어과",
-    "category": "네덜란드어문학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 87
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "department": "노어과",
-    "category": "러시아어문학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 89
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "department": "독일어과",
-    "category": "독어독문학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 90
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "campus": "글로벌캠퍼스",
-    "department": "디지털콘텐츠학부",
-    "category": "디지털콘텐츠",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 76
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "한국외국어대학교",
     "department": "미디어커뮤니케이션학부",
     "category": "미디어학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "한국외국어대학교",
@@ -27185,7 +26354,7 @@
     "department": "바이오메디컬공학부",
     "category": "바이오메디컬",
     "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "한국외국어대학교",
@@ -27193,289 +26362,21 @@
     "department": "사학과",
     "category": "역사학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "한국외국어대학교",
-    "department": "사회과학대학[통합모집]",
-    "category": "자유전공",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 91
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "campus": "글로벌캠퍼스",
-    "department": "산업경영공학과",
-    "category": "산업공학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 76
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "campus": "글로벌캠퍼스",
-    "department": "생명공학과",
-    "category": "생명공학",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 79
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "campus": "글로벌캠퍼스",
-    "department": "수학과",
-    "category": "수학",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 79
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "department": "스칸디나비아어과",
-    "category": "스칸디나비아어문학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 86
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "department": "스페인어과",
-    "category": "스페인어문학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 89
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "department": "아랍어과",
-    "category": "아랍어문학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 89
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "department": "영미문학·문화학과",
-    "category": "영어영문학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 89
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "한국외국어대학교",
     "department": "영어교육과",
     "category": "영어영문학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "한국외국어대학교",
-    "department": "영어통번역학과",
-    "category": "영어영문학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 85
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "department": "이탈리아어과",
-    "category": "이탈리아어문학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 91
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "campus": "글로벌캠퍼스",
-    "department": "인문대학[통합모집]",
-    "category": "인문대학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 76
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "department": "일본언어문화학부",
-    "category": "일본학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 89
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "campus": "글로벌캠퍼스",
-    "department": "자연과학대학[통합모집]",
-    "category": "자유전공",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 78
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "campus": "글로벌캠퍼스",
-    "department": "자유전공학부(글로벌)",
-    "category": "자유전공",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 79
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "department": "자유전공학부(서울)",
-    "category": "자유전공",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 88
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "department": "정치외교학과",
-    "category": "정치학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 91
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "department": "중국언어문화학부",
-    "category": "중국학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 90
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "department": "중국외교통상학부",
-    "category": "중국학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 86
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "campus": "글로벌캠퍼스",
-    "department": "철학과",
-    "category": "철학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 78
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "campus": "글로벌캠퍼스",
-    "department": "컴퓨터공학부",
-    "category": "컴퓨터공학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 75
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "한국외국어대학교",
     "department": "태국학과",
     "category": "지역학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "한국외국어대학교",
@@ -27483,80 +26384,14 @@
     "department": "통계학과",
     "category": "통계학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "한국외국어대학교",
-    "department": "포르투갈어과",
-    "category": "포르투갈어문학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 88
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "department": "프랑스어학부",
-    "category": "불어불문학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 90
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "한국외국어대학교",
     "department": "한국어교육과",
     "category": "한국어학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "한국외국어대학교",
-    "department": "핵심외국어계열",
-    "category": "자유전공",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 88
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "department": "행정학과",
-    "category": "행정학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 88
-      }
-    ]
-  },
-  {
-    "university": "한국외국어대학교",
-    "campus": "글로벌캠퍼스",
-    "department": "화학과",
-    "category": "화학",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 76
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "한국체육대학교",
@@ -28223,91 +27058,10 @@
   },
   {
     "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "ICT융합학부",
-    "category": "IT융합",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 82.17
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "LIONS자율전공학부(전계열)",
-    "category": "자유전공",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 82.5
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
-    "department": "간호학과",
-    "category": "간호학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 94
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
     "department": "건설환경공학과",
     "category": "건설공학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "건설환경공학과",
-    "category": "건설공학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 81.5
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
-    "department": "건축공학부",
-    "category": "건축공학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 93
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
-    "department": "건축학부(5년제)",
-    "category": "건축학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 90
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "한양대학교",
@@ -28315,7 +27069,7 @@
     "department": "건축학부(건축공학전공)",
     "category": "건축학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "한양대학교",
@@ -28323,7 +27077,7 @@
     "department": "건축학부(건축학전공)",
     "category": "건축학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "한양대학교",
@@ -28331,47 +27085,6 @@
     "category": "경영학",
     "group": "나",
     "reason": "formulaUnsupported"
-  },
-  {
-    "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "경영학부",
-    "category": "경영학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 81.17
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
-    "department": "경제금융학부",
-    "category": "경제학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 93
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "경제학부",
-    "category": "경제학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 81.67
-      }
-    ]
   },
   {
     "university": "한양대학교",
@@ -28402,23 +27115,10 @@
   },
   {
     "university": "한양대학교",
-    "department": "교육공학과",
-    "category": "교육공학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 89
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
     "department": "교육학과",
     "category": "교육학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "한양대학교",
@@ -28426,34 +27126,21 @@
     "department": "교통·물류공학과",
     "category": "교통공학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "한양대학교",
-    "department": "국어교육과",
-    "category": "국어교육",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 93
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "한양대학교",
     "department": "국어국문학과",
     "category": "국어국문학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "한양대학교",
     "department": "국제학부",
     "category": "국제학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "한양대학교",
@@ -28475,14 +27162,14 @@
     "department": "기계공학과",
     "category": "기계공학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "한양대학교",
     "department": "기계공학부",
     "category": "기계공학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "한양대학교",
@@ -28494,19 +27181,6 @@
       {
         "year": 2026,
         "cut70": 92
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
-    "department": "도시공학과",
-    "category": "도시공학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 91
       }
     ]
   },
@@ -28524,7 +27198,7 @@
     "department": "로봇공학과",
     "category": "로봇공학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "한양대학교",
@@ -28551,19 +27225,6 @@
       {
         "year": 2026,
         "cut70": 80.67
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
-    "department": "물리학과",
-    "category": "물리학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 92
       }
     ]
   },
@@ -28610,24 +27271,10 @@
   {
     "university": "한양대학교",
     "campus": "ERICA캠퍼스",
-    "department": "바이오신약융합학부",
-    "category": "제약학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 81.5
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
     "department": "바이오신약융합학부(바이오나노공학전공)",
     "category": "제약학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "한양대학교",
@@ -28635,21 +27282,7 @@
     "department": "바이오신약융합학부(분자의약전공)",
     "category": "제약학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "배터리소재화학공학과",
-    "category": "배터리공학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 81.67
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "한양대학교",
@@ -28657,60 +27290,7 @@
     "department": "보험계리학과",
     "category": "보험학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "한양대학교",
-    "department": "사학과",
-    "category": "역사학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 87
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
-    "department": "사회학과",
-    "category": "사회학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 93
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "산업경영공학과",
-    "category": "산업공학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 82.5
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
-    "department": "산업공학과",
-    "category": "산업공학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 91
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "한양대학교",
@@ -28744,7 +27324,7 @@
     "department": "수리데이터사이언스학과",
     "category": "데이터사이언스",
     "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "한양대학교",
@@ -28752,19 +27332,6 @@
     "category": "수학",
     "group": "나",
     "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 93
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
-    "department": "수학교육과",
-    "category": "수학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
     "percentileCuts": [
       {
         "year": 2026,
@@ -28788,19 +27355,6 @@
   },
   {
     "university": "한양대학교",
-    "department": "식품영양학과",
-    "category": "식품영양학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 92
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
     "department": "신소재공학부",
     "category": "신소재공학",
     "group": "나",
@@ -28817,21 +27371,7 @@
     "department": "실내건축디자인학과",
     "category": "실내건축",
     "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "약학과",
-    "category": "약학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 97
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "한양대학교",
@@ -28852,33 +27392,7 @@
     "department": "에너지바이오학과",
     "category": "에너지공학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "한양대학교",
-    "department": "영어교육과",
-    "category": "영어영문학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 90
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
-    "department": "영어영문학과",
-    "category": "영어영문학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 93
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "한양대학교",
@@ -28890,19 +27404,6 @@
       {
         "year": 2026,
         "cut70": 94
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
-    "department": "의류학과",
-    "category": "의류학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 93
       }
     ]
   },
@@ -28925,7 +27426,7 @@
     "department": "인공지능학과",
     "category": "인공지능",
     "group": "나",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "한양대학교",
@@ -28933,46 +27434,7 @@
     "department": "전자공학부",
     "category": "전자공학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "한양대학교",
-    "department": "정치외교학과",
-    "category": "정치학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 92
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
-    "department": "중어중문학과",
-    "category": "중어중문학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 90
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
-    "department": "철학과",
-    "category": "철학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 92
-      }
-    ]
+    "reason": "noPublicResults"
   },
   {
     "university": "한양대학교",
@@ -28990,38 +27452,10 @@
   {
     "university": "한양대학교",
     "campus": "ERICA캠퍼스",
-    "department": "컴퓨터학부",
-    "category": "컴퓨터공학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 82.33
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "컴퓨터학부(지능형클라우드전공)",
-    "category": "컴퓨터공학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 83.17
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
     "department": "컴퓨터학부(컴퓨터전공)",
     "category": "컴퓨터공학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "noPublicResults"
   },
   {
     "university": "한양대학교",
@@ -29029,19 +27463,6 @@
     "category": "경영학",
     "group": "나",
     "reason": "formulaUnsupported"
-  },
-  {
-    "university": "한양대학교",
-    "department": "한양인터칼리지학부",
-    "category": "한양인터칼리지",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 92
-      }
-    ]
   },
   {
     "university": "한양대학교",
@@ -29066,19 +27487,6 @@
       {
         "year": 2026,
         "cut70": 96
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
-    "department": "화학과",
-    "category": "화학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 93
       }
     ]
   },

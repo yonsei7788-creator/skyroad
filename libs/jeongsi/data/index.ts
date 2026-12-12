@@ -188,6 +188,9 @@ const conversionFormulaSchema = z.object({
       url: z.string().optional(),
     })
     .optional(),
+  inquiryBaseMaxByTrack: z
+    .object({ science: z.number(), social: z.number() })
+    .optional(),
   english: z.union([
     z.object({
       type: z.literal("ratioIncluded"),

@@ -1,7 +1,7 @@
 {
   "sourceFile": "정시_입시자료.xlsx",
-  "sourceSha256": "ebf5b1feb942d6604f806179059dcb40fb26966d3b0658a171f9ae34854746f8",
-  "generatedAt": "2026-10-26",
+  "sourceSha256": "359c04bf34b10c22e6d758b6a93297a9fa62e0e98d98fccb5112d6eb84963663",
+  "generatedAt": "2026-12-12",
   "admissionYear": 2027,
   "counts": {
     "universities": 217,
@@ -9,12 +9,13 @@
     "formulas": 2519,
     "english-tables": 758,
     "history-tables": 478,
-    "converted-standard-tables": 72,
-    "bonuses": 1076,
+    "converted-standard-tables": 79,
+    "bonuses": 996,
     "grade-score-tables": 47,
+    "standard-max": 25,
     "competitions": 24524,
     "result-scores": 26226,
     "changes": 2425,
-    "sources": 9305
+    "sources": 9336
   }
 }

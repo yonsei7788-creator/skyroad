@@ -239,7 +239,12 @@ const composeSlotReason = (
   return [
     describePlacement(slot, tier),
     // 같은 환산식을 쓰는 원서끼리 같은 문장이 되지 않게 대학 이름을 앞에 둔다
-    favorable ? `${slot.plan.university} 환산식에서는 ${favorable.text}` : null,
+    favorable
+      ? `${slot.plan.university} 환산식에서는 ${favorable.text.replace(
+          "이 점수가 없었다면",
+          `이 점수가 없었다면 ${slot.plan.university}는`
+        )}`
+      : null,
     describeAboveHigherCut(slot, tier),
     unfavorable ? describeUnfavorable(unfavorable.text, slot) : null,
     ...describeKeyVariables(slot),

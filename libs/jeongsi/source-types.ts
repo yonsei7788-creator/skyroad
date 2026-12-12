@@ -293,6 +293,20 @@ export interface SourceConvertedTable {
   note?: string;
 }
 
+// ─── 35_수능표준점수최고점 → standard-max.json ───
+
+export interface SourceStandardMax {
+  year: number;
+  /** 국어 · 수학 · 사회탐구 · 과학탐구 · 직업탐구 */
+  area: string;
+  /** 국어·수학은 "전체", 탐구는 과목명(평가원 표기) */
+  subject: string;
+  highest: SourceNumber;
+  status?: string;
+  sourceId?: string;
+  checkedAt?: string;
+}
+
 // ─── 34_가산점 → bonuses.json ───
 
 export interface SourceBonus {

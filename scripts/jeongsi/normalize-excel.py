@@ -359,6 +359,17 @@ GRADE_SCORE_MAP_TAIL = [
     ("확인일", "checkedAt", "d"),
 ]
 
+STANDARD_MAX_MAP = [
+    ("학년도", "year", "n"),
+    ("영역", "area", "s"),
+    ("과목", "subject", "s"),
+    ("표준점수 최고점", "highest", "n"),
+    ("자료상태", "status", "s"),
+    ("출처URL", "sourceUrl", "s"),
+    ("출처 문서·쪽", "sourceDoc", "s"),
+    ("확인일", "checkedAt", "d"),
+]
+
 COMPETITION_MAP = [
     ("모집단위ID", "unitId", "s"),
     ("입결학년도", "year", "n"),
@@ -553,6 +564,10 @@ def main():
             ("converted-standard-tables", build_converted_tables(workbook)),
             ("bonuses", build_simple(workbook, "34_가산점", BONUS_MAP)),
             ("grade-score-tables", build_grade_score_tables(workbook)),
+            (
+                "standard-max",
+                build_simple(workbook, "35_수능표준점수최고점", STANDARD_MAX_MAP),
+            ),
             (
                 "competitions",
                 build_simple(workbook, "40_입결_경쟁충원", COMPETITION_MAP),

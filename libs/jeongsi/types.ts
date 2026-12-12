@@ -283,6 +283,11 @@ export interface ConversionFormula {
    * 이 필드가 생기기 전 데이터에는 없다(그때는 "환산점수 확인 필요").
    */
   convertedStandardTableSource?: ConvertedTableSource;
+  /**
+   * 탐구 분모가 과목 계열 표마다 다른 대학(원문: "과목이 속한 계열 표의 최고점").
+   * 있으면 과목마다 자기 계열 최고점으로 나눈다. baseMax.inquiry 는 두 값 중 큰 값.
+   */
+  inquiryBaseMaxByTrack?: { science: number; social: number };
   english: EnglishPolicy;
   history: HistoryPolicy;
   bonus?: BonusPolicy;

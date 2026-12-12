@@ -4081,6 +4081,132 @@
     }
   },
   {
+    "planKey": "서강대학교-영문학부-나",
+    "admissionYear": 2026,
+    "university": "서강대학교",
+    "department": "영문학부",
+    "group": "나",
+    "quota": 30,
+    "competitionRate": 4.63,
+    "additionalPassCount": 36,
+    "cut70": {
+      "metric": "percentile",
+      "value": 93
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 93
+    }
+  },
+  {
+    "planKey": "서강대학교-지식융합미디어학부-나",
+    "admissionYear": 2026,
+    "university": "서강대학교",
+    "department": "지식융합미디어학부",
+    "group": "나",
+    "quota": 23,
+    "competitionRate": 4.48,
+    "additionalPassCount": 35,
+    "cut70": {
+      "metric": "percentile",
+      "value": 89
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 91
+    }
+  },
+  {
+    "planKey": "서강대학교-수학과-나",
+    "admissionYear": 2026,
+    "university": "서강대학교",
+    "department": "수학과",
+    "group": "나",
+    "quota": 17,
+    "competitionRate": 6.29,
+    "additionalPassCount": 18,
+    "cut70": {
+      "metric": "percentile",
+      "value": 86
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 89
+    }
+  },
+  {
+    "planKey": "서강대학교-물리학과-나",
+    "admissionYear": 2026,
+    "university": "서강대학교",
+    "department": "물리학과",
+    "group": "나",
+    "quota": 16,
+    "competitionRate": 4,
+    "additionalPassCount": 23,
+    "cut70": {
+      "metric": "percentile",
+      "value": 89
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 93
+    }
+  },
+  {
+    "planKey": "서강대학교-생명과학과-나",
+    "admissionYear": 2026,
+    "university": "서강대학교",
+    "department": "생명과학과",
+    "group": "나",
+    "quota": 17,
+    "competitionRate": 5,
+    "additionalPassCount": 25,
+    "cut70": {
+      "metric": "percentile",
+      "value": 89
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 91
+    }
+  },
+  {
+    "planKey": "서강대학교-시스템반도체공학과-나",
+    "admissionYear": 2026,
+    "university": "서강대학교",
+    "department": "시스템반도체공학과",
+    "group": "나",
+    "quota": 10,
+    "competitionRate": 9,
+    "additionalPassCount": 7,
+    "cut70": {
+      "metric": "percentile",
+      "value": 95
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 95
+    }
+  },
+  {
+    "planKey": "서강대학교-AI기반자유전공학부-다",
+    "admissionYear": 2026,
+    "university": "서강대학교",
+    "department": "AI기반자유전공학부",
+    "group": "다",
+    "quota": 35,
+    "competitionRate": 28.57,
+    "additionalPassCount": 300,
+    "cut70": {
+      "metric": "percentile",
+      "value": 90
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 94
+    }
+  },
+  {
     "planKey": "서경대학교-자유전공학부-가",
     "admissionYear": 2026,
     "university": "서경대학교",
@@ -5545,26 +5671,6 @@
     }
   },
   {
-    "planKey": "세종대학교-자유전공학부-다",
-    "admissionYear": 2026,
-    "university": "세종대학교",
-    "department": "자유전공학부",
-    "group": "다",
-    "quota": 44,
-    "competitionRate": 14.5,
-    "additionalPassCount": 89,
-    "cut70": {
-      "metric": "convertedScore",
-      "value": 711.62,
-      "bonusIncluded": true
-    },
-    "cut50": {
-      "metric": "convertedScore",
-      "value": 713.11,
-      "bonusIncluded": true
-    }
-  },
-  {
     "planKey": "세종대학교-스마트생명산업융합학과-나",
     "admissionYear": 2026,
     "university": "세종대학교",
@@ -5615,6 +5721,96 @@
     "cut50": {
       "metric": "percentile",
       "value": 85
+    }
+  },
+  {
+    "planKey": "숙명여자대학교-생명시스템학부-가",
+    "admissionYear": 2026,
+    "university": "숙명여자대학교",
+    "department": "생명시스템학부",
+    "group": "가",
+    "quota": 13,
+    "competitionRate": 6.46,
+    "additionalPassCount": 11,
+    "cut70": {
+      "metric": "percentile",
+      "value": 85
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 87
+    }
+  },
+  {
+    "planKey": "숙명여자대학교-수학과-가",
+    "admissionYear": 2026,
+    "university": "숙명여자대학교",
+    "department": "수학과",
+    "group": "가",
+    "quota": 11,
+    "competitionRate": 4.5,
+    "additionalPassCount": 13,
+    "cut70": {
+      "metric": "percentile",
+      "value": 85
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 85
+    }
+  },
+  {
+    "planKey": "숙명여자대학교-소프트웨어학부 데이터사이언스전공-가",
+    "admissionYear": 2026,
+    "university": "숙명여자대학교",
+    "department": "소프트웨어학부 데이터사이언스전공",
+    "group": "가",
+    "quota": 9,
+    "competitionRate": 6.5,
+    "additionalPassCount": 2,
+    "cut70": {
+      "metric": "percentile",
+      "value": 83
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 92
+    }
+  },
+  {
+    "planKey": "숙명여자대학교-의류학과-가",
+    "admissionYear": 2026,
+    "university": "숙명여자대학교",
+    "department": "의류학과",
+    "group": "가",
+    "quota": 8,
+    "competitionRate": 4.13,
+    "additionalPassCount": 3,
+    "cut70": {
+      "metric": "percentile",
+      "value": 88
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 88
+    }
+  },
+  {
+    "planKey": "숙명여자대학교-자유전공학부-나",
+    "admissionYear": 2026,
+    "university": "숙명여자대학교",
+    "department": "자유전공학부",
+    "group": "나",
+    "quota": 294,
+    "competitionRate": 3.18,
+    "additionalPassCount": 132,
+    "cut70": {
+      "metric": "percentile",
+      "value": 81
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 88
     }
   },
   {
@@ -6084,6 +6280,205 @@
     }
   },
   {
+    "planKey": "이화여자대학교-융합전자반도체공학부 지능형반도체공학전공-나",
+    "admissionYear": 2026,
+    "university": "이화여자대학교",
+    "department": "융합전자반도체공학부 지능형반도체공학전공",
+    "group": "나",
+    "quota": 36,
+    "competitionRate": 3.78,
+    "additionalPassCount": 8,
+    "cut70": {
+      "metric": "percentile",
+      "value": 87
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 92
+    }
+  },
+  {
+    "planKey": "이화여자대학교-초등교육과-가",
+    "admissionYear": 2026,
+    "university": "이화여자대학교",
+    "department": "초등교육과",
+    "group": "가",
+    "quota": 17,
+    "competitionRate": 5.29,
+    "additionalPassCount": 24,
+    "cut70": {
+      "metric": "percentile",
+      "value": 92
+    }
+  },
+  {
+    "planKey": "이화여자대학교-국어교육과-가",
+    "admissionYear": 2026,
+    "university": "이화여자대학교",
+    "department": "국어교육과",
+    "group": "가",
+    "quota": 12,
+    "competitionRate": 5.25,
+    "additionalPassCount": 9,
+    "cut70": {
+      "metric": "percentile",
+      "value": 89
+    }
+  },
+  {
+    "planKey": "이화여자대학교-과학교육과-나",
+    "admissionYear": 2026,
+    "university": "이화여자대학교",
+    "department": "과학교육과",
+    "group": "나",
+    "quota": 42,
+    "competitionRate": 3.38,
+    "additionalPassCount": 23,
+    "cut70": {
+      "metric": "percentile",
+      "value": 89
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 89
+    }
+  },
+  {
+    "planKey": "이화여자대학교-수학교육과-가",
+    "admissionYear": 2026,
+    "university": "이화여자대학교",
+    "department": "수학교육과",
+    "group": "가",
+    "quota": 13,
+    "competitionRate": 5.77,
+    "additionalPassCount": 14,
+    "cut70": {
+      "metric": "percentile",
+      "value": 89
+    }
+  },
+  {
+    "planKey": "이화여자대학교-의예과(인문)-나",
+    "admissionYear": 2026,
+    "university": "이화여자대학교",
+    "department": "의예과(인문)",
+    "group": "나",
+    "quota": 8,
+    "competitionRate": 4.38,
+    "cut70": {
+      "metric": "percentile",
+      "value": 98
+    }
+  },
+  {
+    "planKey": "이화여자대학교-의예과(자연)-나",
+    "admissionYear": 2026,
+    "university": "이화여자대학교",
+    "department": "의예과(자연)",
+    "group": "나",
+    "quota": 45,
+    "competitionRate": 2.69,
+    "additionalPassCount": 3,
+    "cut70": {
+      "metric": "percentile",
+      "value": 98
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 99
+    }
+  },
+  {
+    "planKey": "이화여자대학교-약학부 약학전공-가",
+    "admissionYear": 2026,
+    "university": "이화여자대학교",
+    "department": "약학부 약학전공",
+    "group": "나",
+    "quota": 70,
+    "competitionRate": 4,
+    "additionalPassCount": 43,
+    "cut70": {
+      "metric": "percentile",
+      "value": 96
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 97
+    }
+  },
+  {
+    "planKey": "이화여자대학교-약학부 미래산업약학전공-가",
+    "admissionYear": 2026,
+    "university": "이화여자대학교",
+    "department": "약학부 미래산업약학전공",
+    "group": "나",
+    "quota": 20,
+    "competitionRate": 4.85,
+    "additionalPassCount": 2,
+    "cut70": {
+      "metric": "percentile",
+      "value": 95
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 97
+    }
+  },
+  {
+    "planKey": "이화여자대학교-뇌·인지과학부(인문)-나",
+    "admissionYear": 2026,
+    "university": "이화여자대학교",
+    "department": "뇌·인지과학부(인문)",
+    "group": "나",
+    "quota": 5,
+    "competitionRate": 8.8,
+    "additionalPassCount": 2,
+    "cut70": {
+      "metric": "percentile",
+      "value": 91
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 92
+    }
+  },
+  {
+    "planKey": "이화여자대학교-인공지능데이터사이언스학부(인문)-다",
+    "admissionYear": 2026,
+    "university": "이화여자대학교",
+    "department": "인공지능데이터사이언스학부(인문)",
+    "group": "다",
+    "quota": 22,
+    "competitionRate": 15.77,
+    "additionalPassCount": 149,
+    "cut70": {
+      "metric": "percentile",
+      "value": 87
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 89
+    }
+  },
+  {
+    "planKey": "이화여자대학교-인공지능데이터사이언스학부(자연)-다",
+    "admissionYear": 2026,
+    "university": "이화여자대학교",
+    "department": "인공지능데이터사이언스학부(자연)",
+    "group": "다",
+    "quota": 50,
+    "competitionRate": 10.8,
+    "additionalPassCount": 146,
+    "cut70": {
+      "metric": "percentile",
+      "value": 89
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 91
+    }
+  },
+  {
     "planKey": "중앙대학교-문헌정보학과-나",
     "admissionYear": 2026,
     "university": "중앙대학교",
@@ -6506,6 +6901,391 @@
     }
   },
   {
+    "planKey": "한국외국어대학교-영미문학·문화학과-나",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "영미문학·문화학과",
+    "group": "나",
+    "quota": 11,
+    "competitionRate": 4.55,
+    "additionalPassCount": 2,
+    "cut70": {
+      "metric": "percentile",
+      "value": 89
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 89
+    }
+  },
+  {
+    "planKey": "한국외국어대학교-영어통번역학과-나",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "영어통번역학과",
+    "group": "나",
+    "quota": 11,
+    "competitionRate": 3.91,
+    "additionalPassCount": 4,
+    "cut70": {
+      "metric": "percentile",
+      "value": 85
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 89
+    }
+  },
+  {
+    "planKey": "한국외국어대학교-프랑스어학부-나",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "프랑스어학부",
+    "group": "나",
+    "quota": 14,
+    "competitionRate": 5.21,
+    "additionalPassCount": 3,
+    "cut70": {
+      "metric": "percentile",
+      "value": 90
+    }
+  },
+  {
+    "planKey": "한국외국어대학교-독일어과-나",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "독일어과",
+    "group": "나",
+    "quota": 22,
+    "competitionRate": 5.09,
+    "additionalPassCount": 4,
+    "cut70": {
+      "metric": "percentile",
+      "value": 90
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 90
+    }
+  },
+  {
+    "planKey": "한국외국어대학교-노어과-나",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "노어과",
+    "group": "나",
+    "quota": 12,
+    "competitionRate": 5.17,
+    "additionalPassCount": 3,
+    "cut70": {
+      "metric": "percentile",
+      "value": 89
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 91
+    }
+  },
+  {
+    "planKey": "한국외국어대학교-스페인어과-나",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "스페인어과",
+    "group": "나",
+    "quota": 23,
+    "competitionRate": 4.26,
+    "additionalPassCount": 13,
+    "cut70": {
+      "metric": "percentile",
+      "value": 89
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 89
+    }
+  },
+  {
+    "planKey": "한국외국어대학교-이탈리아어과-나",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "이탈리아어과",
+    "group": "나",
+    "quota": 5,
+    "competitionRate": 11,
+    "additionalPassCount": 1,
+    "cut70": {
+      "metric": "percentile",
+      "value": 91
+    }
+  },
+  {
+    "planKey": "한국외국어대학교-포르투갈어과-나",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "포르투갈어과",
+    "group": "나",
+    "quota": 5,
+    "competitionRate": 8.2,
+    "cut70": {
+      "metric": "percentile",
+      "value": 88
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 88
+    }
+  },
+  {
+    "planKey": "한국외국어대학교-네덜란드어과-나",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "네덜란드어과",
+    "group": "나",
+    "quota": 6,
+    "competitionRate": 14.17,
+    "additionalPassCount": 1,
+    "cut70": {
+      "metric": "percentile",
+      "value": 87
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 88
+    }
+  },
+  {
+    "planKey": "한국외국어대학교-스칸디나비아어과-나",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "스칸디나비아어과",
+    "group": "나",
+    "quota": 5,
+    "competitionRate": 8.2,
+    "additionalPassCount": 1,
+    "cut70": {
+      "metric": "percentile",
+      "value": 86
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 87
+    }
+  },
+  {
+    "planKey": "한국외국어대학교-핵심외국어계열-나",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "핵심외국어계열",
+    "group": "나",
+    "quota": 54,
+    "competitionRate": 3.78,
+    "additionalPassCount": 23,
+    "cut70": {
+      "metric": "percentile",
+      "value": 88
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 89
+    }
+  },
+  {
+    "planKey": "한국외국어대학교-아랍어과-가",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "아랍어과",
+    "group": "가",
+    "quota": 14,
+    "competitionRate": 4.46,
+    "additionalPassCount": 9,
+    "cut70": {
+      "metric": "percentile",
+      "value": 89
+    }
+  },
+  {
+    "planKey": "한국외국어대학교-중국언어문화학부-가",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "중국언어문화학부",
+    "group": "가",
+    "quota": 13,
+    "competitionRate": 4.85,
+    "additionalPassCount": 6,
+    "cut70": {
+      "metric": "percentile",
+      "value": 90
+    }
+  },
+  {
+    "planKey": "한국외국어대학교-중국외교통상학부-나",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "중국외교통상학부",
+    "group": "나",
+    "quota": 11,
+    "competitionRate": 4.55,
+    "additionalPassCount": 7,
+    "cut70": {
+      "metric": "percentile",
+      "value": 86
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 88
+    }
+  },
+  {
+    "planKey": "한국외국어대학교-일본언어문화학부-가",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "일본언어문화학부",
+    "group": "가",
+    "quota": 11,
+    "competitionRate": 5.27,
+    "additionalPassCount": 15,
+    "cut70": {
+      "metric": "percentile",
+      "value": 89
+    }
+  },
+  {
+    "planKey": "한국외국어대학교-정치외교학과-나",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "정치외교학과",
+    "group": "나",
+    "quota": 10,
+    "competitionRate": 4.4,
+    "additionalPassCount": 10,
+    "cut70": {
+      "metric": "percentile",
+      "value": 91
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 91
+    }
+  },
+  {
+    "planKey": "한국외국어대학교-행정학과-나",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "행정학과",
+    "group": "나",
+    "quota": 11,
+    "competitionRate": 5.18,
+    "additionalPassCount": 8,
+    "cut70": {
+      "metric": "percentile",
+      "value": 88
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 90
+    }
+  },
+  {
+    "planKey": "한국외국어대학교-사회과학대학[통합모집]-나",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "사회과학대학[통합모집]",
+    "group": "나",
+    "quota": 31,
+    "competitionRate": 5.23,
+    "additionalPassCount": 26,
+    "cut70": {
+      "metric": "percentile",
+      "value": 91
+    }
+  },
+  {
+    "planKey": "한국외국어대학교-국제통상학과-나",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "국제통상학과",
+    "group": "나",
+    "quota": 10,
+    "competitionRate": 5.9,
+    "additionalPassCount": 11,
+    "cut70": {
+      "metric": "percentile",
+      "value": 90
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 92
+    }
+  },
+  {
+    "planKey": "한국외국어대학교-경영학부-다",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "경영학부",
+    "group": "다",
+    "quota": 52,
+    "competitionRate": 10.98,
+    "additionalPassCount": 204,
+    "cut70": {
+      "metric": "percentile",
+      "value": 91
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 91
+    }
+  },
+  {
+    "planKey": "한국외국어대학교-국제학부-가",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "국제학부",
+    "group": "가",
+    "quota": 8,
+    "competitionRate": 5.75,
+    "additionalPassCount": 13,
+    "cut70": {
+      "metric": "percentile",
+      "value": 91
+    }
+  },
+  {
+    "planKey": "한국외국어대학교-Language & Diplomacy학부-나",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "Language & Diplomacy학부",
+    "group": "나",
+    "quota": 14,
+    "competitionRate": 5.64,
+    "additionalPassCount": 13,
+    "cut70": {
+      "metric": "percentile",
+      "value": 91
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 91
+    }
+  },
+  {
+    "planKey": "한국외국어대학교-자유전공학부(서울)-다",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "자유전공학부(서울)",
+    "group": "다",
+    "quota": 30,
+    "competitionRate": 19.14,
+    "additionalPassCount": 212,
+    "cut70": {
+      "metric": "percentile",
+      "value": 88
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 92
+    }
+  },
+  {
     "planKey": "한성대학교-AI응용학과-나",
     "admissionYear": 2026,
     "university": "한성대학교",
@@ -6583,6 +7363,356 @@
       "metric": "convertedScore",
       "value": 818,
       "bonusIncluded": true
+    }
+  },
+  {
+    "planKey": "한양대학교-건축학부(5년제)-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "건축학부(5년제)",
+    "group": "가",
+    "quota": 18,
+    "competitionRate": 3.9,
+    "additionalPassCount": 7,
+    "cut70": {
+      "metric": "percentile",
+      "value": 90
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 93
+    }
+  },
+  {
+    "planKey": "한양대학교-건축공학부-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "건축공학부",
+    "group": "가",
+    "quota": 16,
+    "competitionRate": 4.7,
+    "additionalPassCount": 11,
+    "cut70": {
+      "metric": "percentile",
+      "value": 93
+    }
+  },
+  {
+    "planKey": "한양대학교-도시공학과-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "도시공학과",
+    "group": "가",
+    "quota": 16,
+    "competitionRate": 6.7,
+    "additionalPassCount": 25,
+    "cut70": {
+      "metric": "percentile",
+      "value": 91
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 94
+    }
+  },
+  {
+    "planKey": "한양대학교-산업공학과-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "산업공학과",
+    "group": "가",
+    "quota": 20,
+    "competitionRate": 4.5,
+    "additionalPassCount": 13,
+    "cut70": {
+      "metric": "percentile",
+      "value": 91
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 92
+    }
+  },
+  {
+    "planKey": "한양대학교-간호학과-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "간호학과",
+    "group": "가",
+    "quota": 13,
+    "competitionRate": 3.3,
+    "additionalPassCount": 5,
+    "cut70": {
+      "metric": "percentile",
+      "value": 94
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 94
+    }
+  },
+  {
+    "planKey": "한양대학교-물리학과-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "물리학과",
+    "group": "가",
+    "quota": 14,
+    "competitionRate": 5.2,
+    "additionalPassCount": 14,
+    "cut70": {
+      "metric": "percentile",
+      "value": 92
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 92
+    }
+  },
+  {
+    "planKey": "한양대학교-화학과-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "화학과",
+    "group": "가",
+    "quota": 20,
+    "competitionRate": 4.9,
+    "additionalPassCount": 16,
+    "cut70": {
+      "metric": "percentile",
+      "value": 93
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 94
+    }
+  },
+  {
+    "planKey": "한양대학교-수학교육과-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "수학교육과",
+    "group": "가",
+    "quota": 8,
+    "competitionRate": 6,
+    "additionalPassCount": 10,
+    "cut70": {
+      "metric": "percentile",
+      "value": 93
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 93
+    }
+  },
+  {
+    "planKey": "한양대학교-식품영양학과-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "식품영양학과",
+    "group": "가",
+    "quota": 8,
+    "competitionRate": 3.9,
+    "additionalPassCount": 7,
+    "cut70": {
+      "metric": "percentile",
+      "value": 92
+    }
+  },
+  {
+    "planKey": "한양대학교-중어중문학과-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "중어중문학과",
+    "group": "가",
+    "quota": 19,
+    "competitionRate": 4.3,
+    "additionalPassCount": 11,
+    "cut70": {
+      "metric": "percentile",
+      "value": 90
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 93
+    }
+  },
+  {
+    "planKey": "한양대학교-영어영문학과-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "영어영문학과",
+    "group": "가",
+    "quota": 25,
+    "competitionRate": 4.8,
+    "additionalPassCount": 11,
+    "cut70": {
+      "metric": "percentile",
+      "value": 93
+    }
+  },
+  {
+    "planKey": "한양대학교-사학과-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "사학과",
+    "group": "가",
+    "quota": 10,
+    "competitionRate": 5.3,
+    "additionalPassCount": 3,
+    "cut70": {
+      "metric": "percentile",
+      "value": 87
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 90
+    }
+  },
+  {
+    "planKey": "한양대학교-철학과-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "철학과",
+    "group": "가",
+    "quota": 7,
+    "competitionRate": 5.4,
+    "additionalPassCount": 5,
+    "cut70": {
+      "metric": "percentile",
+      "value": 92
+    }
+  },
+  {
+    "planKey": "한양대학교-정치외교학과-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "정치외교학과",
+    "group": "가",
+    "quota": 14,
+    "competitionRate": 3.8,
+    "additionalPassCount": 8,
+    "cut70": {
+      "metric": "percentile",
+      "value": 92
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 92
+    }
+  },
+  {
+    "planKey": "한양대학교-사회학과-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "사회학과",
+    "group": "가",
+    "quota": 13,
+    "competitionRate": 4.4,
+    "additionalPassCount": 6,
+    "cut70": {
+      "metric": "percentile",
+      "value": 93
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 94
+    }
+  },
+  {
+    "planKey": "한양대학교-교육공학과-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "교육공학과",
+    "group": "가",
+    "quota": 9,
+    "competitionRate": 3.9,
+    "additionalPassCount": 4,
+    "cut70": {
+      "metric": "percentile",
+      "value": 89
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 92
+    }
+  },
+  {
+    "planKey": "한양대학교-국어교육과-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "국어교육과",
+    "group": "가",
+    "quota": 11,
+    "competitionRate": 3.4,
+    "additionalPassCount": 1,
+    "cut70": {
+      "metric": "percentile",
+      "value": 93
+    }
+  },
+  {
+    "planKey": "한양대학교-영어교육과-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "영어교육과",
+    "group": "가",
+    "quota": 12,
+    "competitionRate": 10.5,
+    "additionalPassCount": 5,
+    "cut70": {
+      "metric": "percentile",
+      "value": 90
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 92
+    }
+  },
+  {
+    "planKey": "한양대학교-경제금융학부-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "경제금융학부",
+    "group": "가",
+    "quota": 53,
+    "competitionRate": 4.3,
+    "additionalPassCount": 52,
+    "cut70": {
+      "metric": "percentile",
+      "value": 93
+    }
+  },
+  {
+    "planKey": "한양대학교-의류학과-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "의류학과",
+    "group": "가",
+    "quota": 8,
+    "competitionRate": 6.5,
+    "additionalPassCount": 3,
+    "cut70": {
+      "metric": "percentile",
+      "value": 93
+    }
+  },
+  {
+    "planKey": "한양대학교-한양인터칼리지학부-다",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "한양인터칼리지학부",
+    "group": "다",
+    "quota": 60,
+    "competitionRate": 26.2,
+    "additionalPassCount": 788,
+    "cut70": {
+      "metric": "percentile",
+      "value": 92
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 95
     }
   },
   {
@@ -7414,6 +8544,214 @@
     }
   },
   {
+    "planKey": "한국외국어대학교(글로벌캠퍼스)-철학과-나",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "철학과",
+    "group": "나",
+    "quota": 8,
+    "competitionRate": 6.86,
+    "additionalPassCount": 7,
+    "cut70": {
+      "metric": "percentile",
+      "value": 78
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 81
+    }
+  },
+  {
+    "planKey": "한국외국어대학교(글로벌캠퍼스)-인문대학[통합모집]-나",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "인문대학[통합모집]",
+    "group": "나",
+    "quota": 21,
+    "competitionRate": 5.81,
+    "additionalPassCount": 23,
+    "cut70": {
+      "metric": "percentile",
+      "value": 76
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 76
+    }
+  },
+  {
+    "planKey": "한국외국어대학교(글로벌캠퍼스)-수학과-다",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "수학과",
+    "group": "다",
+    "quota": 11,
+    "competitionRate": 7,
+    "additionalPassCount": 7,
+    "cut70": {
+      "metric": "percentile",
+      "value": 79
+    }
+  },
+  {
+    "planKey": "한국외국어대학교(글로벌캠퍼스)-생명공학과-다",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "생명공학과",
+    "group": "다",
+    "quota": 15,
+    "competitionRate": 7.21,
+    "additionalPassCount": 17,
+    "cut70": {
+      "metric": "percentile",
+      "value": 79
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 79
+    }
+  },
+  {
+    "planKey": "한국외국어대학교(글로벌캠퍼스)-화학과-다",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "화학과",
+    "group": "다",
+    "quota": 14,
+    "competitionRate": 10.23,
+    "additionalPassCount": 16,
+    "cut70": {
+      "metric": "percentile",
+      "value": 76
+    }
+  },
+  {
+    "planKey": "한국외국어대학교(글로벌캠퍼스)-자연과학대학[통합모집]-다",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "자연과학대학[통합모집]",
+    "group": "다",
+    "quota": 48,
+    "competitionRate": 6.27,
+    "additionalPassCount": 81,
+    "cut70": {
+      "metric": "percentile",
+      "value": 78
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 80
+    }
+  },
+  {
+    "planKey": "한국외국어대학교(글로벌캠퍼스)-컴퓨터공학부-나",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "컴퓨터공학부",
+    "group": "나",
+    "quota": 33,
+    "competitionRate": 4.03,
+    "additionalPassCount": 10,
+    "cut70": {
+      "metric": "percentile",
+      "value": 75
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 76
+    }
+  },
+  {
+    "planKey": "한국외국어대학교(글로벌캠퍼스)-산업경영공학과-나",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "산업경영공학과",
+    "group": "나",
+    "quota": 14,
+    "competitionRate": 4.62,
+    "additionalPassCount": 11,
+    "cut70": {
+      "metric": "percentile",
+      "value": 76
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 78
+    }
+  },
+  {
+    "planKey": "한국외국어대학교(글로벌캠퍼스)-디지털콘텐츠학부-가",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "디지털콘텐츠학부",
+    "group": "가",
+    "quota": 9,
+    "competitionRate": 7.33,
+    "additionalPassCount": 14,
+    "cut70": {
+      "metric": "percentile",
+      "value": 76
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 76
+    }
+  },
+  {
+    "planKey": "한국외국어대학교(글로벌캠퍼스)-Finance & AI융합학부-다",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "Finance & AI융합학부",
+    "group": "다",
+    "quota": 10,
+    "competitionRate": 7.5,
+    "additionalPassCount": 17,
+    "cut70": {
+      "metric": "percentile",
+      "value": 77
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 81
+    }
+  },
+  {
+    "planKey": "한국외국어대학교(글로벌캠퍼스)-AI융합대학(글로벌)[통합모집]-다",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "AI융합대학(글로벌)[통합모집]",
+    "group": "다",
+    "quota": 20,
+    "competitionRate": 6.25,
+    "additionalPassCount": 13,
+    "cut70": {
+      "metric": "percentile",
+      "value": 77
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 81
+    }
+  },
+  {
+    "planKey": "한국외국어대학교(글로벌캠퍼스)-자유전공학부(글로벌)-다",
+    "admissionYear": 2026,
+    "university": "한국외국어대학교",
+    "department": "자유전공학부(글로벌)",
+    "group": "다",
+    "quota": 66,
+    "competitionRate": 7.06,
+    "additionalPassCount": 91,
+    "cut70": {
+      "metric": "percentile",
+      "value": 79
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 82
+    }
+  },
+  {
     "planKey": "동양대학교(북서울캠퍼스(동두천))-공공인재학부-나",
     "admissionYear": 2026,
     "university": "동양대학교",
@@ -7768,6 +9106,399 @@
     "cut50": {
       "metric": "convertedScore",
       "value": 893,
+      "bonusIncluded": true
+    }
+  },
+  {
+    "planKey": "아주대학교-의학과-나",
+    "admissionYear": 2026,
+    "university": "아주대학교",
+    "department": "의학과",
+    "group": "나",
+    "quota": 10,
+    "competitionRate": 3.7,
+    "cut70": {
+      "metric": "percentile",
+      "value": 99
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 99
+    }
+  },
+  {
+    "planKey": "아주대학교-약학과-나",
+    "admissionYear": 2026,
+    "university": "아주대학교",
+    "department": "약학과",
+    "group": "나",
+    "quota": 10,
+    "competitionRate": 5.7,
+    "additionalPassCount": 11,
+    "cut70": {
+      "metric": "percentile",
+      "value": 95
+    }
+  },
+  {
+    "planKey": "아주대학교-자유전공학부(인문)-나",
+    "admissionYear": 2026,
+    "university": "아주대학교",
+    "department": "자유전공학부(인문)",
+    "group": "나",
+    "quota": 48,
+    "competitionRate": 4.1,
+    "additionalPassCount": 20,
+    "cut70": {
+      "metric": "convertedScore",
+      "value": 891.88,
+      "bonusIncluded": true
+    },
+    "cut50": {
+      "metric": "convertedScore",
+      "value": 893.5,
+      "bonusIncluded": true
+    }
+  },
+  {
+    "planKey": "아주대학교-화학공학과-다",
+    "admissionYear": 2026,
+    "university": "아주대학교",
+    "department": "화학공학과",
+    "group": "다",
+    "quota": 8,
+    "competitionRate": 5.9,
+    "additionalPassCount": 9,
+    "cut70": {
+      "metric": "percentile",
+      "value": 85
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 87
+    }
+  },
+  {
+    "planKey": "아주대학교-지능형반도체공학과-다",
+    "admissionYear": 2026,
+    "university": "아주대학교",
+    "department": "지능형반도체공학과",
+    "group": "다",
+    "quota": 27,
+    "competitionRate": 4.7,
+    "additionalPassCount": 16,
+    "cut70": {
+      "metric": "percentile",
+      "value": 90
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 90
+    }
+  },
+  {
+    "planKey": "아주대학교-미래모빌리티공학과-다",
+    "admissionYear": 2026,
+    "university": "아주대학교",
+    "department": "미래모빌리티공학과",
+    "group": "다",
+    "quota": 47,
+    "competitionRate": 5,
+    "additionalPassCount": 23,
+    "cut70": {
+      "metric": "percentile",
+      "value": 86
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 87
+    }
+  },
+  {
+    "planKey": "아주대학교-사이버보안학과-다",
+    "admissionYear": 2026,
+    "university": "아주대학교",
+    "department": "사이버보안학과",
+    "group": "다",
+    "quota": 7,
+    "competitionRate": 5.6,
+    "additionalPassCount": 5,
+    "cut70": {
+      "metric": "percentile",
+      "value": 90
+    }
+  },
+  {
+    "planKey": "아주대학교-디지털미디어학과-다",
+    "admissionYear": 2026,
+    "university": "아주대학교",
+    "department": "디지털미디어학과",
+    "group": "다",
+    "quota": 10,
+    "competitionRate": 6.1,
+    "additionalPassCount": 10,
+    "cut70": {
+      "metric": "percentile",
+      "value": 82
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 82
+    }
+  },
+  {
+    "planKey": "아주대학교-수학과-다",
+    "admissionYear": 2026,
+    "university": "아주대학교",
+    "department": "수학과",
+    "group": "다",
+    "quota": 3,
+    "competitionRate": 8.7,
+    "additionalPassCount": 1,
+    "cut70": {
+      "metric": "percentile",
+      "value": 82
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 85
+    }
+  },
+  {
+    "planKey": "아주대학교-간호학과-다",
+    "admissionYear": 2026,
+    "university": "아주대학교",
+    "department": "간호학과",
+    "group": "다",
+    "quota": 22,
+    "competitionRate": 6.7,
+    "additionalPassCount": 17,
+    "cut70": {
+      "metric": "percentile",
+      "value": 87
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 88
+    }
+  },
+  {
+    "planKey": "아주대학교-경영학과-다",
+    "admissionYear": 2026,
+    "university": "아주대학교",
+    "department": "경영학과",
+    "group": "다",
+    "quota": 24,
+    "competitionRate": 6.4,
+    "additionalPassCount": 23,
+    "cut70": {
+      "metric": "convertedScore",
+      "value": 887.97,
+      "bonusIncluded": true
+    },
+    "cut50": {
+      "metric": "convertedScore",
+      "value": 888.66,
+      "bonusIncluded": true
+    }
+  },
+  {
+    "planKey": "아주대학교-경영인텔리전스학과-다",
+    "admissionYear": 2026,
+    "university": "아주대학교",
+    "department": "경영인텔리전스학과",
+    "group": "다",
+    "quota": 10,
+    "competitionRate": 9.2,
+    "additionalPassCount": 6,
+    "cut70": {
+      "metric": "convertedScore",
+      "value": 885.89,
+      "bonusIncluded": true
+    },
+    "cut50": {
+      "metric": "convertedScore",
+      "value": 886.06,
+      "bonusIncluded": true
+    }
+  },
+  {
+    "planKey": "아주대학교-금융공학과-다",
+    "admissionYear": 2026,
+    "university": "아주대학교",
+    "department": "금융공학과",
+    "group": "다",
+    "quota": 10,
+    "competitionRate": 7,
+    "additionalPassCount": 8,
+    "cut70": {
+      "metric": "convertedScore",
+      "value": 893.73,
+      "bonusIncluded": true
+    },
+    "cut50": {
+      "metric": "convertedScore",
+      "value": 894.19,
+      "bonusIncluded": true
+    }
+  },
+  {
+    "planKey": "아주대학교-국어국문학과-다",
+    "admissionYear": 2026,
+    "university": "아주대학교",
+    "department": "국어국문학과",
+    "group": "다",
+    "quota": 4,
+    "competitionRate": 8.8,
+    "additionalPassCount": 1,
+    "cut70": {
+      "metric": "convertedScore",
+      "value": 883.37,
+      "bonusIncluded": true
+    },
+    "cut50": {
+      "metric": "convertedScore",
+      "value": 883.37,
+      "bonusIncluded": true
+    }
+  },
+  {
+    "planKey": "아주대학교-영어영문학과-다",
+    "admissionYear": 2026,
+    "university": "아주대학교",
+    "department": "영어영문학과",
+    "group": "다",
+    "quota": 9,
+    "competitionRate": 7.4,
+    "additionalPassCount": 11,
+    "cut70": {
+      "metric": "convertedScore",
+      "value": 879.24,
+      "bonusIncluded": true
+    },
+    "cut50": {
+      "metric": "convertedScore",
+      "value": 880.25,
+      "bonusIncluded": true
+    }
+  },
+  {
+    "planKey": "아주대학교-불어불문학과-다",
+    "admissionYear": 2026,
+    "university": "아주대학교",
+    "department": "불어불문학과",
+    "group": "다",
+    "quota": 3,
+    "competitionRate": 9.7,
+    "additionalPassCount": 1,
+    "cut70": {
+      "metric": "convertedScore",
+      "value": 876.99,
+      "bonusIncluded": true
+    },
+    "cut50": {
+      "metric": "convertedScore",
+      "value": 878.05,
+      "bonusIncluded": true
+    }
+  },
+  {
+    "planKey": "아주대학교-사학과-다",
+    "admissionYear": 2026,
+    "university": "아주대학교",
+    "department": "사학과",
+    "group": "다",
+    "quota": 3,
+    "competitionRate": 9.3,
+    "additionalPassCount": 2,
+    "cut70": {
+      "metric": "convertedScore",
+      "value": 877.94,
+      "bonusIncluded": true
+    },
+    "cut50": {
+      "metric": "convertedScore",
+      "value": 878.11,
+      "bonusIncluded": true
+    }
+  },
+  {
+    "planKey": "아주대학교-문화콘텐츠학과-다",
+    "admissionYear": 2026,
+    "university": "아주대학교",
+    "department": "문화콘텐츠학과",
+    "group": "다",
+    "quota": 6,
+    "competitionRate": 8.3,
+    "additionalPassCount": 6,
+    "cut70": {
+      "metric": "convertedScore",
+      "value": 880.39,
+      "bonusIncluded": true
+    },
+    "cut50": {
+      "metric": "convertedScore",
+      "value": 880.62,
+      "bonusIncluded": true
+    }
+  },
+  {
+    "planKey": "아주대학교-행정학과-다",
+    "admissionYear": 2026,
+    "university": "아주대학교",
+    "department": "행정학과",
+    "group": "다",
+    "quota": 10,
+    "competitionRate": 13.3,
+    "additionalPassCount": 15,
+    "cut70": {
+      "metric": "convertedScore",
+      "value": 880.29,
+      "bonusIncluded": true
+    },
+    "cut50": {
+      "metric": "convertedScore",
+      "value": 881.41,
+      "bonusIncluded": true
+    }
+  },
+  {
+    "planKey": "아주대학교-심리학과-다",
+    "admissionYear": 2026,
+    "university": "아주대학교",
+    "department": "심리학과",
+    "group": "다",
+    "quota": 11,
+    "competitionRate": 8.3,
+    "additionalPassCount": 12,
+    "cut70": {
+      "metric": "convertedScore",
+      "value": 887.15,
+      "bonusIncluded": true
+    },
+    "cut50": {
+      "metric": "convertedScore",
+      "value": 888.54,
+      "bonusIncluded": true
+    }
+  },
+  {
+    "planKey": "아주대학교-경제정치사회융합학부-다",
+    "admissionYear": 2026,
+    "university": "아주대학교",
+    "department": "경제정치사회융합학부",
+    "group": "다",
+    "quota": 29,
+    "competitionRate": 6.1,
+    "additionalPassCount": 34,
+    "cut70": {
+      "metric": "convertedScore",
+      "value": 881.28,
+      "bonusIncluded": true
+    },
+    "cut50": {
+      "metric": "convertedScore",
+      "value": 882.93,
       "bonusIncluded": true
     }
   },
@@ -9459,6 +11190,212 @@
       "metric": "convertedScore",
       "value": 774.75,
       "bonusIncluded": true
+    }
+  },
+  {
+    "planKey": "인하대학교-조선해양공학과-다",
+    "admissionYear": 2026,
+    "university": "인하대학교",
+    "department": "조선해양공학과",
+    "group": "다",
+    "quota": 11,
+    "competitionRate": 8.2,
+    "additionalPassCount": 14,
+    "cut70": {
+      "metric": "percentile",
+      "value": 83
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 84
+    }
+  },
+  {
+    "planKey": "인하대학교-산업경영공학과-나",
+    "admissionYear": 2026,
+    "university": "인하대학교",
+    "department": "산업경영공학과",
+    "group": "나",
+    "quota": 9,
+    "competitionRate": 8.2,
+    "additionalPassCount": 12,
+    "cut70": {
+      "metric": "percentile",
+      "value": 85
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 85
+    }
+  },
+  {
+    "planKey": "인하대학교-고분자공학과-나",
+    "admissionYear": 2026,
+    "university": "인하대학교",
+    "department": "고분자공학과",
+    "group": "나",
+    "quota": 7,
+    "competitionRate": 9.4,
+    "additionalPassCount": 2,
+    "cut70": {
+      "metric": "percentile",
+      "value": 83
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 83
+    }
+  },
+  {
+    "planKey": "인하대학교-사회인프라공학과-나",
+    "admissionYear": 2026,
+    "university": "인하대학교",
+    "department": "사회인프라공학과",
+    "group": "나",
+    "quota": 12,
+    "competitionRate": 4.6,
+    "additionalPassCount": 5,
+    "cut70": {
+      "metric": "percentile",
+      "value": 83
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 83
+    }
+  },
+  {
+    "planKey": "인하대학교-수학교육과-나",
+    "admissionYear": 2026,
+    "university": "인하대학교",
+    "department": "수학교육과",
+    "group": "나",
+    "quota": 12,
+    "competitionRate": 5,
+    "additionalPassCount": 3,
+    "cut70": {
+      "metric": "percentile",
+      "value": 85
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 85
+    }
+  },
+  {
+    "planKey": "인하대학교-의예과-가",
+    "admissionYear": 2026,
+    "university": "인하대학교",
+    "department": "의예과",
+    "group": "가",
+    "quota": 16,
+    "competitionRate": 10.3,
+    "additionalPassCount": 45,
+    "cut70": {
+      "metric": "percentile",
+      "value": 99
+    }
+  },
+  {
+    "planKey": "인하대학교-데이터사이언스학과-다",
+    "admissionYear": 2026,
+    "university": "인하대학교",
+    "department": "데이터사이언스학과",
+    "group": "다",
+    "quota": 20,
+    "competitionRate": 7.4,
+    "additionalPassCount": 27,
+    "cut70": {
+      "metric": "percentile",
+      "value": 87
+    }
+  },
+  {
+    "planKey": "인하대학교-스마트모빌리티공학과-다",
+    "admissionYear": 2026,
+    "university": "인하대학교",
+    "department": "스마트모빌리티공학과",
+    "group": "다",
+    "quota": 16,
+    "competitionRate": 9.3,
+    "additionalPassCount": 23,
+    "cut70": {
+      "metric": "percentile",
+      "value": 85
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 87
+    }
+  },
+  {
+    "planKey": "인하대학교-컴퓨터공학과-나",
+    "admissionYear": 2026,
+    "university": "인하대학교",
+    "department": "컴퓨터공학과",
+    "group": "나",
+    "quota": 63,
+    "competitionRate": 3.7,
+    "additionalPassCount": 31,
+    "cut70": {
+      "metric": "percentile",
+      "value": 81
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 83
+    }
+  },
+  {
+    "planKey": "인하대학교-자유전공융합학부(자연)-가",
+    "admissionYear": 2026,
+    "university": "인하대학교",
+    "department": "자유전공융합학부(자연)",
+    "group": "가",
+    "quota": 154,
+    "competitionRate": 3.9,
+    "additionalPassCount": 95,
+    "cut70": {
+      "metric": "convertedScore",
+      "value": 884.72,
+      "bonusIncluded": true
+    },
+    "cut50": {
+      "metric": "convertedScore",
+      "value": 886.62,
+      "bonusIncluded": true
+    }
+  },
+  {
+    "planKey": "인하대학교-생명공학과-나",
+    "admissionYear": 2026,
+    "university": "인하대학교",
+    "department": "생명공학과",
+    "group": "나",
+    "quota": 17,
+    "competitionRate": 4,
+    "additionalPassCount": 17,
+    "cut70": {
+      "metric": "percentile",
+      "value": 85
+    }
+  },
+  {
+    "planKey": "인하대학교-바이오식품공학과-나",
+    "admissionYear": 2026,
+    "university": "인하대학교",
+    "department": "바이오식품공학과",
+    "group": "나",
+    "quota": 9,
+    "competitionRate": 5.7,
+    "additionalPassCount": 6,
+    "cut70": {
+      "metric": "percentile",
+      "value": 83
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 83
     }
   },
   {
@@ -11190,6 +13127,212 @@
       "metric": "convertedScore",
       "value": 844,
       "bonusIncluded": true
+    }
+  },
+  {
+    "planKey": "한양대학교(ERICA캠퍼스)-건설환경공학과-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "건설환경공학과",
+    "group": "가",
+    "quota": 13,
+    "competitionRate": 5.5,
+    "additionalPassCount": 6,
+    "cut70": {
+      "metric": "percentile",
+      "value": 81.5
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 82
+    }
+  },
+  {
+    "planKey": "한양대학교(ERICA캠퍼스)-배터리소재화학공학과-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "배터리소재화학공학과",
+    "group": "가",
+    "quota": 34,
+    "competitionRate": 3.5,
+    "additionalPassCount": 20,
+    "cut70": {
+      "metric": "percentile",
+      "value": 81.67
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 83
+    }
+  },
+  {
+    "planKey": "한양대학교(ERICA캠퍼스)-산업경영공학과-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "산업경영공학과",
+    "group": "가",
+    "quota": 13,
+    "competitionRate": 4.1,
+    "additionalPassCount": 4,
+    "cut70": {
+      "metric": "percentile",
+      "value": 82.5
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 83
+    },
+    "average": {
+      "metric": "percentile",
+      "value": 83.17
+    }
+  },
+  {
+    "planKey": "한양대학교(ERICA캠퍼스)-컴퓨터학부-나",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "컴퓨터학부",
+    "group": "나",
+    "quota": 13,
+    "competitionRate": 4.8,
+    "additionalPassCount": 11,
+    "cut70": {
+      "metric": "percentile",
+      "value": 82.33
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 83
+    },
+    "average": {
+      "metric": "percentile",
+      "value": 83.08
+    }
+  },
+  {
+    "planKey": "한양대학교(ERICA캠퍼스)-컴퓨터학부(지능형클라우드전공)-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "컴퓨터학부(지능형클라우드전공)",
+    "group": "가",
+    "quota": 6,
+    "competitionRate": 9.3,
+    "additionalPassCount": 7,
+    "cut70": {
+      "metric": "percentile",
+      "value": 83.17
+    }
+  },
+  {
+    "planKey": "한양대학교(ERICA캠퍼스)-ICT융합학부-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "ICT융합학부",
+    "group": "가",
+    "quota": 20,
+    "competitionRate": 4.7,
+    "additionalPassCount": 8,
+    "cut70": {
+      "metric": "percentile",
+      "value": 82.17
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 83
+    }
+  },
+  {
+    "planKey": "한양대학교(ERICA캠퍼스)-약학과-나",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "약학과",
+    "group": "나",
+    "quota": 11,
+    "competitionRate": 4.7,
+    "additionalPassCount": 7,
+    "cut70": {
+      "metric": "percentile",
+      "value": 97
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 98
+    }
+  },
+  {
+    "planKey": "한양대학교(ERICA캠퍼스)-바이오신약융합학부-나",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "바이오신약융합학부",
+    "group": "나",
+    "quota": 25,
+    "competitionRate": 4.7,
+    "additionalPassCount": 19,
+    "cut70": {
+      "metric": "percentile",
+      "value": 81.5
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 83
+    }
+  },
+  {
+    "planKey": "한양대학교(ERICA캠퍼스)-경제학부-가",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "경제학부",
+    "group": "가",
+    "quota": 25,
+    "competitionRate": 4.5,
+    "additionalPassCount": 13,
+    "cut70": {
+      "metric": "percentile",
+      "value": 81.67
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 82
+    }
+  },
+  {
+    "planKey": "한양대학교(ERICA캠퍼스)-경영학부-나",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "경영학부",
+    "group": "나",
+    "quota": 39,
+    "competitionRate": 5.1,
+    "additionalPassCount": 21,
+    "cut70": {
+      "metric": "percentile",
+      "value": 81.17
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 82
+    }
+  },
+  {
+    "planKey": "한양대학교(ERICA캠퍼스)-LIONS자율전공학부(전계열)-나",
+    "admissionYear": 2026,
+    "university": "한양대학교",
+    "department": "LIONS자율전공학부(전계열)",
+    "group": "나",
+    "quota": 99,
+    "competitionRate": 3.8,
+    "additionalPassCount": 42,
+    "cut70": {
+      "metric": "percentile",
+      "value": 82.5
+    },
+    "cut50": {
+      "metric": "percentile",
+      "value": 83
+    },
+    "average": {
+      "metric": "percentile",
+      "value": 83.14
     }
   },
   {

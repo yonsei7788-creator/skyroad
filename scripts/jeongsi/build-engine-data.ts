@@ -31,6 +31,7 @@ import type {
   SourceGradeScoreTable,
   SourceReference,
   SourceResultScore,
+  SourceStandardMax,
   SourceUnit,
   SourceUniversity,
 } from "../../libs/jeongsi/source-types.ts";
@@ -76,9 +77,10 @@ const SPECIAL_TRACK_PATTERN =
   /농|어촌|특성화|기초|차상위|저소득|기회|배려|재외|북한|서해|만학|성인|특수교육|장애|보훈|인재|지역|군사|실기|실적|특기|다문화|독립|직업|재직|선취업|평생|통합|위탁|국방|안보|계약|정원외|교과|외국인|특별|신학|성김대건|야간|교차|사범계|자율전공/;
 
 /**
- * 표준점수 "전국 최고점" 추정치. 2027 최고점은 수능 이후에 정해진다.
+ * 표준점수 "전국 최고점" 추정치. 원문(35 시트)에 확정 최고점이 없는 영역에만 쓴다.
  * 이 값으로 정규화하는 대학은 환산점수 절대값이 몇 % 어긋날 수 있어
  * 환산점수 입결 비교에 쓰지 않는다(confidence = "estimated").
+ * 탐구 표준점수는 과목마다 최고점이 달라 하나의 분모로 쓸 수 없어 늘 추정이다.
  */
 const ESTIMATED_STANDARD_MAX = { main: 140, inquiry: 72 };
 
@@ -196,6 +198,36 @@ const convertedTableById = new Map(
     entry,
   ])
 );
+/** 35 시트의 2027 확정 표준점수 최고점 (국어·수학). 없으면 null */
+const officialStandardMax = (area: "국어" | "수학"): number | null => {
+  const row = readSource<SourceStandardMax>("standard-max").find(
+    (entry) =>
+      entry.year === ADMISSION_YEAR &&
+      entry.area === area &&
+      entry.subject === "전체" &&
+      entry.status === "확정"
+  );
+  return typeof row?.highest === "number" ? row.highest : null;
+};
+const OFFICIAL_STANDARD_MAX = {
+  korean: officialStandardMax("국어"),
+  math: officialStandardMax("수학"),
+  inquiry: null,
+} as const;
+
+/** 표준점수 분모. 원문 확정값이 없으면 추정치(호출부가 estimated 로 표시) */
+const standardMaxOf = (area: "korean" | "math" | "inquiry"): number =>
+  OFFICIAL_STANDARD_MAX[area] ??
+  (area === "inquiry"
+    ? ESTIMATED_STANDARD_MAX.inquiry
+    : ESTIMATED_STANDARD_MAX.main);
+
+/** 표준점수 분모를 원문 확정값이 아니라 추정치로 채우는지 */
+const usesEstimatedStandardMax = (
+  metric: ScoreMetric,
+  area: "korean" | "math" | "inquiry"
+): boolean => metric === "standard" && OFFICIAL_STANDARD_MAX[area] === null;
+
 const bonusesByFormula = groupBy(
   readSource<SourceBonus>("bonuses"),
   (entry) => entry.formulaId
@@ -316,9 +348,10 @@ const pointValue = (
 const resolveBaseMax = (
   metric: ScoreMetric,
   family: DenominatorFamily,
-  kind: "main" | "inquiry",
+  area: "korean" | "math" | "inquiry",
   tableMax: number | null
 ): number => {
+  const kind = area === "inquiry" ? "inquiry" : "main";
   if (metric === "percentile") {
     return 100;
   }
@@ -332,9 +365,7 @@ const resolveBaseMax = (
   if (metric === "convertedStandard" && tableMax !== null) {
     return tableMax;
   }
-  return kind === "main"
-    ? ESTIMATED_STANDARD_MAX.main
-    : ESTIMATED_STANDARD_MAX.inquiry;
+  return standardMaxOf(area);
 };
 
 /**
@@ -381,7 +412,8 @@ const resolveConvertedTable = (
 
   const reference = sourceById.get(table.sourceId ?? "");
   const source: ConvertedTableSource = {
-    year: table.year,
+    // '전년도 대체' 표는 전년도 표를 그해 ID 로 옮긴 것이라 실제 학년도로 밝힌다
+    year: table.status === "전년도 대체" ? table.year - 1 : table.year,
     ...(table.scope ? { scope: table.scope } : {}),
     ...(reference?.doc ? { doc: reference.doc } : {}),
     ...(reference?.url ? { url: reference.url } : {}),
@@ -400,6 +432,13 @@ const resolveConvertedTable = (
   }
   return ok({ source, science: scienceColumn, social: socialColumn });
 };
+
+/**
+ * 탐구 분모가 과목 계열(사탐·과탐) 표마다 다르다고 밝힌 산출식 원문.
+ * 예) 서울시립대 "그 과목 계열(사회·과학·직업탐구)의 변환표준점수 최고점",
+ *     이화여대 "탐구1 계열 변표 최고점 … 과목이 속한 표(사회탐구 표·과학탐구 표)"
+ */
+const PER_TRACK_MAX_PATTERN = /계열[^,.]{0,30}변(?:환표준점수|표)\s*최고점/;
 
 /** 열마다 최고점. 열이 없으면 넣지 않는다 */
 const columnMaxima = (columns: ConvertedColumns): number[] =>
@@ -855,7 +894,7 @@ type Metrics = ConversionFormula["metric"];
 /** 영역 지표의 자연 최댓값. 가중치형 배점 비중 계산에 쓴다 */
 const naturalMax = (
   metric: ScoreMetric,
-  kind: "main" | "inquiry",
+  area: "korean" | "math" | "inquiry",
   tableMax: number | null
 ): number => {
   if (metric === "percentile") {
@@ -864,9 +903,7 @@ const naturalMax = (
   if (metric === "convertedStandard" && tableMax !== null) {
     return tableMax;
   }
-  return kind === "main"
-    ? ESTIMATED_STANDARD_MAX.main
-    : ESTIMATED_STANDARD_MAX.inquiry;
+  return standardMaxOf(area);
 };
 
 const resolvePercentScaling = (
@@ -912,13 +949,15 @@ const resolvePercentScaling = (
   }
 
   const baseMax = {
-    korean: resolveBaseMax(metrics.korean, family, "main", null),
-    math: resolveBaseMax(metrics.math, family, "main", null),
+    korean: resolveBaseMax(metrics.korean, family, "korean", null),
+    math: resolveBaseMax(metrics.math, family, "math", null),
     inquiry: resolveBaseMax(metrics.inquiry, family, "inquiry", tableMax),
   };
   const usesEstimate =
     family === "highest" &&
-    Object.values(metrics).some((metric) => metric === "standard");
+    (["korean", "math", "inquiry"] as const).some((area) =>
+      usesEstimatedStandardMax(metrics[area], area)
+    );
 
   return ok({
     totalScore,
@@ -962,19 +1001,25 @@ const resolveWeightedScaling = (
     inquiry: (weights.inquiry / 100) * scale * inquiryFactor,
   };
   const maxima = {
-    korean: naturalMax(metrics.korean, "main", null),
-    math: naturalMax(metrics.math, "main", null),
+    korean: naturalMax(metrics.korean, "korean", null),
+    math: naturalMax(metrics.math, "math", null),
     inquiry: naturalMax(metrics.inquiry, "inquiry", tableMax),
   };
-  // 표준점수(또는 표가 없는 변환표준점수) 최댓값은 원문에 없어 추정치를 쓴다.
-  // 환산점수는 지표 × 계수라 이 값과 무관하게 정확하지만, 영역 비중(%)은
-  // 추정치에 따라 달라지므로 분석·해설에 쓰지 않게 표시한다.
-  const usesEstimatedMax = (metric: ScoreMetric, table: number | null) =>
-    metric === "standard" || (metric === "convertedStandard" && table === null);
+  // 원문(35 시트)에 확정 최고점이 없는 표준점수(또는 표가 없는 변환표준점수)는
+  // 추정치를 쓴다. 환산점수는 지표 × 계수라 이 값과 무관하게 정확하지만,
+  // 영역 비중(%)·만점은 추정치에 따라 달라지므로 그렇게 표시한다.
+  const usesEstimatedMax = (
+    metric: ScoreMetric,
+    area: "korean" | "math" | "inquiry",
+    table: number | null
+  ) =>
+    usesEstimatedStandardMax(metric, area) ||
+    (metric === "convertedStandard" && table === null);
   const sharesEstimated =
-    (weights.korean > 0 && usesEstimatedMax(metrics.korean, null)) ||
-    (weights.math > 0 && usesEstimatedMax(metrics.math, null)) ||
-    (weights.inquiry > 0 && usesEstimatedMax(metrics.inquiry, tableMax));
+    (weights.korean > 0 && usesEstimatedMax(metrics.korean, "korean", null)) ||
+    (weights.math > 0 && usesEstimatedMax(metrics.math, "math", null)) ||
+    (weights.inquiry > 0 &&
+      usesEstimatedMax(metrics.inquiry, "inquiry", tableMax));
 
   // 영어는 원점수 표에 같은 가중치·배율을 곱해 가산으로 넣는다.
   let englishPolicy: EnglishPolicy | undefined;
@@ -1037,7 +1082,9 @@ const resolveWeightedScaling = (
       inquiry: baseMaxOf("inquiry"),
     },
     family: "weighted",
-    confidence: nominalTotal === null ? "estimated" : "exact",
+    // 만점이 원문에 없어도 모든 영역 최댓값이 원문 값이면 만점을 그대로 셀 수 있다
+    confidence:
+      nominalTotal === null && sharesEstimated ? "estimated" : "exact",
     areaBase: totalScore,
     englishPolicy,
     ...(sharesEstimated ? { sharesEstimated: true } : {}),
@@ -1309,8 +1356,24 @@ const convertFormula = (
   }
   const { totalScore, baseMax, family, confidence, englishPolicy } =
     scaling.value;
+  // 원문이 "과목이 속한 계열 표의 최고점으로 나눈다"고 밝히면 열마다 분모를 쓴다.
+  const inquiryBaseMaxByTrack =
+    splitMax &&
+    PER_TRACK_MAX_PATTERN.test(text) &&
+    convertedColumns?.science &&
+    convertedColumns.social
+      ? {
+          science: Math.max(...Object.values(convertedColumns.science)),
+          social: Math.max(...Object.values(convertedColumns.social)),
+        }
+      : undefined;
   // 가중치형(지표 × 계수)과 ÷200 고정형은 변표 최고점을 분모로 쓰지 않는다.
-  if (splitMax && family !== "weighted" && family !== "fixed200") {
+  if (
+    splitMax &&
+    !inquiryBaseMaxByTrack &&
+    family !== "weighted" &&
+    family !== "fixed200"
+  ) {
     return fail(REASON.convertedTableSplitMax);
   }
   const ratioValues = scaling.value.ratios;
@@ -1383,6 +1446,9 @@ const convertFormula = (
       : {}),
     ...(convertedColumns
       ? { convertedStandardTableSource: convertedColumns.source }
+      : {}),
+    ...(inquiryBaseMaxByTrack && family === "highest"
+      ? { inquiryBaseMaxByTrack }
       : {}),
     english: english.value,
     history: history.value,

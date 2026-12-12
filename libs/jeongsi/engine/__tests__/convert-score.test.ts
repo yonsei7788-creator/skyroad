@@ -664,6 +664,25 @@ describe("사탐·과탐 열이 다른 변환표준점수표", () => {
     expect(lacksConvertibleInquiry(mixedScore, splitFormula)).toBe(false);
   });
 
+  it("계열마다 분모가 다르면 과목마다 자기 계열 최고점으로 나눈다", () => {
+    // Arrange: 서울시립대·이화여대형. 과탐 최고 70, 사탐 최고 71
+    const perTrack: ConversionFormula = {
+      ...splitFormula,
+      baseMax: { ...splitFormula.baseMax, inquiry: 71 },
+      inquiryBaseMaxByTrack: { science: 70, social: 71 },
+    };
+
+    // Act
+    const result = convertScore(mixedScore, perTrack);
+
+    // Assert: (66/70 + 63/71) ÷ 2 × 탐구 비율 × 만점
+    const expected =
+      ((66 / 70 + 63 / 71) / 2) *
+      (perTrack.ratios.inquiry / 100) *
+      perTrack.totalScore;
+    expect(result.areaScores.inquiry).toBeCloseTo(expected, 3);
+  });
+
   it("빈 표는 백분위로 대신하지 않는다", () => {
     // Act & Assert
     expect(toConvertedStandard({}, 95)).toBeNaN();
