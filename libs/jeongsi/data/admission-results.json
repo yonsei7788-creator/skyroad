@@ -1,40 +1,5 @@
 [
   {
-    "planKey": "강서대학교-신학과-나",
-    "admissionYear": 2026,
-    "university": "강서대학교",
-    "department": "신학과",
-    "group": "나",
-    "quota": 5,
-    "competitionRate": 5,
-    "additionalPassCount": 9,
-    "cut70": {
-      "metric": "convertedScore",
-      "value": 746,
-      "bonusIncluded": true
-    },
-    "cut50": {
-      "metric": "convertedScore",
-      "value": 778,
-      "bonusIncluded": true
-    }
-  },
-  {
-    "planKey": "강서대학교-신학과-나",
-    "admissionYear": 2025,
-    "university": "강서대학교",
-    "department": "신학과",
-    "group": "나",
-    "quota": 6,
-    "competitionRate": 5,
-    "additionalPassCount": 11,
-    "cut70": {
-      "metric": "convertedScore",
-      "value": 726,
-      "bonusIncluded": true
-    }
-  },
-  {
     "planKey": "강서대학교-경영학과-다",
     "admissionYear": 2026,
     "university": "강서대학교",
@@ -3182,26 +3147,6 @@
     "cut50": {
       "metric": "percentile",
       "value": 88
-    }
-  },
-  {
-    "planKey": "동국대학교-불교학부-나",
-    "admissionYear": 2026,
-    "university": "동국대학교",
-    "department": "불교학부",
-    "group": "나",
-    "quota": 28,
-    "competitionRate": 6.16,
-    "additionalPassCount": 12,
-    "cut70": {
-      "metric": "convertedScore",
-      "value": 679.53,
-      "bonusIncluded": true
-    },
-    "cut50": {
-      "metric": "convertedScore",
-      "value": 680.25,
-      "bonusIncluded": true
     }
   },
   {
@@ -8018,26 +7963,6 @@
     }
   },
   {
-    "planKey": "서울여자대학교-기독교학과-다",
-    "admissionYear": 2026,
-    "university": "서울여자대학교",
-    "department": "기독교학과",
-    "group": "다",
-    "quota": 6,
-    "competitionRate": 18.2,
-    "additionalPassCount": 26,
-    "cut70": {
-      "metric": "convertedScore",
-      "value": 341.2,
-      "bonusIncluded": true
-    },
-    "cut50": {
-      "metric": "convertedScore",
-      "value": 341.2,
-      "bonusIncluded": true
-    }
-  },
-  {
     "planKey": "서울여자대학교-경제학과-다",
     "admissionYear": 2026,
     "university": "서울여자대학교",
@@ -11658,24 +11583,6 @@
     "cut50": {
       "metric": "percentile",
       "value": 95
-    }
-  },
-  {
-    "planKey": "연세대학교-신학과-가",
-    "admissionYear": 2026,
-    "university": "연세대학교",
-    "department": "신학과",
-    "group": "가",
-    "quota": 22,
-    "competitionRate": 3,
-    "additionalPassCount": 1,
-    "cut70": {
-      "metric": "percentile",
-      "value": 89
-    },
-    "cut50": {
-      "metric": "percentile",
-      "value": 93
     }
   },
   {
@@ -17607,86 +17514,6 @@
     }
   },
   {
-    "planKey": "안양대학교-신학과-나",
-    "admissionYear": 2026,
-    "university": "안양대학교",
-    "department": "신학과",
-    "group": "나",
-    "quota": 5,
-    "competitionRate": 14,
-    "additionalPassCount": 3,
-    "cut70": {
-      "metric": "convertedScore",
-      "value": 77.5,
-      "bonusIncluded": true
-    },
-    "cut50": {
-      "metric": "convertedScore",
-      "value": 77.6,
-      "bonusIncluded": true
-    }
-  },
-  {
-    "planKey": "안양대학교-신학과-나",
-    "admissionYear": 2025,
-    "university": "안양대학교",
-    "department": "신학과",
-    "group": "나",
-    "quota": 4,
-    "competitionRate": 13.75,
-    "additionalPassCount": 12,
-    "cut70": {
-      "metric": "convertedScore",
-      "value": 74.2,
-      "bonusIncluded": true
-    },
-    "cut50": {
-      "metric": "convertedScore",
-      "value": 74.2,
-      "bonusIncluded": true
-    }
-  },
-  {
-    "planKey": "안양대학교-기독교교육과-다",
-    "admissionYear": 2026,
-    "university": "안양대학교",
-    "department": "기독교교육과",
-    "group": "다",
-    "quota": 5,
-    "competitionRate": 16.75,
-    "additionalPassCount": 3,
-    "cut70": {
-      "metric": "convertedScore",
-      "value": 79.5,
-      "bonusIncluded": true
-    },
-    "cut50": {
-      "metric": "convertedScore",
-      "value": 80,
-      "bonusIncluded": true
-    }
-  },
-  {
-    "planKey": "안양대학교-기독교교육과-다",
-    "admissionYear": 2025,
-    "university": "안양대학교",
-    "department": "기독교교육과",
-    "group": "나",
-    "quota": 4,
-    "competitionRate": 6,
-    "additionalPassCount": 7,
-    "cut70": {
-      "metric": "convertedScore",
-      "value": 74.7,
-      "bonusIncluded": true
-    },
-    "cut50": {
-      "metric": "convertedScore",
-      "value": 74.9,
-      "bonusIncluded": true
-    }
-  },
-  {
     "planKey": "안양대학교-유아교육과-나",
     "admissionYear": 2026,
     "university": "안양대학교",
@@ -23545,26 +23372,6 @@
     }
   },
   {
-    "planKey": "한신대학교-신학·인문융합계열-다",
-    "admissionYear": 2026,
-    "university": "한신대학교",
-    "department": "신학·인문융합계열",
-    "group": "가",
-    "quota": 21,
-    "competitionRate": 5.67,
-    "additionalPassCount": 16,
-    "cut70": {
-      "metric": "convertedScore",
-      "value": 836,
-      "bonusIncluded": true
-    },
-    "cut50": {
-      "metric": "convertedScore",
-      "value": 840,
-      "bonusIncluded": true
-    }
-  },
-  {
     "planKey": "한신대학교-문화콘텐츠계열-가",
     "admissionYear": 2026,
     "university": "한신대학교",
@@ -29033,46 +28840,6 @@
     }
   },
   {
-    "planKey": "백석대학교-기독교학부-가",
-    "admissionYear": 2026,
-    "university": "백석대학교",
-    "department": "기독교학부",
-    "group": "가",
-    "quota": 10,
-    "competitionRate": 43,
-    "additionalPassCount": 7,
-    "cut70": {
-      "metric": "convertedScore",
-      "value": 730,
-      "bonusIncluded": true
-    },
-    "cut50": {
-      "metric": "convertedScore",
-      "value": 742,
-      "bonusIncluded": true
-    }
-  },
-  {
-    "planKey": "백석대학교-기독교학부-가",
-    "admissionYear": 2025,
-    "university": "백석대학교",
-    "department": "기독교학부",
-    "group": "가",
-    "quota": 23,
-    "competitionRate": 4.13,
-    "additionalPassCount": 26,
-    "cut70": {
-      "metric": "convertedScore",
-      "value": 656,
-      "bonusIncluded": true
-    },
-    "cut50": {
-      "metric": "convertedScore",
-      "value": 666,
-      "bonusIncluded": true
-    }
-  },
-  {
     "planKey": "백석대학교-어문학부-나",
     "admissionYear": 2026,
     "university": "백석대학교",
@@ -33833,46 +33600,6 @@
     "cut50": {
       "metric": "convertedScore",
       "value": 251,
-      "bonusIncluded": true
-    }
-  },
-  {
-    "planKey": "한남대학교-기독교학과-나",
-    "admissionYear": 2026,
-    "university": "한남대학교",
-    "department": "기독교학과",
-    "group": "나",
-    "quota": 10,
-    "competitionRate": 7,
-    "additionalPassCount": 10,
-    "cut70": {
-      "metric": "convertedScore",
-      "value": 217,
-      "bonusIncluded": true
-    },
-    "cut50": {
-      "metric": "convertedScore",
-      "value": 221,
-      "bonusIncluded": true
-    }
-  },
-  {
-    "planKey": "한남대학교-기독교학과-나",
-    "admissionYear": 2025,
-    "university": "한남대학교",
-    "department": "기독교학과",
-    "group": "나",
-    "quota": 6,
-    "competitionRate": 3.8,
-    "additionalPassCount": 7,
-    "cut70": {
-      "metric": "convertedScore",
-      "value": 182,
-      "bonusIncluded": true
-    },
-    "cut50": {
-      "metric": "convertedScore",
-      "value": 183,
       "bonusIncluded": true
     }
   },
@@ -45478,42 +45205,6 @@
       "metric": "convertedScore",
       "value": 761.6,
       "bonusIncluded": true
-    }
-  },
-  {
-    "planKey": "동국대학교(WISE캠퍼스(경주))-불교학부 불교학전공-가",
-    "admissionYear": 2026,
-    "university": "동국대학교",
-    "department": "불교학부 불교학전공",
-    "group": "가",
-    "quota": 9,
-    "competitionRate": 6.67,
-    "additionalPassCount": 7,
-    "cut70": {
-      "metric": "percentile",
-      "value": 49
-    },
-    "cut50": {
-      "metric": "percentile",
-      "value": 54
-    }
-  },
-  {
-    "planKey": "동국대학교(WISE캠퍼스(경주))-불교학부 불교문화콘텐츠전공-가",
-    "admissionYear": 2026,
-    "university": "동국대학교",
-    "department": "불교학부 불교문화콘텐츠전공",
-    "group": "가",
-    "quota": 9,
-    "competitionRate": 5.11,
-    "additionalPassCount": 10,
-    "cut70": {
-      "metric": "percentile",
-      "value": 51
-    },
-    "cut50": {
-      "metric": "percentile",
-      "value": 59
     }
   },
   {

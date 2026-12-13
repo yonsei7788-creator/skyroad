@@ -104,6 +104,8 @@ const CONSISTENCY_WARN_RATIO = 8;
 
 // ─── 제외 사유 ───
 
+const RELIGION_CATEGORIES = new Set(["신학", "불교학"]);
+
 const REASON = {
   notRecruiting: "2027 미모집",
   groupUnknown: "모집군 가·나·다 아님",
@@ -132,6 +134,7 @@ const REASON = {
   inquiryRestriction: "탐구 지정 원문 확인 필요",
   quota: "2027 모집인원 미공개·0명",
   category: "표준 카테고리 매칭 실패",
+  religion: "종교 계열 학과(추천 제외)",
   noResults: "공개 입결 없음(근거 없는 대학은 노출하지 않음)",
 } as const;
 
@@ -2663,6 +2666,10 @@ const toCandidate = (unit: SourceUnit): Outcome<Candidate> => {
   const category = resolveCategory(unit.department);
   if (!category) {
     return fail(REASON.category);
+  }
+  // 사용자 결정(2026-12-13): 신학·기독교·불교 같은 종교 계열 학과는 추천하지 않는다.
+  if (RELIGION_CATEGORIES.has(category)) {
+    return fail(REASON.religion);
   }
   // 최근 두 입결 학년도의 경쟁률·충원율(원문). 스나이핑 우선순위 신호에만 쓴다.
   const recentCompetitions = ([2025, 2026] as const).flatMap((year) => {

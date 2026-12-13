@@ -1,46 +1,46 @@
 {
-  "generatedAt": "2026-12-12",
+  "generatedAt": "2026-12-13",
   "summary": {
     "sourceUnits": 15160,
-    "plans": 2283,
-    "plansWithResults": 2283,
+    "plans": 2272,
+    "plansWithResults": 2272,
     "plansWithoutResults": 0,
-    "results": 3030,
-    "excluded": 12877
+    "results": 3014,
+    "excluded": 12888
   },
   "plansByGroup": {
-    "가": 951,
-    "나": 836,
-    "다": 496
+    "가": 947,
+    "나": 832,
+    "다": 493
   },
   "plansByRegion": {
-    "지방": 1221,
-    "서울": 695,
-    "수도권": 367
+    "지방": 1217,
+    "서울": 691,
+    "수도권": 364
   },
   "plansByMetric": {
-    "percentile/percentile/percentile": 1211,
-    "standard/standard/convertedStandard": 690,
+    "percentile/percentile/percentile": 1202,
+    "standard/standard/convertedStandard": 688,
     "standard/standard/standard": 382
   },
   "plansByFamily": {
-    "percentile": 1211,
-    "weighted": 415,
-    "fixed200": 378,
+    "percentile": 1202,
+    "weighted": 414,
+    "fixed200": 377,
     "highest": 279
   },
   "plansByConfidence": {
-    "exact": 2283
+    "exact": 2272
   },
   "resultsByMetric": {
-    "convertedScore": 2097,
-    "percentile": 933
+    "convertedScore": 2084,
+    "percentile": 930
   },
   "universities": 103,
   "excludedByReason": {
     "특별전형(일반전형 아님)": 6992,
     "2027 미모집": 2708,
-    "공개 입결 없음(근거 없는 대학은 노출하지 않음)": 1044,
+    "공개 입결 없음(근거 없는 대학은 노출하지 않음)": 1043,
     "2027 모집인원 미공개·0명": 695,
     "수능 비율 80% 미만": 375,
     "원문에 없는 최고점·만점이 필요한 환산식": 289,
@@ -57,6 +57,7 @@
     "영어 환산표 스케일과 산출식 불일치": 20,
     "산출식에 순위·가중치 규칙": 19,
     "탐구 반영방식 미지원": 19,
+    "종교 계열 학과(추천 제외)": 12,
     "표준 카테고리 매칭 실패": 12,
     "모집군 가·나·다 아님": 7,
     "탐구 변환표준점수표 없음·불완전": 2
@@ -65,12 +66,12 @@
     "description": "백분위 70%컷 수준 가상 학생의 환산점수 vs 공시 환산점수 70%컷. 컷 학생의 영역 편차가 있어 0 이 되지는 않는다.",
     "byFamily": {
       "percentile": {
-        "samples": 642,
-        "medianAbsDeviationPercent": 3.759
+        "samples": 637,
+        "medianAbsDeviationPercent": 3.746
       },
       "fixed200": {
-        "samples": 270,
-        "medianAbsDeviationPercent": 6.621
+        "samples": 269,
+        "medianAbsDeviationPercent": 6.643
       },
       "highest": {
         "samples": 227,
@@ -84,8 +85,8 @@
     "byUniversity": {
       "백석대학교": {
         "family": "percentile",
-        "samples": 13,
-        "medianDeviationPercent": -24.422
+        "samples": 12,
+        "medianDeviationPercent": -24.419
       },
       "국립경국대학교": {
         "family": "percentile",
@@ -94,8 +95,8 @@
       },
       "동국대학교(WISE캠퍼스(경주))": {
         "family": "percentile",
-        "samples": 29,
-        "medianDeviationPercent": -18.621
+        "samples": 27,
+        "medianDeviationPercent": -18.75
       },
       "나사렛대학교": {
         "family": "percentile",
@@ -119,7 +120,7 @@
       },
       "한남대학교": {
         "family": "percentile",
-        "samples": 42,
+        "samples": 41,
         "medianDeviationPercent": -13.169
       },
       "강원대학교(도계캠퍼스)": {
@@ -304,8 +305,8 @@
       },
       "동국대학교": {
         "family": "fixed200",
-        "samples": 28,
-        "medianDeviationPercent": -4.267
+        "samples": 27,
+        "medianDeviationPercent": -4.299
       },
       "부산대학교": {
         "family": "fixed200",
@@ -439,8 +440,8 @@
       },
       "강서대학교": {
         "family": "percentile",
-        "samples": 5,
-        "medianDeviationPercent": -0.804
+        "samples": 4,
+        "medianDeviationPercent": -0.801
       },
       "한서대학교": {
         "family": "percentile",
@@ -678,15 +679,6 @@
         "convertedCut": 904.33,
         "simulated": 666.667,
         "deviationPercent": -26.281
-      },
-      {
-        "planId": "백석대학교-기독교학부-가",
-        "year": 2026,
-        "family": "percentile",
-        "percentileCut": 50,
-        "convertedCut": 730,
-        "simulated": 540,
-        "deviationPercent": -26.027
       },
       {
         "planId": "국립경국대학교-교육공학과-나",
@@ -939,6 +931,15 @@
         "convertedCut": 237,
         "simulated": 189,
         "deviationPercent": -20.253
+      },
+      {
+        "planId": "동국대학교(WISE캠퍼스(경주))-글로벌무역학과-다",
+        "year": 2026,
+        "family": "percentile",
+        "percentileCut": 53,
+        "convertedCut": 669,
+        "simulated": 540,
+        "deviationPercent": -19.283
       }
     ]
   },
@@ -957,6 +958,12 @@
     "글로컬MICE학과": 1
   },
   "excludedUnits": [
+    {
+      "unitId": "KSU-001",
+      "university": "강서대학교",
+      "department": "신학과",
+      "reason": "종교 계열 학과(추천 제외)"
+    },
     {
       "unitId": "KSU-007",
       "university": "강서대학교",
@@ -4588,6 +4595,12 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
+      "unitId": "DGU-001",
+      "university": "동국대학교",
+      "department": "불교학부",
+      "reason": "종교 계열 학과(추천 제외)"
+    },
+    {
       "unitId": "DGU-003",
       "university": "동국대학교",
       "department": "문화유산학과",
@@ -6964,6 +6977,12 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
+      "unitId": "SWU-014",
+      "university": "서울여자대학교",
+      "department": "기독교학과",
+      "reason": "종교 계열 학과(추천 제외)"
+    },
+    {
       "unitId": "SWU-022",
       "university": "서울여자대학교",
       "department": "스포츠운동과학과",
@@ -8330,6 +8349,12 @@
       "university": "연세대학교",
       "department": "첨단컴퓨팅학부",
       "reason": "2027 미모집"
+    },
+    {
+      "unitId": "YSU-042",
+      "university": "연세대학교",
+      "department": "신학과",
+      "reason": "종교 계열 학과(추천 제외)"
     },
     {
       "unitId": "YSU-049",
@@ -12196,6 +12221,18 @@
       "reason": "특별전형(일반전형 아님)"
     },
     {
+      "unitId": "AYU-002",
+      "university": "안양대학교",
+      "department": "신학과",
+      "reason": "종교 계열 학과(추천 제외)"
+    },
+    {
+      "unitId": "AYU-003",
+      "university": "안양대학교",
+      "department": "기독교교육과",
+      "reason": "종교 계열 학과(추천 제외)"
+    },
+    {
       "unitId": "AYU-023",
       "university": "안양대학교",
       "department": "컴퓨터공학과",
@@ -14662,6 +14699,12 @@
       "reason": "2027 미모집"
     },
     {
+      "unitId": "HSEU-002",
+      "university": "한세대학교",
+      "department": "신학과",
+      "reason": "종교 계열 학과(추천 제외)"
+    },
+    {
       "unitId": "HSEU-004",
       "university": "한세대학교",
       "department": "인문사회학부 미디어커뮤니케이션전공",
@@ -14750,6 +14793,12 @@
       "university": "한세대학교",
       "department": "예술학부 음악전공(아트앤미디어작곡)",
       "reason": "특별전형(일반전형 아님)"
+    },
+    {
+      "unitId": "HSNU-002",
+      "university": "한신대학교",
+      "department": "신학·인문융합계열",
+      "reason": "종교 계열 학과(추천 제외)"
     },
     {
       "unitId": "HSNU-007",
@@ -18088,6 +18137,12 @@
       "reason": "2027 미모집"
     },
     {
+      "unitId": "BKSU-003",
+      "university": "백석대학교",
+      "department": "기독교학부",
+      "reason": "종교 계열 학과(추천 제외)"
+    },
+    {
       "unitId": "BKSU-009",
       "university": "백석대학교",
       "department": "관광학부(항공서비스)",
@@ -20816,6 +20871,12 @@
       "university": "한남대학교",
       "department": "문과대학자유전공학부",
       "reason": "2027 모집인원 미공개·0명"
+    },
+    {
+      "unitId": "HNU-009",
+      "university": "한남대학교",
+      "department": "기독교학과",
+      "reason": "종교 계열 학과(추천 제외)"
     },
     {
       "unitId": "HNU-014",
@@ -25628,6 +25689,18 @@
       "university": "대구한의대학교",
       "department": "체육학과",
       "reason": "특별전형(일반전형 아님)"
+    },
+    {
+      "unitId": "DGUW-001",
+      "university": "동국대학교",
+      "department": "불교학부 불교학전공",
+      "reason": "종교 계열 학과(추천 제외)"
+    },
+    {
+      "unitId": "DGUW-002",
+      "university": "동국대학교",
+      "department": "불교학부 불교문화콘텐츠전공",
+      "reason": "종교 계열 학과(추천 제외)"
     },
     {
       "unitId": "DGUW-010",
@@ -75055,12 +75128,6 @@
       "unitId": "HSEU-001",
       "university": "한세대학교",
       "department": "자유전공학부",
-      "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
-    },
-    {
-      "unitId": "HSEU-002",
-      "university": "한세대학교",
-      "department": "신학과",
       "reason": "공개 입결 없음(근거 없는 대학은 노출하지 않음)"
     },
     {
