@@ -598,10 +598,12 @@ describe("assignDetailFacts", () => {
 describe("judgeCombinationAllocation", () => {
   it("모든 조합의 칸 구성이 기본 배분과 같으면 모두 같다고 판정한다", () => {
     // Arrange
-    const combinations = ["희망 우선형", "대학 우선형"].map((label) => ({
-      label,
-      tiers: ["상향", "상향", "적정"],
-    }));
+    const combinations = ["희망 전공 우선형", "대학 선호도 우선형"].map(
+      (label) => ({
+        label,
+        tiers: ["상향", "상향", "적정"],
+      })
+    );
 
     // Act
     const fact = judgeCombinationAllocation(combinations, "공격");
@@ -616,22 +618,28 @@ describe("judgeCombinationAllocation", () => {
     // Act
     const fact = judgeCombinationAllocation(
       [
-        { label: "희망 우선형", tiers: ["상향", "적정", "안정"] },
-        { label: "합격 여유형", tiers: ["적정", "안정", "안정"] },
+        { label: "희망 전공 우선형", tiers: ["상향", "적정", "안정"] },
+        { label: "합격 가능성 확보형", tiers: ["적정", "안정", "안정"] },
       ],
       "균형"
     );
 
     // Assert
-    expect(fact.meaning).toContain("같은 조합은 희망 우선형이라");
+    expect(fact.meaning).toContain("같은 조합은 희망 전공 우선형이라");
   });
 
   it("같은 조합이 없으면 장 수 대신 구분 이름으로 구성을 말한다", () => {
     // Act: 칸이 비어 두 장뿐인 조합 — "N장"을 쓰면 배분 가드가 바꿔 버린다
     const fact = judgeCombinationAllocation(
       [
-        { label: "희망 우선형 (다군 지원처 없음)", tiers: ["적정", "안정"] },
-        { label: "합격 여유형 (다군 지원처 없음)", tiers: ["적정", "안정"] },
+        {
+          label: "희망 전공 우선형 (다군 지원처 없음)",
+          tiers: ["적정", "안정"],
+        },
+        {
+          label: "합격 가능성 확보형 (다군 지원처 없음)",
+          tiers: ["적정", "안정"],
+        },
       ],
       "공격"
     );

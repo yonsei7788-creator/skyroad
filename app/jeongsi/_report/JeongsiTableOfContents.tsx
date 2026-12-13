@@ -40,7 +40,9 @@ export const JeongsiTableOfContents = ({
               <span className={styles.tocPartNumber}>{part.partNumber}</span>
               <div className={styles.tocPartText}>
                 <span className={styles.tocPartTitle}>{part.title}</span>
-                <span className={styles.tocPartDesc}>{part.description}</span>
+                <span className={styles.tocPartDesc}>
+                  {part.tocDescription ?? part.description}
+                </span>
               </div>
             </div>
           ))}

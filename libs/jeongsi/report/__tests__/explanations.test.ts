@@ -296,7 +296,7 @@ describe("composeUnitExplanation — 희망 학과와 다른 분류", () => {
 
     // Assert
     expect(result.fitNote).toContain(
-      "희망 학과(컴퓨터공학과)와 다른 분류인 데이터사이언스입니다."
+      "희망 학과(컴퓨터공학과)와 가까운 유사 전공인 데이터사이언스입니다."
     );
     expect(result.fitNote).toContain("컴퓨터와 IT 계열까지 넓혀 담았습니다");
     expect(result.fitNote).toContain("교육과정과 입학 후 전공 선택 제도");

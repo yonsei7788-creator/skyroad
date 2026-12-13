@@ -1906,6 +1906,13 @@
   word-break: keep-all;
 }
 
+/* 최종 지원 우선순위: 군 칩 오른쪽에 1순위, 2순위, 근거를 세로로 쌓는다 */
+.priorityBody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 .notComparedGroup {
   display: flex;
   flex-direction: column;

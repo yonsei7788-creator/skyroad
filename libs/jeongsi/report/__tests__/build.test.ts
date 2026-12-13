@@ -252,6 +252,47 @@ const findSection = <T extends { sectionId: string }>(
   sectionId: T["sectionId"]
 ): T => sections.find((section) => section.sectionId === sectionId) as T;
 
+describe("buildJeongsiReport — 종합 의견과 최종 지원 우선순위", () => {
+  it("군별 1순위는 대표 조합의 원서와 같다", async () => {
+    // Arrange & Act
+    const content = await buildJeongsiReport(analysis, {
+      reportId: "report-final",
+    });
+    const combination = content.sections.find(
+      (section) => section.sectionId === "jeongsiCombination"
+    );
+    const finalOpinion = content.sections.find(
+      (section) => section.sectionId === "jeongsiFinalOpinion"
+    );
+    if (
+      combination?.sectionId !== "jeongsiCombination" ||
+      finalOpinion?.sectionId !== "jeongsiFinalOpinion"
+    ) {
+      throw new Error("조합과 종합 의견 섹션이 있어야 합니다");
+    }
+    const recommended =
+      combination.combinations.find((item) => item.recommended) ??
+      combination.combinations[0];
+
+    // Assert
+    expect(finalOpinion.opinion.length).toBeGreaterThan(0);
+    for (const row of finalOpinion.priorities) {
+      const slot = recommended.slots.find((item) => item.group === row.group);
+      expect(row.first?.university).toBe(slot?.university);
+      expect(row.first?.department).toBe(slot?.department);
+      // 2순위는 다른 군 1순위와 같은 대학이 아니다
+      expect(
+        finalOpinion.priorities.some(
+          (other) =>
+            other.group !== row.group &&
+            row.second !== null &&
+            other.first?.university === row.second.university
+        )
+      ).toBe(false);
+    }
+  });
+});
+
 describe("buildJeongsiReport — AI 호출 전면 실패", () => {
   it("모든 해설 호출이 실패해도 5개 섹션이 담긴 리포트를 반환한다", async () => {
     // Arrange: 모든 Gemini 호출이 503으로 소진된 상황
@@ -492,7 +533,7 @@ describe("buildJeongsiReport — AI 응답 반영", () => {
     });
 
     // Assert: PART 2·5 는 코드가 실제 점수·판정 문장으로 쓰고 모델을 부르지 않는다
-    expect(maxActive).toBe(JEONGSI_SECTION_ORDER.length - 2);
+    expect(maxActive).toBe(JEONGSI_SECTION_ORDER.length - 3);
   });
 
   it("진행률 콜백을 파트마다 한 번씩 호출한다", async () => {
@@ -799,7 +840,7 @@ describe("buildJeongsiReport — PART 4 조합 문장", () => {
       combinations: [
         {
           id: "combo-unmatched",
-          label: "희망 우선형 (다군 지원처 없음)",
+          label: "희망 전공 우선형 (다군 지원처 없음)",
           가: 상향Eval,
           나: 적정Eval,
           다: null,
@@ -1024,7 +1065,10 @@ describe("buildJeongsiReport — geminiClient 미주입", () => {
       events.every(
         (event) =>
           event.status ===
-          (event.sectionId === "jeongsiUniversityDetail" ? "done" : "skipped")
+          (event.sectionId === "jeongsiUniversityDetail" ||
+          event.sectionId === "jeongsiFinalOpinion"
+            ? "done"
+            : "skipped")
       )
     ).toBe(true);
     expect(events.at(-1)?.percent).toBe(100);
@@ -1223,8 +1267,9 @@ describe("buildJeongsiReport — 지원 가능 목록이 비었을 때", () => {
     });
 
     // Assert
+    // 종합 의견은 추천 목록과 조합이 있을 때만 싣는다
     expect(content.sections.map((section) => section.sectionId)).toEqual(
-      JEONGSI_SECTION_ORDER
+      JEONGSI_SECTION_ORDER.filter((id) => id !== "jeongsiFinalOpinion")
     );
 
     const recommendation = findSection<JeongsiRecommendationSection>(
@@ -1282,7 +1327,8 @@ describe("buildJeongsiReport — 지원 가능 목록이 비었을 때", () => {
     // Assert
     const overalls = content.sections.flatMap((section) =>
       section.sectionId === "jeongsiScoreAnalysis" ||
-      section.sectionId === "jeongsiUniversityDetail"
+      section.sectionId === "jeongsiUniversityDetail" ||
+      section.sectionId === "jeongsiFinalOpinion"
         ? []
         : [section.overallComment]
     );

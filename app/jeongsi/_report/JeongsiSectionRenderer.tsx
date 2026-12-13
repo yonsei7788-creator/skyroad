@@ -1,6 +1,7 @@
 import type { JeongsiSection } from "@/libs/jeongsi/report-types";
 
 import { JeongsiCombinationRenderer } from "./JeongsiCombinationRenderer";
+import { JeongsiFinalOpinionRenderer } from "./JeongsiFinalOpinionRenderer";
 import { JeongsiRecommendationRenderer } from "./JeongsiRecommendationRenderer";
 import { JeongsiScoreAnalysisRenderer } from "./JeongsiScoreAnalysisRenderer";
 import { JeongsiUniversityDetailRenderer } from "./JeongsiUniversityDetailRenderer";
@@ -41,6 +42,10 @@ export const JeongsiSectionRenderer = ({
           data={section}
           partNumber={partNumber}
         />
+      );
+    case "jeongsiFinalOpinion":
+      return (
+        <JeongsiFinalOpinionRenderer data={section} partNumber={partNumber} />
       );
     default:
       return null;

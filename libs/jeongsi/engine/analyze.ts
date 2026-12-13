@@ -54,6 +54,7 @@ import {
   resolveApplicantTrack,
 } from "./eligibility";
 import {
+  blocksBroadFieldExpansion,
   categoriesOfMajorField,
   expandableCategories,
   fieldGroupDistance,
@@ -63,6 +64,7 @@ import {
   matchesNeutralPlanField,
   NEUTRAL_GROUP,
   parseMajorFieldTarget,
+  toBroadField,
 } from "./field-groups";
 
 import type { AdvantageContext } from "./advantage";
@@ -81,6 +83,7 @@ import type {
   NotListedReason,
   PercentileReferenceEntry,
   PlanEvaluation,
+  SafetyReviewEntry,
   StudentGender,
   SuneungScore,
 } from "../types";
@@ -191,6 +194,21 @@ export const calcDepartmentFit = (
   return FIT_NONE;
 };
 
+/** 희망 전공과의 관계. 직접 일치 > 유사 전공(같거나 가까운 계열그룹) > 같은 계열의 다른 전공 */
+export type DepartmentFitKind = "exact" | "similar" | "sameField";
+
+export const fitKindOf = (
+  plan: Pick<JeongsiAdmissionPlan, "department" | "category">,
+  preference: Pick<JeongsiPreference, "target" | "targetKind">
+): DepartmentFitKind => {
+  if (calcDepartmentFit(plan, preference) >= FIT_SAME_CATEGORY) {
+    return "exact";
+  }
+  return fieldGroupDistance(toCategory(preference.target), plan.category) <= 1
+    ? "similar"
+    : "sameField";
+};
+
 /**
  * 모집단위에 대응하는 입결을 찾는다.
  * 1차로 planKey(= plan.id), 없으면 "대학-학과-군" 조합으로 찾는다.
@@ -229,7 +247,7 @@ const average = (values: number[]): number | null =>
  * (원문 데이터에 없는 값은 만들지 않는다 — 사용자 결정 2026-11-04).
  *
  * 이 학생 기준 판정 격차의 부호를 뒤집은 값(−gapRatio)을 쓴다. 기준컷이 높은
- * 대학일수록 격차가 작으므로 값이 커진다. "대학 우선형" 조합의 정렬에만 쓴다.
+ * 대학일수록 격차가 작으므로 값이 커진다. "대학 선호도 우선형" 조합의 정렬에만 쓴다.
  */
 const createCutEstimator = (
   score: SuneungScore,
@@ -1181,6 +1199,89 @@ export const collectNotCompared = ({
   );
 };
 
+/** 안정 추천이 없을 때 싣는 추가 검토 대상 수 */
+export const SAFETY_REVIEW_SIZE = 4;
+
+/**
+ * 안정 추천이 없을 때 추가로 검토할 곳 (컨설턴트 요청 2026-12-13).
+ * 추천 목록 밖에서 환산점수 입결 기준 여유가 안정 구간(안정하한 ~ 안정상한)인 곳을
+ * 희망 계열 안의 남은 곳, 그다음 같은 대계열 순으로 고른다. 대학마다 한 곳.
+ * 면허 트랙(의약, 보건, 교육)과 대계열을 판정할 수 없는 계열(예체능 등)은 넣지 않는다.
+ */
+export const collectSafetyReview = ({
+  plans,
+  classify,
+  listedIds,
+  fitOfPlan,
+  prestigeOf,
+  targetCategory,
+}: {
+  plans: JeongsiAdmissionPlan[];
+  classify: (plan: JeongsiAdmissionPlan) => PlanClassification;
+  listedIds: Set<string>;
+  /** 후보 범위 안이면 적합도, 밖이면 undefined */
+  fitOfPlan: (plan: JeongsiAdmissionPlan) => number | undefined;
+  prestigeOf: (university: string) => number;
+  targetCategory: string;
+}): SafetyReviewEntry[] => {
+  const targetBroadField = toBroadField(targetCategory);
+  const rows = plans.flatMap((plan) => {
+    if (listedIds.has(plan.id)) return [];
+    const fit = fitOfPlan(plan);
+    if (fit === undefined) {
+      if (
+        targetBroadField === null ||
+        toBroadField(plan.category) !== targetBroadField ||
+        blocksBroadFieldExpansion(plan.category) ||
+        isMedicalCategory(plan.category) ||
+        TEACHER_TRACK.test(plan.department)
+      ) {
+        return [];
+      }
+    }
+    const classification = classify(plan);
+    const gap = classification.gapRatio;
+    if (
+      !classification.eligible ||
+      gap === null ||
+      classification.referenceCut?.metric !== "convertedScore" ||
+      gap < GAP_BANDS.안정하한 ||
+      gap > GAP_BANDS.안정상한
+    ) {
+      return [];
+    }
+    return [{ plan, classification, gap, fit: fit ?? -1 }];
+  });
+  rows.sort(
+    (a, b) =>
+      b.fit - a.fit ||
+      prestigeOf(b.plan.university) - prestigeOf(a.plan.university) ||
+      a.gap - b.gap ||
+      a.plan.id.localeCompare(b.plan.id)
+  );
+  const seen = new Set<string>();
+  const picked: SafetyReviewEntry[] = [];
+  for (const { plan, classification, gap, fit } of rows) {
+    if (picked.length >= SAFETY_REVIEW_SIZE) break;
+    if (seen.has(plan.university)) continue;
+    seen.add(plan.university);
+    picked.push({
+      unitKey: plan.id,
+      university: plan.campus
+        ? `${plan.university}(${plan.campus})`
+        : plan.university,
+      department: plan.department,
+      category: plan.category,
+      group: plan.group,
+      tier: classification.tier,
+      gapRatio: roundTo3(gap),
+      safeCapReasons: classification.safeCapReasons,
+      inTargetField: fit >= 0,
+    });
+  }
+  return picked;
+};
+
 /** 비어 있는 분석 결과 (지원 가능한 모집단위가 없을 때) */
 const emptyRecommendations = (): Record<
   "상향" | "적정" | "안정",
@@ -1425,6 +1526,21 @@ export const analyzeJeongsi = async (
     track: resolveApplicantTrack(score),
     isReachable: isUniversityReachable,
   });
+  // 안정 추천이 없으면 목록 밖에서 여유가 안정 구간인 곳을 추가 검토 대상으로 싣는다
+  const fitByPlanId = new Map(
+    matched.map((entry) => [entry.plan.id, entry.fit])
+  );
+  const safetyReview =
+    picked.안정.length === 0 && recommended.length > 0
+      ? collectSafetyReview({
+          plans: studentPlans,
+          classify: classificationOf,
+          listedIds,
+          fitOfPlan: (plan) => fitByPlanId.get(plan.id),
+          prestigeOf: universityPrestige,
+          targetCategory: toCategory(preference.target),
+        })
+      : [];
   const combinations = addSnipingCombination(
     markRecommendedCombination(
       buildCombinations(recommended, preference.risk),
@@ -1469,5 +1585,6 @@ export const analyzeJeongsi = async (
     notListed,
     notCompared,
     percentileReference,
+    ...(safetyReview.length > 0 ? { safetyReview } : {}),
   };
 };

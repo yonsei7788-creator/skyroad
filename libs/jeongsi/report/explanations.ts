@@ -17,6 +17,7 @@ import {
   RECOMMENDATION_SIZE,
   SNIPING_SIZE,
 } from "../engine/analyze.ts";
+import type { DepartmentFitKind } from "../engine/analyze.ts";
 import {
   COMPETITION_SIGNAL_PASS_RATES,
   COMPETITION_SURGE_RATIO,
@@ -48,6 +49,7 @@ import type {
   NotComparedReason,
   NotListedEntry,
   PlanEvaluation,
+  SafetyReviewEntry,
   ScoreArea,
 } from "../types.ts";
 
@@ -438,6 +440,8 @@ export interface FitContext {
   fieldLabel: string | null;
   /** 모집단위의 희망 학과 적합도 */
   fit: number;
+  /** 희망 전공과의 관계. 없으면 유사 전공으로 본다 */
+  kind?: DepartmentFitKind;
 }
 
 const describeFit = (
@@ -446,7 +450,9 @@ const describeFit = (
 ): string | undefined => {
   if (context.fit >= FIT_SAME_CATEGORY) return undefined;
   const scope = context.fieldLabel ?? "같은 계열";
-  return `희망 학과(${context.targetLabel})와 다른 분류인 ${evaluation.plan.category}입니다. 같은 분류만으로 상향, 적정, 안정 목록을 채우지 못해 ${scope}까지 넓혀 담았습니다. 이 학과의 교육과정과 입학 후 전공 선택 제도는 원문 자료에 없어 판정에 넣지 않았으니, 지원 전에 대학의 학과 안내에서 확인하세요.`;
+  const relation =
+    context.kind === "sameField" ? "계열만 같은 다른 전공" : "가까운 유사 전공";
+  return `희망 학과(${context.targetLabel})와 ${relation}인 ${evaluation.plan.category}입니다. 같은 분류만으로 상향, 적정, 안정 목록을 채우지 못해 ${scope}까지 넓혀 담았습니다. 이 학과의 교육과정과 입학 후 전공 선택 제도는 원문 자료에 없어 판정에 넣지 않았으니, 지원 전에 대학의 학과 안내에서 확인하세요.`;
 };
 
 // ─── 조립 ───
@@ -577,6 +583,27 @@ const NOT_COMPARED_ORDER: string[] = [
 /** "대학 학과(군)" 표기 */
 export const formatNotComparedUnit = (entry: NotComparedEntry): string =>
   `${entry.university} ${entry.department}(${entry.group}군)`;
+
+/** 안정 추천이 없을 때 추가로 검토할 곳의 행 (PART 2). 구분과 여유, 범위를 한 문장으로 쓴다 */
+export const composeSafetyReviewRows = (
+  entries: SafetyReviewEntry[]
+): NotListedRow[] =>
+  entries.map((entry) => {
+    const capped = describeSafeCapReasons({ ...entry, resultYears: [] });
+    const tierText =
+      entry.tier === "안정"
+        ? "안정 구간입니다"
+        : `여유는 안정 구간이지만 ${capped ? `${capped}이라 ` : ""}'${entry.tier}'으로 봅니다`;
+    const scope = entry.inTargetField
+      ? "희망 계열 안의 다른 전공"
+      : "희망 계열 밖, 같은 대계열의 전공";
+    return {
+      university: entry.university,
+      department: entry.department,
+      group: entry.group,
+      reason: `기준컷보다 만점 대비 ${formatSignedGapRatio(entry.gapRatio)}% 높아 ${tierText}. ${scope}(${entry.category})입니다.`,
+    };
+  });
 
 export const composeNotComparedGroups = (
   entries: NotComparedEntry[]

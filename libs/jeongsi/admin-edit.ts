@@ -134,6 +134,34 @@ export const listEditableFields = (
         )
       );
 
+    case "jeongsiFinalOpinion":
+      return [
+        ...section.opinion.map((paragraph, index) =>
+          field(
+            ["opinion", index],
+            `종합 의견 ${index + 1}`,
+            "담당 컨설턴트 종합 의견",
+            paragraph
+          )
+        ),
+        ...section.priorities.map((row, index) =>
+          field(
+            ["priorities", index, "note"],
+            `${row.group}군 우선순위`,
+            "최종 지원 우선순위",
+            row.note
+          )
+        ),
+        ...section.checks.map((check, index) =>
+          field(
+            ["checks", index],
+            `확인 ${index + 1}`,
+            "원서 접수 전에 확인할 것",
+            check
+          )
+        ),
+      ];
+
     default:
       return [];
   }

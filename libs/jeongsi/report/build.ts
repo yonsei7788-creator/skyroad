@@ -16,7 +16,12 @@ import type {
   GeminiCallOptions,
   GeminiCallResult,
 } from "../../report/pipeline/gemini-client.ts";
-import { GAP_BANDS, SNIPING_MIN_GAP } from "../engine/classify.ts";
+import {
+  GAP_BANDS,
+  SMALL_QUOTA_MAX,
+  SNIPING_MIN_GAP,
+  isSmallQuota,
+} from "../engine/classify.ts";
 import { calcPercentileAverages } from "../engine/diagnose.ts";
 import { describeConversionTable } from "./conversion-table.ts";
 import {
@@ -177,6 +182,7 @@ import {
   type FieldGroupName,
 } from "../engine/field-groups.ts";
 import { findReportInconsistencies } from "./consistency.ts";
+import { composeFinalOpinion } from "./final-opinion.ts";
 import { removeInterpunctsFromContent } from "./interpunct.ts";
 import {
   composeAreaEffectSentence,
@@ -192,6 +198,7 @@ import { describePastGroups, describeSafeCapReasons } from "./safe-cap.ts";
 import {
   composeNotComparedGroups,
   composeNotListedRows,
+  composeSafetyReviewRows,
   composeUnitExplanation,
 } from "./explanations.ts";
 import {
@@ -205,7 +212,7 @@ import {
 } from "./score-effects.ts";
 
 export { buildScoreBreakdown };
-import { FIT_SAME_CATEGORY, calcDepartmentFit } from "../engine/analyze.ts";
+import { calcDepartmentFit, fitKindOf } from "../engine/analyze.ts";
 import type { ChanceBasis } from "./commentary-validation.ts";
 import {
   formatSignedGapRatio,
@@ -247,6 +254,7 @@ const SECTION_TITLE: Record<JeongsiSectionId, string> = {
   jeongsiRecommendation: "지원 가능 대학과 학과",
   jeongsiCombination: "군별 지원 조합",
   jeongsiUniversityDetail: "대학별 상세 분석",
+  jeongsiFinalOpinion: "종합 의견과 최종 지원 우선순위",
 };
 
 /** Gemini responseSchema stub — 스키마 준수는 프롬프트로 강제한다 */
@@ -256,7 +264,10 @@ const EMPTY_SCHEMA = {} as never;
 const THINKING_BUDGET = 0;
 
 /** 모델에 해설을 맡기는 파트. PART 5 는 코드 판정 문장만 쓴다 */
-type ModelSectionId = Exclude<JeongsiSectionId, "jeongsiUniversityDetail">;
+type ModelSectionId = Exclude<
+  JeongsiSectionId,
+  "jeongsiUniversityDetail" | "jeongsiFinalOpinion"
+>;
 
 const MAX_OUTPUT_TOKENS: Record<ModelSectionId, number> = {
   jeongsiScoreAnalysis: 2048,
@@ -1295,6 +1306,73 @@ export const buildRecommendationNotices = (
   return notices;
 };
 
+const unitNameOf = (evaluation: PlanEvaluation): string =>
+  `${evaluation.plan.university} ${evaluation.plan.department}`;
+
+const NONE_IN_LIST = "이번 목록에는 해당하는 곳이 없습니다";
+
+/**
+ * 소수 모집과 모집인원 감소에 적용한 별도 위험도 평가 (컨설턴트 요청 2026-12-13).
+ * 문구는 엔진 규칙 그대로다: 5명 이하는 안정으로 매기지 않고(classify SMALL_QUOTA_MAX),
+ * 모집인원이 줄어 기준컷을 높인 곳은 quotaChange.cutAdjustment 가 양수다.
+ */
+export const buildQuotaRiskNotice = (evaluations: PlanEvaluation[]): string => {
+  const small = evaluations.filter(({ plan }) => isSmallQuota(plan.quota));
+  const reduced = evaluations.filter(
+    ({ quotaChange }) => (quotaChange?.cutAdjustment ?? 0) > 0
+  );
+  const pendingFinal = [...small, ...reduced].some(
+    ({ finalQuotaChange }) => finalQuotaChange === null
+  );
+  const smallNames =
+    small.length > 0
+      ? small
+          .map(
+            (evaluation) =>
+              `${unitNameOf(evaluation)}(${evaluation.plan.quota}명)`
+          )
+          .join(", ")
+      : NONE_IN_LIST;
+  const reducedNames =
+    reduced.length > 0
+      ? reduced
+          .map(
+            (evaluation) =>
+              `${unitNameOf(evaluation)}(과거 평균 ${Math.round(evaluation.quotaChange?.pastAverageQuota ?? 0)}명, 2027 ${evaluation.quotaChange?.currentQuota ?? evaluation.plan.quota}명)`
+          )
+          .join(", ")
+      : NONE_IN_LIST;
+  return `모집인원이 ${SMALL_QUOTA_MAX}명 이하인 곳과 전년도보다 모집인원이 크게 줄어든 곳에는 별도의 위험도 평가를 적용합니다. ${SMALL_QUOTA_MAX}명 이하인 곳은 합격선이 해마다 크게 움직여, 여유가 커도 '안정'이 아닌 '적정'까지만 매깁니다: ${smallNames}. 2027 모집인원이 과거 입결 학년도 평균보다 10% 넘게 적은 곳은 합격선이 오를 수 있어 기준컷을 높여 판정합니다: ${reducedNames}.${pendingFinal ? " 2027 인원은 수시 이월이 반영되기 전 값이라, 최종 인원이 발표되면 늘 수 있습니다." : ""}`;
+};
+
+/**
+ * 수능 외 전형 요소가 있는 곳의 조건부 판정 (컨설턴트 요청 2026-12-13).
+ * 이 리포트의 구분은 수능 환산점수만으로 낸 값이다.
+ */
+export const buildNonSuneungNotice = (
+  evaluations: PlanEvaluation[]
+): string => {
+  const units = evaluations.filter(
+    ({ plan }) => plan.suneungWeight || plan.selectionNote
+  );
+  const names =
+    units.length > 0
+      ? units
+          .map((evaluation) => {
+            const { suneungWeight, selectionNote } = evaluation.plan;
+            const detail = [
+              suneungWeight ? `수능 ${suneungWeight}%` : null,
+              selectionNote ?? null,
+            ]
+              .filter((part): part is string => part !== null)
+              .join(", ");
+            return `${unitNameOf(evaluation)}(${detail})`;
+          })
+          .join(", ")
+      : NONE_IN_LIST;
+  return `학생부, 면접, 실기처럼 수능 외 전형 요소가 있는 곳에는 조건부 판정을 적용합니다. 이 리포트의 구분은 수능 환산점수만으로 본 위치라, 그 요소의 결과에 따라 실제 합격선이 달라질 수 있습니다: ${names}.`;
+};
+
 // ─── 조합 ───
 
 const COMBINATION_GROUP_ORDER: AdmissionGroup[] = ["가", "나", "다"];
@@ -1799,6 +1877,7 @@ export const buildJeongsiReport = async (
     explanation: composeUnitExplanation(evaluation, analysis, {
       ...fitLabels,
       fit: fitOf(evaluation),
+      kind: fitKindOf(evaluation.plan, preference),
     }),
   }));
   const groupNotes = composeGroupNotes(bareDetailItems);
@@ -1807,7 +1886,18 @@ export const buildJeongsiReport = async (
     return groupNote ? { ...item, groupNote } : item;
   });
   // 섹션에는 report-types 계약대로 담고, 프롬프트에만 분류 척도를 덧붙인다.
-  const notices = buildRecommendationNotices(analysis);
+  // 목록이 있을 때는 소수 모집, 모집인원 감소, 수능 외 전형 요소에 적용한 판정 기준을
+  // 함께 밝힌다(컨설턴트 요청 2026-12-13)
+  const listedEvaluations = flattened.map(({ evaluation }) => evaluation);
+  const notices = [
+    ...buildRecommendationNotices(analysis),
+    ...(listedEvaluations.length > 0
+      ? [
+          buildQuotaRiskNotice(listedEvaluations),
+          buildNonSuneungNotice(listedEvaluations),
+        ]
+      : []),
+  ];
   const selectionNotes: JeongsiSelectionNotes = {
     notices,
     blockedByRestrictions: analysis.selection.blockedByRestrictions,
@@ -2202,6 +2292,7 @@ export const buildJeongsiReport = async (
   // 서술어로 이어 붙여 주어·서술어가 맞지 않는 문장을 만들었다(실측:
   // "영어 2등급과 한 등급 아래의 차 3점은 … 영향을 주는 구조입니다").
   report("jeongsiUniversityDetail", "done");
+  report("jeongsiFinalOpinion", "done");
 
   // 3) 해설을 검증한다. 규칙을 어긴 칸만 한 번 다시 요청하고, 그래도
   //    어기면 코드 문장으로 바꾼다(commentary-validation.ts).
@@ -2681,10 +2772,11 @@ export const buildJeongsiReport = async (
         substitutedFrom: _substitutedFrom,
         ...rest
       } = entry;
+      const fitKind = fitKindOf(flattened[index].evaluation.plan, preference);
       const outside =
-        fitOf(flattened[index].evaluation) < FIT_SAME_CATEGORY
-          ? { outsideTargetCategory: true as const }
-          : {};
+        fitKind === "exact"
+          ? {}
+          : { outsideTargetCategory: true as const, fitKind };
       return {
         ...rest,
         ...outside,
@@ -2696,6 +2788,7 @@ export const buildJeongsiReport = async (
   const notComparedGroups = composeNotComparedGroups(
     analysis.notCompared ?? []
   );
+  const safetyReviewRows = composeSafetyReviewRows(analysis.safetyReview ?? []);
 
   const recommendationSection: JeongsiRecommendationSection = {
     sectionId: "jeongsiRecommendation",
@@ -2715,6 +2808,7 @@ export const buildJeongsiReport = async (
     ...(analysis.percentileReference?.length
       ? { percentileReference: analysis.percentileReference }
       : {}),
+    ...(safetyReviewRows.length > 0 ? { safetyReview: safetyReviewRows } : {}),
   };
 
   const combinationSection: JeongsiCombinationSection = {
@@ -2768,12 +2862,17 @@ export const buildJeongsiReport = async (
     })),
   };
 
-  const sectionById: Record<JeongsiSectionId, JeongsiSection> = {
+  const finalOpinionSection = composeFinalOpinion(
+    analysis,
+    SECTION_TITLE.jeongsiFinalOpinion
+  );
+  const sectionById: Record<JeongsiSectionId, JeongsiSection | null> = {
     jeongsiScoreAnalysis: scoreSection,
     jeongsiUniversityMatch: matchSection,
     jeongsiRecommendation: recommendationSection,
     jeongsiCombination: combinationSection,
     jeongsiUniversityDetail: detailSection,
+    jeongsiFinalOpinion: finalOpinionSection,
   };
 
   // 가운데 점으로 잇는 말투는 쓰지 않는다. 원문 고유명(대학·학과)의 점만 남긴다.
@@ -2787,7 +2886,7 @@ export const buildJeongsiReport = async (
       },
       sections: JEONGSI_SECTION_ORDER.map(
         (sectionId) => sectionById[sectionId]
-      ),
+      ).filter((section): section is JeongsiSection => section !== null),
     },
     [
       ...analysis.ineligiblePlans.flatMap(({ plan }) => [

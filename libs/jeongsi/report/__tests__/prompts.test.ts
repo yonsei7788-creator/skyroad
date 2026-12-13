@@ -454,17 +454,17 @@ describe("buildCombinationPrompt", () => {
       combinations: [
         {
           id: "a",
-          label: "희망 우선형",
+          label: "희망 전공 우선형",
           slots: [slot("가", "가대학교"), slot("다", "다대학교")],
         },
         {
           id: "b",
-          label: "대학 우선형",
+          label: "대학 선호도 우선형",
           slots: [slot("가", "가대학교"), slot("다", "라대학교")],
         },
         {
           id: "c",
-          label: "합격 여유형",
+          label: "합격 가능성 확보형",
           slots: [slot("가", "마대학교"), slot("다", "바대학교")],
         },
       ],
@@ -735,14 +735,14 @@ describe("composeCombinationStrategy", () => {
   it("엔진이 더한 대안 조합도 선정 기준과 맞바꿈 문장으로 감싼다", () => {
     // Act
     const strategy = composeCombinationStrategy(
-      "희망 우선형 대안",
+      "희망 전공 우선형 대안",
       "세 칸 모두 다른 조합과 겹치지 않습니다."
     );
 
     // Assert: 기준 + 차이 + 맞바꿈의 세 문장
     expect(
       strategy.startsWith(
-        "앞선 조합에 쓰인 대학을 빼고 희망 우선형 기준으로 다시 고른 조합입니다."
+        "앞선 조합에 쓰인 대학을 빼고 희망 전공 우선형 기준으로 다시 고른 조합입니다."
       )
     ).toBe(true);
     expect(strategy).toContain(
@@ -753,39 +753,39 @@ describe("composeCombinationStrategy", () => {
   it("라벨 중간에 지원처 없음 설명이 있어도 정해진 문장을 찾는다", () => {
     // Act
     const strategy = composeCombinationStrategy(
-      "희망 우선형 (나·다군 지원처 없음) 대안",
+      "희망 전공 우선형 (나·다군 지원처 없음) 대안",
       "가군 안정 원서에 가대학교를 두었습니다."
     );
 
     // Assert
     expect(strategy).toBe(
-      "앞선 조합에 쓰인 대학을 빼고 희망 우선형 기준으로 다시 고른 조합입니다. 가군 안정 원서에 가대학교를 두었습니다. 앞선 조합과 다른 대학으로 비교할 선택지를 얻는 대신, 희망 우선형에서 먼저 고른 대학은 빠진 선택입니다."
+      "앞선 조합에 쓰인 대학을 빼고 희망 전공 우선형 기준으로 다시 고른 조합입니다. 가군 안정 원서에 가대학교를 두었습니다. 앞선 조합과 다른 대학으로 비교할 선택지를 얻는 대신, 희망 전공 우선형에서 먼저 고른 대학은 빠진 선택입니다."
     );
   });
 
   it("정해진 선정 기준과 맞바꿈 문장 사이에 해석 문장을 넣는다", () => {
     // Arrange & Act
     const strategy = composeCombinationStrategy(
-      "합격 여유형",
+      "합격 가능성 확보형",
       "다군 안정 원서에 서경대학교 미래융합학부를 두어 결과를 받쳐 줍니다."
     );
 
     // Assert
     expect(strategy).toBe(
-      "기준컷 대비 여유가 큰 곳을 먼저 고른 조합입니다. 다군 안정 원서에 서경대학교 미래융합학부를 두어 결과를 받쳐 줍니다. 합격 안정성을 얻는 대신, 대학과 학과 선호는 덜 따지는 선택입니다."
+      "기준컷 대비 여유가 큰 곳을 먼저 고르고, 구분도 성향 배분보다 위험하지 않게 잡은 조합입니다. 다군 안정 원서에 서경대학교 미래융합학부를 두어 결과를 받쳐 줍니다. 합격 가능성을 얻는 대신, 대학과 학과 선호는 덜 따지는 선택입니다."
     );
   });
 
   it("빈 군 표시가 붙은 라벨도 정해진 문장을 붙인다", () => {
     // Arrange & Act
     const strategy = composeCombinationStrategy(
-      "합격 여유형 (다군 지원처 없음)",
+      "합격 가능성 확보형 (다군 지원처 없음)",
       "해석입니다."
     );
 
     // Assert
     expect(strategy).toBe(
-      "기준컷 대비 여유가 큰 곳을 먼저 고른 조합입니다. 해석입니다. 합격 안정성을 얻는 대신, 대학과 학과 선호는 덜 따지는 선택입니다."
+      "기준컷 대비 여유가 큰 곳을 먼저 고르고, 구분도 성향 배분보다 위험하지 않게 잡은 조합입니다. 해석입니다. 합격 가능성을 얻는 대신, 대학과 학과 선호는 덜 따지는 선택입니다."
     );
   });
 
@@ -809,17 +809,17 @@ describe("isFullyDistinct", () => {
     });
     const shared = {
       id: "a",
-      label: "희망 우선형",
+      label: "희망 전공 우선형",
       slots: [slot("가대학교"), { ...slot("나대학교"), group: "나" as const }],
     };
     const partly = {
       id: "b",
-      label: "대학 우선형",
+      label: "대학 선호도 우선형",
       slots: [slot("가대학교"), { ...slot("라대학교"), group: "나" as const }],
     };
     const unique = {
       id: "c",
-      label: "합격 여유형",
+      label: "합격 가능성 확보형",
       slots: [slot("마대학교"), { ...slot("바대학교"), group: "나" as const }],
     };
     const all = [shared, partly, unique];
@@ -834,17 +834,17 @@ describe("composeFullyDistinctSentence", () => {
   it("지원처가 없는 군이 있으면 칸 수를 그대로 적는다", () => {
     // Arrange / Act
     const twoSlots = composeFullyDistinctSentence(
-      "희망 우선형 (다군 지원처 없음)",
+      "희망 전공 우선형 (다군 지원처 없음)",
       2
     );
-    const threeSlots = composeFullyDistinctSentence("합격 여유형", 3);
+    const threeSlots = composeFullyDistinctSentence("합격 가능성 확보형", 3);
 
     // Assert
     expect(twoSlots).toBe(
-      "두 칸 모두 다른 조합과 겹치지 않아, 희망 우선형 기준만으로 고른 별도의 선택지입니다."
+      "두 칸 모두 다른 조합과 겹치지 않아, 희망 전공 우선형 기준만으로 고른 별도의 선택지입니다."
     );
     expect(threeSlots).toBe(
-      "세 칸 모두 다른 조합과 겹치지 않아, 합격 여유형 기준만으로 고른 별도의 선택지입니다."
+      "세 칸 모두 다른 조합과 겹치지 않아, 합격 가능성 확보형 기준만으로 고른 별도의 선택지입니다."
     );
   });
 });
@@ -862,17 +862,17 @@ describe("composeOverlapSentence", () => {
     const combos = [
       {
         id: "1",
-        label: "대학 우선형",
+        label: "대학 선호도 우선형",
         slots: [slot("가", "A대학교"), slot("다", "B대학교")],
       },
       {
         id: "2",
-        label: "합격 여유형",
+        label: "합격 가능성 확보형",
         slots: [slot("가", "A대학교"), slot("다", "C대학교")],
       },
       {
         id: "3",
-        label: "희망 우선형",
+        label: "희망 전공 우선형",
         slots: [slot("가", "D대학교"), slot("다", "B대학교")],
       },
       {
@@ -887,7 +887,7 @@ describe("composeOverlapSentence", () => {
 
     // Assert
     expect(sentence).toBe(
-      "합격 여유형과 비교하면 다군(B대학교 전자공학과) 칸만 다르고, 나머지 칸은 같습니다."
+      "합격 가능성 확보형과 비교하면 다군(B대학교 전자공학과) 칸만 다르고, 나머지 칸은 같습니다."
     );
   });
 });

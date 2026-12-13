@@ -235,6 +235,12 @@ export interface RecommendationItem {
   judgement?: UnitJudgement;
   /** 희망 학과와 다른 분류(같은 계열로 넓혀 담은 곳)면 true. PART 5 explanation.fitNote 가 근거다 */
   outsideTargetCategory?: true;
+  /**
+   * 희망 전공과의 관계 (outsideTargetCategory 일 때만). similar 는 같거나 가까운
+   * 계열그룹의 유사 전공, sameField 는 계열만 같은 다른 전공. 이 필드가 생기기 전
+   * 리포트에는 없다(유사 전공으로 본다).
+   */
+  fitKind?: "similar" | "sameField";
   /** AI: 한 줄 코멘트 */
   comment: string;
 }
@@ -280,6 +286,8 @@ export interface JeongsiRecommendationSection extends JeongsiBaseSection {
   notCompared?: NotComparedGroup[];
   /** 백분위 입결만 있어 구분 없이 참고로 싣는 곳 (코드 작성, 이 필드가 생기기 전 리포트에는 없다) */
   percentileReference?: PercentileReferenceEntry[];
+  /** 안정 추천이 없을 때 추가로 검토할 곳 (코드 작성). 안정 추천이 있으면 없다 */
+  safetyReview?: NotListedRow[];
 }
 
 // ─── PART 4. 가·나·다군 지원 조합 ───
@@ -446,6 +454,35 @@ export interface JeongsiUniversityDetailSection extends JeongsiBaseSection {
   items: UniversityDetailItem[];
 }
 
+// ─── 마지막 PART. 종합 의견과 최종 지원 우선순위 (코드 작성) ───
+
+export interface FinalPriorityChoice {
+  university: string;
+  department: string;
+  tier: Exclude<AdmissionTier, "지원불가">;
+}
+
+export interface FinalPriorityRow {
+  group: AdmissionGroup;
+  /** 대표 조합의 그 군 원서. 원서를 두지 못한 군은 null */
+  first: FinalPriorityChoice | null;
+  /** 같은 군에서 바꿀 다음 후보. 목록에 없으면 null */
+  second: FinalPriorityChoice | null;
+  /** 1순위의 근거와 2순위로 바꿀 때 */
+  note: string;
+}
+
+/** 이 섹션이 생기기 전 리포트에는 없다 */
+export interface JeongsiFinalOpinionSection extends JeongsiBaseSection {
+  sectionId: "jeongsiFinalOpinion";
+  /** 담당 컨설턴트 종합 의견 (문단) */
+  opinion: string[];
+  /** 군별 최종 지원 우선순위 */
+  priorities: FinalPriorityRow[];
+  /** 원서 접수 전에 확인할 것 */
+  checks: string[];
+}
+
 // ─── 최상위 ───
 
 export type JeongsiSection =
@@ -453,7 +490,8 @@ export type JeongsiSection =
   | JeongsiUniversityMatchSection
   | JeongsiRecommendationSection
   | JeongsiCombinationSection
-  | JeongsiUniversityDetailSection;
+  | JeongsiUniversityDetailSection
+  | JeongsiFinalOpinionSection;
 
 export type JeongsiSectionId = JeongsiSection["sectionId"];
 
@@ -464,6 +502,7 @@ export const JEONGSI_SECTION_ORDER: JeongsiSectionId[] = [
   "jeongsiRecommendation",
   "jeongsiCombination",
   "jeongsiUniversityDetail",
+  "jeongsiFinalOpinion",
 ];
 
 export interface JeongsiReportMeta {

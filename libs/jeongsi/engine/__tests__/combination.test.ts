@@ -221,7 +221,7 @@ describe("buildCombinations - 슬롯 제약", () => {
 
     // Assert
     expect(tiersOf(first)).toEqual(["적정", "적정", "적정"]);
-    expect(first.label).toBe("희망 우선형");
+    expect(first.label).toBe("희망 전공 우선형");
   });
 
   it("공격 성향의 적정 칸은 적정 원서로 채운다 (가능성은 구분을 따라 늘 보통)", () => {
@@ -318,7 +318,7 @@ describe("buildCombinations - 폴백", () => {
     // Assert
     expect(first.나?.plan.university).toBe("적정나대학교");
     expect(first.나?.tier).toBe("적정");
-    expect(first.label).toBe("희망 우선형");
+    expect(first.label).toBe("희망 전공 우선형");
   });
 
   it("빈 군에 넣을 후보는 못 채운 구분에 가까운 쪽, 같으면 안전한 쪽을 고른다", () => {
@@ -351,7 +351,7 @@ describe("buildCombinations - 폴백", () => {
 
     // Assert
     expect(first.나).toBeNull();
-    expect(first.label).toBe("희망 우선형 (나군 남은 후보 없음)");
+    expect(first.label).toBe("희망 전공 우선형 (나군 남은 후보 없음)");
   });
 
   it("채우지 못한 군을 라벨에 명시한다", () => {
@@ -412,6 +412,31 @@ describe("buildCombinations - 폴백", () => {
     for (const combination of combinations) {
       expect(combination.나?.plan.university).toBe("유일나대학교");
     }
+  });
+});
+
+describe("buildCombinations - 합격 가능성 확보형", () => {
+  it("후보가 한 곳뿐인 군이 있어도 성향 배분보다 안전한 구성을 찾는다", () => {
+    // Arrange
+    // 공격(상향·상향·적정). 나군은 상향 한 곳뿐이고 가·다군에는 상향과 적정이 있다
+    const candidates = [
+      makeCandidate({ university: "상향가대학교", group: "가", tier: "상향" }),
+      makeCandidate({ university: "적정가대학교", group: "가", tier: "적정" }),
+      makeCandidate({ university: "상향나대학교", group: "나", tier: "상향" }),
+      makeCandidate({ university: "상향다대학교", group: "다", tier: "상향" }),
+      makeCandidate({ university: "적정다대학교", group: "다", tier: "적정" }),
+    ];
+
+    // Act
+    const combinations = buildCombinations(candidates, "공격");
+    const safest = combinations.find(
+      (combination) => combination.label === "합격 가능성 확보형"
+    );
+
+    // Assert
+    expect(safest).toBeDefined();
+    expect(safest && tiersOf(safest)).toEqual(["상향", "적정", "적정"]);
+    expect(safest?.나?.plan.university).toBe("상향나대학교");
   });
 });
 
@@ -547,7 +572,7 @@ describe("buildCombinations - 조합 구성", () => {
 describe("addSnipingCombination - 공격 성향 소신 조합", () => {
   const baseCombination = (): GroupCombination => ({
     id: "jeongsi-combo-1",
-    label: "희망 우선형",
+    label: "희망 전공 우선형",
     가: makeCandidate({ university: "가상향대", group: "가", tier: "상향" })
       .evaluation,
     나: makeCandidate({ university: "나상향대", group: "나", tier: "상향" })

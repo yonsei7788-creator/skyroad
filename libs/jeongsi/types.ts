@@ -781,6 +781,24 @@ export interface PercentileReferenceEntry {
   latestCut: { year: ResultYear; cut: number } | null;
 }
 
+/**
+ * 안정 추천이 없을 때 추가로 검토할 곳. 추천 목록 밖에서 기준컷 대비 여유가
+ * 안정 구간인 모집단위다(희망 계열 안의 남은 곳 먼저, 그다음 같은 대계열).
+ */
+export interface SafetyReviewEntry {
+  unitKey: string;
+  university: string;
+  department: string;
+  category: string;
+  group: AdmissionGroup;
+  /** 엔진 판정 구분. 근거가 부족하면 여유가 안정 구간이어도 적정이다 */
+  tier: AdmissionTier;
+  gapRatio: number;
+  safeCapReasons: SafeCapReason[];
+  /** 희망 계열(후보 범위) 안의 모집단위인지. false 면 같은 대계열의 다른 계열 */
+  inTargetField: boolean;
+}
+
 /** 엔진 전체 산출물. 이 값이 AI 프롬프트의 입력이 된다. */
 export interface JeongsiAnalysis {
   input: JeongsiInput;
@@ -814,4 +832,6 @@ export interface JeongsiAnalysis {
   notCompared?: NotComparedEntry[];
   /** 백분위 입결만 있어 참고로 싣는 곳 (이 필드가 생기기 전 분석에는 없다) */
   percentileReference?: PercentileReferenceEntry[];
+  /** 안정 추천이 없을 때 추가로 검토할 곳 (안정 추천이 있으면 없다) */
+  safetyReview?: SafetyReviewEntry[];
 }

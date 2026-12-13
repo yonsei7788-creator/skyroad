@@ -97,6 +97,8 @@ export const RISK_TIER_MATRIX: Record<RiskAppetite, RiskPlan> = {
 interface CombinationAxis {
   label: string;
   compare: (a: CombinationCandidate, b: CombinationCandidate) => number;
+  /** 이 축이 성향 배분 대신 쓰는 배분 (없으면 성향 그대로) */
+  allocation?: Record<RiskAppetite, RiskAppetite>;
 }
 
 const byAdvantage = (
@@ -135,11 +137,26 @@ const chain =
     return 0;
   };
 
+/**
+ * 합격 가능성 확보형은 성향보다 한 단계 안전한 배분을 쓴다. 같은 배분 안에서 순서만
+ * 바꾸면 후보가 적은 학생은 세 조합이 거의 같아졌다(컨설턴트 피드백 2026-12-13).
+ */
+const SAFER_ALLOCATION: Record<RiskAppetite, RiskAppetite> = {
+  공격: "균형",
+  균형: "안정",
+  안정: "안정",
+};
+
+/** 조합 유형 세 가지 (컨설턴트 요청 2026-12-13). 반영방식 우선형은 뺐다 */
 const COMBINATION_AXES: CombinationAxis[] = [
-  { label: "희망 우선형", compare: chain(byFit, byAdvantage, byId) },
-  { label: "반영방식 우선형", compare: chain(byAdvantage, byFit, byId) },
-  { label: "대학 우선형", compare: chain(byPrestige, byFit, byId) },
-  { label: "합격 여유형", compare: chain(bySafety, byFit, byId) },
+  { label: "희망 전공 우선형", compare: chain(byFit, byAdvantage, byId) },
+  { label: "대학 선호도 우선형", compare: chain(byPrestige, byFit, byId) },
+  {
+    label: "합격 가능성 확보형",
+    // 정렬은 대안 조합을 만들 때만 쓰인다. 조합 자체는 assignSafest 가 고른다
+    compare: chain(bySafety, byFit, byId),
+    allocation: SAFER_ALLOCATION,
+  },
 ];
 
 const isSelectable = (candidate: CombinationCandidate): boolean =>
@@ -356,6 +373,117 @@ const assign = (
 };
 
 /**
+ * 합격 가능성 확보형 조합. 군마다 한 곳씩 고르는 모든 경우를 견주어, 원서를 가장 많이
+ * 채우면서 구분 구성이 한 단계 안전한 배분(SAFER_ALLOCATION)에 가장 가깝고, 같으면
+ * 더 안전한 구분, 그다음 기준컷 대비 여유의 합이 큰 조합을 고른다.
+ *
+ * 구분을 하나씩 순서대로 고르면 후보가 한 곳뿐인 군(예: 나군 상향 하나)이 마지막에
+ * 강제로 들어가, 다른 조합과 같은 구성이 됐다(2026-12-13 64f68de5 실측).
+ * 후보는 추천 목록(구분마다 최대 4곳)이라 경우의 수가 작다.
+ */
+const assignSafest = (
+  candidates: CombinationCandidate[],
+  risk: RiskAppetite,
+  axis: CombinationAxis
+): Assignment => {
+  const plan = RISK_TIER_MATRIX[axis.allocation?.[risk] ?? risk];
+  const tierIndex = (candidate: CombinationCandidate): number =>
+    TIER_PRIORITY.indexOf(candidate.evaluation.tier as RecommendableTier);
+  const wanted = plan.tiers.map((tier) => TIER_PRIORITY.indexOf(tier));
+  const wantedDescending = [...wanted].sort((a, b) => b - a);
+  const riskiestWanted = Math.min(...wanted);
+  const selectable = candidates.filter(
+    (candidate) =>
+      isSelectable(candidate) &&
+      tierIndex(candidate) >= 0 &&
+      (
+        plan.slotFilter[candidate.evaluation.tier as RecommendableTier] ??
+        (() => true)
+      )(candidate)
+  );
+  const optionsOf = (
+    group: AdmissionGroup
+  ): (CombinationCandidate | null)[] => [
+    ...selectable.filter(
+      (candidate) => candidate.evaluation.plan.group === group
+    ),
+    null,
+  ];
+
+  interface Scored {
+    picks: (CombinationCandidate | null)[];
+    filled: number;
+    distance: number;
+    safety: number;
+    margin: number;
+  }
+  let best: Scored | null = null;
+  const isBetter = (a: Scored, b: Scored): boolean =>
+    a.filled !== b.filled
+      ? a.filled > b.filled
+      : a.distance !== b.distance
+        ? a.distance < b.distance
+        : a.safety !== b.safety
+          ? a.safety > b.safety
+          : a.margin > b.margin;
+
+  for (const first of optionsOf("가")) {
+    for (const second of optionsOf("나")) {
+      for (const third of optionsOf("다")) {
+        const picks = [first, second, third];
+        const chosen = picks.filter(
+          (pick): pick is CombinationCandidate => pick !== null
+        );
+        const universities = new Set(
+          chosen.map((pick) => pick.evaluation.plan.university)
+        );
+        // 같은 대학은 한 번만. 배분보다 위험한 구분뿐인 조합은 만들지 않는다
+        // (안정 성향 학생에게 상향뿐인 조합을 주지 않는다)
+        if (
+          universities.size !== chosen.length ||
+          !chosen.some((pick) => tierIndex(pick) >= riskiestWanted)
+        ) {
+          continue;
+        }
+        const actual = chosen.map(tierIndex).sort((a, b) => b - a);
+        const scored: Scored = {
+          picks,
+          filled: chosen.length,
+          distance: actual.reduce(
+            (total, value, index) =>
+              total + Math.abs(value - (wantedDescending[index] ?? value)),
+            0
+          ),
+          safety: actual.reduce((total, value) => total + value, 0),
+          margin: chosen.reduce(
+            (total, pick) => total + (pick.gapRatio ?? 0),
+            0
+          ),
+        };
+        if (!best || isBetter(scored, best)) {
+          best = scored;
+        }
+      }
+    }
+  }
+
+  const slots: Record<AdmissionGroup, PlanEvaluation | null> = {
+    가: best?.picks[0]?.evaluation ?? null,
+    나: best?.picks[1]?.evaluation ?? null,
+    다: best?.picks[2]?.evaluation ?? null,
+  };
+  const emptyGroups = GROUPS.filter((group) => slots[group] === null);
+  const exhaustedGroups = emptyGroups.filter((group) =>
+    candidates.some(
+      (candidate) =>
+        isSelectable(candidate) && candidate.evaluation.plan.group === group
+    )
+  );
+  const key = GROUPS.map((group) => slots[group]?.plan.id ?? "-").join("|");
+  return { slots, emptyGroups, exhaustedGroups, key };
+};
+
+/**
  * 비운 군을 라벨에 명시한다 (AI 전략 문장이 사유를 쓸 근거).
  * 목록에 그 군 후보가 아예 없으면 "지원처 없음", 있지만 모두 이미 쓴 대학이면
  * "남은 후보 없음"이라 쓴다 — 목록에 그 군 대학이 보이는데 "지원처 없음"이면 모순이다.
@@ -408,7 +536,9 @@ export const buildCombinations = (
     if (accepted.length >= MAX_COMBINATIONS) {
       break;
     }
-    const assignment = assign(candidates, risk, axis);
+    const assignment = axis.allocation
+      ? assignSafest(candidates, risk, axis)
+      : assign(candidates, risk, axis);
     tryPush(assignment, labelFor(axis, assignment));
   }
 

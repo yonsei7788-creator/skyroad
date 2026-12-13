@@ -95,7 +95,9 @@ const RecommendationRow = ({ item, style }: RecommendationRowProps) => {
         <span className={styles.recName}>
           <b>{item.university}</b> <span>{item.department}</span>
           {item.outsideTargetCategory && (
-            <span className={styles.outsideChip}>유사 전공</span>
+            <span className={styles.outsideChip}>
+              {item.fitKind === "sameField" ? "동일 계열" : "유사 전공"}
+            </span>
           )}
           {judgement && (
             <span className={styles.recBasis}>
@@ -174,6 +176,7 @@ export const JeongsiRecommendationRenderer = ({
     notListed,
     notCompared,
     percentileReference,
+    safetyReview,
   } = data;
 
   const orderedGroups = TIER_ORDER.map((tier) =>
@@ -191,9 +194,13 @@ export const JeongsiRecommendationRenderer = ({
   const universityCount = new Set(listedItems.map((item) => item.university))
     .size;
 
-  const similarCount = listedItems.filter(
-    (item) => item.outsideTargetCategory
+  const sameFieldCount = listedItems.filter(
+    (item) => item.fitKind === "sameField"
   ).length;
+  const similarCount =
+    listedItems.filter((item) => item.outsideTargetCategory).length -
+    sameFieldCount;
+  const exactCount = listedItems.length - similarCount - sameFieldCount;
   // 같은 군에서는 한 곳만 쓸 수 있다는 관계를 첫머리에 밝힌다(컨설턴트 피드백 2026-12-12)
   const groupCounts = (["가", "나", "다"] as const).map((group) => ({
     group,
@@ -213,7 +220,9 @@ export const JeongsiRecommendationRenderer = ({
   // 안정 후보가 없으면 무엇을 넓혀 볼 수 있는지 안내한다(컨설턴트 공통 코멘트 2026-12-12)
   const noSafeNote =
     countOf("안정") === 0
-      ? " 현재 희망 전공 조건에서는 안정 후보가 없습니다. 희망 전공 범위를 유사 전공까지 넓히면 안정 후보를 더 찾아볼 수 있습니다."
+      ? safetyReview && safetyReview.length > 0
+        ? " 현재 목록에는 안정 후보가 없어, 범위를 넓혀 찾은 추가 검토 대상을 목록 아래에 따로 실었습니다."
+        : " 현재 목록에는 안정 후보가 없습니다. 범위를 같은 대계열까지 넓혀도 기준컷 대비 여유가 안정 구간인 곳을 찾지 못했습니다."
       : "";
 
   const hasJudgement = orderedGroups.some((group) =>
@@ -239,8 +248,9 @@ export const JeongsiRecommendationRenderer = ({
               {listedItems.length > 0 && (
                 <>
                   {" "}
-                  희망 전공과 일치하는 곳이 {listedItems.length - similarCount}
-                  곳, 유사 전공이 {similarCount}곳입니다. {groupChoice}
+                  희망 전공과 직접 일치하는 곳이 {exactCount}곳, 유사 전공이{" "}
+                  {similarCount}곳, 계열만 같은 다른 전공이 {sameFieldCount}
+                  곳입니다. {groupChoice}
                   {emptyGroupNote}
                   {noSafeNote}
                 </>
@@ -330,6 +340,34 @@ export const JeongsiRecommendationRenderer = ({
           </Fragment>
         );
       })}
+
+      {/* 안정 추천이 없을 때 범위를 넓혀 찾은 곳 */}
+      {safetyReview && safetyReview.length > 0 && (
+        <div className={styles.explainPanel}>
+          <span className={styles.explainPanelTitle}>
+            안정 후보가 없어 추가로 검토할 곳
+          </span>
+          <p className={styles.notComparedReason}>
+            추천 목록 밖에서 기준컷 대비 여유가 안정 구간인 곳을 희망 계열 안의
+            남은 전공, 그다음 같은 대계열 순으로 찾았습니다. 원서 조합에는 넣지
+            않았으니, 받쳐 줄 원서가 필요하면 이 중에서 전공을 확인해 검토해
+            보세요.
+          </p>
+          <div className={styles.ruledList}>
+            {safetyReview.map((row) => (
+              <div
+                key={`${row.university}-${row.department}-${row.group}`}
+                className={styles.notListedRow}
+              >
+                <span className={styles.notListedName}>
+                  <b>{row.university}</b> {row.department} ({row.group}군)
+                </span>
+                <span className={styles.notListedReason}>{row.reason}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* 환산점수 입결이 없어 구분 판정 없이 백분위 차이만 보이는 곳 */}
       {percentileReference && percentileReference.length > 0 && (

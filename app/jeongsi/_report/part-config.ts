@@ -20,6 +20,8 @@ export interface JeongsiPartConfig {
   partNumber: string;
   title: string;
   description: string;
+  /** 목차에 쓰는 설명. 명사로 끝낸다(컨설턴트 요청 2026-12-13). 없으면 description */
+  tocDescription?: string;
   color: string;
   sectionIds: JeongsiSectionId[];
   points: JeongsiPartPoint[];
@@ -49,6 +51,7 @@ export const JEONGSI_PART_CONFIG: JeongsiPartConfig[] = [
     title: "나에게 유리한 대학",
     description:
       "추천 대학마다 대학 환산식을 그대로 적용한 실제 점수를 비교합니다.",
+    tocDescription: "추천 대학마다 대학 환산식을 그대로 적용한 실제 점수 비교",
     color: "#4338ca",
     sectionIds: ["jeongsiUniversityMatch"],
     points: [
@@ -68,6 +71,8 @@ export const JEONGSI_PART_CONFIG: JeongsiPartConfig[] = [
     title: "지원 가능 대학과 학과",
     description:
       "기준컷과의 격차에 모든 대학 같은 구간을 적용해 상향, 적정, 안정을 나눕니다.",
+    tocDescription:
+      "기준컷과의 격차에 모든 대학 같은 구간을 적용해 상향, 적정, 안정으로 나눔",
     color: "#2563eb",
     sectionIds: ["jeongsiRecommendation"],
     points: [
@@ -89,6 +94,7 @@ export const JEONGSI_PART_CONFIG: JeongsiPartConfig[] = [
     partNumber: "PART 3",
     title: "군별 지원 조합",
     description: "세 장의 원서를 군마다 어떻게 놓을지 조합으로 비교합니다.",
+    tocDescription: "세 장의 원서를 군마다 어떻게 놓을지 조합으로 비교",
     color: "#1d4ed8",
     sectionIds: ["jeongsiCombination"],
     points: [
@@ -102,6 +108,8 @@ export const JEONGSI_PART_CONFIG: JeongsiPartConfig[] = [
     title: "대학별 상세 분석",
     description:
       "추천 대학의 환산점수, 학년도별 컷, 전형 반영방식을 한 장씩 정리합니다.",
+    tocDescription:
+      "추천 대학의 환산점수, 학년도별 컷, 전형 반영방식을 한 장씩 정리",
     color: "#3730a3",
     sectionIds: ["jeongsiUniversityDetail"],
     points: [
@@ -114,6 +122,21 @@ export const JEONGSI_PART_CONFIG: JeongsiPartConfig[] = [
         body: "공개된 학년도의 컷을 그대로 표시",
       },
       { head: "반영방식", body: "반영비율, 활용지표, 영어, 한국사, 가산점" },
+    ],
+  },
+  {
+    partNumber: "PART 5",
+    title: "종합 의견과 최종 지원 우선순위",
+    description:
+      "앞의 분석을 모아 담당 컨설턴트의 의견과 군별 지원 우선순위를 정리합니다.",
+    tocDescription:
+      "앞의 분석을 모아 담당 컨설턴트의 의견과 군별 지원 우선순위 정리",
+    color: "#312e81",
+    sectionIds: ["jeongsiFinalOpinion"],
+    points: [
+      { head: "종합 의견", body: "성적, 희망 전공, 원서 구성에 대한 판단" },
+      { head: "지원 우선순위", body: "군마다 1순위와 바꿀 수 있는 2순위" },
+      { head: "접수 전 확인", body: "모집인원, 모집군 변경, 전형 요소" },
     ],
   },
 ];
