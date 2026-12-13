@@ -56,6 +56,7 @@ import {
 import {
   categoriesOfMajorField,
   expandableCategories,
+  fieldGroupDistance,
   findFieldGroup,
   isMedicalCategory,
   majorFieldCategories,
@@ -110,6 +111,16 @@ export const SUBSTITUTE_MAX_DISTANCE = 1.0;
 
 /** 계열그룹 확대 항목의 적합도. 희망 학과 일치 항목보다 항상 낮다 */
 export const FIT_FIELD_GROUP = 0.5;
+
+/**
+ * 확대 항목 안에서 희망 분류와 가까운 순서. 같은 계열그룹 > 가까운 그룹 > 그 밖.
+ * 더해도 FIT_SAME_CATEGORY 보다 낮다.
+ */
+const FIELD_GROUP_DISTANCE_BONUS: Record<0 | 1 | 2, number> = {
+  0: 0.4,
+  1: 0.2,
+  2: 0,
+};
 
 /** 추천 대상 분류 (지원불가 제외) */
 const RECOMMENDATION_TIERS: RecommendableTier[] = ["상향", "적정", "안정"];
@@ -226,6 +237,10 @@ const createCutEstimator = (
   resultIndex: Map<string, JeongsiResultEntry[]>
 ): {
   universityPrestige: (university: string) => number;
+  isUniversityReachable: (unit: {
+    university: string;
+    campus?: string;
+  }) => boolean;
 } => {
   const gapCache = new Map<string, number | null>();
 
@@ -275,7 +290,27 @@ const createCutEstimator = (
     return value;
   };
 
-  return { universityPrestige };
+  /**
+   * 그 대학 모집단위 중 한 곳이라도 소신 구간(SNIPING_MIN_GAP) 이상인지. 비교할 수 있는
+   * 모집단위가 없으면 판단할 근거가 없어 true. 어느 학과로도 닿지 않는 대학은
+   * "목록에 넣지 않은 곳"·"비교하지 못한 곳"에 싣지 않는다(사용자 결정 2026-12-13:
+   * 하위권 학생에게 연세대·고려대를 뺐다고 알릴 필요가 없다).
+   */
+  const isUniversityReachable = (unit: {
+    university: string;
+    campus?: string;
+  }): boolean => {
+    const gaps = plans
+      .filter(
+        (plan) =>
+          plan.university === unit.university && plan.campus === unit.campus
+      )
+      .map(gapOf)
+      .filter((value): value is number => value !== null);
+    return gaps.length === 0 || Math.max(...gaps) >= SNIPING_MIN_GAP;
+  };
+
+  return { universityPrestige, isUniversityReachable };
 };
 
 /**
@@ -550,12 +585,19 @@ export const collectCandidatePlans = (
     ) {
       continue;
     }
-    matched.push({ plan, fit: FIT_FIELD_GROUP });
+    matched.push({
+      plan,
+      fit:
+        FIT_FIELD_GROUP +
+        FIELD_GROUP_DISTANCE_BONUS[
+          fieldGroupDistance(targetCategory, plan.category)
+        ],
+    });
     taken.add(plan.id);
   }
   // 실제로 넓혀 담은 곳이 있을 때만 2단계다. 의약처럼 넓힐 곳이 없으면 1단계로 둬
   // "○○ 계열까지 함께 비교했습니다" 안내가 사실과 다르게 나가지 않게 한다.
-  const widened = matched.some(({ fit }) => fit === FIT_FIELD_GROUP);
+  const widened = matched.some(({ fit }) => fit < FIT_SAME_CATEGORY);
   return { plans: matched, stage: widened ? 2 : 1 };
 };
 
@@ -1079,9 +1121,12 @@ export const collectNotCompared = ({
   preference,
   gender,
   track,
+  isReachable = () => true,
 }: {
   plans: JeongsiAdmissionPlan[];
   excludedUnits: ExcludedUnit[];
+  /** 어느 학과로도 닿지 않는 대학은 싣지 않는다 */
+  isReachable?: (unit: { university: string; campus?: string }) => boolean;
   /** 백분위로 비교한 제외 모집단위 키 (excludedUnitKeyOf) */
   comparedExcludedKeys?: Set<string>;
   comparedPlanIds: Set<string>;
@@ -1096,7 +1141,12 @@ export const collectNotCompared = ({
     plans.filter(inScope),
     track
   )
-    .filter((plan) => !comparedPlanIds.has(plan.id) && !isComparable(plan))
+    .filter(
+      (plan) =>
+        !comparedPlanIds.has(plan.id) &&
+        !isComparable(plan) &&
+        isReachable(plan)
+    )
     .map((plan) => ({
       university: plan.campus
         ? `${plan.university}(${plan.campus})`
@@ -1111,7 +1161,9 @@ export const collectNotCompared = ({
   const fromExcluded: NotComparedEntry[] = excludedUnits
     .filter(
       (unit) =>
-        inScope(unit) && !comparedExcludedKeys.has(excludedUnitKeyOf(unit))
+        inScope(unit) &&
+        !comparedExcludedKeys.has(excludedUnitKeyOf(unit)) &&
+        isReachable(unit)
     )
     .map((unit) => ({
       university: unit.campus
@@ -1147,7 +1199,11 @@ export const analyzeJeongsi = async (
   const { score, preference, gender } = input;
   const diagnosis = diagnoseScore(score);
 
-  const { universityPrestige } = createCutEstimator(score, plans, resultIndex);
+  const { universityPrestige, isUniversityReachable } = createCutEstimator(
+    score,
+    plans,
+    resultIndex
+  );
 
   // 분류는 유리도보다 먼저 필요하다 — 후보 풀 확대 여부를
   // "밴드가 찼는가"로 판단하기 때문이다. 모집단위별로 1회만 계산.
@@ -1315,7 +1371,12 @@ export const analyzeJeongsi = async (
   const sniping = pickSniping(applicable, recommended).map(
     (candidate) => candidate.evaluation
   );
-  const notListed = collectNotListed(candidates, picked, sniping);
+  const notListed = collectNotListed(candidates, picked, sniping).filter(
+    (entry) => {
+      const plan = plans.find((candidate) => candidate.id === entry.unitKey);
+      return !plan || isUniversityReachable(plan);
+    }
+  );
   const excludedUnits = await loadExcludedUnits();
   const applicantTrack = resolveApplicantTrack(score);
   const inTargetScope = buildTargetScope(preference, gender);
@@ -1362,6 +1423,7 @@ export const analyzeJeongsi = async (
     preference,
     gender,
     track: resolveApplicantTrack(score),
+    isReachable: isUniversityReachable,
   });
   const combinations = addSnipingCombination(
     markRecommendedCombination(

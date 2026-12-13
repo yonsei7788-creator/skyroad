@@ -202,7 +202,36 @@ const assign = (
     (a, b) => TIER_PRIORITY.indexOf(a) - TIER_PRIORITY.indexOf(b)
   );
 
-  for (const requestedTier of ordered) {
+  // 남은 구분을 남은 군·대학으로 정확히 채울 수 있는지. 앞 칸을 축 순서대로만 고르면
+  // 뒤 구분이 들어갈 군을 막아 배분을 채울 수 있는데도 못 채웠다
+  // (2026-12-13 검수: 상향 두 장이 가·다군을 써서 적정이 들어갈 군이 없었음).
+  const canComplete = (
+    tiers: RecommendableTier[],
+    groups: Set<AdmissionGroup>,
+    universities: Set<string>
+  ): boolean => {
+    const [tier, ...rest] = tiers;
+    if (!tier) {
+      return true;
+    }
+    const filter = plan.slotFilter[tier] ?? (() => true);
+    return candidates.some(
+      (candidate) =>
+        isSelectable(candidate) &&
+        candidate.evaluation.tier === tier &&
+        !groups.has(candidate.evaluation.plan.group) &&
+        !universities.has(candidate.evaluation.plan.university) &&
+        filter(candidate) &&
+        canComplete(
+          rest,
+          new Set([...groups, candidate.evaluation.plan.group]),
+          new Set([...universities, candidate.evaluation.plan.university])
+        )
+    );
+  };
+  const allocationFillable = canComplete(ordered, usedGroups, usedUniversities);
+
+  for (const [index, requestedTier] of ordered.entries()) {
     const tierChain: RecommendableTier[] = [requestedTier];
     const relaxed = RELAXED_TIER[requestedTier];
     if (relaxed) {
@@ -224,7 +253,19 @@ const assign = (
         )
         .sort(axis.compare);
 
-      [picked] = pool;
+      const rest = ordered.slice(index + 1);
+      picked = allocationFillable
+        ? pool.find((candidate) =>
+            canComplete(
+              rest,
+              new Set([...usedGroups, candidate.evaluation.plan.group]),
+              new Set([
+                ...usedUniversities,
+                candidate.evaluation.plan.university,
+              ])
+            )
+          )
+        : pool[0];
       if (picked) {
         break;
       }
@@ -260,24 +301,28 @@ const assign = (
   // 목록에 있는 군을 "지원처 없음"으로 비우면 리포트 안에서 모순이다
   // (2026-11-15 검수: 컴공 학생 대표 조합이 나군을 비웠는데 목록에 중앙대 나군 적정).
   // 구분은 그대로 보이고, 배분과 다르면 matchesRiskAllocation 이 false 가 된다.
-  // 대안 조합(앞 조합 대학을 뺀 것)은 채우지 않는다. 남은 대학으로 억지로 채우면
-  // 안정 성향 학생에게 상향 3장 대안이 생겼다. 대안의 빈 군은 "남은 후보 없음"이다.
+  // 대안 조합(앞 조합 대학을 뺀 것)도 채운다. 그 군에 남은 대학이 없으면 앞 조합에
+  // 쓴 대학이라도 넣는다 — 원서 세 장을 모두 쓰는 것이 우선이다
+  // (사용자 결정 2026-12-13: 중복을 이유로 군을 비우지 않는다).
   const [fillTarget = "적정"] = unfilledTiers;
   // 성향 배분으로 한 칸도 못 채웠으면 채우지 않는다 — 배분과 무관한 후보만으로
   // 조합을 새로 만들면 성향보다 위험한 조합이 된다(예: 안정 성향에 상향뿐).
-  const fillsEmptyGroups =
-    excludedUniversities.size === 0 &&
-    GROUPS.some((group) => slots[group] !== null);
+  const fillsEmptyGroups = GROUPS.some((group) => slots[group] !== null);
   for (const group of GROUPS) {
     if (!fillsEmptyGroups || slots[group] !== null) {
       continue;
     }
-    const [filler] = candidates
+    const fillers = candidates
       .filter(
         (candidate) =>
           isSelectable(candidate) &&
           candidate.evaluation.plan.group === group &&
-          !usedUniversities.has(candidate.evaluation.plan.university) &&
+          // 같은 조합 안에서 같은 대학은 쓰지 않는다
+          !GROUPS.some(
+            (other) =>
+              slots[other]?.plan.university ===
+              candidate.evaluation.plan.university
+          ) &&
           // 그 구분 칸에 성향이 거는 조건(예: 균형 상향은 매우낮음 제외)도 지킨다
           (
             plan.slotFilter[candidate.evaluation.tier as RecommendableTier] ??
@@ -285,6 +330,11 @@ const assign = (
           )(candidate)
       )
       .sort(byNearestTier(fillTarget, axis));
+    const filler =
+      fillers.find(
+        (candidate) =>
+          !usedUniversities.has(candidate.evaluation.plan.university)
+      ) ?? fillers[0];
     if (!filler) {
       continue;
     }

@@ -1,4 +1,5 @@
 import {
+  fieldGroupDistance,
   FIELD_GROUPS,
   blocksBroadFieldExpansion,
   expandableCategories,
@@ -204,5 +205,14 @@ describe("matchesNeutralPlanField", () => {
     // Arrange & Act & Assert
     expect(matchesNeutralPlanField("자유전공학부", "컴퓨터공학")).toBe(true);
     expect(matchesNeutralPlanField("자유전공학부", "철학")).toBe(true);
+  });
+});
+
+describe("fieldGroupDistance", () => {
+  it("같은 그룹 0, 가까운 그룹 1, 그 밖 2를 준다", () => {
+    // Arrange & Act & Assert
+    expect(fieldGroupDistance("전기전자공학", "반도체공학")).toBe(0);
+    expect(fieldGroupDistance("전기전자공학", "정보통신공학")).toBe(1);
+    expect(fieldGroupDistance("전기전자공학", "토목공학")).toBe(2);
   });
 });

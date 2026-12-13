@@ -368,6 +368,51 @@ describe("buildCombinations - 폴백", () => {
     expect(first.다).toBeNull();
     expect(first.label).toContain("다군");
   });
+
+  it("앞 칸을 고를 때 뒤 구분이 들어갈 군을 남겨 기본 배분을 채운다", () => {
+    // Arrange
+    // 공격(상향·상향·적정). 적합도 순으로만 고르면 상향이 가·다군을 써서
+    // 나군 상향만 남고 적정이 들어갈 군이 없다(2026-12-13 64f68de5 실측)
+    const candidates = [
+      makeCandidate({ university: "상향가대학교", group: "가", tier: "상향" }),
+      makeCandidate({ university: "상향다대학교", group: "다", tier: "상향" }),
+      makeCandidate({
+        university: "상향나대학교",
+        group: "나",
+        tier: "상향",
+        fit: 1,
+      }),
+      makeCandidate({ university: "적정다대학교2", group: "다", tier: "적정" }),
+    ];
+
+    // Act
+    const [first] = buildCombinations(candidates, "공격");
+
+    // Assert
+    expect(tiersOf(first)).toEqual(["상향", "상향", "적정"]);
+    expect(first.다?.plan.university).toBe("적정다대학교2");
+  });
+
+  it("대안 조합은 그 군에 남은 대학이 없으면 앞 조합의 대학을 다시 써서 채운다", () => {
+    // Arrange
+    // 나군 후보가 한 곳뿐이라 대안 조합에서 나군이 비던 상황
+    const candidates = [
+      makeCandidate({ university: "상향가대학교", group: "가", tier: "상향" }),
+      makeCandidate({ university: "상향가대학교2", group: "가", tier: "상향" }),
+      makeCandidate({ university: "유일나대학교", group: "나", tier: "상향" }),
+      makeCandidate({ university: "적정다대학교", group: "다", tier: "적정" }),
+      makeCandidate({ university: "적정다대학교2", group: "다", tier: "적정" }),
+    ];
+
+    // Act
+    const combinations = buildCombinations(candidates, "공격");
+
+    // Assert
+    expect(combinations.length).toBeGreaterThan(1);
+    for (const combination of combinations) {
+      expect(combination.나?.plan.university).toBe("유일나대학교");
+    }
+  });
 });
 
 describe("buildCombinations - 조합 구성", () => {

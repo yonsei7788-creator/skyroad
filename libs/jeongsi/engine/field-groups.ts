@@ -353,6 +353,27 @@ export const NEUTRAL_GROUP: FieldGroupName = "계열무관";
  */
 const COMPANION_GROUPS: Partial<Record<FieldGroupName, FieldGroupName[]>> = {};
 
+/**
+ * 다른 전공까지 넓힐 때 먼저 보는 가까운 그룹 (양방향). 전기전자 희망이면 정보통신·
+ * 컴퓨터가 토목·건축보다 가깝다(사용자 결정 2026-12-13).
+ */
+const RELATED_GROUPS: Partial<Record<FieldGroupName, FieldGroupName[]>> = {
+  전기전자: ["컴퓨터·IT"],
+  "컴퓨터·IT": ["전기전자"],
+};
+
+/** 희망 분류와 모집단위 분류의 거리. 같은 그룹 0, 가까운 그룹 1, 그 밖 2 */
+export const fieldGroupDistance = (
+  targetCategory: string,
+  planCategory: string
+): 0 | 1 | 2 => {
+  const target = findFieldGroup(targetCategory);
+  const plan = findFieldGroup(planCategory);
+  if (!target || !plan) return 2;
+  if (target === plan) return 0;
+  return RELATED_GROUPS[target]?.includes(plan) ? 1 : 2;
+};
+
 /** 대계열 */
 export type BroadField = "인문" | "자연";
 
