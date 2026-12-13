@@ -19,7 +19,7 @@ import type {
   PlanEvaluation,
 } from "../types.ts";
 
-import { formatSignedGapRatio } from "./cut-format.ts";
+import { formatSignedGap, gapValueOf } from "./cut-format.ts";
 
 const GROUPS: AdmissionGroup[] = ["가", "나", "다"];
 
@@ -36,10 +36,17 @@ const FIT_KIND_TEXT: Record<DepartmentFitKind, string> = {
 const nameOf = (evaluation: PlanEvaluation): string =>
   `${evaluation.plan.university} ${evaluation.plan.department}`;
 
-const gapTextOf = (evaluation: PlanEvaluation): string =>
-  evaluation.gapRatio === null
-    ? ""
-    : `기준컷 대비 ${formatSignedGapRatio(evaluation.gapRatio)}%`;
+/** 격차 표기는 목록, 상세와 같은 함수로 쓴다(환산점수 점, 백분위 점). 입결이 없으면 null */
+const gapTextOf = (evaluation: PlanEvaluation): string | null => {
+  const gap = gapValueOf(evaluation);
+  return gap ? `기준컷 대비 ${formatSignedGap(gap)}` : null;
+};
+
+/** "(기준컷 대비 …)" 꼬리. 격차가 없으면 붙이지 않는다 */
+const gapNoteOf = (evaluation: PlanEvaluation): string => {
+  const text = gapTextOf(evaluation);
+  return text ? `(${text})` : "";
+};
 
 const toChoice = (evaluation: PlanEvaluation): FinalPriorityChoice => ({
   university: evaluation.plan.university,
@@ -77,10 +84,11 @@ const pickSecond = (
   if (!first) return others[0] ?? null;
   const rank = (evaluation: PlanEvaluation): number =>
     SAFETY_ORDER.indexOf(evaluation.tier as ListedTier);
+  // 같은 구분 → 더 안전한 구분 → 남은 곳 중 가장 덜 위험한 구분 순
   return (
     others.find((evaluation) => evaluation.tier === first.tier) ??
     others.find((evaluation) => rank(evaluation) > rank(first)) ??
-    others[0] ??
+    [...others].sort((a, b) => rank(b) - rank(a))[0] ??
     null
   );
 };
@@ -94,15 +102,23 @@ const composePriorityNote = (
     return "이 군에는 추천 범위에 드는 곳이 없어 원서를 두지 않았습니다.";
   }
   const kind = fitKindOf(first.plan, analysis.input.preference);
-  const firstSentence = `1순위는 ${FIT_KIND_TEXT[kind]}이고, ${gapTextOf(first)}로 ${first.tier}입니다.`;
+  const firstGap = gapTextOf(first);
+  const firstSentence = `1순위는 ${FIT_KIND_TEXT[kind]}이고, ${firstGap ? `${firstGap}으로 ` : ""}${first.tier}입니다.`;
   if (!second) {
     return `${firstSentence} 이 군에는 목록에 바꿀 다른 후보가 없습니다.`;
   }
-  const change =
-    second.tier === first.tier
-      ? `같은 ${first.tier} 구분에서 바꾼다면`
-      : `구분을 ${second.tier}으로 바꿔 결과를 받치고 싶다면`;
-  return `${firstSentence} ${change} 2순위는 ${nameOf(second)}(${gapTextOf(second)})입니다.`;
+  const secondText = `${nameOf(second)}${gapNoteOf(second)}`;
+  if (second.tier === first.tier) {
+    return `${firstSentence} 같은 ${first.tier} 구분에서 바꾼다면 2순위는 ${secondText}입니다.`;
+  }
+  // 방향은 구분 순서로 정한다. "받친다"는 더 안전해질 때만 쓴다
+  // (실측 2026-12-13: 상향으로 바꾸는 경우에도 "결과를 받치고"라고 썼다).
+  const safer =
+    SAFETY_ORDER.indexOf(second.tier as ListedTier) >
+    SAFETY_ORDER.indexOf(first.tier as ListedTier);
+  return safer
+    ? `${firstSentence} 구분을 ${second.tier}으로 바꿔 결과를 받치고 싶다면 2순위는 ${secondText}입니다.`
+    : `${firstSentence} 이 군의 다른 후보는 모두 더 위험한 구분이라, 2순위로 둔다면 ${second.tier} 구분인 ${secondText}이고 지금보다 위험한 원서가 됩니다.`;
 };
 
 const composeChecks = (
@@ -166,6 +182,18 @@ export const composeFinalOpinion = (
   const firstUniversities = new Set(
     firsts.map((first) => first.plan.university)
   );
+  // 권하는 조합보다 구분 구성이 실제로 더 안전한 조합. 이름이 아니라 구분으로 고른다
+  // (그런 조합이 없는데 "합격 가능성 확보형으로 바꾸라"고 쓰지 않는다).
+  const safetyOf = (item: (typeof analysis.combinations)[number]): number =>
+    GROUPS.reduce((total, group) => {
+      const slot = item[group];
+      return (
+        total + (slot ? SAFETY_ORDER.indexOf(slot.tier as ListedTier) : -1)
+      );
+    }, 0);
+  const [saferCombination] = analysis.combinations
+    .filter((item) => safetyOf(item) > safetyOf(combination))
+    .sort((a, b) => safetyOf(b) - safetyOf(a));
 
   const priorities: FinalPriorityRow[] = firstByGroup.map(
     ({ group, first }) => {
@@ -224,7 +252,9 @@ export const composeFinalOpinion = (
                 .join(
                   ", "
                 )}) 가운데 한 곳을 넣는 방법을 함께 검토해 보시면 좋겠습니다.`
-            : " 걱정이 크시다면 합격 가능성 확보형 조합으로 바꾸는 방법이 있습니다."
+            : saferCombination
+              ? ` 걱정이 크시다면 ${saferCombination.label} 조합으로 바꾸는 방법이 있습니다.`
+              : ""
         }`,
   ];
 

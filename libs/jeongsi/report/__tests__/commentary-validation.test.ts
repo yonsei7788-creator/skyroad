@@ -1,4 +1,6 @@
 import {
+  breaksReference,
+  findUngroundedLevels,
   collectNumbers,
   composeChanceSentence,
   composeGapClause,
@@ -208,6 +210,103 @@ describe("findWeaknessCalledStrength", () => {
         ["탐구"]
       )
     ).toEqual([]);
+  });
+});
+
+describe("breaksReference", () => {
+  it("가운데 문장이 빠져 지시어가 가리킬 곳을 잃으면 잡는다", () => {
+    // Arrange (실측 2026-12-13: 뜻이 정반대가 된 총평)
+    const original =
+      "영어는 3등급으로, 영어 반영 비율이 높은 대학에서는 불리합니다. 수학 비중이 큰 대학이 있습니다. 이런 대학에서는 같은 성적이라도 더 높게 환산됩니다.";
+
+    // Act
+    const kept = keepFrameSentences(original, 2);
+
+    // Assert
+    expect(breaksReference(original, kept)).toBe(true);
+  });
+
+  it("앞 문장이 그대로 남으면 지시어로 시작해도 괜찮다", () => {
+    // Arrange
+    const original =
+      "수학 비중이 큰 대학이 있습니다. 이런 대학에서는 더 높게 환산됩니다. 덧붙인 문장입니다.";
+
+    // Act & Assert
+    expect(
+      breaksReference(
+        original,
+        "수학 비중이 큰 대학이 있습니다. 이런 대학에서는 더 높게 환산됩니다."
+      )
+    ).toBe(false);
+  });
+
+  it("또는, 이를 통해로 시작하는 문장도 앞 문장이 빠지면 잡는다", () => {
+    // Arrange & Act & Assert
+    expect(
+      breaksReference(
+        "하나입니다. 둘입니다. 또는 셋을 고릅니다.",
+        "하나입니다. 또는 셋을 고릅니다."
+      )
+    ).toBe(true);
+    expect(
+      breaksReference(
+        "하나입니다. 둘입니다. 이를 통해 셋을 얻습니다.",
+        "하나입니다. 이를 통해 셋을 얻습니다."
+      )
+    ).toBe(true);
+  });
+});
+
+describe("findUngroundedLevels", () => {
+  const source =
+    "국어, 수학, 탐구 백분위가 모두 94 이상이며, 영어는 4등급입니다.";
+
+  it("재료에 없는 수준 평가를 잡는다", () => {
+    // Arrange & Act & Assert (실측 2026-12-13)
+    expect(
+      findUngroundedLevels(
+        "영어는 4등급으로 나타나 전반적으로 우수한 수준입니다.",
+        source
+      )
+    ).toHaveLength(1);
+    expect(
+      findUngroundedLevels("국어와 수학은 그나마 희망적인 편입니다.", source)
+    ).toHaveLength(1);
+    expect(
+      findUngroundedLevels(
+        "이 성적대는 안정 지원을 고려하는 학생에게 적합한 수준입니다.",
+        source
+      )
+    ).toHaveLength(1);
+  });
+
+  it("재료에 있는 표현과 숫자만 옮긴 문장은 통과한다", () => {
+    // Arrange & Act & Assert
+    expect(
+      findUngroundedLevels(
+        "백분위가 모두 94 이상이며, 영어는 4등급입니다.",
+        source
+      )
+    ).toEqual([]);
+    expect(
+      findUngroundedLevels("수학은 우수한 편입니다.", `${source} 우수`)
+    ).toEqual([]);
+  });
+});
+
+describe("ensureUniqueSentences — 뒤 문장이 기대는 문장", () => {
+  it("반복 문장이라도 뒤 문장이 그 문장에 기대면 빼지 않는다", () => {
+    // Arrange
+    const repeated = "반영비율이 같은 대학입니다.";
+
+    // Act
+    const [, second] = ensureUniqueSentences([
+      { text: repeated },
+      { text: `${repeated} 따라서 모집군으로 고릅니다.` },
+    ]);
+
+    // Assert
+    expect(second).toBe(`${repeated} 따라서 모집군으로 고릅니다.`);
   });
 });
 

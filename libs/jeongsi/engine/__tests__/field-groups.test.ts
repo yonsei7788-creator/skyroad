@@ -1,6 +1,8 @@
 import {
   fieldGroupDistance,
   FIELD_GROUPS,
+  isSimilarMajor,
+  SIMILAR_MAJOR_CLUSTERS,
   blocksBroadFieldExpansion,
   expandableCategories,
   findFieldGroup,
@@ -209,10 +211,41 @@ describe("matchesNeutralPlanField", () => {
 });
 
 describe("fieldGroupDistance", () => {
-  it("같은 그룹 0, 가까운 그룹 1, 그 밖 2를 준다", () => {
+  it("유사 전공 0, 같은 그룹이거나 가까운 그룹 1, 그 밖 2를 준다", () => {
     // Arrange & Act & Assert
     expect(fieldGroupDistance("전기전자공학", "반도체공학")).toBe(0);
-    expect(fieldGroupDistance("전기전자공학", "정보통신공학")).toBe(1);
+    expect(fieldGroupDistance("전기전자공학", "정보통신공학")).toBe(0);
+    expect(fieldGroupDistance("전기전자공학", "컴퓨터공학")).toBe(1);
+    expect(fieldGroupDistance("기계공학", "조경학")).toBe(1);
     expect(fieldGroupDistance("전기전자공학", "토목공학")).toBe(2);
+  });
+});
+
+describe("isSimilarMajor", () => {
+  it("계열그룹만 같은 전공은 유사 전공이 아니다", () => {
+    // Arrange & Act & Assert (실측 2026-12-13: 기계공학에 조경학, 간호학에 동물보건학)
+    expect(isSimilarMajor("기계공학", "조경학")).toBe(false);
+    expect(isSimilarMajor("간호학", "동물보건학")).toBe(false);
+    expect(isSimilarMajor("전기전자공학", "소방학")).toBe(false);
+    expect(isSimilarMajor("기계공학", "자동차공학")).toBe(true);
+    expect(isSimilarMajor("경영학", "경제학")).toBe(true);
+  });
+
+  it("같은 분류는 직접 일치라 유사 전공으로 보지 않는다", () => {
+    // Arrange & Act & Assert
+    expect(isSimilarMajor("기계공학", "기계공학")).toBe(false);
+  });
+
+  it("묶음의 분류 이름은 모두 계열그룹에 있는 이름이다", () => {
+    // Arrange
+    const known = new Set(Object.values(FIELD_GROUPS).flat());
+
+    // Act
+    const unknown = SIMILAR_MAJOR_CLUSTERS.flat().filter(
+      (category) => !known.has(category)
+    );
+
+    // Assert
+    expect(unknown).toEqual([]);
   });
 });

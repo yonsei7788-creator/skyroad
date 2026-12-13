@@ -14,6 +14,7 @@
 import { getCategoryForDepartment } from "../../report/constants/department-category-map.ts";
 import type {
   GeminiCallOptions,
+  GeminiModelName,
   GeminiCallResult,
 } from "../../report/pipeline/gemini-client.ts";
 import {
@@ -52,6 +53,8 @@ import {
   type UniversityDetailItem,
 } from "../report-types.ts";
 import type {
+  CombinationAxisKey,
+  CombinationStanding,
   AdmissionGroup,
   AdmissionTier,
   AreaRatios,
@@ -151,10 +154,12 @@ import {
   composeMeasuredChanceSentence,
   ensureUniqueSentences,
   findTextViolations,
+  findUngroundedLevels,
   findForeignUniversityNames,
   findMismatchedAreaScores,
   findUngroundedNumbers,
   findWeaknessCalledStrength,
+  breaksReference,
   keepFrameSentences,
   resolveSlots,
   splitSentences,
@@ -259,9 +264,6 @@ const SECTION_TITLE: Record<JeongsiSectionId, string> = {
 
 /** Gemini responseSchema stub — 스키마 준수는 프롬프트로 강제한다 */
 const EMPTY_SCHEMA = {} as never;
-
-/** thinking OFF (타임아웃·503 방지) */
-const THINKING_BUDGET = 0;
 
 /** 모델에 해설을 맡기는 파트. PART 5 는 코드 판정 문장만 쓴다 */
 type ModelSectionId = Exclude<
@@ -1481,12 +1483,13 @@ export interface JeongsiGeminiClient {
 }
 
 /**
- * 해설에 쓰는 모델.
- * gemini-client 의 DEFAULT_MODEL 과 같은 값이며, flash-lite 는 폴백 체인이
- * 비어 있어 모델이 다운그레이드되지 않는다. 따라서 해설이 생성된 파트는
- * 항상 이 모델로 만들어진다 (jeongsi_reports.ai_model_version 기록용).
+ * 해설에 쓰는 모델 (jeongsi_reports.ai_model_version 기록용).
+ * 2026-12-13 같은 학생 3명 비교: 2.5 flash lite 는 PART 1 해설 대부분이 문장 수와 글자 수
+ * 검사에 걸려 코드 문장으로 바뀌었고, 3.5 flash lite 는 한 칸도 걸리지 않았다(건당 약 3초).
+ * 폴백 체인이 비어 있어 모델이 낮아지지 않으므로, 해설이 생성된 파트는 항상 이 모델이다.
+ * 이 모델은 thinkingBudget 0 을 받지 않아(400) 생각 설정을 보내지 않는다.
  */
-export const JEONGSI_AI_MODEL = "gemini-2.5-flash-lite";
+export const JEONGSI_AI_MODEL: GeminiModelName = "gemini-3.5-flash-lite";
 
 export interface BuildJeongsiReportOptions {
   /**
@@ -1517,7 +1520,7 @@ const requestCommentary = async (
       systemPrefix,
       prompt,
       responseSchema: EMPTY_SCHEMA,
-      thinkingBudget: THINKING_BUDGET,
+      model: JEONGSI_AI_MODEL,
       maxOutputTokens: MAX_OUTPUT_TOKENS[sectionId],
     });
     report(sectionId, "done");
@@ -1643,7 +1646,10 @@ const createFieldSlot = (
         ...findInternalTerms(kept),
         ...(extraCheck?.(kept) ?? []),
       ];
-      return problems.length === 0 ? kept : fallback;
+      // 문장을 빼서 지시어가 가리킬 곳을 잃으면 코드 문장으로 바꾼다
+      return problems.length === 0 && !breaksReference(text, kept)
+        ? kept
+        : fallback;
     },
   });
 
@@ -1708,6 +1714,34 @@ const findPart1Problems = (text: string): string[] => [
   ...findEnglishPercentile(text),
   ...findWrongAverageScope(text),
 ];
+
+/** 조합 설명이 "높인다, 확보한다"고 쓰는 세 기준 */
+const AXIS_CLAIM: Record<CombinationAxisKey, RegExp> = {
+  fit: /(?:희망 (?:전공|학과)|전공 일치|일치도)[^.]{0,14}(?:높|살리|지키|챙기)/,
+  prestige: /선호도[^.]{0,14}(?:높|살리|끌어올|챙기)/,
+  safety:
+    /(?:합격 가능성|합격 여유|안정성)[^.]{0,14}(?:확보|높|탄탄|키우|받쳐|챙기)/,
+};
+
+/**
+ * 조합끼리 견준 결과에서 가장 높지 않은 기준을 "높인다"고 쓴 문장.
+ * 실측(2026-12-13): 합격 가능성 확보형 조합에 "…을 배치해 대학 선호도를 높입니다",
+ * 바로 뒤 정해진 문장은 "대학 선호는 덜 따지는".
+ */
+export const findUnearnedAxisClaim = (
+  text: string,
+  standing: CombinationStanding | undefined
+): string[] => {
+  if (!standing) return [];
+  const unearned = (Object.keys(AXIS_CLAIM) as CombinationAxisKey[]).some(
+    (axis) => standing[axis] !== "highest" && AXIS_CLAIM[axis].test(text)
+  );
+  return unearned
+    ? [
+        '칸의 효과는 "코드가 조합끼리 견준 결과"에 가장 높음으로 적힌 항목으로 씁니다',
+      ]
+    : [];
+};
 
 const SOLE_CLAIM = /유일|이곳뿐|하나뿐/;
 
@@ -1855,6 +1889,10 @@ export const buildJeongsiReport = async (
     toRecommendationEntry(tier, evaluation, analysis.input.score)
   );
   const combinationItems = buildCombinationItems(analysis);
+  // buildCombinationItems 는 analysis.combinations 를 같은 순서로 옮긴다
+  const combinationStandings = analysis.combinations.map(
+    (combination) => combination.standing
+  );
   // PART 5 는 대학마다 한 장이라 칸이 아니라 실제 판정으로 구분을 쓴다.
   // 판정 설명(왜 이 구분인지, 유리·불리, 조건, 변수)은 코드가 엔진 값으로 쓴다.
   const targetCategoryForFit = toTargetCategory(preference.target.trim());
@@ -2270,6 +2308,7 @@ export const buildJeongsiReport = async (
       risk: preference.risk,
       allocationFact,
       combinations: combinationItems,
+      standings: combinationStandings,
       selection: selectionNotes,
     }),
   };
@@ -2353,6 +2392,16 @@ export const buildJeongsiReport = async (
   const checkAreaRoles = (text: string): string[] =>
     findWeaknessCalledStrength(text, strengthLabels, weaknessLabels);
 
+  // PART 1 은 수준 표현도 코드 판정에 있는 말만 쓴다(숫자 대조와 같은 원칙)
+  const part1Source = [
+    ...scoreFacts.flatMap((fact) => [fact.value, fact.meaning, fact.sentence]),
+    strengthFallback,
+    weaknessFallback,
+  ].join(" ");
+  const checkPart1 = (text: string): string[] => [
+    ...findPart1Problems(text),
+    ...findUngroundedLevels(text, part1Source),
+  ];
   const [
     [scoreOverall, scoreStrength, scoreWeakness],
     [matchOverall, ...matchReasons],
@@ -2367,7 +2416,7 @@ export const buildJeongsiReport = async (
         scoreFacts.map(composeFactSentence).join(" "),
         checkAgainst(scoreFacts, areaLevels),
         undefined,
-        findPart1Problems
+        checkPart1
       ),
       createFieldSlot(
         "strengthComment",
@@ -2380,7 +2429,7 @@ export const buildJeongsiReport = async (
         strengthFallback,
         checkAgainst(scoreFacts, areaLevels),
         undefined,
-        findPart1Problems
+        checkPart1
       ),
       createFieldSlot(
         "weaknessComment",
@@ -2393,7 +2442,7 @@ export const buildJeongsiReport = async (
         weaknessFallback,
         checkAgainst(scoreFacts, areaLevels),
         undefined,
-        findPart1Problems
+        checkPart1
       ),
     ]),
     resolveSection("jeongsiUniversityMatch", matchRaw, [
@@ -2515,6 +2564,7 @@ export const buildJeongsiReport = async (
               ? ["다른 조합과 달라지는 칸만 짚습니다"]
               : []),
             ...findWrongSlotTier(combinationItems[index], text),
+            ...findUnearnedAxisClaim(text, combinationStandings[index]),
             ...findReachSlotOverstatement(combinationItems[index].slots, text),
           ],
         })
@@ -2651,7 +2701,11 @@ export const buildJeongsiReport = async (
         ? (composeOverlapSentence(item, combinationItems) ??
           combinationDifferences[differenceIndexes.indexOf(index)])
         : combinationDifferences[differenceIndexes.indexOf(index)];
-    return composeCombinationStrategy(item.label, difference);
+    return composeCombinationStrategy(
+      item.label,
+      difference,
+      combinationStandings[index]
+    );
   });
   const [uniqueCombinationOverall, ...uniqueCombinationStrategies] = unique(
     "jeongsiCombination",

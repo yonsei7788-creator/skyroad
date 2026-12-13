@@ -14,6 +14,9 @@
 import type {
   AdmissionGroup,
   AdmissionTier,
+  CombinationAxisKey,
+  CombinationRank,
+  CombinationStanding,
   GroupCombination,
   PassChance,
   PlanEvaluation,
@@ -57,6 +60,12 @@ export interface CombinationCandidate {
   prestige: number;
 }
 
+const tierMultisetKey = (tiers: RecommendableTier[]): string =>
+  [...tiers].sort().join("|");
+
+/** 값의 합이 실제로 더 클 때만 바꾼다 (부동소수 오차로 같은 조합을 바꾸지 않는다) */
+const METRIC_EPSILON = 1e-9;
+
 type SlotFilter = (candidate: CombinationCandidate) => boolean;
 
 const chanceIn =
@@ -97,8 +106,14 @@ export const RISK_TIER_MATRIX: Record<RiskAppetite, RiskPlan> = {
 interface CombinationAxis {
   label: string;
   compare: (a: CombinationCandidate, b: CombinationCandidate) => number;
-  /** 이 축이 성향 배분 대신 쓰는 배분 (없으면 성향 그대로) */
-  allocation?: Record<RiskAppetite, RiskAppetite>;
+  /**
+   * 이 유형이 앞세우는 값. 구분 구성을 정한 뒤 이 값의 합이 가장 큰 채움으로 바꾼다.
+   * 구분 순서대로 하나씩 고르면 앞 칸이 군을 막아, "대학 선호도 우선형"의 선호도 합이
+   * 세 조합 중 가장 낮게 나왔다(실측 2026-12-13: 기계공학 희망, 균형).
+   */
+  metric?: (candidate: CombinationCandidate) => number;
+  /** 이 축이 성향 배분 대신 쓰는 구분 구성 (없으면 성향 그대로) */
+  allocation?: Record<RiskAppetite, RecommendableTier[]>;
 }
 
 const byAdvantage = (
@@ -138,19 +153,30 @@ const chain =
   };
 
 /**
- * 합격 가능성 확보형은 성향보다 한 단계 안전한 배분을 쓴다. 같은 배분 안에서 순서만
+ * 합격 가능성 확보형은 성향보다 한 단계 안전한 구성을 쓴다. 같은 배분 안에서 순서만
  * 바꾸면 후보가 적은 학생은 세 조합이 거의 같아졌다(컨설턴트 피드백 2026-12-13).
+ * 모든 성향에서 기본 배분과 달라야 한다 — 안정 성향을 기본 배분 그대로 두었더니
+ * 다른 조합과 같아져 이 유형이 빠지고, 더 위험한 대안 조합이 대신 나갔다
+ * (실측 2026-12-13: 간호 희망, 안정 성향).
  */
-const SAFER_ALLOCATION: Record<RiskAppetite, RiskAppetite> = {
-  공격: "균형",
-  균형: "안정",
-  안정: "안정",
+const SAFER_ALLOCATION: Record<RiskAppetite, RecommendableTier[]> = {
+  공격: ["상향", "적정", "안정"],
+  균형: ["적정", "적정", "안정"],
+  안정: ["적정", "안정", "안정"],
 };
 
 /** 조합 유형 세 가지 (컨설턴트 요청 2026-12-13). 반영방식 우선형은 뺐다 */
 const COMBINATION_AXES: CombinationAxis[] = [
-  { label: "희망 전공 우선형", compare: chain(byFit, byAdvantage, byId) },
-  { label: "대학 선호도 우선형", compare: chain(byPrestige, byFit, byId) },
+  {
+    label: "희망 전공 우선형",
+    compare: chain(byFit, byAdvantage, byId),
+    metric: (candidate) => candidate.fit,
+  },
+  {
+    label: "대학 선호도 우선형",
+    compare: chain(byPrestige, byFit, byId),
+    metric: (candidate) => candidate.prestige,
+  },
   {
     label: "합격 가능성 확보형",
     // 정렬은 대안 조합을 만들 때만 쓰인다. 조합 자체는 assignSafest 가 고른다
@@ -373,6 +399,113 @@ const assign = (
 };
 
 /**
+ * 조합의 구분 구성(몇 장이 상향, 적정, 안정인지)은 그대로 두고, 유형이 앞세우는 값의
+ * 합이 가장 큰 채움을 찾는다. 더 큰 채움이 없으면 원래 조합을 돌려준다.
+ * 안정 칸을 대신한 1개년 입결 적정(safeCapped)의 수도 줄이지 않는다.
+ * 후보는 추천 목록(구분마다 최대 4곳)이라 경우의 수가 작다.
+ */
+const improveOnMetric = (
+  assignment: Assignment,
+  candidates: CombinationCandidate[],
+  risk: RiskAppetite,
+  metric: (candidate: CombinationCandidate) => number
+): Assignment => {
+  const { slotFilter } = RISK_TIER_MATRIX[risk];
+  const byPlanId = new Map(
+    candidates.map((candidate) => [candidate.evaluation.plan.id, candidate])
+  );
+  const original = GROUPS.map((group) => {
+    const slot = assignment.slots[group];
+    return slot ? (byPlanId.get(slot.plan.id) ?? null) : null;
+  });
+  const chosenOf = (
+    picks: (CombinationCandidate | null)[]
+  ): CombinationCandidate[] =>
+    picks.filter((pick): pick is CombinationCandidate => pick !== null);
+  const tierKeyOf = (picks: CombinationCandidate[]): string =>
+    tierMultisetKey(
+      picks.map((pick) => pick.evaluation.tier as RecommendableTier)
+    );
+  const protectiveOf = (picks: CombinationCandidate[]): number =>
+    picks.filter(
+      (pick) => pick.evaluation.tier === "안정" || pick.evaluation.safeCapped
+    ).length;
+  const sumOf = (picks: CombinationCandidate[]): number =>
+    picks.reduce((total, pick) => total + metric(pick), 0);
+
+  const base = chosenOf(original);
+  // 목록 밖 후보가 든 조합(있다면)은 건드리지 않는다
+  if (
+    base.length !==
+    GROUPS.filter((group) => assignment.slots[group] !== null).length
+  ) {
+    return assignment;
+  }
+  const optionsOf = (
+    group: AdmissionGroup
+  ): (CombinationCandidate | null)[] => [
+    ...candidates.filter(
+      (candidate) =>
+        isSelectable(candidate) &&
+        candidate.evaluation.plan.group === group &&
+        TIER_PRIORITY.includes(
+          candidate.evaluation.tier as RecommendableTier
+        ) &&
+        (
+          slotFilter[candidate.evaluation.tier as RecommendableTier] ??
+          (() => true)
+        )(candidate)
+    ),
+    null,
+  ];
+
+  let best = original;
+  let bestSum = sumOf(base);
+  for (const first of optionsOf("가")) {
+    for (const second of optionsOf("나")) {
+      for (const third of optionsOf("다")) {
+        const picks = [first, second, third];
+        const chosen = chosenOf(picks);
+        if (
+          chosen.length !== base.length ||
+          new Set(chosen.map((pick) => pick.evaluation.plan.university))
+            .size !== chosen.length ||
+          tierKeyOf(chosen) !== tierKeyOf(base) ||
+          protectiveOf(chosen) < protectiveOf(base)
+        ) {
+          continue;
+        }
+        const sum = sumOf(chosen);
+        if (sum > bestSum + METRIC_EPSILON) {
+          best = picks;
+          bestSum = sum;
+        }
+      }
+    }
+  }
+  if (best === original) {
+    return assignment;
+  }
+  const slots: Record<AdmissionGroup, PlanEvaluation | null> = {
+    가: best[0]?.evaluation ?? null,
+    나: best[1]?.evaluation ?? null,
+    다: best[2]?.evaluation ?? null,
+  };
+  const emptyGroups = GROUPS.filter((group) => slots[group] === null);
+  return {
+    slots,
+    emptyGroups,
+    exhaustedGroups: emptyGroups.filter((group) =>
+      candidates.some(
+        (candidate) =>
+          isSelectable(candidate) && candidate.evaluation.plan.group === group
+      )
+    ),
+    key: GROUPS.map((group) => slots[group]?.plan.id ?? "-").join("|"),
+  };
+};
+
+/**
  * 합격 가능성 확보형 조합. 군마다 한 곳씩 고르는 모든 경우를 견주어, 원서를 가장 많이
  * 채우면서 구분 구성이 한 단계 안전한 배분(SAFER_ALLOCATION)에 가장 가깝고, 같으면
  * 더 안전한 구분, 그다음 기준컷 대비 여유의 합이 큰 조합을 고른다.
@@ -386,10 +519,12 @@ const assignSafest = (
   risk: RiskAppetite,
   axis: CombinationAxis
 ): Assignment => {
-  const plan = RISK_TIER_MATRIX[axis.allocation?.[risk] ?? risk];
+  const tiers = axis.allocation?.[risk] ?? RISK_TIER_MATRIX[risk].tiers;
+  // 상향 칸의 조건은 가장 조심스러운 기준(균형 성향)을 쓴다
+  const { slotFilter } = RISK_TIER_MATRIX.균형;
   const tierIndex = (candidate: CombinationCandidate): number =>
     TIER_PRIORITY.indexOf(candidate.evaluation.tier as RecommendableTier);
-  const wanted = plan.tiers.map((tier) => TIER_PRIORITY.indexOf(tier));
+  const wanted = tiers.map((tier) => TIER_PRIORITY.indexOf(tier));
   const wantedDescending = [...wanted].sort((a, b) => b - a);
   const riskiestWanted = Math.min(...wanted);
   const selectable = candidates.filter(
@@ -397,7 +532,7 @@ const assignSafest = (
       isSelectable(candidate) &&
       tierIndex(candidate) >= 0 &&
       (
-        plan.slotFilter[candidate.evaluation.tier as RecommendableTier] ??
+        slotFilter[candidate.evaluation.tier as RecommendableTier] ??
         (() => true)
       )(candidate)
   );
@@ -536,9 +671,13 @@ export const buildCombinations = (
     if (accepted.length >= MAX_COMBINATIONS) {
       break;
     }
-    const assignment = axis.allocation
+    const assigned = axis.allocation
       ? assignSafest(candidates, risk, axis)
       : assign(candidates, risk, axis);
+    const assignment =
+      axis.metric && !axis.allocation
+        ? improveOnMetric(assigned, candidates, risk, axis.metric)
+        : assigned;
     tryPush(assignment, labelFor(axis, assignment));
   }
 
@@ -573,8 +712,9 @@ export const buildCombinations = (
     }));
 };
 
-const tierMultisetKey = (tiers: RecommendableTier[]): string =>
-  [...tiers].sort().join("|");
+/** 구분 한 단계가 격차 합보다 항상 앞서도록 주는 무게 (격차는 만점 대비 % 라 100 미만) */
+const SAFETY_TIER_WEIGHT = 1000;
+const roundValue = (value: number): number => Math.round(value * 1e6) / 1e6;
 
 /** 조합의 세 칸이 성향의 기본 배분과 정확히 같은지 */
 const matchesAllocation = (
@@ -673,10 +813,59 @@ export const markRecommendedCombination = (
       combinations.indexOf(a) - combinations.indexOf(b)
   );
 
+  // 조합끼리 견준 위치. 설명 문장이 유형 이름만 보고 "대학 선호도를 높인다"고 쓰면
+  // 실제 칸과 어긋난다(실측 2026-12-13: 세 원서가 모두 희망 학과인데 "전공 일치도는
+  // 덜 따지는", 선호도가 가장 낮은 조합에 "대학 선호도를 높입니다").
+  const prestigeOf = new Map(
+    candidates.map((candidate) => [
+      candidate.evaluation.plan.id,
+      candidate.prestige,
+    ])
+  );
+  const tierSafety = (slot: PlanEvaluation): number =>
+    TIER_PRIORITY.indexOf(slot.tier as RecommendableTier);
+  const valueOf: Record<
+    CombinationAxisKey,
+    (combination: GroupCombination) => number
+  > = {
+    fit: fitSum,
+    prestige: (combination) =>
+      slotsOf(combination).reduce(
+        (total, slot) => total + (prestigeOf.get(slot.plan.id) ?? 0),
+        0
+      ),
+    // 구분 구성이 먼저, 같으면 기준컷 대비 여유의 합
+    safety: (combination) =>
+      slotsOf(combination).reduce(
+        (total, slot) =>
+          total + tierSafety(slot) * SAFETY_TIER_WEIGHT + (slot.gapRatio ?? 0),
+        0
+      ),
+  };
+  const standingOf = (combination: GroupCombination): CombinationStanding => {
+    const rankOn = (axis: CombinationAxisKey): CombinationRank => {
+      const values = combinations.map((item) =>
+        roundValue(valueOf[axis](item))
+      );
+      const own = roundValue(valueOf[axis](combination));
+      const highest = Math.max(...values);
+      const lowest = Math.min(...values);
+      if (highest === lowest) return "same";
+      if (own === highest) return "highest";
+      return own === lowest ? "lowest" : "middle";
+    };
+    return {
+      fit: rankOn("fit"),
+      prestige: rankOn("prestige"),
+      safety: rankOn("safety"),
+    };
+  };
+
   return combinations.map((combination) => ({
     ...combination,
     recommended: combination.id === best.id,
     matchesRiskAllocation: matchesAllocation(combination, risk),
+    ...(combinations.length > 1 ? { standing: standingOf(combination) } : {}),
   }));
 };
 
@@ -722,6 +911,8 @@ export const addSnipingCombination = (
         label: SNIPING_COMBINATION_LABEL,
         recommended: false,
         matchesRiskAllocation: false,
+        // 소신 후보는 견준 값이 없다. 대표 조합의 위치를 물려받지 않는다
+        standing: undefined,
       },
     ];
   }

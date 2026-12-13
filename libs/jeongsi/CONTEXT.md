@@ -121,8 +121,10 @@ createGeminiClient({
 });
 ```
 
-모델 기본값은 `gemini-2.5-flash-lite`. **바꾸지 말 것** — gemini-client.ts 상단 주석에
-"flash 는 503이 거의 100%"라는 실측 기록이 있다.
+정시 해설 모델은 `gemini-3.5-flash-lite`(`JEONGSI_AI_MODEL`, 2026-12-13 사용자 결정). 호출마다
+`model` 로 지정하며 gemini-client 의 `DEFAULT_MODEL`(수시 파이프라인, `gemini-2.5-flash-lite`)은
+그대로다. 이 모델은 `thinkingBudget: 0` 을 받지 않아(400) 생각 설정을 보내지 않는다. 같은 학생
+3명 비교에서 PART 1 해설이 검사에 걸려 코드 문장으로 바뀐 칸이 2.5 는 대부분, 3.5 는 0칸이었다.
 
 ### 3.3 디자인 반복
 
@@ -709,3 +711,12 @@ npx tsx scripts/jeongsi/build-engine-data.ts
 | `specs/013-jeongsi-domain-rules.md` | 도메인 규칙 단일 출처 — 임계값·산출식·문구 원칙       |
 | `입시_분석_기능_정보/`              | 원본 기획 (readme + 리포트 템플릿 이미지)             |
 | `app/report/DESIGN-SPEC.md`         | 공유 리포트 디자인 시스템 (정시도 토큰을 따른다)      |
+
+## 2026-12-13 독립 리뷰 뒤 넣은 규칙 (같은 부류 재발 방지)
+
+- **문장을 빼면 지시어를 확인한다**: 코드가 문장을 빼는 두 경로(`keepFrameSentences` 뒤 폴백 판단, `ensureUniqueSentences`)는 뒤 문장이 "이런 대학에서는, 이를 통해, 또는"처럼 앞 문장에 기대면(`startsDependent`, `breaksReference`) 잘라 쓰지 않고 코드 문장으로 바꾸거나 반복 문장을 남긴다.
+- **수준 평가도 숫자처럼 대조한다**: PART 1 해설의 "우수, 희망적, 적합한 수준" 같은 말은 코드 판정 문장에 있을 때만 통과한다(`findUngroundedLevels`). 프롬프트도 수준을 진단하라고 시키지 않는다.
+- **조합 설명은 견준 결과로 쓴다**: 엔진이 조합마다 `standing`(일치도, 대학 선호도, 합격 여유가 조합들 가운데 가장 높음/중간/가장 낮음/같음)을 계산한다. 맞바꿈 문장(`composeStandingTradeoff`), 모델에 주는 재료, 모델 문장 검사(`findUnearnedAxisClaim`)가 모두 이 값을 쓴다. 유형 이름에 고정된 맞바꿈 문장은 없다.
+- **조합 유형은 앞세우는 값이 실제로 가장 크게**: 구분 구성을 정한 뒤 `improveOnMetric` 이 그 구성 안에서 값의 합이 가장 큰 채움으로 바꾼다. 합격 가능성 확보형은 모든 성향에서 기본 배분보다 한 단계 안전한 구성(`SAFER_ALLOCATION`)을 쓴다.
+- **유사 전공은 좁은 묶음으로만**: `SIMILAR_MAJOR_CLUSTERS`(field-groups.ts). 계열그룹은 후보를 넓히는 단위일 뿐 유사 전공의 근거가 아니다. 묶음에 없는 분류는 "계열만 같은 다른 전공"이다. 묶음은 사람이 정한 것이라 컨설턴트 검토가 필요하다.
+- **종합 의견의 방향 표현은 구분 순서로 정한다**: 2순위가 더 안전할 때만 "받친다"고 쓰고, 더 위험하면 그렇게 밝힌다. 격차 표기는 목록, 상세와 같은 `formatSignedGap` 을 쓴다.

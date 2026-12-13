@@ -25,7 +25,10 @@ const BACKOFF_MULTIPLIER = 1.5;
 const JITTER_RATIO = 0.4;
 const COOLDOWN_MS = 30_000;
 
-export type GeminiModelName = "gemini-2.5-flash" | "gemini-2.5-flash-lite";
+export type GeminiModelName =
+  | "gemini-2.5-flash"
+  | "gemini-2.5-flash-lite"
+  | "gemini-3.5-flash-lite";
 
 // 2026-04 실측: gemini-2.5-flash는 Google 인프라 용량 이슈로 거의 100% 503.
 // gemini-2.5-flash-lite는 동일 부하에서 100% 성공.
@@ -39,6 +42,8 @@ const DEFAULT_MODEL: GeminiModelName = "gemini-2.5-flash-lite";
 const FALLBACK_CHAIN: Record<GeminiModelName, GeminiModelName[]> = {
   "gemini-2.5-flash": ["gemini-2.5-flash-lite"],
   "gemini-2.5-flash-lite": [],
+  // 정시 리포트 전용. 실패하면 모델을 낮추지 않고 코드 문장으로 대체한다
+  "gemini-3.5-flash-lite": [],
 };
 
 interface AttemptStep {

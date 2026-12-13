@@ -21,6 +21,9 @@ import type {
   UniversityDetailItem,
 } from "../report-types.ts";
 import type {
+  CombinationAxisKey,
+  CombinationRank,
+  CombinationStanding,
   AdmissionTier,
   PassChance,
   RiskAppetite,
@@ -296,7 +299,7 @@ ${FACT_GUIDE}
 
 ### 영역별 성적
 ${buildAreaTable(input.rows)}
-성적 수준은 표의 백분위와 등급 숫자 그대로 인용합니다(영어는 등급으로 봅니다).
+성적 수준은 표의 백분위와 등급 숫자 그대로 인용합니다(영어는 등급으로 봅니다). 수준을 평가하는 말은 재료의 판단 문장에 적힌 표현을 그대로 씁니다.
 
 ### 종합 지표
 - 국어, 수학, 탐구 평균 백분위: ${roundForDisplay(input.averagePercentile)}
@@ -323,11 +326,11 @@ ${formatFactLines(input.overallFacts)}
 - 권장 작성 형태: 인용할 값 "<값>", 판단 "<판단>" → "<값>의 성적은 <판단의 내용을 컨설턴트의 말로 푼 문장>" (<> 자리는 그 문장 재료로 채웁니다. 판단의 방향은 재료에 적힌 그대로 씁니다.)
 
 ### strengthComment — 문장 2개, 합계 200자 이내
-1문장: 강점 영역의 수준을 진단합니다. 표의 백분위를 인용해 이 영역이 어느 수준인지 씁니다.
+1문장: 강점 영역의 백분위를 표의 숫자 그대로 인용하고, 국어, 수학, 탐구 가운데 가장 높은 영역임을 씁니다.
 2문장: 컨설턴트로서 이 강점을 원서 선택에 어떻게 쓰면 되는지 조언합니다(해당 영역 비율이 높은 대학, 표준점수 활용 대학을 먼저 살피는 등).
 
 ### weaknessComment — 문장 2개, 합계 200자 이내
-1문장: 약점 영역의 수준을 진단합니다. 표의 백분위를 인용해 이 영역이 어느 수준인지 씁니다.
+1문장: 약점 영역의 백분위를 표의 숫자 그대로 인용하고, 국어, 수학, 탐구 가운데 가장 낮은 영역임을 씁니다.
 2문장: 컨설턴트로서 이 약점이 어떤 반영비율의 대학에서 환산 손실로 이어지는지, 원서 선택에서 어떻게 피하거나 줄이면 되는지 조언합니다. 이 파트의 입력에는 대학별 활용지표가 없으므로, 반영방식은 반영비율 기준으로 말합니다.
 
 세 필드 모두 위에 지정된 개수의 문장으로 배열을 채웁니다.`;
@@ -727,6 +730,8 @@ export interface CombinationPromptInput {
   /** 총평 2문장의 재료: 기본 배분과 같은 조합 (judgeCombinationAllocation) */
   allocationFact: JudgedFact;
   combinations: Omit<CombinationItem, "strategy">[];
+  /** 조합끼리 견준 위치 (combinations 와 같은 순서). 엔진이 계산한다 */
+  standings?: (CombinationStanding | undefined)[];
   selection: JeongsiSelectionNotes;
 }
 
@@ -743,18 +748,20 @@ export const COMBINATION_LABEL_SENTENCES: Record<
   { criterion: string; tradeoff: string }
 > = {
   "희망 전공 우선형": {
-    criterion: "희망 전공에 가장 가까운 학과를 먼저 고른 조합입니다.",
+    criterion:
+      "상향, 적정, 안정을 몇 장씩 둘지 정한 뒤, 그 안에서 희망 전공에 가장 가까운 학과로 채운 조합입니다.",
     tradeoff:
       "원하는 전공으로 진학할 가능성을 얻는 대신, 대학 선호도나 합격 여유는 덜 따지는 선택입니다.",
   },
   "대학 선호도 우선형": {
-    criterion: "대학 선호도가 높은 곳을 먼저 고른 조합입니다.",
+    criterion:
+      "상향, 적정, 안정을 몇 장씩 둘지 정한 뒤, 그 안에서 대학 선호도가 가장 높은 곳으로 채운 조합입니다.",
     tradeoff:
       "선호도 높은 대학에 진학할 가능성을 얻는 대신, 희망 전공과의 일치도나 합격 여유는 덜 따지는 선택입니다.",
   },
   "합격 가능성 확보형": {
     criterion:
-      "기준컷 대비 여유가 큰 곳을 먼저 고르고, 구분도 성향 배분보다 위험하지 않게 잡은 조합입니다.",
+      "세 원서의 구분과 기준컷 대비 여유를 함께 보아, 합격 여유가 가장 크게 나오도록 고른 조합입니다.",
     tradeoff:
       "합격 가능성을 얻는 대신, 대학과 학과 선호는 덜 따지는 선택입니다.",
   },
@@ -777,10 +784,66 @@ export const COMBINATION_LABEL_SENTENCES: Record<
 const stripLabelNote = (label: string): string =>
   label.replace(/\s*\([^)]*\)/g, "");
 
-const findLabelSentences = (label: string) => {
+const AXIS_ORDER: CombinationAxisKey[] = ["fit", "prestige", "safety"];
+const AXIS_NAME: Record<CombinationAxisKey, string> = {
+  fit: "희망 전공과의 일치도",
+  prestige: "대학 선호도",
+  safety: "합격 여유",
+};
+const AXIS_OF_LABEL: Record<string, CombinationAxisKey> = {
+  "희망 전공 우선형": "fit",
+  "대학 선호도 우선형": "prestige",
+  "합격 가능성 확보형": "safety",
+};
+/** 위치 표현: [문장 중간에 잇는 꼴, 문장을 맺는 꼴] */
+const RANK_PHRASE: Record<CombinationRank, [string, string]> = {
+  highest: ["가장 높으며", "가장 높은"],
+  middle: ["중간이며", "중간인"],
+  lowest: ["가장 낮으며", "가장 낮은"],
+  same: ["다른 조합과 같으며", "다른 조합과 같은"],
+};
+const OWN_PHRASE: Record<CombinationRank, string> = {
+  highest: "가 가장 높고",
+  middle: "는 중간이고",
+  lowest: "는 가장 낮고",
+  same: "는 다른 조합과 같고",
+};
+
+/** 모델에 넘기는 견준 결과 한 줄. 예) "희망 전공과의 일치도 가장 높음, …" */
+const RANK_NOUN: Record<CombinationRank, string> = {
+  highest: "가장 높음",
+  middle: "중간",
+  lowest: "가장 낮음",
+  same: "다른 조합과 같음",
+};
+export const formatStanding = (standing: CombinationStanding): string =>
+  AXIS_ORDER.map(
+    (axis) => `${AXIS_NAME[axis]} ${RANK_NOUN[standing[axis]]}`
+  ).join(", ");
+
+/**
+ * 맞바꿈 문장. 유형 이름이 아니라 함께 제시된 조합들과 실제로 견준 위치로 쓴다.
+ * 유형마다 고정 문장을 쓰면 "세 원서가 모두 희망 학과인데 전공 일치도는 덜 따지는"
+ * 처럼 칸과 어긋났다(실측 2026-12-13). 축 이름은 모두 받침 없이 끝나 조사가 고정이다.
+ */
+export const composeStandingTradeoff = (
+  label: string,
+  standing: CombinationStanding
+): string => {
+  const own = AXIS_OF_LABEL[stripLabelNote(label)] ?? "fit";
+  const [second, third] = AXIS_ORDER.filter((axis) => axis !== own);
+  return `조합들 가운데 ${AXIS_NAME[own]}${OWN_PHRASE[standing[own]]}, ${AXIS_NAME[second]}는 ${RANK_PHRASE[standing[second]][0]} ${AXIS_NAME[third]}는 ${RANK_PHRASE[standing[third]][1]} 선택입니다.`;
+};
+
+const findLabelSentences = (label: string, standing?: CombinationStanding) => {
   const base = stripLabelNote(label);
   const alternativeOf = base.match(/^(.+?)\s*대안$/)?.[1];
-  if (!alternativeOf) return COMBINATION_LABEL_SENTENCES[base];
+  if (!alternativeOf) {
+    const fixed = COMBINATION_LABEL_SENTENCES[base];
+    return fixed && standing
+      ? { ...fixed, tradeoff: composeStandingTradeoff(label, standing) }
+      : fixed;
+  }
   const original = COMBINATION_LABEL_SENTENCES[alternativeOf];
   return original
     ? {
@@ -793,12 +856,16 @@ const findLabelSentences = (label: string) => {
 
 export const composeCombinationStrategy = (
   label: string,
-  difference: string
+  difference: string,
+  standing?: CombinationStanding
 ): string => {
-  const sentences = findLabelSentences(label);
-  return sentences
-    ? `${sentences.criterion} ${difference} ${sentences.tradeoff}`
-    : difference;
+  const sentences = findLabelSentences(label, standing);
+  if (!sentences) return difference;
+  // 견준 위치가 없으면(조합 하나, 소신 포함형) 맞바꿈을 주장하지 않는다
+  const isAxisLabel = stripLabelNote(label) in AXIS_OF_LABEL;
+  return isAxisLabel && !standing
+    ? `${sentences.criterion} ${difference}`
+    : `${sentences.criterion} ${difference} ${sentences.tradeoff}`;
 };
 
 /**
@@ -929,11 +996,15 @@ export const buildCombinationPrompt = (
             `  - ${slot.group}군: ${slot.university} ${slot.department} (${slot.tier} / 합격 가능성 ${formatChance(slot.chance)})`
         )
         .join("\n");
-      const fixed = findLabelSentences(combination.label);
+      const standing = input.standings?.[index];
+      const fixed = findLabelSentences(combination.label, standing);
       return [
         `- index ${index}: ${combination.label}`,
         fixed
           ? `  - 화면에 함께 표시되는 정해진 문장: "${fixed.criterion}" / "${fixed.tradeoff}"`
+          : "",
+        standing
+          ? `  - 코드가 조합끼리 견준 결과: ${formatStanding(standing)}`
           : "",
         `  - 다른 조합과 달라지는 칸: ${formatDistinctSlots(combination, input.combinations)}`,
         slots,
@@ -988,7 +1059,7 @@ overallComment는 문장 하나를 배열 원소 하나로 씁니다.
 3문장: 조합 사이에서 고민할 때 먼저 따질 한 가지(희망 학과, 대학 선호, 합격 안정성 중 무엇을 앞세울지)를 짚는 데 집중합니다. 조합마다 얻는 것과 덜 따지는 것은 각 조합 카드의 정해진 문장이 보여 줍니다.
 
 ### items[].difference — 각 1문장, 항목마다 90자 이내
-항목의 "다른 조합과 달라지는 칸" 줄에 적힌 칸을 짚고, 그 칸이 이 조합에서 맡는 역할을 컨설턴트의 판단으로 씁니다. 이 문장은 정해진 두 문장 사이에 놓입니다.
+항목의 "다른 조합과 달라지는 칸" 줄에 적힌 칸을 짚고, 그 칸이 이 조합에서 맡는 역할을 씁니다. 역할과 효과(희망 전공과의 일치도, 대학 선호도, 합격 여유가 높아지는지)는 "코드가 조합끼리 견준 결과" 줄에 "가장 높음"으로 적힌 항목으로 씁니다. 이 문장은 정해진 두 문장 사이에 놓입니다.
 - 칸은 "다군 안정 원서"처럼 군과 구분으로 부르고, 대학, 학과명은 그 칸 하나만 적습니다. 나머지 칸은 화면 카드에 표시됩니다.
 - 좋은 예시 (<> 자리는 목록의 값으로 채웁니다): "<군> <구분> 원서에 <대학명> <학과명>을 두어, <그 칸이 이 조합에서 맡는 역할과 그 의미>."
 

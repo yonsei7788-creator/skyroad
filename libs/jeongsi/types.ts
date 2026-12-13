@@ -650,7 +650,18 @@ export interface GroupCombination {
   recommended: boolean;
   /** 세 칸의 구분이 성향의 기본 배분과 같은지 */
   matchesRiskAllocation: boolean;
+  /**
+   * 함께 제시된 조합들과 견준 위치. 조합 설명은 유형 이름이 아니라 이 값으로 쓴다.
+   * 조합이 하나뿐이거나 소신 포함형이면 없다.
+   */
+  standing?: CombinationStanding;
 }
+
+/** 조합을 견주는 세 기준 */
+export type CombinationAxisKey = "fit" | "prestige" | "safety";
+/** 함께 제시된 조합들 가운데의 위치. same 은 모든 조합이 같은 값 */
+export type CombinationRank = "highest" | "middle" | "lowest" | "same";
+export type CombinationStanding = Record<CombinationAxisKey, CombinationRank>;
 
 /**
  * 후보군을 고르는 과정에서 일어난 일.

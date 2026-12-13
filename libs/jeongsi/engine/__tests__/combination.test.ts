@@ -440,6 +440,63 @@ describe("buildCombinations - 합격 가능성 확보형", () => {
   });
 });
 
+describe("buildCombinations - 합격 가능성 확보형은 모든 성향에서 한 단계 안전하다", () => {
+  it.each([
+    ["공격", ["상향", "안정", "적정"]],
+    ["균형", ["안정", "적정", "적정"]],
+    ["안정", ["안정", "안정", "적정"]],
+  ] as const)("%s 성향", (risk, expected) => {
+    // Arrange & Act (실측 2026-12-13: 안정 성향은 이 유형이 빠지고 더 위험한 대안이 나갔다)
+    const combinations = buildCombinations(fullCandidateSet(), risk);
+    const safest = combinations.find(
+      (combination) => combination.label === "합격 가능성 확보형"
+    );
+
+    // Assert
+    expect(safest).toBeDefined();
+    expect(safest && tiersOf(safest)).toEqual([...expected].sort());
+  });
+});
+
+describe("markRecommendedCombination - 조합끼리 견준 위치", () => {
+  it("합격 가능성 확보형은 합격 여유가 가장 높다고 표시된다", () => {
+    // Arrange
+    const candidates = fullCandidateSet();
+
+    // Act
+    const marked = markRecommendedCombination(
+      buildCombinations(candidates, "공격"),
+      candidates,
+      "공격"
+    );
+    const safest = marked.find(
+      (combination) => combination.label === "합격 가능성 확보형"
+    );
+
+    // Assert
+    expect(marked.every((combination) => combination.standing)).toBe(true);
+    expect(safest?.standing?.safety).toBe("highest");
+  });
+
+  it("조합이 하나뿐이면 견준 위치를 붙이지 않는다", () => {
+    // Arrange
+    const candidates = [
+      makeCandidate({ university: "가대학교", group: "가", tier: "적정" }),
+    ];
+
+    // Act
+    const marked = markRecommendedCombination(
+      buildCombinations(candidates, "안정"),
+      candidates,
+      "안정"
+    );
+
+    // Assert
+    expect(marked).toHaveLength(1);
+    expect(marked[0].standing).toBeUndefined();
+  });
+});
+
 describe("buildCombinations - 조합 구성", () => {
   it("같은 대학이 한 조합에 두 번 들어가지 않는다", () => {
     // Arrange

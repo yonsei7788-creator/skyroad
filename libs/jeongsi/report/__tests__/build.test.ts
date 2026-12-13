@@ -4,6 +4,7 @@ import {
   composeAreaCommentFallback,
   findEnglishPercentile,
   findWrongAverageScope,
+  findUnearnedAxisClaim,
   findUnsupportedSoleClaim,
   buildJeongsiReport,
   buildRecommendationNotices,
@@ -290,6 +291,59 @@ describe("buildJeongsiReport — 종합 의견과 최종 지원 우선순위", (
         )
       ).toBe(false);
     }
+  });
+
+  it("2순위가 더 위험한 구분이면 결과를 받친다고 쓰지 않는다", async () => {
+    // Arrange
+    const order = ["소신", "상향", "적정", "안정"];
+
+    // Act
+    const content = await buildJeongsiReport(analysis, {
+      reportId: "report-final-direction",
+    });
+    const finalOpinion = content.sections.find(
+      (section) => section.sectionId === "jeongsiFinalOpinion"
+    );
+    if (finalOpinion?.sectionId !== "jeongsiFinalOpinion") {
+      throw new Error("종합 의견 섹션이 있어야 합니다");
+    }
+
+    // Assert: "받치고"는 2순위가 1순위보다 안전할 때만 (실측 2026-12-13: 상향으로 바꿔 받친다)
+    for (const row of finalOpinion.priorities) {
+      if (!row.first || !row.second) continue;
+      const safer =
+        order.indexOf(row.second.tier) > order.indexOf(row.first.tier);
+      expect(row.note.includes("받치고")).toBe(safer);
+      expect(row.note.includes("지금보다 위험한")).toBe(
+        order.indexOf(row.second.tier) < order.indexOf(row.first.tier)
+      );
+    }
+  });
+});
+
+describe("findUnearnedAxisClaim", () => {
+  it("가장 높지 않은 기준을 높인다고 쓴 문장을 잡는다", () => {
+    // Arrange & Act & Assert (실측 2026-12-13: 선호도가 가장 낮은 조합에 "선호도를 높입니다")
+    expect(
+      findUnearnedAxisClaim(
+        "나군 상향 원서로 부산외국어대학교를 배치해 대학 선호도를 높입니다.",
+        { fit: "same", prestige: "lowest", safety: "highest" }
+      )
+    ).toHaveLength(1);
+  });
+
+  it("가장 높은 기준을 말하거나 견준 위치가 없으면 통과한다", () => {
+    // Arrange & Act & Assert
+    expect(
+      findUnearnedAxisClaim("가군 적정 원서를 두어 합격 여유를 확보합니다.", {
+        fit: "same",
+        prestige: "lowest",
+        safety: "highest",
+      })
+    ).toEqual([]);
+    expect(findUnearnedAxisClaim("대학 선호도를 높입니다.", undefined)).toEqual(
+      []
+    );
   });
 });
 

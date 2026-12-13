@@ -117,6 +117,48 @@ export const findTextViolations = (text: string, rule: TextRule): string[] => {
  * 남긴다. 총평 틀의 마지막 문장은 결론이고, 다시 쓰기 응답이 문장을 덧붙인
  * 3건 모두 마지막 문장이 결론이었다(실측). 앞에서만 자르면 결론이 잘렸다.
  */
+/**
+ * 앞 문장을 받아야 뜻이 서는 문장 머리("이런 대학에서는", "이를 통해", "또는", "다만").
+ * 코드가 문장을 빼면 이런 문장이 가리킬 곳을 잃는다.
+ */
+const DEPENDENT_OPENER =
+  /^(?:이런|이러한|그런|그러한|이들|이를|이는|이에|이로|이와|이처럼|이때|이|그|해당|따라서|그래서|그러므로|그러면|또는|혹은|또한|그리고|하지만|그러나|다만|반면|한편|즉)(?=[\s,])/;
+
+export const startsDependent = (sentence: string | undefined): boolean =>
+  sentence !== undefined && DEPENDENT_OPENER.test(sentence.trim());
+
+/**
+ * 문장을 뺀 뒤 남은 글에서, 바로 앞 문장이 원문과 달라진 문장이 앞 문장에 기대는
+ * 머리로 시작하는지. 실측(2026-12-13 5건 중 3건): 가운데 문장이 빠져 "영어 비율이 높은
+ * 대학에서는 불리… 이런 대학에서는 더 높게 환산되어"처럼 뜻이 뒤집히거나 허공을 가리켰다.
+ */
+export const breaksReference = (original: string, kept: string): boolean => {
+  const before = splitSentences(original);
+  return splitSentences(kept).some((sentence, index, after) => {
+    if (!startsDependent(sentence)) return false;
+    const position = before.indexOf(sentence);
+    return (
+      index === 0 || position < 1 || before[position - 1] !== after[index - 1]
+    );
+  });
+};
+
+/**
+ * 성적이나 등급에 수준을 매기는 말. 숫자와 마찬가지로 코드 판정 문장에 있는 표현만
+ * 쓸 수 있다. 실측(2026-12-13): 영어 4등급에 "전반적으로 우수한 수준", 백분위 40에
+ * "그나마 희망적인 편", 판정에 없는 "안정 지원에 적합한 수준".
+ */
+const LEVEL_WORDS =
+  /우수|양호|준수|탁월|희망적|안정적인|적합한|무난|부족|아쉬운|(?:높은|낮은|좋은|나쁜)\s*(?:수준|성적대|편|점수대)/g;
+
+export const findUngroundedLevels = (
+  text: string,
+  sourceText: string
+): string[] =>
+  (text.match(LEVEL_WORDS) ?? []).some((word) => !sourceText.includes(word))
+    ? ["성적 수준은 재료의 판단 문장에 적힌 표현으로 씁니다"]
+    : [];
+
 export const keepFrameSentences = (text: string, count: number): string => {
   const sentences = splitSentences(text);
   if (sentences.length <= count) return sentences.join(" ");
@@ -399,7 +441,10 @@ export const ensureUniqueSentences = (
         return;
       }
       onUnresolved?.({ position, sentence });
-      if (sentences.length === 1) kept.push(sentence);
+      // 뒤 문장이 이 문장에 기대면 빼지 않는다. 반복이 깨진 문단보다 낫다
+      if (sentences.length === 1 || startsDependent(sentences[index + 1])) {
+        kept.push(sentence);
+      }
     });
     return kept.join(" ");
   });

@@ -116,7 +116,7 @@ export const SUBSTITUTE_MAX_DISTANCE = 1.0;
 export const FIT_FIELD_GROUP = 0.5;
 
 /**
- * 확대 항목 안에서 희망 분류와 가까운 순서. 같은 계열그룹 > 가까운 그룹 > 그 밖.
+ * 확대 항목 안에서 희망 분류와 가까운 순서. 유사 전공 > 같은 그룹이거나 가까운 그룹 > 그 밖.
  * 더해도 FIT_SAME_CATEGORY 보다 낮다.
  */
 const FIELD_GROUP_DISTANCE_BONUS: Record<0 | 1 | 2, number> = {
@@ -194,7 +194,7 @@ export const calcDepartmentFit = (
   return FIT_NONE;
 };
 
-/** 희망 전공과의 관계. 직접 일치 > 유사 전공(같거나 가까운 계열그룹) > 같은 계열의 다른 전공 */
+/** 희망 전공과의 관계. 직접 일치 > 유사 전공(SIMILAR_MAJOR_CLUSTERS) > 같은 계열의 다른 전공 */
 export type DepartmentFitKind = "exact" | "similar" | "sameField";
 
 export const fitKindOf = (
@@ -204,7 +204,7 @@ export const fitKindOf = (
   if (calcDepartmentFit(plan, preference) >= FIT_SAME_CATEGORY) {
     return "exact";
   }
-  return fieldGroupDistance(toCategory(preference.target), plan.category) <= 1
+  return fieldGroupDistance(toCategory(preference.target), plan.category) === 0
     ? "similar"
     : "sameField";
 };
