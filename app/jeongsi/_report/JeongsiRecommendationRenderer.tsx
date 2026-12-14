@@ -1,168 +1,84 @@
-import { Fragment } from "react";
-
 import type {
-  CutComparison,
   JeongsiRecommendationSection,
   RecommendationItem,
-  UnitJudgement,
 } from "@/libs/jeongsi/report-types";
+import type { AdmissionGroup } from "@/libs/jeongsi/types";
 
-import { TIER_ORDER, toneStyleOf } from "./JeongsiBadge";
-import type { RecommendableTier } from "./JeongsiBadge";
+import { JeongsiTierBadge, TIER_ORDER, toneStyleOf } from "./JeongsiBadge";
 import styles from "./jeongsi-report.module.css";
 import { JeongsiCriteriaTable } from "./JeongsiCriteriaTable";
 import { JeongsiPartHeading } from "./JeongsiPartHeading";
-import {
-  BAND_EDGES,
-  METRIC_NAME,
-  describeAdmitPosition,
-  formatGapPoints,
-  formatGapRatio,
-  formatJudgementValue,
-  formatPassRate,
-  formatResultYears,
-  toAxisPercent,
-} from "./judgement-format";
+import { formatGapPoints, formatJudgementValue } from "./judgement-format";
 
 interface JeongsiRecommendationRendererProps {
   data: JeongsiRecommendationSection;
   partNumber: string;
 }
 
-/**
- * 판정 근거가 생기기 전(2026-11-14)에 저장된 리포트용 비교값.
- * cutComparison 도 없으면 컷이 전부 환산점수 기준이던 시절의 값으로 복원한다.
- */
-const resolveComparison = (item: RecommendationItem): CutComparison | null => {
-  if (item.cutComparison !== undefined) {
-    return item.cutComparison;
-  }
-  if (item.referenceCut === null) {
-    return null;
+const GROUPS: AdmissionGroup[] = ["가", "나", "다"];
+
+const nameOf = (item: RecommendationItem): string =>
+  `${item.university} ${item.department}`;
+
+/** 표에 적는 내 값과 기준컷. 판정 근거가 없는 예전 리포트는 환산점수로 본다 */
+const valuesOf = (
+  item: RecommendationItem
+): { student: number; cut: number | null; gap: number | null } => {
+  const { judgement } = item;
+  if (judgement) {
+    return {
+      student: judgement.studentValue,
+      cut: judgement.referenceCut,
+      gap: judgement.gapPoints,
+    };
   }
   return {
-    metric: "convertedScore",
-    studentValue: item.convertedScore,
-    referenceCut: item.referenceCut,
-    previousYear: null,
+    student: item.convertedScore,
+    cut: item.referenceCut,
+    gap:
+      item.referenceCut === null
+        ? null
+        : item.convertedScore - item.referenceCut,
   };
 };
 
-/** 모든 대학 공통 축(스나이핑 하한 ~ 안정 상한) 위의 내 위치 */
-const PositionBar = ({ judgement }: { judgement: UnitJudgement }) => (
-  <div className={styles.bandTrack}>
-    <div
-      className={`${styles.bandZone} ${styles.bandSnipe}`}
-      style={{ left: 0, width: `${BAND_EDGES.상향}%` }}
-    />
-    <div
-      className={`${styles.bandZone} ${styles.bandReach}`}
-      style={{
-        left: `${BAND_EDGES.상향}%`,
-        width: `${BAND_EDGES.적정 - BAND_EDGES.상향}%`,
-      }}
-    />
-    <div
-      className={`${styles.bandZone} ${styles.bandMatch}`}
-      style={{
-        left: `${BAND_EDGES.적정}%`,
-        width: `${BAND_EDGES.안정 - BAND_EDGES.적정}%`,
-      }}
-    />
-    <div
-      className={`${styles.bandZone} ${styles.bandSafety}`}
-      style={{ left: `${BAND_EDGES.안정}%`, right: 0 }}
-    />
-    <div
-      className={styles.bandMarker}
-      style={{ left: `${toAxisPercent(judgement.gapRatio)}%` }}
-    />
-  </div>
-);
+const tierOf = (
+  item: RecommendationItem,
+  fallback: (typeof TIER_ORDER)[number]
+): (typeof TIER_ORDER)[number] => item.judgement?.tier ?? fallback;
 
-interface RecommendationRowProps {
-  item: RecommendationItem;
-  style: React.CSSProperties;
-}
-
-const RecommendationRow = ({ item, style }: RecommendationRowProps) => {
-  const { judgement } = item;
-  const legacy = judgement ? null : resolveComparison(item);
-
-  return (
-    <div className={styles.recItem} style={style}>
-      <div className={styles.recRow}>
-        <span className={styles.recName}>
-          <b>{item.university}</b> <span>{item.department}</span>
-          {item.outsideTargetCategory && (
-            <span className={styles.outsideChip}>
-              {item.fitKind === "sameField" ? "동일 계열" : "유사 전공"}
-            </span>
-          )}
-          {judgement && (
-            <span className={styles.recBasis}>
-              {METRIC_NAME[judgement.metric]} 비교 /{" "}
-              {formatResultYears(judgement)}
-              {describeAdmitPosition(judgement) &&
-                ` / ${describeAdmitPosition(judgement)?.short}`}
-            </span>
-          )}
-        </span>
-        <span className={styles.alignCenter}>{item.group}</span>
-        <span className={styles.alignRight}>
-          {judgement
-            ? formatJudgementValue(judgement.studentValue)
-            : legacy
-              ? formatJudgementValue(legacy.studentValue)
-              : "—"}
-        </span>
-        <span className={styles.alignRight}>
-          {judgement
-            ? formatJudgementValue(judgement.referenceCut)
-            : legacy
-              ? formatJudgementValue(legacy.referenceCut)
-              : "—"}
-        </span>
-        <div className={styles.gapCell}>
-          {judgement ? (
-            <>
-              <PositionBar judgement={judgement} />
-              <span className={styles.gapValue}>
-                {formatGapPoints(judgement.gapPoints)}
-                <span className={styles.passRate}>
-                  {judgement.metric === "convertedScore"
-                    ? `만점 대비 ${formatGapRatio(judgement.gapRatio)}%`
-                    : `${formatGapRatio(judgement.gapRatio)}백분위점`}
-                </span>
-              </span>
-            </>
-          ) : legacy ? (
-            <span className={styles.gapValue}>
-              {formatGapPoints(legacy.studentValue - legacy.referenceCut)}
-            </span>
-          ) : (
-            <span className={styles.muted}>비교 불가</span>
-          )}
-        </div>
-        <span className={`${styles.alignRight} ${styles.toneText}`}>
-          {judgement?.historicalPassRate != null
-            ? formatPassRate(judgement.historicalPassRate)
-            : "—"}
-        </span>
-      </div>
-      <p className={styles.recComment}>{item.comment}</p>
-      {item.conversionNote && (
-        <p className={styles.recNote}>환산점수: {item.conversionNote}</p>
-      )}
-      {(item.suneungWeight !== undefined || item.selectionNote) && (
-        <p className={styles.recNote}>
-          수능 {item.suneungWeight ?? 100}% 전형
-          {item.selectionNote ? `, 수능 외 요소: ${item.selectionNote}` : ""}.
-          구분은 수능 성적만으로 본 위치입니다.
-        </p>
-      )}
-    </div>
-  );
+/**
+ * 군별 선택 기준 문장. 표에 있는 값만으로 쓴다. 여유는 만점 대비 격차로 견주고
+ * (대학마다 만점이 달라 점수 차이는 서로 비교되지 않는다) 표기는 점수로 한다.
+ */
+const composeGroupGuide = (
+  group: AdmissionGroup,
+  items: RecommendationItem[]
+): string => {
+  const lines = [
+    `${group}군에서는 한 곳에만 지원할 수 있어, 아래 ${items.length}곳 가운데 하나를 고릅니다.`,
+  ];
+  const withGap = items.filter((item) => item.gapRatio !== null);
+  if (withGap.length >= 2) {
+    const sorted = [...withGap].sort(
+      (a, b) => (b.gapRatio ?? 0) - (a.gapRatio ?? 0)
+    );
+    const [widest] = sorted;
+    const narrowest = sorted[sorted.length - 1];
+    lines.push(
+      `만점 대비로 견준 기준컷 여유는 ${nameOf(widest)}(${formatGapPoints(valuesOf(widest).gap ?? 0)})에서 가장 크고, ${nameOf(narrowest)}(${formatGapPoints(valuesOf(narrowest).gap ?? 0)})에서 가장 작습니다.`
+    );
+  }
+  if (items.length >= 2) {
+    const [largest] = [...items].sort((a, b) => b.quota - a.quota);
+    const [smallest] = [...items].sort((a, b) => a.quota - b.quota);
+    if (largest.quota !== smallest.quota) {
+      lines.push(
+        `최초 모집인원은 ${nameOf(largest)}(${largest.quota}명)에서 가장 많고, ${nameOf(smallest)}(${smallest.quota}명)에서 가장 적습니다. 인원이 적을수록 합격선이 해마다 크게 움직입니다.`
+      );
+    }
+  }
+  return lines.join(" ");
 };
 
 export const JeongsiRecommendationRenderer = ({
@@ -179,113 +95,122 @@ export const JeongsiRecommendationRenderer = ({
     safetyReview,
   } = data;
 
-  const orderedGroups = TIER_ORDER.map((tier) =>
-    groups.find((group) => group.tier === tier)
-  ).filter((group): group is (typeof groups)[number] => group !== undefined);
-
-  const countOf = (tier: RecommendableTier): number =>
-    orderedGroups.find((group) => group.tier === tier)?.items.length ?? 0;
-  // 스나이핑 칸은 고른 곳이 있을 때만 요약에 보인다
-  const summaryTiers = TIER_ORDER.filter(
-    (tier) => tier !== "소신" || countOf(tier) > 0
+  // 군 → 구분(상향, 소신, 적정, 안정) 순서로 편다
+  const listed = TIER_ORDER.flatMap((tier) =>
+    (groups.find((group) => group.tier === tier)?.items ?? []).map((item) => ({
+      item,
+      tier: tierOf(item, tier),
+    }))
   );
-
-  const listedItems = orderedGroups.flatMap((group) => group.items);
-  const universityCount = new Set(listedItems.map((item) => item.university))
-    .size;
-
-  const sameFieldCount = listedItems.filter(
-    (item) => item.fitKind === "sameField"
-  ).length;
-  const similarCount =
-    listedItems.filter((item) => item.outsideTargetCategory).length -
-    sameFieldCount;
-  const exactCount = listedItems.length - similarCount - sameFieldCount;
-  // 같은 군에서는 한 곳만 쓸 수 있다는 관계를 첫머리에 밝힌다(컨설턴트 피드백 2026-12-12)
-  const groupCounts = (["가", "나", "다"] as const).map((group) => ({
+  const byGroup = GROUPS.map((group) => ({
     group,
-    count: listedItems.filter((item) => item.group === group).length,
+    rows: listed.filter(({ item }) => item.group === group),
   }));
-  const filledGroups = groupCounts.filter(({ count }) => count > 0);
-  const emptyGroups = groupCounts.filter(({ count }) => count === 0);
-  const groupChoice =
-    filledGroups.length === 1
-      ? `실제로는 ${filledGroups[0].group}군에서 1곳을 선택합니다.`
-      : `${filledGroups.map(({ group, count }) => `${group}군 후보 ${count}곳`).join(", ")} 중 군마다 한 곳을 선택합니다.`;
-  const emptyGroupNote =
-    emptyGroups.length > 0
-      ? ` ${emptyGroups.map(({ group }) => `${group}군`).join(", ")}은 현재 추천 조건에서 후보 없음입니다.`
-      : "";
-
-  // 안정 후보가 없으면 무엇을 넓혀 볼 수 있는지 안내한다(컨설턴트 공통 코멘트 2026-12-12)
-  const noSafeNote =
-    countOf("안정") === 0
-      ? safetyReview && safetyReview.length > 0
-        ? " 현재 목록에는 안정 후보가 없어, 범위를 넓혀 찾은 추가 검토 대상을 목록 아래에 따로 실었습니다."
-        : " 현재 목록에는 안정 후보가 없습니다. 범위를 같은 대계열까지 넓혀도 기준컷 대비 여유가 안정 구간인 곳을 찾지 못했습니다."
-      : "";
-
-  const hasJudgement = orderedGroups.some((group) =>
-    group.items.some((item) => item.judgement)
+  const filledGroups = byGroup.filter(({ rows }) => rows.length > 0);
+  const emptyGroups = byGroup.filter(({ rows }) => rows.length === 0);
+  const universityCount = new Set(listed.map(({ item }) => item.university))
+    .size;
+  const combinationCount = filledGroups.reduce(
+    (product, { rows }) => product * rows.length,
+    1
   );
+  const hasJudgement = listed.some(({ item }) => item.judgement);
+  const hasSafe = listed.some(({ tier }) => tier === "안정");
 
   return (
     <>
-      {/* Block 1: 제목 + 구분별 개수 */}
+      {/* Block 1: 제목 + 전체 후보 표 */}
       <div>
         <JeongsiPartHeading
           partNumber={partNumber}
           title={data.title}
           lead={
-            <>
-              <b>내 대학별 환산점수</b>를 그 대학의 환산점수 입결과 비교해 상향,
-              적정, 안정을 나눴습니다. 평균 백분위 입결만 공개한 대학은 백분위로
-              비교했고 항목에 표시했습니다. 최종 목록은{" "}
-              <b>
-                {universityCount}개 대학, {listedItems.length}개 모집단위
-              </b>
-              입니다.
-              {listedItems.length > 0 && (
-                <>
-                  {" "}
-                  희망 전공과 직접 일치하는 곳이 {exactCount}곳, 유사 전공이{" "}
-                  {similarCount}곳, 계열만 같은 다른 전공이 {sameFieldCount}
-                  곳입니다. {groupChoice}
-                  {emptyGroupNote}
-                  {noSafeNote}
-                </>
-              )}
-            </>
+            listed.length === 0 ? (
+              "희망 조건에 맞는 지원 후보가 산출되지 않았습니다."
+            ) : (
+              <>
+                지원 후보는{" "}
+                <b>
+                  {universityCount}개 대학, {listed.length}개 모집단위
+                </b>
+                입니다.{" "}
+                {filledGroups
+                  .map(({ group, rows }) => `${group}군 ${rows.length}곳`)
+                  .join(", ")}
+                에서 군마다 한 곳씩 고르면 원서 조합은 {combinationCount}
+                가지입니다.
+                {emptyGroups.length > 0 &&
+                  ` ${emptyGroups.map(({ group }) => `${group}군`).join(", ")}은 현재 조건에서 후보가 없습니다.`}
+                {!hasSafe &&
+                  (safetyReview && safetyReview.length > 0
+                    ? " 안정 검토 후보가 없어, 범위를 넓혀 찾은 추가 검토 대상을 아래에 따로 실었습니다."
+                    : " 범위를 같은 대계열까지 넓혀도 안정 검토 구간인 곳은 찾지 못했습니다.")}
+              </>
+            )
           }
         />
-        <div
-          className={`${styles.tierSummary} ${styles.tierSummaryGap}`}
-          style={{
-            gridTemplateColumns: `repeat(${summaryTiers.length}, minmax(0, 1fr))`,
-          }}
-        >
-          {summaryTiers.map((tier) => (
-            <div
-              key={tier}
-              className={styles.tierSummaryCell}
-              style={toneStyleOf(tier)}
-            >
-              <span className={styles.tierSummaryName}>{tier}</span>
-              <span className={styles.tierSummaryCount}>
-                <b>{countOf(tier)}</b>곳
-              </span>
-            </div>
-          ))}
-        </div>
+        {listed.length > 0 && (
+          <table className={styles.dataTable}>
+            <thead>
+              <tr>
+                <th>군</th>
+                <th className={styles.cellLeft}>대학 및 모집단위</th>
+                <th>최초 인원</th>
+                <th>내 점수</th>
+                <th>기준컷</th>
+                <th>차이</th>
+                <th>판단</th>
+              </tr>
+            </thead>
+            <tbody>
+              {byGroup.flatMap(({ rows }) =>
+                rows.map(({ item, tier }) => {
+                  const values = valuesOf(item);
+                  return (
+                    <tr key={`${nameOf(item)}-${item.group}`}>
+                      <td className={styles.cellBold}>{item.group}</td>
+                      <td className={styles.cellLeft}>
+                        <b>{item.university}</b> {item.department}
+                      </td>
+                      <td>{item.quota}명</td>
+                      <td>{formatJudgementValue(values.student)}</td>
+                      <td>
+                        {values.cut === null
+                          ? "—"
+                          : formatJudgementValue(values.cut)}
+                      </td>
+                      <td
+                        className={`${styles.cellBold} ${styles.toneText}`}
+                        style={toneStyleOf(tier)}
+                      >
+                        {values.gap === null
+                          ? "—"
+                          : formatGapPoints(values.gap)}
+                      </td>
+                      <td>
+                        <JeongsiTierBadge tier={tier} />
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
+            </tbody>
+          </table>
+        )}
       </div>
 
-      {/* 판정 기준. 학생이 어느 대학의 구분을 물어도 이 표로 설명된다 */}
-      {hasJudgement && <JeongsiCriteriaTable />}
-
-      {/* 목록을 그대로 읽으면 오해할 수 있는 전제. 표보다 먼저 읽혀야 한다 */}
-      {notices.length > 0 && (
+      {/* 표 읽는 법. 목록을 그대로 읽으면 오해할 수 있는 전제를 함께 싣는다 */}
+      {listed.length > 0 && (
         <div className={styles.noticeBox}>
-          <span className={styles.noticeLabel}>먼저 확인하세요</span>
+          <span className={styles.noticeLabel}>표 읽는 법</span>
+          <p className={styles.noticeText}>
+            차이는 올해 환산식으로 계산한 내 점수에서 기준컷을 뺀 값입니다.
+            기준컷은 공개된 최종등록자 70% 컷으로 만들었고, 평균 백분위 입결만
+            공개한 대학은 백분위로 비교했습니다. 대학마다 만점과 계산법이 달라
+            차이가 큰 순서가 합격 가능성 순서는 아닙니다. 같은 차이여도
+            모집인원이 적거나 입결이 한 해뿐이면 판단을 한 단계 보수적으로
+            두었습니다.
+          </p>
           {notices.map((notice, index) => (
             <p key={`notice-${index}`} className={styles.noticeText}>
               {notice}
@@ -294,62 +219,87 @@ export const JeongsiRecommendationRenderer = ({
         </div>
       )}
 
-      {/* Block 2~N: 구분별 표.
-          구분 머리(머리행·구분명)는 첫 대학과 한 블록으로 묶고, 나머지 대학은
-          한 곳씩 독립 블록으로 둔다. 그래야 표가 대학 단위로 쪽을 넘긴다. */}
-      {orderedGroups.map((group) => {
-        const [firstItem, ...restItems] = group.items;
-        const toneStyle = toneStyleOf(group.tier);
-        const renderRow = (item: RecommendationItem) => (
-          <RecommendationRow
-            key={`${item.university}-${item.department}-${item.group}`}
-            item={item}
-            style={
-              item.judgement && item.judgement.tier !== group.tier
-                ? toneStyleOf(item.judgement.tier)
-                : toneStyle
-            }
-          />
-        );
-
-        return (
-          <Fragment key={group.tier}>
-            <div className={styles.recTable} style={toneStyle}>
-              <div className={styles.recHeadRow}>
-                <span>대학 / 학과</span>
-                <span className={styles.alignCenter}>군</span>
-                <span className={styles.alignRight}>내 값</span>
-                <span className={styles.alignRight}>기준컷</span>
-                <span>기준컷 대비 (소신, 상향, 적정, 안정)</span>
-                <span className={styles.alignRight}>
-                  과거 유사 모집단위의 70%컷 초과 비율
+      {/* 군별 후보 비교. 군 제목은 첫 후보와 한 블록으로 묶는다 */}
+      {filledGroups.flatMap(({ group, rows }) => [
+        ...rows.map(({ item, tier }, index) => {
+          const card = (
+            <div key={`${group}-${nameOf(item)}`} className={styles.methodCard}>
+              <div className={styles.rankTitleRow}>
+                <span className={styles.rankTitle}>
+                  {item.university}{" "}
+                  <span className={styles.rankDept}>{item.department}</span>
+                  {item.outsideTargetCategory && (
+                    <span className={styles.outsideChip}>
+                      {item.fitKind === "other"
+                        ? "관심 분야 외"
+                        : item.fitKind === "sameField"
+                          ? "동일 계열"
+                          : item.fitKind === "open"
+                            ? "자유전공"
+                            : "유사 전공"}
+                    </span>
+                  )}
                 </span>
+                <JeongsiTierBadge tier={tier} />
               </div>
-              <div className={styles.recTierLabel}>{group.tier}</div>
-              {firstItem === undefined ? (
-                <div className={styles.recItem}>
-                  <span className={styles.muted}>
-                    이 구분에 해당하는 대학이 없습니다.
-                  </span>
-                </div>
-              ) : (
-                renderRow(firstItem)
+              <p className={styles.recComment}>{item.comment}</p>
+              {item.conversionNote && (
+                <p className={styles.recNote}>
+                  환산점수: {item.conversionNote}
+                </p>
+              )}
+              {(item.suneungWeight !== undefined || item.selectionNote) && (
+                <p className={styles.recNote}>
+                  수능 {item.suneungWeight ?? 100}% 전형
+                  {item.selectionNote
+                    ? `, 수능 외 요소: ${item.selectionNote}`
+                    : ""}
+                  . 판단은 수능 성적만으로 본 위치입니다.
+                </p>
               )}
             </div>
-            {restItems.map((item) => renderRow(item))}
-          </Fragment>
-        );
-      })}
+          );
+          return index === 0 ? (
+            <div
+              key={`group-${group}`}
+              className={styles.methodGroup}
+              data-page-break="before"
+            >
+              <div className={styles.methodGroupHead}>
+                <span className={styles.methodGroupTitle}>
+                  {group}군 지원 후보 비교
+                </span>
+              </div>
+              {card}
+            </div>
+          ) : (
+            card
+          );
+        }),
+        <div key={`guide-${group}`} className={styles.insightBox}>
+          <span className={styles.insightLabel}>{group}군 선택 기준</span>
+          <p className={styles.insightText}>
+            {composeGroupGuide(
+              group,
+              rows.map(({ item }) => item)
+            )}
+          </p>
+        </div>,
+      ])}
+
+      {/* 판단 기준. 학생이 어느 대학의 판단을 물어도 이 표로 설명된다 */}
+      {hasJudgement && <JeongsiCriteriaTable />}
 
       {/* 안정 추천이 없을 때 범위를 넓혀 찾은 곳 */}
       {safetyReview && safetyReview.length > 0 && (
         <div className={styles.explainPanel}>
           <span className={styles.explainPanelTitle}>
-            안정 후보가 없어 추가로 검토할 곳
+            추가 비교: 안정 검토 후보를 어디까지 넓힐 수 있을까
           </span>
           <p className={styles.notComparedReason}>
-            추천 목록 밖에서 기준컷 대비 여유가 안정 구간인 곳을 희망 계열 안의
-            남은 전공, 그다음 같은 대계열 순으로 찾았습니다. 원서 조합에는 넣지
+            안정 추천이 한 곳 이하라, 추천 목록 밖에서 기준컷 대비 여유가 안정
+            하한(+4.0%) 이상인 곳을 희망 학과와 같은 분류, 희망 계열 안의 남은
+            전공, 그다음 같은 대계열 순으로 찾았습니다. 원서 조합에는 넣지
             않았으니, 받쳐 줄 원서가 필요하면 이 중에서 전공을 확인해 검토해
             보세요.
           </p>
@@ -406,7 +356,7 @@ export const JeongsiRecommendationRenderer = ({
       {notListed && notListed.length > 0 && (
         <div className={styles.explainPanel}>
           <span className={styles.explainPanelTitle}>
-            비교했지만 목록에 넣지 않은 곳
+            추가 비교: 검토했지만 후보에 넣지 않은 곳
           </span>
           <div className={styles.ruledList}>
             {notListed.map((row) => (

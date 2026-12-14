@@ -487,11 +487,11 @@ describe("composeMeasuredChanceSentence - 안정 제한 사유", () => {
 
     // Assert
     expect(sentence).toBe(
-      "기준컷보다 환산점수 29.0점 높고 과거 유사 모집단위의 70%컷 초과 비율이 88%지만, 입결이 2026 한 해뿐이라 안정 대신 적정으로 판단해, 의미."
+      "기준컷보다 환산점수 29.0점 높고 과거 비슷한 격차의 다음 해 70%컷 통과 비율이 88%지만, 입결이 2026 한 해뿐이라 안정 대신 적정으로 판단해, 의미."
     );
   });
 
-  it("실측 비율이 없는 상향은 판정 기준을 근거로 밝힌다", () => {
+  it("실측 비율이 없는 소신은 판정 기준을 근거로 밝힌다", () => {
     // Arrange
     const percentileGap = {
       metric: "percentile" as const,
@@ -505,12 +505,12 @@ describe("composeMeasuredChanceSentence - 안정 제한 사유", () => {
       null,
       "의미",
       {
-        tier: "상향",
+        tier: "소신",
         capReason: null,
       }
     );
 
     // Assert
-    expect(sentence).toContain("높지만 판정 기준상 상향 구간이라");
+    expect(sentence).toContain("높지만 판정 기준상 소신 구간이라");
   });
 });

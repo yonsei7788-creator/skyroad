@@ -127,7 +127,9 @@ describe("judgeScoreOverall", () => {
     const facts = judgeScoreOverall(narrow, 98.2, 413);
 
     // Assert
-    expect(facts[1].meaning).toContain("차이가 크지 않은 고른 구조");
+    expect(facts[1].meaning).toContain(
+      "국어, 수학, 탐구 사이의 차이는 크지 않습니다"
+    );
     expect(facts[2].meaning).toContain("격차로 먼저 좁히고");
   });
 
@@ -218,7 +220,7 @@ describe("assignMatchFacts", () => {
     // Assert
     expect(facts[1][1].value).toBe("가대학교와 같은 반영비율");
     expect(composeFactSentence(facts[1][1])).toContain(
-      "모집군과 기준컷 대비 격차로 원서를 고르는 편이 합리적입니다"
+      "모집군과 기준컷 대비 격차로 원서를 고르시는 게 낫습니다"
     );
   });
 });
@@ -404,10 +406,10 @@ describe("listMatchFacts", () => {
 
 describe("judgeRecommendationOverall", () => {
   const input = {
-    tierCounts: "상향 1곳, 적정 3곳, 안정 3곳",
-    counts: { 상향: 1, 적정: 3, 안정: 3 },
-    gapRanges: "상향 -1.3백분위점",
-    allocation: "상향 1장, 적정 1장, 안정 1장",
+    tierCounts: "소신 1곳, 적정 3곳, 안정 3곳",
+    counts: { 소신: 1, 적정: 3, 안정: 3 },
+    gapRanges: "소신 -1.3백분위점",
+    allocation: "소신 1장, 적정 1장, 안정 1장",
     allocationAvailable: true,
     risk: "균형" as const,
     cautions: ["가대학교 컴퓨터학과(-1.3백분위점)"],
@@ -418,10 +420,10 @@ describe("judgeRecommendationOverall", () => {
     const facts = judgeRecommendationOverall(input);
 
     // Assert
-    expect(facts[0].meaning).toContain("상향은 1곳뿐이라");
+    expect(facts[0].meaning).toContain("소신은 1곳뿐이라");
     expect(facts[1].meaning).toContain("도전과 안정 사이의 균형");
     expect(composeFactSentence(facts[2])).toBe(
-      "신중히 볼 곳은 가대학교 컴퓨터학과(-1.3백분위점)이며, 과거 유사 모집단위의 70%컷 초과 비율이 40% 미만인 곳이라, 원서로 둘 때는 나머지 두 장으로 결과를 받쳐 두는 편이 합리적입니다."
+      "신중히 볼 곳은 가대학교 컴퓨터학과(-1.3백분위점)이며, 소신이나 상향으로 본 곳, 또는 기준컷에 못 미치는 곳이라, 원서로 둘 때는 나머지 두 장을 합격 여유가 있는 곳으로 두시길 권합니다."
     );
   });
 
@@ -430,12 +432,12 @@ describe("judgeRecommendationOverall", () => {
     const facts = judgeRecommendationOverall({
       ...input,
       tierCounts: "적정 3곳, 안정 3곳",
-      counts: { 상향: 0, 적정: 3, 안정: 3 },
+      counts: { 소신: 0, 적정: 3, 안정: 3 },
       cautions: [],
     });
 
     // Assert
-    expect(facts[0].meaning).toContain("상향 선택지가 없어");
+    expect(facts[0].meaning).toContain("소신 선택지가 없어");
     expect(facts[2].meaning).toContain("목록의 모든 대학이 기준컷 이상");
   });
 
@@ -443,7 +445,7 @@ describe("judgeRecommendationOverall", () => {
     // Arrange / Act
     const facts = judgeRecommendationOverall({
       ...input,
-      counts: { 상향: 2, 적정: 3, 안정: 3 },
+      counts: { 소신: 2, 적정: 3, 안정: 3 },
       allocationAvailable: false,
     });
 
@@ -598,19 +600,17 @@ describe("assignDetailFacts", () => {
 describe("judgeCombinationAllocation", () => {
   it("모든 조합의 칸 구성이 기본 배분과 같으면 모두 같다고 판정한다", () => {
     // Arrange
-    const combinations = ["희망 전공 우선형", "대학 선호도 우선형"].map(
-      (label) => ({
-        label,
-        tiers: ["상향", "상향", "적정"],
-      })
-    );
+    const combinations = ["관심 전공형", "대학 우선형"].map((label) => ({
+      label,
+      tiers: ["소신", "소신", "적정"],
+    }));
 
     // Act
     const fact = judgeCombinationAllocation(combinations, "공격");
 
     // Assert
     expect(fact.meaning).toContain(
-      "2개 조합 모두 기본 배분(상향 2장, 적정 1장)과 같아"
+      "2개 조합 모두 기본 배분(소신 2장, 적정 1장)과 같아"
     );
   });
 
@@ -618,14 +618,14 @@ describe("judgeCombinationAllocation", () => {
     // Act
     const fact = judgeCombinationAllocation(
       [
-        { label: "희망 전공 우선형", tiers: ["상향", "적정", "안정"] },
-        { label: "합격 가능성 확보형", tiers: ["적정", "안정", "안정"] },
+        { label: "관심 전공형", tiers: ["소신", "적정", "안정"] },
+        { label: "합격 우선형", tiers: ["적정", "안정", "안정"] },
       ],
       "균형"
     );
 
     // Assert
-    expect(fact.meaning).toContain("같은 조합은 희망 전공 우선형이라");
+    expect(fact.meaning).toContain("같은 조합은 관심 전공형이라");
   });
 
   it("같은 조합이 없으면 장 수 대신 구분 이름으로 구성을 말한다", () => {
@@ -633,11 +633,11 @@ describe("judgeCombinationAllocation", () => {
     const fact = judgeCombinationAllocation(
       [
         {
-          label: "희망 전공 우선형 (다군 지원처 없음)",
+          label: "관심 전공형 (다군 지원처 없음)",
           tiers: ["적정", "안정"],
         },
         {
-          label: "합격 가능성 확보형 (다군 지원처 없음)",
+          label: "합격 우선형 (다군 지원처 없음)",
           tiers: ["적정", "안정"],
         },
       ],
@@ -724,14 +724,14 @@ describe("composeDetailAdvice", () => {
   it("구분·모집군에 맞는 원서 운용 조언을 겹치지 않게 쓴다", () => {
     // Act
     const advice = composeDetailAdvice([
-      { tier: "상향", chance: "낮음", group: "가" },
+      { tier: "소신", chance: "낮음", group: "가" },
       { tier: "안정", chance: "높음", group: "나" },
       { tier: "안정", chance: "높음", group: "나" },
     ]);
 
     // Assert
     expect(advice[0]).toBe(
-      "가군 상향 원서로 둔다면, 나머지 나군과 다군에는 적정이나 안정 원서를 두어 결과를 받쳐야 합니다."
+      "가군 소신 원서로 둔다면, 나머지 나군과 다군에는 기준컷보다 여유가 있는 원서를 두어 균형을 맞추셔야 합니다."
     );
     expect(advice[1]).not.toBe(advice[2]);
   });

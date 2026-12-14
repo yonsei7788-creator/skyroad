@@ -52,13 +52,13 @@ const candidateOf = (spec: Spec): CombinationCandidate => {
 };
 
 const emptyPicked = (): Record<RecommendableTier, CombinationCandidate[]> => ({
-  상향: [],
+  소신: [],
   적정: [],
   안정: [],
 });
 
 describe("collectNotListed", () => {
-  it("같은 구분에 같은 대학이 있으면 대학당 한 곳이라 뺐다고 적는다", () => {
+  it("같은 구분에 같은 대학이 있어도 정확 일치는 대학당 한 곳 규칙에 걸리지 않아 목록이 찬 것으로 적는다", () => {
     // Arrange
     const listed = candidateOf({
       university: "가대학교",
@@ -78,13 +78,13 @@ describe("collectNotListed", () => {
 
     // Assert
     expect(result).toHaveLength(1);
-    expect(result[0].reason).toBe("sameUniversityListed");
+    expect(result[0].reason).toBe("tierListFull");
     expect(result[0].unitKey).toBe(sibling.evaluation.plan.id);
   });
 
   it("범위 안인데 같은 대학이 없으면 구분 목록이 찬 것으로 적는다", () => {
     // Arrange
-    const other = candidateOf({ university: "나대학교", tier: "상향", gap: 1 });
+    const other = candidateOf({ university: "나대학교", tier: "소신", gap: 1 });
 
     // Act
     const [entry] = collectNotListed([other], emptyPicked(), []);
@@ -115,24 +115,24 @@ describe("collectNotListed", () => {
     expect(result[0].university).toBe("라대학교");
   });
 
-  it("소신 구간은 모집군 변경, 같은 대학, 목록 참을 나눈다", () => {
+  it("상향 구간은 모집군 변경, 같은 대학, 목록 참을 나눈다", () => {
     // Arrange
     const regrouped = candidateOf({
       university: "바대학교",
-      tier: "소신",
+      tier: "상향",
       gap: -1,
       pastGroups: [{ year: 2026, group: "다" }],
     });
     const sameUniversity = candidateOf({
       university: "사대학교",
       group: "나",
-      tier: "소신",
+      tier: "상향",
       gap: -1,
     });
-    const full = candidateOf({ university: "아대학교", tier: "소신", gap: -1 });
+    const full = candidateOf({ university: "아대학교", tier: "상향", gap: -1 });
     const pickedSniping = candidateOf({
       university: "사대학교",
-      tier: "소신",
+      tier: "상향",
       gap: -0.8,
     }).evaluation;
 

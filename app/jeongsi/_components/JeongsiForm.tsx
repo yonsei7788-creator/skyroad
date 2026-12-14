@@ -28,11 +28,13 @@ import {
 } from "@/libs/jeongsi/engine/field-groups";
 import type { MajorField } from "@/libs/jeongsi/engine/field-groups";
 import type {
+  ApplyPriority,
   ExamYear,
   InquirySubject,
   JeongsiInput,
   KoreanElective,
   MathElective,
+  PreferredRegion,
   RiskAppetite,
   StudentGender,
   SuneungGrade,
@@ -40,6 +42,8 @@ import type {
 } from "@/libs/jeongsi/types";
 
 import {
+  APPLY_PRIORITY_LABEL,
+  APPLY_PRIORITY_OPTIONS,
   DEFAULT_EXAM_YEAR,
   EXAM_YEAR_OPTIONS,
   GROUP_DA_NOTE,
@@ -52,6 +56,7 @@ import {
   MAX_PERCENTILE,
   MAX_RAW_SCORE,
   MIN_GRADE,
+  PREFERRED_REGION_OPTIONS,
   RISK_APPETITE_DESCRIPTION,
   RISK_APPETITE_OPTIONS,
   STUDENT_GENDER_LABEL,
@@ -98,6 +103,11 @@ interface FormState {
   gender: string;
   majorField: string;
   target: string;
+  /** 추가 관심 분야 (선택 입력) */
+  interest2: string;
+  interest3: string;
+  priority: string;
+  region: string;
   scope: string;
   risk: string;
 }
@@ -214,6 +224,10 @@ const INITIAL_STATE: FormState = {
   gender: "",
   majorField: "",
   target: "",
+  interest2: "",
+  interest3: "",
+  priority: "major",
+  region: "전국",
   scope: "related",
   risk: "",
 };
@@ -221,7 +235,7 @@ const INITIAL_STATE: FormState = {
 /** 면허 트랙 대분류 — 희망 범위를 고르지 않는다 */
 const LICENSE_MAJORS: MajorField[] = ["메디컬", "보건", "교육"];
 
-/** 성향별 가·나·다군 세 장의 구분 배분 (예: "상향 1 · 적정 1 · 안정 1") */
+/** 성향별 가·나·다군 세 장의 구분 배분 (예: "소신 1 · 적정 1 · 안정 1") */
 const formatTierAllocation = (risk: RiskAppetite): string => {
   const counts = new Map<string, number>();
   for (const tier of RISK_TIER_MATRIX[risk].tiers) {
@@ -601,6 +615,19 @@ export const JeongsiForm = ({ categoryOptions }: JeongsiFormProps) => {
         ...(parseMajorFieldTarget(target) || !scopeSelectable
           ? {}
           : { scope: form.scope as TargetScope }),
+        ...(() => {
+          const interests = [form.interest2, form.interest3]
+            .map((interest) => interest.trim())
+            .filter(
+              (interest, index, list) =>
+                interest !== "" &&
+                interest !== target &&
+                list.indexOf(interest) === index
+            );
+          return interests.length > 0 ? { interests } : {};
+        })(),
+        priority: form.priority as ApplyPriority,
+        region: form.region as PreferredRegion,
         risk: form.risk as RiskAppetite,
       },
       gender: form.gender as StudentGender,
@@ -1173,6 +1200,27 @@ export const JeongsiForm = ({ categoryOptions }: JeongsiFormProps) => {
         </div>
 
         <div className={styles.field}>
+          <label className={styles.label}>지원 기준</label>
+          <div className={styles.selectButtonRow}>
+            {APPLY_PRIORITY_OPTIONS.map((priority) => (
+              <button
+                key={priority}
+                type="button"
+                className={`${styles.selectButton} ${form.priority === priority ? styles.selectButtonActive : ""}`}
+                onClick={() => handleChange("priority", priority)}
+              >
+                {APPLY_PRIORITY_LABEL[priority]}
+              </button>
+            ))}
+          </div>
+          <span className={styles.fieldHint}>
+            학과 우선은 희망 학과와 관심 분야 안에서 지원처를 찾습니다. 대학
+            우선은 학과를 제한하지 않고 대학을 먼저 보며, 관심 분야는 같은 대학
+            안에서 학과를 고를 때 씁니다.
+          </span>
+        </div>
+
+        <div className={styles.field}>
           <label className={styles.label}>
             <GraduationCap size={14} className={styles.labelIcon} />
             희망 계열 <span className={styles.required}>*</span>
@@ -1213,6 +1261,52 @@ export const JeongsiForm = ({ categoryOptions }: JeongsiFormProps) => {
             {renderFieldError("target")}
           </div>
         )}
+
+        {selectedMajor && (
+          <div className={styles.field}>
+            <label className={styles.label}>
+              추가 관심 분야 (선택, 2개까지)
+            </label>
+            <SearchableSelect
+              options={categoryOptions}
+              value={form.interest2}
+              onChange={(val) => handleChange("interest2", val)}
+              placeholder="관심 분야를 고르거나 학과명을 직접 입력해주세요"
+              allowCustom
+            />
+            <SearchableSelect
+              options={categoryOptions}
+              value={form.interest3}
+              onChange={(val) => handleChange("interest3", val)}
+              placeholder="관심 분야를 고르거나 학과명을 직접 입력해주세요"
+              allowCustom
+            />
+            <span className={styles.fieldHint}>
+              희망 학과와 함께 비교할 분야입니다. 비워 두면 희망 학과만으로
+              찾습니다.
+            </span>
+          </div>
+        )}
+
+        <div className={styles.field}>
+          <label className={styles.label}>선호 지역</label>
+          <div className={styles.selectButtonRow}>
+            {PREFERRED_REGION_OPTIONS.map((region) => (
+              <button
+                key={region}
+                type="button"
+                className={`${styles.selectButton} ${form.region === region ? styles.selectButtonActive : ""}`}
+                onClick={() => handleChange("region", region)}
+              >
+                {region}
+              </button>
+            ))}
+          </div>
+          <span className={styles.fieldHint}>
+            지원처를 걸러내지는 않습니다. 서울이나 수도권을 고르면 그 지역
+            대학을 앞세운 원서 조합을 하나 더 만듭니다.
+          </span>
+        </div>
 
         {scopeSelectable && (
           <div className={styles.field}>

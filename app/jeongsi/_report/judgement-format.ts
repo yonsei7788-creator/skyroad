@@ -52,7 +52,7 @@ export const formatResultYears = (judgement: UnitJudgement): string => {
 
 /** 안정 대신 적정으로 둔 사유. 이전 버전 리포트(사유 없음)는 1개년 입결이었다 */
 export const formatSafeCapReason = (judgement: UnitJudgement): string =>
-  describeSafeCapReasons(judgement) ?? "공개 입결이 적은 곳";
+  describeSafeCapReasons(judgement) ?? "공개된 합격 점수가 적은 곳";
 
 /** 격차 위치 막대의 축 (모든 대학 공통 고정 구간) */
 export const GAP_AXIS = {
@@ -68,7 +68,7 @@ export const toAxisPercent = (gapRatio: number): number => {
 
 /** 구간 경계의 축 위 위치 */
 export const BAND_EDGES = {
-  상향: toAxisPercent(GAP_BANDS.상향하한),
+  소신: toAxisPercent(GAP_BANDS.소신하한),
   적정: toAxisPercent(GAP_BANDS.적정하한),
   안정: toAxisPercent(GAP_BANDS.안정하한),
 } as const;
@@ -89,8 +89,13 @@ export const JUDGEMENT_CRITERIA: {
 }[] = [
   {
     tier: "상향",
-    range: `${formatBound(GAP_BANDS.상향하한)} 이상 ${formatBound(GAP_BANDS.적정하한)} 미만`,
-    chance: `${percentOf(GAP_BAND_PASS_RATES.상향하한)}~${percentOf(GAP_BAND_PASS_RATES.적정하한)}`,
+    range: `${formatBound(SNIPING_MIN_GAP)} 이상 ${formatBound(GAP_BANDS.소신하한)} 미만`,
+    chance: `${percentOf(SNIPING_PASS_RATE_MIN)}~${percentOf(GAP_BAND_PASS_RATES.소신하한)}`,
+  },
+  {
+    tier: "소신",
+    range: `${formatBound(GAP_BANDS.소신하한)} 이상 ${formatBound(GAP_BANDS.적정하한)} 미만`,
+    chance: `${percentOf(GAP_BAND_PASS_RATES.소신하한)}~${percentOf(GAP_BAND_PASS_RATES.적정하한)}`,
   },
   {
     tier: "적정",
@@ -98,14 +103,9 @@ export const JUDGEMENT_CRITERIA: {
     chance: `${percentOf(GAP_BAND_PASS_RATES.적정하한)}~${percentOf(GAP_BAND_PASS_RATES.안정하한)}`,
   },
   {
-    tier: "안정",
+    tier: "안정 검토",
     range: `${formatBound(GAP_BANDS.안정하한)} 이상 ${formatBound(GAP_BANDS.안정상한)} 이하`,
     chance: `${percentOf(GAP_BAND_PASS_RATES.안정하한)}~${percentOf(GAP_BAND_PASS_RATES.안정상한)}`,
-  },
-  {
-    tier: "소신",
-    range: `${formatBound(SNIPING_MIN_GAP)} 이상 ${formatBound(GAP_BANDS.상향하한)} 미만`,
-    chance: `${percentOf(SNIPING_PASS_RATE_MIN)}~${percentOf(GAP_BAND_PASS_RATES.상향하한)}`,
   },
   {
     tier: "하향",

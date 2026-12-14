@@ -36,16 +36,16 @@ interface CandidateSpec {
 const GAP_BY_TIER: Record<AdmissionTier, number> = {
   안정: 2.5,
   적정: 0.5,
-  상향: -1,
-  소신: -1.5,
+  소신: -1,
+  상향: -1.5,
   지원불가: -3,
 };
 
 const CHANCE_BY_TIER: Record<AdmissionTier, PassChance> = {
   안정: "높음",
   적정: "보통",
-  상향: "낮음",
-  소신: "매우낮음",
+  소신: "낮음",
+  상향: "매우낮음",
   지원불가: "매우낮음",
 };
 
@@ -108,9 +108,9 @@ const tiersOf = (combination: GroupCombination): AdmissionTier[] =>
     .map((slot) => slot.evaluation.tier)
     .sort();
 
-/** 군마다 상향·적정·안정 후보가 고르게 있는 후보군 */
+/** 군마다 소신·적정·안정 후보가 고르게 있는 후보군 */
 const fullCandidateSet = (): CombinationCandidate[] => {
-  const tiers: AdmissionTier[] = ["상향", "적정", "안정"];
+  const tiers: AdmissionTier[] = ["소신", "적정", "안정"];
   const groups: AdmissionGroup[] = ["가", "나", "다"];
 
   return groups.flatMap((group, groupIndex) =>
@@ -129,7 +129,7 @@ const fullCandidateSet = (): CombinationCandidate[] => {
 };
 
 describe("buildCombinations - 성향별 tier 구성", () => {
-  it("균형 성향은 상향·적정·안정을 한 장씩 섞는다", () => {
+  it("균형 성향은 소신·적정·안정을 한 장씩 섞는다", () => {
     // Arrange
     const candidates = fullCandidateSet();
 
@@ -151,7 +151,7 @@ describe("buildCombinations - 성향별 tier 구성", () => {
     expect(tiersOf(first)).toEqual(["안정", "적정", "적정"]);
   });
 
-  it("공격 성향은 상향 2장 + 적정 1장이다", () => {
+  it("공격 성향은 소신 2장 + 적정 1장이다", () => {
     // Arrange
     const candidates = fullCandidateSet().map((candidate) =>
       candidate.evaluation.tier === "적정"
@@ -166,7 +166,7 @@ describe("buildCombinations - 성향별 tier 구성", () => {
     const [first] = buildCombinations(candidates, "공격");
 
     // Assert
-    expect(tiersOf(first)).toEqual(["상향", "상향", "적정"]);
+    expect(tiersOf(first)).toEqual(["소신", "소신", "적정"]);
   });
 
   it("한 군에 한 장씩만 배정한다", () => {
@@ -221,14 +221,14 @@ describe("buildCombinations - 슬롯 제약", () => {
 
     // Assert
     expect(tiersOf(first)).toEqual(["적정", "적정", "적정"]);
-    expect(first.label).toBe("희망 전공 우선형");
+    expect(first.label).toBe("관심 전공형");
   });
 
   it("공격 성향의 적정 칸은 적정 원서로 채운다 (가능성은 구분을 따라 늘 보통)", () => {
     // Arrange
     const candidates = [
-      makeCandidate({ university: "상향가대학교", group: "가", tier: "상향" }),
-      makeCandidate({ university: "상향나대학교", group: "나", tier: "상향" }),
+      makeCandidate({ university: "소신가대학교", group: "가", tier: "소신" }),
+      makeCandidate({ university: "소신나대학교", group: "나", tier: "소신" }),
       makeCandidate({
         university: "적정다대학교",
         group: "다",
@@ -244,13 +244,13 @@ describe("buildCombinations - 슬롯 제약", () => {
     expect(first.다?.plan.university).toBe("적정다대학교");
   });
 
-  it("균형 성향의 상향 슬롯은 매우낮음을 쓰지 않는다", () => {
+  it("균형 성향의 소신 슬롯은 매우낮음을 쓰지 않는다", () => {
     // Arrange
     const candidates = [
       makeCandidate({
         university: "무리한대학교",
         group: "가",
-        tier: "상향",
+        tier: "소신",
         chance: "매우낮음",
       }),
       makeCandidate({ university: "적정나대학교", group: "나", tier: "적정" }),
@@ -269,7 +269,7 @@ describe("buildCombinations - 슬롯 제약", () => {
 describe("buildCombinations - 폴백", () => {
   it("요구 tier 가 없으면 안정 방향으로만 1단계 완화한다", () => {
     // Arrange
-    // 균형 성향의 상향 슬롯 자리에 적정만 있는 상황
+    // 균형 성향의 소신 슬롯 자리에 적정만 있는 상황
     const candidates = [
       makeCandidate({ university: "적정가대학교", group: "가", tier: "적정" }),
     ];
@@ -282,12 +282,12 @@ describe("buildCombinations - 폴백", () => {
     expect(first.가?.tier).toBe("적정");
   });
 
-  it("상향 방향으로는 완화하지 않는다", () => {
+  it("소신 방향으로는 완화하지 않는다", () => {
     // Arrange
-    // 안정 성향(적정·적정·안정)에 상향 후보만 있는 상황
+    // 안정 성향(적정·적정·안정)에 소신 후보만 있는 상황
     const candidates = [
-      makeCandidate({ university: "상향가대학교", group: "가", tier: "상향" }),
-      makeCandidate({ university: "상향나대학교", group: "나", tier: "상향" }),
+      makeCandidate({ university: "소신가대학교", group: "가", tier: "소신" }),
+      makeCandidate({ university: "소신나대학교", group: "나", tier: "소신" }),
     ];
 
     // Act
@@ -300,9 +300,9 @@ describe("buildCombinations - 폴백", () => {
 
   it("성향 배분으로 못 채운 군도 목록에 그 군 후보가 있으면 채운다", () => {
     // Arrange
-    // 균형(상향·적정·안정)인데 안정 후보가 없다. 나군에는 적정 후보가 있다
+    // 균형(소신·적정·안정)인데 안정 후보가 없다. 나군에는 적정 후보가 있다
     const candidates = [
-      makeCandidate({ university: "상향가대학교", group: "가", tier: "상향" }),
+      makeCandidate({ university: "소신가대학교", group: "가", tier: "소신" }),
       makeCandidate({ university: "적정다대학교", group: "다", tier: "적정" }),
       makeCandidate({
         university: "적정나대학교",
@@ -318,14 +318,14 @@ describe("buildCombinations - 폴백", () => {
     // Assert
     expect(first.나?.plan.university).toBe("적정나대학교");
     expect(first.나?.tier).toBe("적정");
-    expect(first.label).toBe("희망 전공 우선형");
+    expect(first.label).toBe("관심 전공형");
   });
 
   it("빈 군에 넣을 후보는 못 채운 구분에 가까운 쪽, 같으면 안전한 쪽을 고른다", () => {
     // Arrange
-    // 공격(상향·상향·적정)에 상향이 하나뿐. 나군에 적정·안정이 있으면 적정을 넣는다
+    // 공격(소신·소신·적정)에 소신이 하나뿐. 나군에 적정·안정이 있으면 적정을 넣는다
     const candidates = [
-      makeCandidate({ university: "상향가대학교", group: "가", tier: "상향" }),
+      makeCandidate({ university: "소신가대학교", group: "가", tier: "소신" }),
       makeCandidate({ university: "적정다대학교", group: "다", tier: "적정" }),
       makeCandidate({ university: "안정나대학교", group: "나", tier: "안정" }),
       makeCandidate({ university: "적정나대학교", group: "나", tier: "적정" }),
@@ -341,7 +341,7 @@ describe("buildCombinations - 폴백", () => {
   it("그 군 후보가 모두 이미 쓴 대학이면 비우고 남은 후보 없음으로 표시한다", () => {
     // Arrange
     const candidates = [
-      makeCandidate({ university: "같은대학교", group: "가", tier: "상향" }),
+      makeCandidate({ university: "같은대학교", group: "가", tier: "소신" }),
       makeCandidate({ university: "적정다대학교", group: "다", tier: "적정" }),
       makeCandidate({ university: "같은대학교", group: "나", tier: "적정" }),
     ];
@@ -351,13 +351,13 @@ describe("buildCombinations - 폴백", () => {
 
     // Assert
     expect(first.나).toBeNull();
-    expect(first.label).toBe("희망 전공 우선형 (나군 남은 후보 없음)");
+    expect(first.label).toBe("관심 전공형 (나군 남은 후보 없음)");
   });
 
   it("채우지 못한 군을 라벨에 명시한다", () => {
     // Arrange
     const candidates = [
-      makeCandidate({ university: "상향가대학교", group: "가", tier: "상향" }),
+      makeCandidate({ university: "소신가대학교", group: "가", tier: "소신" }),
       makeCandidate({ university: "적정나대학교", group: "나", tier: "적정" }),
     ];
 
@@ -371,15 +371,15 @@ describe("buildCombinations - 폴백", () => {
 
   it("앞 칸을 고를 때 뒤 구분이 들어갈 군을 남겨 기본 배분을 채운다", () => {
     // Arrange
-    // 공격(상향·상향·적정). 적합도 순으로만 고르면 상향이 가·다군을 써서
-    // 나군 상향만 남고 적정이 들어갈 군이 없다(2026-12-13 64f68de5 실측)
+    // 공격(소신·소신·적정). 적합도 순으로만 고르면 소신이 가·다군을 써서
+    // 나군 소신만 남고 적정이 들어갈 군이 없다(2026-12-13 64f68de5 실측)
     const candidates = [
-      makeCandidate({ university: "상향가대학교", group: "가", tier: "상향" }),
-      makeCandidate({ university: "상향다대학교", group: "다", tier: "상향" }),
+      makeCandidate({ university: "소신가대학교", group: "가", tier: "소신" }),
+      makeCandidate({ university: "소신다대학교", group: "다", tier: "소신" }),
       makeCandidate({
-        university: "상향나대학교",
+        university: "소신나대학교",
         group: "나",
-        tier: "상향",
+        tier: "소신",
         fit: 1,
       }),
       makeCandidate({ university: "적정다대학교2", group: "다", tier: "적정" }),
@@ -389,7 +389,7 @@ describe("buildCombinations - 폴백", () => {
     const [first] = buildCombinations(candidates, "공격");
 
     // Assert
-    expect(tiersOf(first)).toEqual(["상향", "상향", "적정"]);
+    expect(tiersOf(first)).toEqual(["소신", "소신", "적정"]);
     expect(first.다?.plan.university).toBe("적정다대학교2");
   });
 
@@ -397,9 +397,9 @@ describe("buildCombinations - 폴백", () => {
     // Arrange
     // 나군 후보가 한 곳뿐이라 대안 조합에서 나군이 비던 상황
     const candidates = [
-      makeCandidate({ university: "상향가대학교", group: "가", tier: "상향" }),
-      makeCandidate({ university: "상향가대학교2", group: "가", tier: "상향" }),
-      makeCandidate({ university: "유일나대학교", group: "나", tier: "상향" }),
+      makeCandidate({ university: "소신가대학교", group: "가", tier: "소신" }),
+      makeCandidate({ university: "소신가대학교2", group: "가", tier: "소신" }),
+      makeCandidate({ university: "유일나대학교", group: "나", tier: "소신" }),
       makeCandidate({ university: "적정다대학교", group: "다", tier: "적정" }),
       makeCandidate({ university: "적정다대학교2", group: "다", tier: "적정" }),
     ];
@@ -415,41 +415,41 @@ describe("buildCombinations - 폴백", () => {
   });
 });
 
-describe("buildCombinations - 합격 가능성 확보형", () => {
+describe("buildCombinations - 합격 우선형", () => {
   it("후보가 한 곳뿐인 군이 있어도 성향 배분보다 안전한 구성을 찾는다", () => {
     // Arrange
-    // 공격(상향·상향·적정). 나군은 상향 한 곳뿐이고 가·다군에는 상향과 적정이 있다
+    // 공격(소신·소신·적정). 나군은 소신 한 곳뿐이고 가·다군에는 소신과 적정이 있다
     const candidates = [
-      makeCandidate({ university: "상향가대학교", group: "가", tier: "상향" }),
+      makeCandidate({ university: "소신가대학교", group: "가", tier: "소신" }),
       makeCandidate({ university: "적정가대학교", group: "가", tier: "적정" }),
-      makeCandidate({ university: "상향나대학교", group: "나", tier: "상향" }),
-      makeCandidate({ university: "상향다대학교", group: "다", tier: "상향" }),
+      makeCandidate({ university: "소신나대학교", group: "나", tier: "소신" }),
+      makeCandidate({ university: "소신다대학교", group: "다", tier: "소신" }),
       makeCandidate({ university: "적정다대학교", group: "다", tier: "적정" }),
     ];
 
     // Act
     const combinations = buildCombinations(candidates, "공격");
     const safest = combinations.find(
-      (combination) => combination.label === "합격 가능성 확보형"
+      (combination) => combination.label === "합격 우선형"
     );
 
     // Assert
     expect(safest).toBeDefined();
-    expect(safest && tiersOf(safest)).toEqual(["상향", "적정", "적정"]);
-    expect(safest?.나?.plan.university).toBe("상향나대학교");
+    expect(safest && tiersOf(safest)).toEqual(["소신", "적정", "적정"]);
+    expect(safest?.나?.plan.university).toBe("소신나대학교");
   });
 });
 
-describe("buildCombinations - 합격 가능성 확보형은 모든 성향에서 한 단계 안전하다", () => {
+describe("buildCombinations - 합격 우선형은 모든 성향에서 한 단계 안전하다", () => {
   it.each([
-    ["공격", ["상향", "안정", "적정"]],
+    ["공격", ["소신", "안정", "적정"]],
     ["균형", ["안정", "적정", "적정"]],
     ["안정", ["안정", "안정", "적정"]],
   ] as const)("%s 성향", (risk, expected) => {
     // Arrange & Act (실측 2026-12-13: 안정 성향은 이 유형이 빠지고 더 위험한 대안이 나갔다)
     const combinations = buildCombinations(fullCandidateSet(), risk);
     const safest = combinations.find(
-      (combination) => combination.label === "합격 가능성 확보형"
+      (combination) => combination.label === "합격 우선형"
     );
 
     // Assert
@@ -459,7 +459,7 @@ describe("buildCombinations - 합격 가능성 확보형은 모든 성향에서 
 });
 
 describe("markRecommendedCombination - 조합끼리 견준 위치", () => {
-  it("합격 가능성 확보형은 합격 여유가 가장 높다고 표시된다", () => {
+  it("합격 우선형은 합격 여유가 가장 높다고 표시된다", () => {
     // Arrange
     const candidates = fullCandidateSet();
 
@@ -470,7 +470,7 @@ describe("markRecommendedCombination - 조합끼리 견준 위치", () => {
       "공격"
     );
     const safest = marked.find(
-      (combination) => combination.label === "합격 가능성 확보형"
+      (combination) => combination.label === "합격 우선형"
     );
 
     // Assert
@@ -501,7 +501,7 @@ describe("buildCombinations - 조합 구성", () => {
   it("같은 대학이 한 조합에 두 번 들어가지 않는다", () => {
     // Arrange
     const candidates = [
-      makeCandidate({ university: "중복대학교", group: "가", tier: "상향" }),
+      makeCandidate({ university: "중복대학교", group: "가", tier: "소신" }),
       makeCandidate({ university: "중복대학교", group: "나", tier: "적정" }),
       makeCandidate({
         university: "중복대학교",
@@ -590,7 +590,7 @@ describe("buildCombinations - 조합 구성", () => {
           makeCandidate({
             university: `${group}군대학교${serial}`,
             group,
-            tier: (["상향", "적정", "안정"] as AdmissionTier[])[index],
+            tier: (["소신", "적정", "안정"] as AdmissionTier[])[index],
             gap: [-1, 0.5, 2.5][index],
           })
         )
@@ -626,13 +626,13 @@ describe("buildCombinations - 조합 구성", () => {
   });
 });
 
-describe("addSnipingCombination - 공격 성향 소신 조합", () => {
+describe("addSnipingCombination - 공격 성향 상향 조합", () => {
   const baseCombination = (): GroupCombination => ({
     id: "jeongsi-combo-1",
-    label: "희망 전공 우선형",
-    가: makeCandidate({ university: "가상향대", group: "가", tier: "상향" })
+    label: "관심 전공형",
+    가: makeCandidate({ university: "가소신대", group: "가", tier: "소신" })
       .evaluation,
-    나: makeCandidate({ university: "나상향대", group: "나", tier: "상향" })
+    나: makeCandidate({ university: "나소신대", group: "나", tier: "소신" })
       .evaluation,
     다: makeCandidate({ university: "다적정대", group: "다", tier: "적정" })
       .evaluation,
@@ -640,16 +640,16 @@ describe("addSnipingCombination - 공격 성향 소신 조합", () => {
     matchesRiskAllocation: true,
   });
   const snipe = (group: AdmissionGroup, university: string): PlanEvaluation =>
-    makeCandidate({ university, group, tier: "소신", gap: -1.2 }).evaluation;
+    makeCandidate({ university, group, tier: "상향", gap: -1.2 }).evaluation;
 
-  it("공격 성향이면 대표 조합의 상향 칸 하나를 소신으로 바꾼 조합을 붙인다", () => {
+  it("공격 성향이면 대표 조합의 소신 칸 하나를 상향으로 바꾼 조합을 붙인다", () => {
     // Arrange
     const combinations = [baseCombination()];
 
     // Act
     const result = addSnipingCombination(
       combinations,
-      [snipe("가", "소신대")],
+      [snipe("가", "상향대")],
       "공격"
     );
 
@@ -657,8 +657,8 @@ describe("addSnipingCombination - 공격 성향 소신 조합", () => {
     expect(result).toHaveLength(2);
     const [, added] = result;
     expect(added.label).toBe(SNIPING_COMBINATION_LABEL);
-    expect(added.가?.plan.university).toBe("소신대");
-    expect(added.나?.plan.university).toBe("나상향대");
+    expect(added.가?.plan.university).toBe("상향대");
+    expect(added.나?.plan.university).toBe("나소신대");
     expect(added.recommended).toBe(false);
     expect(result[0].recommended).toBe(true);
   });
@@ -670,7 +670,7 @@ describe("addSnipingCombination - 공격 성향 소신 조합", () => {
     // Act
     const result = addSnipingCombination(
       combinations,
-      [snipe("다", "소신대")],
+      [snipe("다", "상향대")],
       "공격"
     );
 
@@ -685,7 +685,7 @@ describe("addSnipingCombination - 공격 성향 소신 조합", () => {
     // Act
     const result = addSnipingCombination(
       combinations,
-      [snipe("가", "소신대")],
+      [snipe("가", "상향대")],
       "균형"
     );
 
@@ -716,11 +716,11 @@ describe("markRecommendedCombination - 배분을 지키는 조합이 없을 때"
 
   it("구분 구성이 성향 배분에 가까운 조합을 희망 일치보다 먼저 고른다", () => {
     // Arrange
-    // 안정 성향(적정·적정·안정). 희망 일치는 상향 3장이 더 높다
+    // 안정 성향(적정·적정·안정). 희망 일치는 소신 3장이 더 높다
     const reachSpecs: CandidateSpec[] = [
-      { university: "상향가대학교", group: "가", tier: "상향", fit: 3 },
-      { university: "상향나대학교", group: "나", tier: "상향", fit: 3 },
-      { university: "상향다대학교", group: "다", tier: "상향", fit: 3 },
+      { university: "소신가대학교", group: "가", tier: "소신", fit: 3 },
+      { university: "소신나대학교", group: "나", tier: "소신", fit: 3 },
+      { university: "소신다대학교", group: "다", tier: "소신", fit: 3 },
     ];
     const moderateSpecs: CandidateSpec[] = [
       { university: "적정가대학교", group: "가", tier: "적정", fit: 1 },

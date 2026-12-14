@@ -41,6 +41,81 @@ interface OfficialExample {
 
 const EXAMPLES: OfficialExample[] = [
   {
+    // 산출식 원문 재현(2027 확정 최고점: 국·수 139, 생활과윤리 65, 사회문화 67)
+    // 118/139×320 + 96/139×240 + (60/65 + 59/67)/2×240 + 영어 200 + 한국사 10
+    name: "전남대 탐구 과목별 전국 최고점 대비 평균",
+    planId: "전남대학교-문화인류고고학과-가",
+    korean: 118,
+    math: 96,
+    englishGrade: 1,
+    historyGrade: 1,
+    inquiry: [60, 59],
+    expected: 863.851,
+  },
+  {
+    // 120/139×300 + 110/139×300 + (60/65 + 59/67)×100 + 영어 2등급 195
+    name: "대구교대 탐구 과목별 전국 최고점 대비 합",
+    planId: "대구교육대학교-초등교육과-나",
+    korean: 120,
+    math: 110,
+    englishGrade: 2,
+    historyGrade: 1,
+    inquiry: [60, 59],
+    expected: 871.77,
+  },
+  {
+    // 130/139×200 + 135/139×400 + 영어 100 + (66/69 + 68/70)/2×300 (물리학I 69, 화학I 70)
+    name: "한림대 의학 과탐 과목별 최고점 대비 평균",
+    planId: "한림대학교-의학과-나",
+    korean: 130,
+    math: 135,
+    mathElective: "미적분",
+    englishGrade: 1,
+    historyGrade: 1,
+    inquiry: [66, 68],
+    science: true,
+    expected: 964.732,
+  },
+  {
+    // 130/139×200 + 135/139×300 + 영어 2등급 98×1.9 + (66/69 + 68/70)/2×300 + 한국사 10
+    name: "울산대 의예 과탐 과목별 최고점 대비 평균",
+    planId: "울산대학교-의예과-가",
+    korean: 130,
+    math: 135,
+    mathElective: "미적분",
+    englishGrade: 2,
+    historyGrade: 1,
+    inquiry: [66, 68],
+    science: true,
+    expected: 963.81,
+  },
+  {
+    // 산출식 원문 재현: (국90×0.3 + 수80×0.2 + 영어 3등급 96×0.19 + 탐구 85×0.3
+    // + 한국사 6등급 80×0.01) × 10 = 875.4
+    name: "울산대 한국사를 반영비율에 포함",
+    planId: "울산대학교-자율전공학부-가",
+    korean: 90,
+    math: 80,
+    englishGrade: 3,
+    historyGrade: 6,
+    inquiry: [85, 70],
+    percentileMetric: true,
+    expected: 875.4,
+  },
+  {
+    // 산출식 원문 재현: 국70·수60·탐구 85·80 중 우수 2개 각 50%, 영어 미반영
+    // (85 + 80) × 0.5 × 10 = 825
+    name: "세명대 영어 미반영 + 탐구 과목별 경쟁",
+    planId: "세명대학교-소방방재학과-나",
+    korean: 70,
+    math: 60,
+    englishGrade: 5,
+    historyGrade: 5,
+    inquiry: [85, 80],
+    percentileMetric: true,
+    expected: 825,
+  },
+  {
     // 사회복지: 국70·수60·영1등급·탐80 → 790 (영어 가산은 배율 전)
     name: "강서대 백분위형 + 배율 전 영어 가산",
     planId: "강서대학교-사회복지학과-다",

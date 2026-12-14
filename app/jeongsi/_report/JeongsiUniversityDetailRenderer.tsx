@@ -2,30 +2,26 @@ import { CUT_METRIC_LABEL } from "@/libs/jeongsi/report/cut-format";
 import type {
   ConversionTableInfo,
   UnitExplanation,
-  UnitJudgement,
 } from "@/libs/jeongsi/report-types";
 import type {
   CutComparison,
   JeongsiUniversityDetailSection,
   UniversityDetailItem,
 } from "@/libs/jeongsi/report-types";
-import type { ResultMetric } from "@/libs/jeongsi/types";
+import type { AdmissionGroup, ResultMetric } from "@/libs/jeongsi/types";
 
 import {
   JeongsiChanceBadge,
   JeongsiGroupChip,
   JeongsiTierBadge,
+  tierLabelOf,
   toneStyleOf,
 } from "./JeongsiBadge";
 import styles from "./jeongsi-report.module.css";
-import { JeongsiPartHeading } from "./JeongsiPartHeading";
 import { ScoreTable } from "./JeongsiUniversityMatchRenderer";
 import {
-  GAP_UNIT_NAME,
-  METRIC_NAME,
   describeAdmitPosition,
   formatGapPoints,
-  formatGapRatio,
   formatJudgementValue,
   formatPassRate,
   formatResultYears,
@@ -190,7 +186,88 @@ const PositionAxis = ({ comparison, cuts }: PositionAxisProps) => {
 interface DetailProfileProps {
   item: UniversityDetailItem;
   index: number;
+  /** 같은 군의 다른 후보 (없으면 null) */
+  alternative: UniversityDetailItem | null;
 }
+
+const GROUPS: AdmissionGroup[] = ["가", "나", "다"];
+
+/** 상세 둘째 쪽 분량을 맞추려고 확인할 점의 조건과 변수는 각각 이만큼만 싣는다 */
+const MAX_EXPLAIN_ITEMS = 2;
+
+/** 군 순서(가, 나, 다)로 놓는다. 군 안에서는 원래 순서를 지킨다 */
+export const sortDetailItemsByGroup = (
+  items: UniversityDetailItem[]
+): UniversityDetailItem[] =>
+  GROUPS.flatMap((group) => items.filter((item) => item.group === group));
+
+const formatPlain = (value: number): string =>
+  Number.isInteger(value) ? String(value) : value.toFixed(1);
+
+/**
+ * 계산식 한 줄. 계산 내역의 칸을 그대로 더해 환산점수가 되는지 보인다.
+ * 칸의 합이 환산점수와 다르면(대학 고유 산식) 줄을 싣지 않는다.
+ */
+const composeFormulaLine = (item: UniversityDetailItem): string | null => {
+  const { breakdown } = item;
+  if (!breakdown) return null;
+  const parts = [
+    ...breakdown.areas.map((area) => area.earned),
+    breakdown.englishAdjustment ?? 0,
+    breakdown.historyAdjustment,
+    breakdown.bonusAdjustment,
+    breakdown.baseScore ?? 0,
+  ].filter((value) => value !== 0);
+  const sum = parts.reduce((total, value) => total + value, 0);
+  if (parts.length < 2 || Math.abs(sum - breakdown.convertedScore) > 0.05) {
+    return null;
+  }
+  return `${parts
+    .map((value, index) =>
+      index === 0
+        ? formatPlain(value)
+        : `${value < 0 ? "−" : "+"} ${formatPlain(Math.abs(value))}`
+    )
+    .join(" ")} = ${formatPlain(breakdown.convertedScore)}점`;
+};
+
+/** 전년도와 올해 모집인원, 충원 결과 (원문 값). 표에 실을 값이 없으면 null */
+const QuotaTable = ({ item }: { item: UniversityDetailItem }) => {
+  const latest = item.judgement?.latestAdmitCuts;
+  const pass = item.judgement?.additionalPass;
+  const year = latest?.year ?? pass?.year;
+  if (year === undefined) return null;
+  const cell = (value: number | undefined): string =>
+    value === undefined ? "—" : `${value}명`;
+  return (
+    <div className={styles.profileColumn}>
+      <span className={styles.blockTitle}>모집인원과 충원 결과</span>
+      <table className={styles.dataTable}>
+        <thead>
+          <tr>
+            <th>{year} 최초</th>
+            <th>{year} 최종</th>
+            <th>{year} 충원 합격</th>
+            <th>2027 최초</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>{cell(latest?.initialQuota)}</td>
+            <td>{cell(latest?.finalQuota ?? pass?.quota)}</td>
+            <td>{cell(pass?.count)}</td>
+            <td className={styles.cellBold}>{item.quota}명</td>
+          </tr>
+        </tbody>
+      </table>
+      <p className={styles.notComparedReason}>
+        최종 인원은 수시 이월을 더한 값입니다. 2027 최종 인원은 수시 이월 발표
+        뒤에 확정되니 접수 전에 다시 확인하세요. 충원 합격 인원은 참고용이며
+        판단에는 쓰지 않았습니다.
+      </p>
+    </div>
+  );
+};
 
 /** 부호 있는 비율. 예) "+25%" */
 const formatSignedPercent = (ratio: number): string => {
@@ -198,99 +275,9 @@ const formatSignedPercent = (ratio: number): string => {
   return `${percent > 0 ? "+" : percent < 0 ? "−" : "±"}${Math.abs(percent)}%`;
 };
 
-/**
- * 판정 근거 — 계산으로 확인된 값과 그 값에 기준을 적용한 판단을 나눠 보인다
- * (specs/014 F2). 모집인원·충원 인원은 원문 값이며, 충원은 판정에 쓰지 않는다.
- */
-const JudgementBlock = ({ judgement }: { judgement: UnitJudgement }) => {
-  const unit = GAP_UNIT_NAME[judgement.metric];
-  const quota = judgement.quotaChange;
-  const pass = judgement.additionalPass;
-  const facts: [string, string][] = [
-    ["비교 지표", METRIC_NAME[judgement.metric]],
-    [
-      "내 값 / 기준컷",
-      `${formatJudgementValue(judgement.studentValue)} / ${formatJudgementValue(judgement.referenceCut)}`,
-    ],
-    [
-      "차이",
-      `${formatGapPoints(judgement.gapPoints)}${
-        judgement.metric === "convertedScore"
-          ? judgement.baseScore
-            ? ` (기본점수 ${judgement.baseScore}점을 뺀 ${judgement.totalScore - judgement.baseScore}점의 ${formatGapRatio(judgement.gapRatio)}%)`
-            : ` (만점 ${judgement.totalScore}점의 ${formatGapRatio(judgement.gapRatio)}%)`
-          : ""
-      }`,
-    ],
-    ["입결", formatResultYears(judgement)],
-    ...(() => {
-      const position = describeAdmitPosition(judgement);
-      return position
-        ? [["합격자 대비", position.long] as [string, string]]
-        : [];
-    })(),
-    ...(quota
-      ? [
-          [
-            "모집인원",
-            `2027 ${quota.currentQuota}명, 입결 학년도 평균 ${formatJudgementValue(quota.pastAverageQuota)}명${
-              quota.cutAdjustment === 0
-                ? " (변화가 작아 기준컷 보정 없음)"
-                : ` → 기준컷 ${formatGapPoints(quota.cutAdjustment)} 보정`
-            }`,
-          ] as [string, string],
-        ]
-      : []),
-    ...(judgement.tier === "소신"
-      ? [
-          [
-            "최종 모집인원",
-            judgement.finalQuotaChange
-              ? `2027 ${judgement.finalQuotaChange.finalQuota}명 (수시 이월 반영), ${judgement.finalQuotaChange.previousYear} ${judgement.finalQuotaChange.previousQuota}명 대비 ${formatSignedPercent(judgement.finalQuotaChange.ratio)}`
-              : "2027 발표 전 (수시 이월 반영 인원이 발표되면 다시 확인)",
-          ] as [string, string],
-        ]
-      : []),
-    ...(pass
-      ? [
-          [
-            "충원",
-            `${pass.year} 모집 ${pass.quota}명, 추가합격 ${pass.count}명 (참고, 판정에 쓰지 않음)`,
-          ] as [string, string],
-        ]
-      : []),
-  ];
-  const decision = `격차 ${formatGapRatio(judgement.gapRatio)}(${unit}) → ${
-    judgement.safeCapped
-      ? `안정 구간이지만 ${formatSafeCapReason(judgement)}이라 적정`
-      : judgement.tier
-  }`;
-  const passRateNote =
-    judgement.historicalPassRate == null
-      ? null
-      : `과거 유사 모집단위의 70%컷 초과 비율 ${formatPassRate(judgement.historicalPassRate)} (2025→2026 실측)`;
-
-  return (
-    <div className={styles.judgementBlock}>
-      <div className={styles.judgementFacts}>
-        <span className={styles.judgementLabel}>계산값</span>
-        {facts.map(([label, value]) => (
-          <div key={label} className={styles.judgementRow}>
-            <span className={styles.specLabel}>{label}</span>
-            <span>{value}</span>
-          </div>
-        ))}
-      </div>
-      <div className={styles.judgementDecision}>
-        <span className={styles.judgementLabel}>판단 (판정 기준 적용)</span>
-        <p className={styles.judgementText}>{decision}</p>
-        {passRateNote && <p className={styles.judgementSub}>{passRateNote}</p>}
-      </div>
-    </div>
-  );
-};
-
-const DetailProfile = ({ item, index }: DetailProfileProps) => {
+const DetailProfile = ({ item, index, alternative }: DetailProfileProps) => {
+  const formulaLine = composeFormulaLine(item);
+  const cut50 = item.judgement?.latestAdmitCuts ?? null;
   const comparison = resolveComparison(item);
   const gap =
     comparison === null
@@ -324,7 +311,10 @@ const DetailProfile = ({ item, index }: DetailProfileProps) => {
   ];
 
   return (
-    <div style={toneStyleOf(item.tier)}>
+    <div
+      style={toneStyleOf(item.tier)}
+      data-page-break={index > 0 ? "before" : undefined}
+    >
       <div className={styles.profileHead}>
         <div className={styles.profileTitleBlock}>
           <span className={styles.profileOverline}>
@@ -334,6 +324,9 @@ const DetailProfile = ({ item, index }: DetailProfileProps) => {
             {item.university}{" "}
             <span className={styles.profileDept}>{item.department}</span>
           </h3>
+          {item.admissionType && (
+            <span className={styles.profileLink}>{item.admissionType}</span>
+          )}
           {item.admissionsUrl && (
             <a
               className={styles.profileLink}
@@ -384,7 +377,7 @@ const DetailProfile = ({ item, index }: DetailProfileProps) => {
           )}
         </div>
         <div className={styles.profileStat}>
-          <span className={styles.statLabel}>모집인원</span>
+          <span className={styles.statLabel}>올해 최초 모집</span>
           <span className={styles.profileStatValue}>
             {item.quota}
             <span className={styles.profileStatUnit}> 명</span>
@@ -413,49 +406,97 @@ const DetailProfile = ({ item, index }: DetailProfileProps) => {
         <PositionAxis comparison={comparison} cuts={knownCuts} />
       )}
 
-      {item.judgement && <JudgementBlock judgement={item.judgement} />}
+      <div className={`${styles.insightBox} ${styles.profileReason}`}>
+        <span className={styles.insightLabel}>
+          지원 판단 / {tierLabelOf(item.tier)}
+        </span>
+        <p className={styles.insightText}>{item.reason}</p>
+      </div>
 
-      <div className={styles.profileColumns}>
+      <div className={styles.profileColumn}>
+        <span className={styles.blockTitle}>
+          학년도별 최종등록자 점수{" "}
+          {comparison && (
+            <span className={styles.blockTitleSub}>
+              / {CUT_METRIC_LABEL[comparison.metric]}
+            </span>
+          )}
+        </span>
+        <table className={styles.dataTable}>
+          <thead>
+            <tr>
+              {item.cutHistory.map((entry) => (
+                <th key={entry.year}>{entry.year}학년도 70%</th>
+              ))}
+              {cut50 && <th>{cut50.year}학년도 50%</th>}
+              {cut50 && comparison && <th>50% 대비</th>}
+              {comparison && <th>판단 기준컷</th>}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              {item.cutHistory.map((entry) => (
+                <td key={entry.year}>
+                  {entry.cut === null ? "미공개" : entry.cut}
+                </td>
+              ))}
+              {cut50 && (
+                <td>{cut50.cut50 === null ? "비교 보류" : cut50.cut50}</td>
+              )}
+              {cut50 && comparison && (
+                <td>
+                  {cut50.cut50 === null
+                    ? "—"
+                    : `${formatSigned(comparison.studentValue - cut50.cut50)}${UNIT[comparison.metric]}`}
+                </td>
+              )}
+              {comparison && (
+                <td className={styles.cellBold}>
+                  {comparison.referenceCut.toFixed(1)}
+                </td>
+              )}
+            </tr>
+          </tbody>
+        </table>
+        {item.explanation?.tierReason[0] && (
+          <p className={styles.tableNote}>{item.explanation.tierReason[0]}</p>
+        )}
+      </div>
+
+      {/* 대안은 판단과 함께 첫 쪽에서 본다 */}
+      {alternative && (
         <div className={styles.profileColumn}>
           <span className={styles.blockTitle}>
-            학년도별 70% 컷{" "}
-            {comparison && (
-              <span className={styles.blockTitleSub}>
-                / {CUT_METRIC_LABEL[comparison.metric]}
-              </span>
-            )}
+            같은 {item.group}군 대안 / {alternative.university}{" "}
+            {alternative.department}
           </span>
-          <div className={styles.ruledList}>
-            {item.cutHistory.map((entry) => (
-              <div key={entry.year} className={styles.cutRow}>
-                <span>{entry.year}학년도</span>
-                {entry.cut === null ? (
-                  <span className={styles.muted}>미공개</span>
-                ) : (
-                  <b>{entry.cut}</b>
-                )}
-              </div>
-            ))}
-            {comparison && (
-              <div className={styles.cutRowReference}>
-                <span>판정 기준컷</span>
-                <span>{comparison.referenceCut.toFixed(1)}</span>
-              </div>
-            )}
-          </div>
+          <p className={styles.notComparedReason}>
+            {item.groupNote ?? composeAlternativeLine(alternative)}
+          </p>
         </div>
+      )}
 
-        <div className={styles.profileColumn}>
-          <span className={styles.blockTitle}>전형 반영방식</span>
-          <div className={styles.ruledList}>
-            {specRows.map(([label, value]) => (
-              <div key={label} className={styles.specRow}>
-                <span className={styles.specLabel}>{label}</span>
-                <span>{value}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+      {/* 둘째 쪽: 반영방식과 계산 내역부터 새 쪽에서 시작한다 */}
+      <div className={styles.profileSecondHead} data-page-break="soft">
+        <span className={styles.profileOverline}>
+          UNIVERSITY PROFILE {String(index + 1).padStart(2, "0")} / {item.group}
+          군
+        </span>
+        <h3 className={styles.profileTitle}>
+          {item.university}{" "}
+          <span className={styles.profileDept}>{item.department}</span>
+        </h3>
+      </div>
+
+      <div className={styles.profileColumn}>
+        <span className={styles.blockTitle}>수능 반영방식</span>
+        {/* 한 문단으로 적는다. 해당 없는 항목은 뺀다 */}
+        <p className={styles.notComparedReason}>
+          {specRows
+            .filter(([, value]) => value !== "없음" && value !== "제한 없음")
+            .map(([label, value]) => `${label}: ${value}`)
+            .join(" / ")}
+        </p>
       </div>
 
       {item.breakdown && (
@@ -464,6 +505,9 @@ const DetailProfile = ({ item, index }: DetailProfileProps) => {
             내 점수 계산 내역 (영역별 받은 점수 / 영역 만점)
           </span>
           <ScoreTable breakdown={item.breakdown} />
+          {formulaLine && (
+            <p className={styles.formulaLine}>계산식 {formulaLine}</p>
+          )}
           {item.scoreNotes?.map((note) => (
             <p key={note} className={styles.notComparedReason}>
               {note}
@@ -472,163 +516,205 @@ const DetailProfile = ({ item, index }: DetailProfileProps) => {
         </div>
       )}
 
+      <QuotaTable item={item} />
+
       {item.conversionTable && (
         <ConversionTableBlock table={item.conversionTable} />
       )}
 
-      {item.groupNote && (
-        <p className={styles.notComparedReason}>{item.groupNote}</p>
-      )}
-
       {item.explanation && <ExplanationBlock explanation={item.explanation} />}
-
-      <div className={`${styles.insightBox} ${styles.profileReason}`}>
-        <span className={styles.insightLabel}>추천 이유</span>
-        <p className={styles.insightText}>{item.reason}</p>
-      </div>
     </div>
   );
 };
 
 /** 대학 환산에 쓴 탐구 변환표: 적용 학년도, 공식 출처, 과목별 백분위와 변환점수 */
-const ConversionTableBlock = ({ table }: { table: ConversionTableInfo }) => (
-  <div className={styles.profileColumn}>
-    <span className={styles.blockTitle}>
-      탐구 변환표{" "}
-      {table.estimated && (
-        <span className={styles.blockTitleSub}>/ {table.label}</span>
+/** 탐구 변환표. 상세 둘째 쪽에 들어가도록 한 문단으로 적는다 */
+const ConversionTableBlock = ({ table }: { table: ConversionTableInfo }) => {
+  const year =
+    table.year === undefined
+      ? table.label
+      : `${table.year}학년도${table.scope ? ` ${table.scope}` : ""}`;
+  const rows = table.rows
+    .map(
+      (row) =>
+        `${row.subject} 백분위 ${row.percentile} → ${
+          row.converted === null ? "표에 없음" : row.converted.toFixed(2)
+        }`
+    )
+    .join(", ");
+  return (
+    <p className={styles.tableNote}>
+      탐구 변환표준점수({year}
+      {table.estimated ? `, ${table.label}` : ""}): {rows}.{" "}
+      {/* 출처는 대학 공지 링크만 싣는다. 자료 수집 경로 설명은 내부 기록이다 */}
+      {table.url && (
+        <a href={table.url} target="_blank" rel="noopener noreferrer">
+          대학 공지 ↗
+        </a>
       )}
-    </span>
-    <div className={styles.ruledList}>
-      <div className={styles.specRow}>
-        <span className={styles.specLabel}>적용 학년도</span>
-        <span>
-          {table.year === undefined
-            ? table.label
-            : `${table.year}학년도${table.scope ? ` (${table.scope})` : ""}`}
-        </span>
-      </div>
-      <div className={styles.specRow}>
-        <span className={styles.specLabel}>공식 출처</span>
-        <span>
-          {table.url ? (
-            <a href={table.url} target="_blank" rel="noopener noreferrer">
-              {table.doc ?? table.url}
-            </a>
-          ) : (
-            (table.doc ?? "확인 필요")
-          )}
-        </span>
-      </div>
-      {table.rows.map((row) => (
-        <div key={row.subject} className={styles.specRow}>
-          <span className={styles.specLabel}>{row.subject}</span>
-          <span>
-            백분위 {row.percentile} → 변환점수{" "}
-            {row.converted === null ? "표에 없음" : row.converted.toFixed(2)}
-          </span>
-        </div>
-      ))}
-    </div>
-  </div>
-);
+    </p>
+  );
+};
 
 /** 판정 설명 (코드 작성): 왜 이 구분인지, 유리·불리, 조건, 변수, 다른 분류 근거 */
+const firstSentenceOf = (text: string): string => {
+  const end = text.indexOf("다. ");
+  return end === -1 ? text : text.slice(0, end + 2);
+};
+
+/** 같은 군 대안 한 줄. 대학마다 만점이 달라 그 대학 안의 차이만 적는다 */
+const composeAlternativeLine = (alternative: UniversityDetailItem): string => {
+  const comparison = alternative.cutComparison ?? null;
+  const tier = tierLabelOf(alternative.tier);
+  if (!comparison) {
+    return `${tier}으로 본 후보입니다. 같은 군에는 한 곳만 지원할 수 있으니 둘 중 하나를 고르시면 됩니다.`;
+  }
+  return `기준컷 대비 ${formatSigned(comparison.studentValue - comparison.referenceCut)}${UNIT[comparison.metric]}으로 ${tier}인 후보입니다. 같은 군에는 한 곳만 지원할 수 있으니 둘 중 하나를 고르시면 됩니다.`;
+};
+
+/** 원서 결정 전 확인할 점 (코드 작성): 다른 분류 안내, 판단이 달라지는 조건, 변수 */
 const ExplanationBlock = ({
   explanation,
 }: {
   explanation: UnitExplanation;
 }) => (
   <div className={styles.explainPanel}>
-    <span className={styles.explainPanelTitle}>판정 설명</span>
+    <span className={styles.explainPanelTitle}>원서 결정 전 확인할 점</span>
     {explanation.fitNote && (
-      <div className={styles.explainSection}>
-        <span className={styles.explainHeading}>희망 학과와 다른 분류</span>
-        <p className={styles.explainText}>{explanation.fitNote}</p>
-      </div>
+      <p className={styles.explainText}>
+        {firstSentenceOf(explanation.fitNote)}
+      </p>
     )}
-    <div className={styles.explainSection}>
-      <span className={styles.explainHeading}>왜 이 구분인가</span>
-      {explanation.tierReason.map((sentence) => (
-        <p key={sentence} className={styles.explainText}>
-          {sentence}
-        </p>
-      ))}
-    </div>
-    <div className={styles.explainSection}>
-      <span className={styles.explainHeading}>내 성적이 작용한 방향</span>
-      {explanation.factors.length === 0 ? (
-        <p className={styles.explainText}>
-          영어 등급과 강점, 약점 영역 반영비율에서 목록 대학과 크게 다른 점이
-          없습니다.
-        </p>
-      ) : (
-        explanation.factors.map((factor) => (
-          <p key={factor.text} className={styles.factorRow}>
-            <span
-              className={
-                factor.effect === "유리" ? styles.factorGood : styles.factorBad
-              }
-            >
-              {factor.effect}
-            </span>
-            <span>{factor.text}</span>
-          </p>
-        ))
-      )}
-    </div>
-    {explanation.conditions.length > 0 && (
-      <div className={styles.explainSection}>
-        <span className={styles.explainHeading}>판정이 달라지는 조건</span>
-        {explanation.conditions.map((sentence) => (
-          <p key={sentence} className={styles.explainText}>
-            {sentence}
-          </p>
-        ))}
-      </div>
-    )}
+    {explanation.conditions.slice(0, MAX_EXPLAIN_ITEMS).map((sentence) => (
+      <p key={sentence} className={styles.explainText}>
+        {sentence}
+      </p>
+    ))}
     {explanation.variables.length > 0 && (
-      <div className={styles.explainSection}>
-        <span className={styles.explainHeading}>합격선에 영향을 줄 변수</span>
-        <ul className={styles.explainBullets}>
-          {explanation.variables.map((sentence) => (
-            <li key={sentence}>{sentence}</li>
-          ))}
-        </ul>
-      </div>
+      <ul className={styles.explainBullets}>
+        {explanation.variables.slice(0, MAX_EXPLAIN_ITEMS).map((sentence) => (
+          <li key={sentence}>{sentence}</li>
+        ))}
+      </ul>
     )}
   </div>
 );
+
+/** 군별 최종 비교: 같은 군 후보의 모집 규모와 50% 컷 대비 위치를 한 표에 놓는다 */
+const GroupComparison = ({
+  group,
+  items,
+}: {
+  group: AdmissionGroup;
+  items: UniversityDetailItem[];
+}) => {
+  const rows = items.map((item) => {
+    const latest = item.judgement?.latestAdmitCuts ?? null;
+    const previous = latest?.initialQuota;
+    return {
+      item,
+      latest,
+      change: previous === undefined ? null : item.quota - previous,
+    };
+  });
+  const [moved] = rows
+    .filter(
+      (row): row is typeof row & { change: number } =>
+        row.change !== null && row.change !== 0
+    )
+    .sort((a, b) => Math.abs(b.change) - Math.abs(a.change));
+  const year = rows.find((row) => row.latest)?.latest?.year;
+  return (
+    <div className={styles.methodCard} data-page-break="before">
+      <span className={styles.methodGroupTitle}>{group}군 최종 비교</span>
+      <table className={styles.dataTable}>
+        <thead>
+          <tr>
+            <th className={styles.cellLeft}>모집단위</th>
+            <th>전년 최초</th>
+            <th>전년 최종</th>
+            <th>올해 최초</th>
+            <th>전년 50% 대비</th>
+            <th>판단</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(({ item, latest }) => (
+            <tr key={`${item.university}-${item.department}`}>
+              <td className={styles.cellLeft}>
+                <b>{item.university}</b> {item.department}
+              </td>
+              <td>
+                {latest?.initialQuota === undefined
+                  ? "—"
+                  : `${latest.initialQuota}명`}
+              </td>
+              <td>
+                {latest?.finalQuota === undefined
+                  ? "—"
+                  : `${latest.finalQuota}명`}
+              </td>
+              <td className={styles.cellBold}>{item.quota}명</td>
+              <td>
+                {latest?.cut50 == null || !item.judgement
+                  ? "비교 보류"
+                  : formatGapPoints(item.judgement.studentValue - latest.cut50)}
+              </td>
+              <td>
+                <JeongsiTierBadge tier={item.tier} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className={styles.notComparedReason}>
+        {moved
+          ? `최초 모집인원이 ${year ?? "전년"}학년도와 가장 많이 달라진 곳은 ${moved.item.university} ${moved.item.department}입니다(${moved.item.quota - moved.change}명에서 ${moved.item.quota}명). 인원이 줄면 합격선이 오르기 쉽고, 늘면 내려가기 쉽습니다. `
+          : ""}
+        전년 최종 인원이 최초보다 많은 곳은 수시 이월이 있었던 곳입니다. 올해
+        이월 인원은 발표 뒤에 확인하세요. 50% 컷이 공개되지 않은 곳은 비교
+        보류로 적었습니다.
+      </p>
+    </div>
+  );
+};
 
 export const JeongsiUniversityDetailRenderer = ({
   data,
   partNumber,
 }: JeongsiUniversityDetailRendererProps) => {
-  const { items } = data;
+  const items = sortDetailItemsByGroup(data.items);
 
   return (
     <>
-      {/* Block 1: 제목 */}
-      <JeongsiPartHeading
-        partNumber={partNumber}
-        title={data.title}
-        lead="대학마다 기준 만점과 환산식이 달라 환산점수는 대학 간 비교에 쓰지 않습니다. 대학마다 그 대학 안에서의 내 위치를 보세요."
-      />
-
-      {/* Block 2~N: 대학 1곳 = 페이지 분할 단위 1개 */}
-      {items.length === 0 ? (
+      {items.length === 0 && (
         <div className={styles.emptyNotice}>
           상세 분석할 대학이 산출되지 않았습니다.
         </div>
-      ) : (
-        items.map((item, index) => (
+      )}
+
+      {/* 대학 1곳 = 쪽 나눔 단위 1개. 군의 마지막 대학 뒤에 군별 최종 비교를 둔다 */}
+      {items.flatMap((item, index) => {
+        const sameGroup = items.filter((other) => other.group === item.group);
+        const isLastOfGroup = sameGroup[sameGroup.length - 1] === item;
+        return [
           <DetailProfile
             key={`${item.university}-${item.department}-${item.group}`}
             item={item}
             index={index}
-          />
-        ))
-      )}
+            alternative={sameGroup.find((other) => other !== item) ?? null}
+          />,
+          ...(isLastOfGroup && sameGroup.length >= 2
+            ? [
+                <GroupComparison
+                  key={`compare-${item.group}`}
+                  group={item.group}
+                  items={sameGroup}
+                />,
+              ]
+            : []),
+        ];
+      })}
     </>
   );
 };

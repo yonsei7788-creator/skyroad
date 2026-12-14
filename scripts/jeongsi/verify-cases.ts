@@ -17,6 +17,7 @@ import { analyzeJeongsi } from "../../libs/jeongsi/engine/analyze.ts";
 import {
   GAP_BANDS,
   MIN_YEARS_FOR_SAFE,
+  CONDITIONAL_SUNEUNG_WEIGHT,
   isSmallQuota,
   SNIPING_MIN_GAP,
   chanceFor,
@@ -400,27 +401,33 @@ const describe = (evaluation: PlanEvaluation): string =>
 export const checkSniping = (analysis: JeongsiAnalysis): Violation[] => {
   const violations: Violation[] = [];
   const recommendedIds = new Set(
-    (["상향", "적정", "안정"] as const).flatMap((tier) =>
+    (["소신", "적정", "안정"] as const).flatMap((tier) =>
       analysis.recommendations[tier].map((item) => item.plan.id)
     )
   );
   if (analysis.sniping.length > SNIPING_SIZE) {
     violations.push(
-      `[S] 소신 ${analysis.sniping.length}곳 (최대 ${SNIPING_SIZE})`
+      `[S] 상향 ${analysis.sniping.length}곳 (최대 ${SNIPING_SIZE})`
     );
   }
   const universities = analysis.sniping.map((item) => item.plan.university);
   if (new Set(universities).size !== universities.length) {
-    violations.push("[S] 소신에 같은 대학이 두 번");
+    violations.push("[S] 상향에 같은 대학이 두 번");
   }
   for (const evaluation of analysis.sniping) {
     const label = describe(evaluation);
     const gap = evaluation.gapRatio;
-    if (gap === null || gap < SNIPING_MIN_GAP || gap >= GAP_BANDS.상향하한) {
-      violations.push(`[S] ${label}: 소신 구간 밖 격차 ${gap}`);
+    // 작년 70%컷 미달로 상향이 된 곳은 격차가 소신 이상일 수 있다(사용자 결정 2026-12-15)
+    const belowLatest = evaluation.belowLatestCut === true;
+    if (
+      gap === null ||
+      gap < SNIPING_MIN_GAP ||
+      (!belowLatest && gap >= GAP_BANDS.소신하한)
+    ) {
+      violations.push(`[S] ${label}: 상향 구간 밖 격차 ${gap}`);
     }
-    if (evaluation.tier !== "소신" || evaluation.chance !== "매우낮음") {
-      violations.push(`[S] ${label}: 구분·가능성이 소신이 아님`);
+    if (evaluation.tier !== "상향" || evaluation.chance !== "매우낮음") {
+      violations.push(`[S] ${label}: 구분·가능성이 상향이 아님`);
     }
     if (evaluation.referenceCut?.metric !== "convertedScore") {
       violations.push(`[S] ${label}: 환산점수 입결이 아님`);
@@ -435,9 +442,9 @@ export const checkSniping = (analysis: JeongsiAnalysis): Violation[] => {
       violations.push(`[S] ${label}: 과거 모집군이 다른 입결`);
     }
     const rate = evaluation.historicalPassRate;
-    // 소수 모집은 소수 모집끼리 잰 실측이라 꼬리가 넓다(2026-11-18 실측: 소신 구간 7~17%)
+    // 소수 모집은 소수 모집끼리 잰 실측이라 꼬리가 넓다(2026-11-18 실측: 상향 구간 7~17%)
     const maxRate = isSmallQuota(evaluation.plan.quota) ? 0.2 : 0.12;
-    if (rate === null || rate < 0.02 || rate > maxRate) {
+    if (rate === null || rate < 0.02 || (!belowLatest && rate > maxRate)) {
       violations.push(`[S] ${label}: 실측 통과율 ${rate}`);
     }
     if (recommendedIds.has(evaluation.plan.id)) {
@@ -453,15 +460,15 @@ export const checkSniping = (analysis: JeongsiAnalysis): Violation[] => {
   }
   const snipingCombinations = analysis.combinations.filter((combination) =>
     (["가", "나", "다"] as const).some(
-      (group) => combination[group]?.tier === "소신"
+      (group) => combination[group]?.tier === "상향"
     )
   );
   const { risk } = analysis.input.preference;
   if (risk !== "공격" && snipingCombinations.length > 0) {
-    violations.push(`[S] ${risk} 성향인데 소신 조합이 있음`);
+    violations.push(`[S] ${risk} 성향인데 상향 조합이 있음`);
   }
   if (snipingCombinations.length > 1) {
-    violations.push("[S] 소신 조합이 둘 이상");
+    violations.push("[S] 상향 조합이 둘 이상");
   }
   for (const combination of snipingCombinations) {
     if (
@@ -469,7 +476,7 @@ export const checkSniping = (analysis: JeongsiAnalysis): Violation[] => {
       combination.recommended
     ) {
       violations.push(
-        `[S] 「${combination.label}」: 소신 칸이 있는 조합의 라벨·추천 표시`
+        `[S] 「${combination.label}」: 상향 칸이 있는 조합의 라벨·추천 표시`
       );
     }
   }
@@ -478,7 +485,7 @@ export const checkSniping = (analysis: JeongsiAnalysis): Violation[] => {
 
 const checkAnalysis = (analysis: JeongsiAnalysis): Violation[] => {
   const violations: Violation[] = [];
-  const recommended = (["상향", "적정", "안정"] as const).flatMap(
+  const recommended = (["소신", "적정", "안정"] as const).flatMap(
     (tier) => analysis.recommendations[tier]
   );
   const recommendedIds = new Set(recommended.map((item) => item.plan.id));
@@ -509,7 +516,10 @@ const checkAnalysis = (analysis: JeongsiAnalysis): Violation[] => {
       evaluation.resultYears.length < MIN_YEARS_FOR_SAFE ||
       evaluation.referenceCut?.metric === "percentile" ||
       regrouped.length > 0 ||
-      isSmallQuota(evaluation.plan.quota);
+      isSmallQuota(evaluation.plan.quota) ||
+      (evaluation.referenceCut?.metric === "convertedScore" &&
+        evaluation.plan.formula.bonus !== undefined) ||
+      (evaluation.plan.suneungWeight ?? 100) < CONDITIONAL_SUNEUNG_WEIGHT;
     if (
       regrouped.length !== evaluation.pastGroups.length ||
       regrouped.some(
@@ -537,7 +547,7 @@ const checkAnalysis = (analysis: JeongsiAnalysis): Violation[] => {
     if (!evaluation.eligible || !eligibility.eligible) {
       violations.push(`[E1] ${label}: 지원 자격 불충족`);
     }
-    if (gap < GAP_BANDS.상향하한 || gap > GAP_BANDS.안정상한) {
+    if (gap < GAP_BANDS.소신하한 || gap > GAP_BANDS.안정상한) {
       violations.push(`[C1] ${label}: 격차 ${gap} 가 추천 범위를 벗어남`);
     }
   }
@@ -549,7 +559,7 @@ const checkAnalysis = (analysis: JeongsiAnalysis): Violation[] => {
       );
     }
   }
-  // PART 3 은 상향·적정·안정 목록과 스나이핑 칸이다(PART 2 는 앞 셋에서만)
+  // PART 3 은 소신·적정·안정 목록과 스나이핑 칸이다(PART 2 는 앞 셋에서만)
   const part3Ids = new Set([
     ...recommendedIds,
     ...analysis.sniping.map((item) => item.plan.id),
@@ -611,7 +621,7 @@ const BANNED_ANYWHERE = [
   /\d\s*개년/,
   /[한두세]\s*해(뿐|만|치)/,
   /최근\s*\d\s*년/,
-  // 소신 후보를 고르는 내부 기법 이름은 리포트에 쓰지 않는다
+  // 상향 후보를 고르는 내부 기법 이름은 리포트에 쓰지 않는다
   /스나이핑/,
   /백분위점 (넘겨|모자라)/,
 ];
@@ -655,7 +665,7 @@ export const auditText = (content: JeongsiReportContent): Violation[] => {
     }
   };
   walk(content.sections, "sections");
-  // [F5] 상향, 소신 원서를 두고 진학 가능성을 높인다고 쓰지 않는다
+  // [F5] 소신, 상향 원서를 두고 진학 가능성을 높인다고 쓰지 않는다
   for (const section of content.sections) {
     if (section.sectionId !== "jeongsiCombination") continue;
     for (const combination of section.combinations) {
@@ -664,7 +674,7 @@ export const auditText = (content: JeongsiReportContent): Violation[] => {
           .length > 0
       ) {
         violations.push(
-          `[F5] ${combination.label}: 상향, 소신 원서 효과를 크게 씀 — ${combination.strategy.slice(0, 100)}`
+          `[F5] ${combination.label}: 소신, 상향 원서 효과를 크게 씀 — ${combination.strategy.slice(0, 100)}`
         );
       }
     }
@@ -723,7 +733,7 @@ export const auditText = (content: JeongsiReportContent): Violation[] => {
 
 /** 실측 통과율이 구분과 맞는지 (B2) */
 export const checkPassRates = (analysis: JeongsiAnalysis): Violation[] =>
-  (["상향", "적정", "안정"] as const).flatMap((tier) =>
+  (["소신", "적정", "안정"] as const).flatMap((tier) =>
     analysis.recommendations[tier].flatMap((evaluation) => {
       const rate = evaluation.historicalPassRate;
       // 실측은 환산점수 입결에서만 쟀다. 백분위 입결에 비율이 붙으면 근거 없는 수치다
@@ -754,7 +764,7 @@ export const checkGender = (analysis: JeongsiAnalysis): Violation[] => {
     return [];
   }
   const shown = [
-    ...(["상향", "적정", "안정"] as const).flatMap(
+    ...(["소신", "적정", "안정"] as const).flatMap(
       (tier) => analysis.recommendations[tier]
     ),
     ...analysis.sniping,
@@ -825,7 +835,12 @@ export const checkExplanations = (
     const reason = explanation.tierReason.join(" ");
     const capped = item.judgement?.safeCapped ?? false;
     const expected = capped ? "적정으로 판정했습니다" : `${item.tier} 구간(`;
-    if (!reason.includes(expected)) {
+    const belowLatestReason =
+      reason.includes("70% 컷") && reason.includes("상향으로 판정했습니다");
+    if (
+      !reason.includes(expected) &&
+      !(item.tier === "상향" && belowLatestReason)
+    ) {
       violations.push(`[X2] ${label}: 구분 설명이 ${item.tier}와 다름`);
     }
     // X6 영역 강점·약점 서술은 PART 1 에만 둔다(D1). 판정 설명은 실제 점수 득실로 쓴다
@@ -892,7 +907,7 @@ const main = async (): Promise<void> => {
 
     console.log(`\n■ ${verifyCase.label} — 위반 ${violations.length}건`);
     if (verbose) {
-      for (const tier of ["상향", "적정", "안정"] as const) {
+      for (const tier of ["소신", "적정", "안정"] as const) {
         for (const evaluation of analysis.recommendations[tier]) {
           console.log(formatRow(evaluation));
         }

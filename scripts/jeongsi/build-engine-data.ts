@@ -93,8 +93,11 @@ const ESTIMATED_STANDARD_MAX = { main: 140, inquiry: 72 };
  * 전형 총점 중 수능 비율 하한(%). 서울대(80)·연세대(95)·중앙대(90) 같은
  * 주요 대학 일반전형이 교과 평가를 소폭 섞는다. 이 경우 수능만으로 계산한
  * 입결(백분위·수능 환산점수)만 비교하고, plan.suneungWeight 로 남긴다.
+ * 수능이 절반 이상이면 넣고, 80% 미만은 엔진이 안정으로 매기지 않는다
+ * (classify.ts "수능 외 전형 요소", 사용자 결정 2026-12-13). 절반 미만은 수능만으로 본
+ * 판정이 전형 결과를 말해 주지 못해 뺀다.
  */
-const MIN_SUNEUNG_WEIGHT = 80;
+const MIN_SUNEUNG_WEIGHT = 50;
 
 /** 비율 합 허용 오차 */
 const RATIO_SUM_TOLERANCE = 0.01;
@@ -110,7 +113,7 @@ const REASON = {
   notRecruiting: "2027 미모집",
   groupUnknown: "모집군 가·나·다 아님",
   specialTrack: "특별전형(일반전형 아님)",
-  suneungWeight: "수능 비율 80% 미만",
+  suneungWeight: "수능 비율 50% 미만",
   formulaMissing: "2027 반영방법 없음",
   areaRule: "상위 영역 선택 규칙 미지원(한국사·과목 단위·중첩 선택 등)",
   metric: "활용지표 미지원(등급점수·미반영)",
@@ -267,8 +270,12 @@ const INQUIRY_MAX_BY_SUBJECT = ((): Record<InquirySubject, number> | null => {
     : null;
 })();
 
-/** 탐구 표준점수를 과목별 최고점으로 나눈다고 밝힌 산출식 원문 (서울과기대) */
-const PER_SUBJECT_MAX_PATTERN = /과목별\s*\(?\s*표준점수\s*\/\s*과목\s*최고점/;
+/**
+ * 탐구 표준점수를 과목별 최고점으로 나눈다고 밝힌 산출식 원문.
+ * 서울과기대 · 울산대 의예 · 전남대 · 대구교대 · 한림대 의학의 표기를 그대로 잡는다.
+ */
+const PER_SUBJECT_MAX_PATTERN =
+  /과목별\s*\(?\s*표준점수\s*\/\s*과목(별\s*표준점수)?\s*최고점|탐구는\s*과목\)\s*별\s*전국\s*최고\s*표준점수|과목\s*표준점수\s*\/\s*해당\s*과목\s*전국\s*최고\s*표준점수|\(a\s*\/\s*a\s*최고\)\s*\+\s*\(b\s*\/\s*b\s*최고\)/;
 
 /** 표준점수 분모. 원문 확정값이 없으면 추정치(호출부가 estimated 로 표시) */
 const standardMaxOf = (area: "korean" | "math" | "inquiry"): number =>
@@ -1005,6 +1012,10 @@ const resolveEnglish = (
     return ok({ type: "ratioIncluded", scoreByGrade: table });
   }
 
+  // 영어를 반영하지 않는 환산식(세명대)은 0점 가산과 같다.
+  if (mode === "미반영") {
+    return ok({ type: "add", scoreByGrade: ZERO_TABLE });
+  }
   if (mode !== "가산" && mode !== "감산") {
     return fail(REASON.englishMode);
   }
@@ -1039,6 +1050,26 @@ const resolveHistory = (
   const { mode, applyPosition } = formula.history;
   if (mode === "응시만 필수" || mode === "미반영") {
     return ok({ type: "add", scoreByGrade: ZERO_TABLE });
+  }
+  // 한국사를 반영비율에 넣는 환산식(울산대 "한국사×0.01"): 100점 만점 등급 점수 ×
+  // 반영비율 × 만점 이라 등급별 고정 가산과 같다.
+  const historyRatio = toNumber(formula.history.ratio);
+  if (mode === "비율포함" && historyRatio !== null) {
+    const included = historyTableById.get(formula.history.tableId ?? "");
+    const total = toNumber(formula.totalScore);
+    const max = Math.max(
+      ...Object.values(included?.scoreByGrade ?? {}).map(Number)
+    );
+    if (total === null || max !== 100) {
+      return fail(REASON.historyMode);
+    }
+    const table = toGradeTable(
+      included,
+      (value) => (value / 100) * (historyRatio / 100) * total
+    );
+    return table
+      ? ok({ type: "add", scoreByGrade: table })
+      : fail(REASON.historyMode);
   }
   if (mode !== "가산" && mode !== "감산") {
     return fail(REASON.historyMode);
@@ -1243,7 +1274,12 @@ const resolvePercentScaling = (
     weights.korean + weights.math + weights.english + weights.inquiry;
   let ratios = weights;
   let areaBase = totalScore;
-  if (!nearlyEqual(areaSum, 100)) {
+  // 한국사가 반영비율에 들어가면 네 영역 합은 그만큼 100 에서 모자란다(resolveHistory)
+  const historyShare =
+    formula.history.mode === "비율포함"
+      ? (toNumber(formula.history.ratio) ?? 0)
+      : 0;
+  if (!nearlyEqual(areaSum + historyShare, 100)) {
     // 영어 가산형: 국·수·탐 배점 = (만점 − 영어 최대) 이고 비율은 그 안의
     // 비중이다. 예) 한양대 910 − 100 = 810 = 900 × 90%.
     const englishMax =
@@ -2377,8 +2413,10 @@ const collectResultRows = (
   const convertedRows: ResultRow[] = [];
   // 환산점수 입결은 있지만 그해 환산식이 2027 과 달라 쓰지 않은 학년도(엔진 판정 학년도만)
   const formulaChangedYears: ResultYear[] = [];
-  const allowConverted =
-    converted.confidence === "exact" && !converted.formula.bonus;
+  // 가산점 있는 환산식도 환산점수 입결을 쓴다(사용자 결정 2026-12-13). 공개 입결은
+  // 대학이 낸 최종 환산점수라 가산점 포함으로 보고, 엔진은 그런 곳을 안정으로
+  // 매기지 않는다(classify.ts "가산점 환산식").
+  const allowConverted = converted.confidence === "exact";
   const weighted = converted.family === "weighted";
 
   percentileRows.push(...collectPercentileRows(unit));
@@ -2470,6 +2508,20 @@ const quotaForYear = (unit: SourceUnit, year: number): number | null => {
   return toNumber(quota?.finalQuota) ?? toNumber(quota?.initialQuota);
 };
 
+/** 그 학년도의 최초·최종 모집인원(원문 21 시트). 숫자가 아닌 값은 싣지 않는다 */
+const yearQuotasOf = (
+  unit: SourceUnit,
+  year: number
+): { initialQuota?: number; finalQuota?: number } => {
+  const quota = unit.quotas.find((entry) => entry.year === year);
+  const initialQuota = toNumber(quota?.initialQuota);
+  const finalQuota = toNumber(quota?.finalQuota);
+  return {
+    ...(initialQuota !== null ? { initialQuota } : {}),
+    ...(finalQuota !== null ? { finalQuota } : {}),
+  };
+};
+
 const isAdmissionGroup = (value: unknown): value is AdmissionGroup =>
   value === "가" || value === "나" || value === "다";
 
@@ -2503,7 +2555,7 @@ const toResultEntries = (
     if (quota === null) {
       continue;
     }
-    // 가산점 없는 환산식만 환산점수 입결을 쓰므로 가산 포함 여부가 무관하다.
+    // 공개 환산점수 입결은 가산점이 포함된 최종 점수로 본다(collectResultRows 주석)
     const bonusIncluded = metric === "convertedScore" ? true : undefined;
     const cut70 = cutOf(row.cut70, metric, bonusIncluded);
     if (!cut70) {
@@ -2530,6 +2582,7 @@ const toResultEntries = (
       // (specs/014 A3).
       group: sourceGroup,
       quota,
+      ...yearQuotasOf(unit, year),
       ...(competitionRate !== null ? { competitionRate } : {}),
       ...(additionalPassCount !== null && Number.isInteger(additionalPassCount)
         ? { additionalPassCount }
@@ -2711,6 +2764,7 @@ const toCandidate = (unit: SourceUnit): Outcome<Candidate> => {
       ? { finalQuota }
       : {}),
     ...(recentCompetitions.length > 0 ? { recentCompetitions } : {}),
+    ...(unit.admissionType ? { admissionType: unit.admissionType } : {}),
     ...(suneungWeight < 100 ? { suneungWeight } : {}),
     ...(selectionNoteOf(unit) ? { selectionNote: selectionNoteOf(unit) } : {}),
     ...(admissionsUrlByCode.get(unit.universityCode)

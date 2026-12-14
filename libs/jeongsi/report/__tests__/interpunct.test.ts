@@ -40,13 +40,13 @@ describe("removeInterpuncts", () => {
 
     // Act
     const result = removeInterpuncts(
-      "건국대학교 기계·로봇·자동차공학부는 상향·적정 중 상향입니다.",
+      "건국대학교 기계·로봇·자동차공학부는 소신·적정 중 소신입니다.",
       names
     );
 
     // Assert
     expect(result).toBe(
-      "건국대학교 기계·로봇·자동차공학부는 상향, 적정 중 상향입니다."
+      "건국대학교 기계·로봇·자동차공학부는 소신, 적정 중 소신입니다."
     );
     expect(hasStrayInterpunct(result, names)).toBe(false);
   });

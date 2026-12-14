@@ -53,8 +53,6 @@ import {
   type UniversityDetailItem,
 } from "../report-types.ts";
 import type {
-  CombinationAxisKey,
-  CombinationStanding,
   AdmissionGroup,
   AdmissionTier,
   AreaRatios,
@@ -82,7 +80,6 @@ import type {
 import {
   JEONGSI_AREA_LABEL,
   buildAreaSummaryLine,
-  buildCombinationPrompt,
   composeCombinationStrategy,
   composeFullyDistinctSentence,
   SINGLE_COMBINATION_SENTENCE,
@@ -92,8 +89,6 @@ import {
   formatTierGapRanges,
   type AreaRatioFact,
   isFullyDistinct,
-  buildRecommendationPrompt,
-  buildScoreAnalysisPrompt,
   buildUniversityMatchPrompt,
   assignChanceMeanings,
   assignRecommendationOpenings,
@@ -111,32 +106,27 @@ import {
   countByTier,
   findInternalTerms,
   findOverclaims,
-  findReachSlotOverstatement,
   findUniversityRankLabels,
   findYearCountMentions,
   formatCardAllocation,
   formatListSize,
   formatTierCounts,
-  normalizeCardAllocation,
   normalizeChanceWording,
   normalizeEnglishCitation,
   normalizeGapDirection,
   normalizeNumberParticles,
   normalizeRatioMentions,
-  normalizeTierCounts,
-  ensureListSize,
   sanitizeCommentaryTone,
   stripLeadingSubject,
   stripTopicLabel,
 } from "./commentary-guards.ts";
+import { fixNameParticlesInContent } from "./name-particles.ts";
 import {
   assignDetailFacts,
   assignMatchFacts,
   composeDetailAdvice,
   composeMatchVerdicts,
   composeFactSentence,
-  coreCombinationLabel,
-  findAllocationMatches,
   judgeCombinationAllocation,
   judgeRecommendationOverall,
   listDetailFacts,
@@ -154,7 +144,6 @@ import {
   composeMeasuredChanceSentence,
   ensureUniqueSentences,
   findTextViolations,
-  findUngroundedLevels,
   findForeignUniversityNames,
   findMismatchedAreaScores,
   findUngroundedNumbers,
@@ -169,10 +158,7 @@ import {
 } from "./commentary-validation.ts";
 import {
   JEONGSI_COMMENTARY_FALLBACK,
-  parseCombinationCommentary,
   parseRepairedCommentary,
-  parseRecommendationCommentary,
-  parseScoreAnalysisCommentary,
   parseUniversityMatchCommentary,
   type CommentaryByIndex,
 } from "./schemas.ts";
@@ -204,6 +190,7 @@ import {
   composeNotComparedGroups,
   composeNotListedRows,
   composeSafetyReviewRows,
+  formatSelectionNote,
   composeUnitExplanation,
 } from "./explanations.ts";
 import {
@@ -217,13 +204,14 @@ import {
 } from "./score-effects.ts";
 
 export { buildScoreBreakdown };
-import { calcDepartmentFit, fitKindOf } from "../engine/analyze.ts";
-import type { ChanceBasis } from "./commentary-validation.ts";
 import {
-  formatSignedGapRatio,
-  gapValueOf,
-  roundGapForDisplay,
-} from "./cut-format.ts";
+  FIT_SAME_CATEGORY,
+  RECOMMENDATION_SIZE,
+  calcDepartmentFit,
+  fitKindOf,
+} from "../engine/analyze.ts";
+import type { ChanceBasis } from "./commentary-validation.ts";
+import { formatSignedGapRatio, gapValueOf } from "./cut-format.ts";
 import type { GapValue } from "./cut-format.ts";
 
 // ─── 상수 ───
@@ -236,10 +224,10 @@ const MAX_ADVANTAGE_ITEMS = 5;
 
 /** PART 3·5 의 구분 제시 순서 */
 const RECOMMENDATION_TIER_ORDER: RecommendationTier[] = [
-  "상향",
+  "소신",
   "적정",
   "안정",
-  "소신",
+  "상향",
 ];
 
 /** 표 표시용 영역 순서 */
@@ -265,17 +253,18 @@ const SECTION_TITLE: Record<JeongsiSectionId, string> = {
 /** Gemini responseSchema stub — 스키마 준수는 프롬프트로 강제한다 */
 const EMPTY_SCHEMA = {} as never;
 
-/** 모델에 해설을 맡기는 파트. PART 5 는 코드 판정 문장만 쓴다 */
-type ModelSectionId = Exclude<
-  JeongsiSectionId,
-  "jeongsiUniversityDetail" | "jeongsiFinalOpinion"
->;
+/**
+ * 모델에 해설을 맡기는 파트. 나머지는 코드 판정 문장만 쓴다.
+ * 추천 총평과 조합 해설은 모델이 재료를 옮겨 적는 칸이었는데, 생성할 때마다 새
+ * 유형의 어색한 문장이 나와(2026-12-13 시험 생성 세 차례) 코드 문장으로 바꿨다.
+ * PART 1 강점, 약점 해설도 같은 이유로 코드가 쓴다(12명 시험 생성에서 "큰 무기",
+ * "현명한 전략" 같은 근거 없는 표현과 재료에 없는 조언이 나왔다). 모델은 PART 2 에서
+ * 환산식 실제 점수를 계산하지 못한 대학이 있을 때만 부른다.
+ */
+type ModelSectionId = "jeongsiUniversityMatch";
 
 const MAX_OUTPUT_TOKENS: Record<ModelSectionId, number> = {
-  jeongsiScoreAnalysis: 2048,
   jeongsiUniversityMatch: 3072,
-  jeongsiRecommendation: 3072,
-  jeongsiCombination: 3072,
 };
 
 // ─── 환산식 요약 포매터 ───
@@ -561,7 +550,7 @@ export const flattenRecommendations = (
   analysis: JeongsiAnalysis
 ): { tier: RecommendationTier; evaluation: PlanEvaluation }[] =>
   RECOMMENDATION_TIER_ORDER.flatMap((tier) =>
-    (tier === "소신"
+    (tier === "상향"
       ? (analysis.sniping ?? [])
       : (analysis.recommendations[tier] ?? [])
     ).map((evaluation) => ({
@@ -670,7 +659,7 @@ const toRecommendationEntry = (
     ? { suneungWeight: evaluation.plan.suneungWeight }
     : {}),
   ...(evaluation.plan.selectionNote
-    ? { selectionNote: evaluation.plan.selectionNote }
+    ? { selectionNote: formatSelectionNote(evaluation.plan.selectionNote) }
     : {}),
   cutTrend: formatCutTrend(evaluation),
   ...conversionNoteOf(evaluation, score),
@@ -737,7 +726,7 @@ export const buildUnitJudgement = (
 /** 실측 비율이 없을 때 판단 문장이 밝힐 판정 근거 */
 const chanceBasisOf = (evaluation: PlanEvaluation): ChanceBasis => ({
   // 적정 칸을 채우려 끌어온 항목도 실제 구분으로 밝힌다
-  tier: evaluation.tier === "지원불가" ? "상향" : evaluation.tier,
+  tier: evaluation.tier === "지원불가" ? "소신" : evaluation.tier,
   capReason: evaluation.safeCapped ? describeSafeCapReasons(evaluation) : null,
 });
 
@@ -767,7 +756,7 @@ const buildDetailItem = (
       evaluation.plan.formula.metric,
       evaluation.plan.formula.inquiryCount
     ),
-    englishHistorySummary: formatEnglishHistorySummary(evaluation.plan.formula),
+    englishHistorySummary: `${formatEnglishHistorySummary(evaluation.plan.formula)} / 내 등급 영어 ${score.english.grade}등급, 한국사 ${score.history.grade}등급`,
     bonusSummary: formatBonusSummary(evaluation.plan.formula.bonus),
     restrictionSummary: formatRestrictionSummary(evaluation.plan.restrictions),
     convertedScore: evaluation.convertedScore,
@@ -779,13 +768,16 @@ const buildDetailItem = (
       ? { suneungWeight: evaluation.plan.suneungWeight }
       : {}),
     ...(evaluation.plan.selectionNote
-      ? { selectionNote: evaluation.plan.selectionNote }
+      ? { selectionNote: formatSelectionNote(evaluation.plan.selectionNote) }
       : {}),
     ...(evaluation.plan.admissionsUrl
       ? { admissionsUrl: evaluation.plan.admissionsUrl }
       : {}),
     ...(evaluation.plan.guidePages
       ? { guidePages: evaluation.plan.guidePages }
+      : {}),
+    ...(evaluation.plan.admissionType
+      ? { admissionType: evaluation.plan.admissionType }
       : {}),
     ...(conversionTable ? { conversionTable } : {}),
     breakdown,
@@ -1093,35 +1085,8 @@ const buildPoolStageNotice = (
 const MODERATE_SUBSTITUTED_NOTICE =
   "현재 성적에 정확히 '적정'으로 분류되는 곳이 많지 않아, 기준컷과의 격차가 적정에 가장 가까운 곳을 함께 담았습니다. 함께 담은 대학의 실제 구분은 코멘트와 대학별 상세 분석에 적었습니다.";
 
-/** 조합 구성(원서 장수)을 셀 때의 구분 */
-const COMPOSITION_TIERS: RecommendationTier[] = [
-  "상향",
-  "적정",
-  "안정",
-  "소신",
-];
-
-/**
- * "다군 안정 원서에 세종대학교"처럼 군과 구분을 함께 말한 표현이 그 조합의 실제
- * 칸 구분과 다른지. 실측: 적정인 칸을 모델이 "안정 원서"로 썼다(2026-11-15).
- */
-export const findWrongSlotTier = (
-  item: Pick<CombinationItem, "slots">,
-  text: string
-): string[] => {
-  const wrong = [
-    ...text.matchAll(/([가나다])군\s*(상향|적정|안정|소신)\s*원서/g),
-  ].flatMap(([, group, tier]) => {
-    const slot = item.slots.find((candidate) => candidate.group === group);
-    return slot && slot.tier !== tier ? [`${group}군 ${slot.tier}`] : [];
-  });
-  return wrong.length > 0
-    ? [`칸 구분은 실제 구분대로 씁니다: ${wrong.join(", ")}`]
-    : [];
-};
-
 /** 적정이 비었을 때 대안을 가리킬 밴드와 그 언급 순서 */
-const MODERATE_ALTERNATIVE_TIERS: ("상향" | "안정")[] = ["상향", "안정"];
+const MODERATE_ALTERNATIVE_TIERS: ("소신" | "안정")[] = ["소신", "안정"];
 
 /**
  * 적정이 빈 경우의 안내.
@@ -1158,7 +1123,7 @@ const buildModerateEmptyNotice = (
  */
 /** 구간 경계 표기. 예) "+6.1", "−0.4" */
 const formatBand = (value: number): string =>
-  `${value > 0 ? "+" : value < 0 ? "−" : ""}${Math.abs(value).toFixed(1)}`;
+  `${value > 0 ? "+" : value < 0 ? "−" : ""}${Math.abs(value).toFixed(1)}%`;
 
 const ADMISSION_GROUPS: AdmissionGroup[] = ["가", "나", "다"];
 
@@ -1193,11 +1158,11 @@ export const buildEmptyGroupNotice = (
   );
 
   const sentences = [
-    `${groupLabel}에는 기준컷 대비 소신 하한(${formatBand(SNIPING_MIN_GAP)})과 안정 상한(${formatBand(GAP_BANDS.안정상한)}) 사이에 드는 모집단위가 없어 추천 목록과 조합에서 비었습니다.`,
+    `${groupLabel}에는 기준컷 대비 상향 하한(${formatBand(SNIPING_MIN_GAP)})과 안정 상한(${formatBand(GAP_BANDS.안정상한)}) 사이에 드는 모집단위가 없어 추천 목록과 조합에서 비었습니다.`,
   ];
   if (nearest) {
     sentences.push(
-      `희망 학과와 같은 분류에서 가장 가까운 곳은 ${nearest.university} ${nearest.department}(${nearest.group}군, 기준컷 대비 ${formatSignedGapRatio(nearest.gapRatio ?? 0)})입니다.`
+      `희망 학과와 같은 분류에서 가장 가까운 곳은 ${nearest.university} ${nearest.department}(${nearest.group}군, 기준컷 대비 ${formatSignedGapRatio(nearest.gapRatio ?? 0)}%)입니다.`
     );
   }
   if (references.length > 0) {
@@ -1239,7 +1204,7 @@ export const buildRecommendationNotices = (
       tooLow > 0 ? `합격선이 성적보다 크게 낮은 곳 ${tooLow}곳` : null,
     ].filter((part): part is string => part !== null);
     return [
-      `희망 조건(${targetLabel})에서 기준컷 대비 추천 범위(기준컷 대비 ${formatBand(GAP_BANDS.상향하한)} ~ ${formatBand(GAP_BANDS.안정상한)}) 안에 드는 모집단위가 없습니다.${
+      `희망 조건(${targetLabel})에서 기준컷 대비 추천 범위(기준컷 대비 ${formatBand(GAP_BANDS.소신하한)} ~ ${formatBand(GAP_BANDS.안정상한)}) 안에 드는 모집단위가 없습니다.${
         parts.length > 0
           ? ` 같은 조건에서 ${parts.join(", ")}은 추천 범위를 벗어나 넣지 않았습니다.`
           : ""
@@ -1281,8 +1246,27 @@ export const buildRecommendationNotices = (
     );
   }
 
-  // 같은 분류만으로 밴드가 안 차 같은 계열로 넓혔으면 그 사실과 계열명을 밝힌다
-  if (selection.poolStage !== 1) {
+  // 선호 지역 안에서 채우지 못한 구분은 지역 밖 대학을 담았다고 밝힌다
+  const { region } = analysis.input.preference;
+  const outsideTiers = selection.outsideRegionTiers ?? [];
+  if ((region === "서울" || region === "수도권") && outsideTiers.length > 0) {
+    notices.push(
+      `선호 지역(${region}) 안의 대학을 먼저 담았고, ${outsideTiers.join(", ")} 구분은 ${region} 안에서 ${RECOMMENDATION_SIZE}곳을 채우지 못해 다른 지역 대학을 함께 실었습니다.`
+    );
+  }
+
+  // 같은 분류만으로 밴드가 안 차 같은 계열로 넓혔고, 실제로 넓힌 범위의 학과가 목록에
+  // 들어갔을 때만 밝힌다. 목록이 모두 희망 학과인데 "넓혔다"고 쓰면 목록과 어긋난다
+  const listedWidened = [
+    ...RECOMMENDATION_TIERS_FOR_NOTICE.flatMap(
+      (tier) => analysis.recommendations[tier] ?? []
+    ),
+    ...(analysis.sniping ?? []),
+  ].some(
+    ({ plan }) =>
+      calcDepartmentFit(plan, analysis.input.preference) < FIT_SAME_CATEGORY
+  );
+  if (selection.poolStage !== 1 && listedWidened) {
     notices.push(
       buildPoolStageNotice(
         targetLabel,
@@ -1307,6 +1291,8 @@ export const buildRecommendationNotices = (
 
   return notices;
 };
+
+const RECOMMENDATION_TIERS_FOR_NOTICE = ["소신", "적정", "안정"] as const;
 
 const unitNameOf = (evaluation: PlanEvaluation): string =>
   `${evaluation.plan.university} ${evaluation.plan.department}`;
@@ -1344,7 +1330,7 @@ export const buildQuotaRiskNotice = (evaluations: PlanEvaluation[]): string => {
           )
           .join(", ")
       : NONE_IN_LIST;
-  return `모집인원이 ${SMALL_QUOTA_MAX}명 이하인 곳과 전년도보다 모집인원이 크게 줄어든 곳에는 별도의 위험도 평가를 적용합니다. ${SMALL_QUOTA_MAX}명 이하인 곳은 합격선이 해마다 크게 움직여, 여유가 커도 '안정'이 아닌 '적정'까지만 매깁니다: ${smallNames}. 2027 모집인원이 과거 입결 학년도 평균보다 10% 넘게 적은 곳은 합격선이 오를 수 있어 기준컷을 높여 판정합니다: ${reducedNames}.${pendingFinal ? " 2027 인원은 수시 이월이 반영되기 전 값이라, 최종 인원이 발표되면 늘 수 있습니다." : ""}`;
+  return `모집인원이 ${SMALL_QUOTA_MAX}명 이하인 곳과 전년도보다 모집인원이 크게 줄어든 곳에는 별도의 위험도 평가를 적용합니다. ${SMALL_QUOTA_MAX}명 이하인 곳은 합격선이 해마다 크게 움직여, 여유가 커도 '안정'이 아닌 '적정'까지만 매깁니다: ${smallNames}. 2027 최초 모집인원이 과거 입결 학년도 최초 인원 평균보다 10% 넘게 적은 곳은 합격선이 오를 수 있어 기준컷을 높여 판정합니다: ${reducedNames}.${pendingFinal ? " 2027 인원은 수시 이월이 반영되기 전 값이라, 최종 인원이 발표되면 늘 수 있습니다." : ""}`;
 };
 
 /**
@@ -1364,7 +1350,7 @@ export const buildNonSuneungNotice = (
             const { suneungWeight, selectionNote } = evaluation.plan;
             const detail = [
               suneungWeight ? `수능 ${suneungWeight}%` : null,
-              selectionNote ?? null,
+              selectionNote ? formatSelectionNote(selectionNote) : null,
             ]
               .filter((part): part is string => part !== null)
               .join(", ");
@@ -1382,7 +1368,7 @@ const COMBINATION_GROUP_ORDER: AdmissionGroup[] = ["가", "나", "다"];
 export const buildCombinationItems = (
   analysis: JeongsiAnalysis
 ): Omit<CombinationItem, "strategy">[] => {
-  // 목록(소신 포함)에 후보가 있는 군. 빈 칸 사유를 가른다
+  // 목록(상향 포함)에 후보가 있는 군. 빈 칸 사유를 가른다
   const listedGroups = new Set(
     [
       ...Object.values(analysis.recommendations).flat(),
@@ -1408,6 +1394,15 @@ export const buildCombinationItems = (
         department: evaluation.plan.department,
         tier,
         chance: evaluation.chance,
+        ...(() => {
+          const comparison = buildCutComparison(evaluation);
+          return comparison && evaluation.gapPoints !== null
+            ? {
+                studentValue: comparison.studentValue,
+                gapPoints: evaluation.gapPoints,
+              }
+            : {};
+        })(),
       });
     }
 
@@ -1554,7 +1549,9 @@ const TEXT_RULE = {
   scoreWeakness: { sentences: 2, maxChars: 200 },
   matchOverall: { sentences: 3, maxChars: 250 },
   matchReason: { sentences: 2, maxChars: 120 },
-  recommendationOverall: { sentences: 3, maxChars: 300 },
+  // 코드가 같은 재료로 쓴 문장이 289~331자다(실측 2026-12-13). 상한은 재료가 들어가는
+  // 길이여야 한다 — 300자일 때는 모델이 지시를 지켜도 걸렸다.
+  recommendationOverall: { sentences: 3, maxChars: 380 },
   // 실측 통과율 절이 들어가 길어졌다(코드가 쓰는 문장, specs/014 B2)
   recommendationComment: { sentences: 1, maxChars: 170 },
   combinationOverall: { sentences: 3, maxChars: 250 },
@@ -1653,6 +1650,12 @@ const createFieldSlot = (
     },
   });
 
+/** 이 등급부터 영어를 약점으로 쓴다 (2등급까지는 대부분 대학에서 감점이 작다) */
+const ENGLISH_WEAKNESS_GRADE = 3;
+
+/** 이 백분위 이상이면 가장 낮은 영역이어도 "약점"이라 부르지 않는다 */
+const HIGH_PERCENTILE = 95;
+
 const formatSigned = (value: number): string => {
   const rounded = Math.round(value * 10) / 10;
   return `${rounded > 0 ? "+" : ""}${rounded}`;
@@ -1675,6 +1678,9 @@ export const composeAreaCommentFallback = (
     return null;
   }
   const position = level ? `(${level})` : "";
+  if (role === "약점" && row.percentile >= HIGH_PERCENTILE) {
+    return `${label} 백분위 ${row.percentile}점${position}은 국어, 수학, 탐구 가운데 가장 낮지만, 백분위가 높아 약점이라 보기는 어렵습니다. 반영비율에 따른 득실도 작아 기준컷 대비 차이로 대학을 고르시면 됩니다.`;
+  }
   const score = `${label} 백분위 ${row.percentile}점${position}`;
   const deviation = `평균 대비 ${formatSigned(row.deviation)}점`;
   // 영역 간 차이가 작으면 PART 1 총평과 같게 "격차로 먼저 좁히라"고 쓴다.
@@ -1684,11 +1690,11 @@ export const composeAreaCommentFallback = (
       role === "강점"
         ? `${score}은 국어, 수학, 탐구 중 ${row.rank}순위로, ${deviation} 앞선 강점입니다.`
         : `${score}은 국어, 수학, 탐구 중 ${row.rank}순위로, ${deviation} 뒤처진 약점입니다.`;
-    return `${head} 다만 영역 간 백분위 차이가 ${narrowSpread}점으로 작아 반영비율이 환산점수를 크게 바꾸지 않으므로, ${label} 비중은 기준컷 대비 차이가 비슷한 대학 사이에서 고르는 기준으로 쓰는 편이 합리적입니다.`;
+    return `${head} 다만 영역 간 백분위 차이가 ${narrowSpread}점으로 작아 반영비율이 환산점수를 크게 바꾸지 않으므로, ${label} 비중은 기준컷 대비 차이가 비슷한 대학 사이에서 고르는 기준으로 쓰시면 됩니다.`;
   }
   return role === "강점"
-    ? `${score}은 국어, 수학, 탐구 중 ${row.rank}순위로, ${deviation} 앞선 강점입니다. ${label} 반영비율이 높은 대학에서 환산점수가 유리하게 잡히므로, ${label} 비중이 큰 대학을 원서 후보로 먼저 살피는 편이 합리적입니다.`
-    : `${score}은 국어, 수학, 탐구 중 ${row.rank}순위로, ${deviation} 뒤처진 약점입니다. ${label} 반영비율이 높은 대학에서는 환산 손실이 생기므로, ${label} 비중이 작은 대학을 우선 살피는 편이 합리적입니다.`;
+    ? `${score}은 국어, 수학, 탐구 중 ${row.rank}순위로, ${deviation} 앞선 강점입니다. ${label} 반영비율이 높은 대학에서 환산점수가 유리하게 잡히므로, ${label} 비중이 큰 대학을 원서 후보로 먼저 살펴보시면 좋겠습니다.`
+    : `${score}은 국어, 수학, 탐구 중 ${row.rank}순위로, ${deviation} 뒤처진 약점입니다. ${label} 반영비율이 높은 대학에서는 환산 손실이 생기므로, ${label} 비중이 작은 대학을 우선 살펴보시면 좋겠습니다.`;
 };
 
 const AVERAGE_SCOPE =
@@ -1707,39 +1713,6 @@ export const findWrongAverageScope = (text: string): string[] => {
   });
   return wrong
     ? ["평균 대비 편차는 국어, 수학, 탐구 평균(세 영역) 기준이라고 씁니다"]
-    : [];
-};
-
-const findPart1Problems = (text: string): string[] => [
-  ...findEnglishPercentile(text),
-  ...findWrongAverageScope(text),
-];
-
-/** 조합 설명이 "높인다, 확보한다"고 쓰는 세 기준 */
-const AXIS_CLAIM: Record<CombinationAxisKey, RegExp> = {
-  fit: /(?:희망 (?:전공|학과)|전공 일치|일치도)[^.]{0,14}(?:높|살리|지키|챙기)/,
-  prestige: /선호도[^.]{0,14}(?:높|살리|끌어올|챙기)/,
-  safety:
-    /(?:합격 가능성|합격 여유|안정성)[^.]{0,14}(?:확보|높|탄탄|키우|받쳐|챙기)/,
-};
-
-/**
- * 조합끼리 견준 결과에서 가장 높지 않은 기준을 "높인다"고 쓴 문장.
- * 실측(2026-12-13): 합격 가능성 확보형 조합에 "…을 배치해 대학 선호도를 높입니다",
- * 바로 뒤 정해진 문장은 "대학 선호는 덜 따지는".
- */
-export const findUnearnedAxisClaim = (
-  text: string,
-  standing: CombinationStanding | undefined
-): string[] => {
-  if (!standing) return [];
-  const unearned = (Object.keys(AXIS_CLAIM) as CombinationAxisKey[]).some(
-    (axis) => standing[axis] !== "highest" && AXIS_CLAIM[axis].test(text)
-  );
-  return unearned
-    ? [
-        '칸의 효과는 "코드가 조합끼리 견준 결과"에 가장 높음으로 적힌 항목으로 씁니다',
-      ]
     : [];
 };
 
@@ -1806,14 +1779,6 @@ export const findReversedBurden = (
     : [];
 };
 
-/** 조합의 칸을 모두 대학명으로 나열했는지. 다른 조합과 달라지는 칸만 짚어야 한다 */
-const namesEverySlot = (
-  combination: Pick<CombinationItem, "slots">,
-  text: string
-): boolean =>
-  combination.slots.length > 1 &&
-  combination.slots.every((slot) => text.includes(slot.university));
-
 /**
  * PART 4 차이 문장 폴백. 다른 조합과 갈리는 칸을 짚어 조합마다 다르게 쓴다
  * (일반 문구 하나를 쓰면 세 조합에 같은 문장이 반복된다).
@@ -1822,14 +1787,16 @@ const composeDifferenceFallback = (
   combination: Omit<CombinationItem, "strategy">,
   combinations: Omit<CombinationItem, "strategy">[]
 ): string => {
-  const [slot] = findDistinctSlots(combination, combinations);
-  if (!slot) return JEONGSI_COMMENTARY_FALLBACK.combinationStrategy;
-  const conclusion =
-    "다른 조합과 갈리는 칸이라, 이 칸의 선택이 조합의 성격을 정합니다.";
-  const named = `${slot.group}군 ${slot.tier} 원서(${slot.university} ${slot.department})가 ${conclusion}`;
-  return named.length <= TEXT_RULE.combinationDifference.maxChars
-    ? named
-    : `${slot.group}군 ${slot.tier} 원서가 ${conclusion}`;
+  const slots = findDistinctSlots(combination, combinations);
+  if (slots.length === 0)
+    return JEONGSI_COMMENTARY_FALLBACK.combinationStrategy;
+  // 얻는 것과 덜 따지는 것은 바로 뒤 문장(composeStandingTradeoff)이 말한다
+  return `이 조합에만 있는 원서는 ${slots
+    .map(
+      (slot) =>
+        `${slot.group}군 ${slot.tier} 원서(${slot.university} ${slot.department})`
+    )
+    .join(", ")}입니다.`;
 };
 
 // ─── 조립 ───
@@ -1868,10 +1835,6 @@ export const composeCombinationAlternatives = (
     ],
   ];
 };
-
-/** 조합이 지원 성향에 맞는다는 주장. 기본 배분을 채운 조합이 없으면 쓰지 않는다 */
-const RISK_FIT_CLAIM =
-  /성향에\s*(맞|부합)|성향대로|성향을\s*(그대로\s*)?(따르|반영)/;
 
 export const buildJeongsiReport = async (
   analysis: JeongsiAnalysis,
@@ -1987,7 +1950,7 @@ export const buildJeongsiReport = async (
     listSize: formatListSize(recommendationEntries),
     tierCounts: formatTierCounts(tierCounts),
     counts: {
-      상향: tierCounts.get("상향") ?? 0,
+      소신: tierCounts.get("소신") ?? 0,
       적정: tierCounts.get("적정") ?? 0,
       안정: tierCounts.get("안정") ?? 0,
     },
@@ -2058,109 +2021,11 @@ export const buildJeongsiReport = async (
     allocationInputs,
     preference.risk
   );
-  const allocationMatches = findAllocationMatches(
-    allocationInputs,
-    preference.risk
-  );
   const combinationOverallFallback = [
     "가군, 나군, 다군에서 한 장씩 쓰는 정시 구조라, 조합은 군마다 어떤 구분의 원서를 두느냐로 성격이 갈립니다.",
     composeFactSentence(allocationFact),
-    "조합 사이에서 고민된다면 희망 학과, 대학 선호, 합격 여유 중 무엇을 앞세울지를 먼저 정하는 편이 합리적입니다.",
+    "조합 사이에서 고민된다면 희망 학과, 대학 선호, 합격 여유 중 무엇을 앞세울지를 먼저 정해 두시는 게 좋습니다.",
   ].join(" ");
-  // 배분을 말하는 문장이 지목한 조합은 코드가 센 결과와 같아야 한다
-  const checkAllocationClaim = (text: string): string[] => {
-    const labels = combinationItems.map((item) =>
-      coreCombinationLabel(item.label)
-    );
-    const mentioned = splitSentences(text)
-      .filter((sentence) => sentence.includes("배분"))
-      .flatMap((sentence) => {
-        const compact = sentence.replace(/\s/g, "");
-        return labels.filter((label) =>
-          compact.includes(label.replace(/\s/g, ""))
-        );
-      });
-    const allMatch =
-      labels.length > 0 && allocationMatches.length === labels.length;
-    // 배분과 같은 조합을 "가장 가까운"으로 부르면 같은지 아닌지가 흐려진다
-    // (2026-11-18 생성 실측: 배분과 같은 두 조합을 "가장 가까운"으로 씀)
-    const callsMatchNearest = splitSentences(text).some(
-      (sentence) =>
-        sentence.includes("배분") &&
-        /가장\s*가까운/.test(sentence) &&
-        allocationMatches.some((label) =>
-          sentence.replace(/\s/g, "").includes(label.replace(/\s/g, ""))
-        )
-    );
-    const wrong =
-      callsMatchNearest ||
-      (allMatch
-        ? mentioned.length > 0 && new Set(mentioned).size < labels.length
-        : mentioned.some((label) => !allocationMatches.includes(label)));
-    return wrong
-      ? [
-          `기본 배분과 같은 조합은 재료의 판단대로 씁니다: ${allocationFact.meaning}`,
-        ]
-      : [];
-  };
-
-  /**
-   * 기본 배분과 같은 조합이 없는데 "균형 성향에 맞춰 상향 1장, 적정 2장"처럼 조합이
-   * 성향에 맞는다고 쓰면 대표 조합 안내("기본 배분을 모두 지키는 조합이 없어")와
-   * 모순이다(2026-11-15 3차 생성 실측: 컴공·경영 2명).
-   */
-  const checkRiskFitClaim = (text: string): string[] =>
-    allocationMatches.length === 0 &&
-    splitSentences(text).some((sentence) => RISK_FIT_CLAIM.test(sentence))
-      ? [
-          `조합과 성향의 관계는 재료의 판단대로 씁니다: ${allocationFact.meaning}`,
-        ]
-      : [];
-
-  /**
-   * "모든 조합은 상향 1장, 적정 1장, 안정 1장으로 구성"처럼 조합 전체의 구성을
-   * 말하는 문장은 실제 칸 구분과 같아야 한다. 안정 원서가 없는 학생에게 모델이
-   * 성향의 기본 배분을 그대로 옮겨 썼다(2026-11-14 실측).
-   */
-  const ALL_COMBINATIONS =
-    /모든\s*조합|조합\s*모두|조합은\s*모두|(?:두|세|네|다섯)\s*조합\s*모두/;
-  const TIER_CARD = /(상향|적정|안정|소신)\s*(\d)\s*장/g;
-  const tierCountsOf = (tiers: RecommendationTier[]) =>
-    COMPOSITION_TIERS.map(
-      (tier) => tiers.filter((item) => item === tier).length
-    );
-  const actualCompositions = allocationInputs.map((input) =>
-    tierCountsOf(input.tiers)
-  );
-  const describeCompositions = (): string =>
-    allocationInputs
-      .map(
-        (input) =>
-          `${input.label} ${
-            COMPOSITION_TIERS.map((tier, index) => {
-              const count = tierCountsOf(input.tiers)[index];
-              return count > 0 ? `${tier} ${count}장` : null;
-            })
-              .filter((part): part is string => part !== null)
-              .join(", ") || "원서 없음"
-          }`
-      )
-      .join(", ");
-  const checkCompositionClaim = (text: string): string[] =>
-    splitSentences(text).some((sentence) => {
-      if (!ALL_COMBINATIONS.test(sentence)) return false;
-      const claims = [...sentence.matchAll(TIER_CARD)];
-      if (claims.length === 0) return false;
-      return claims.some(([, tier, count]) => {
-        const index = COMPOSITION_TIERS.indexOf(tier as RecommendationTier);
-        return actualCompositions.some(
-          (composition) => composition[index] !== Number(count)
-        );
-      });
-    })
-      ? [`조합 구성은 실제 칸 구분대로만 씁니다: ${describeCompositions()}`]
-      : [];
-
   // PART 1 강점·약점 칸: 폴백은 그 영역의 실제 성적으로 쓴다
   const rowOf = (areas: ScoreArea[]) =>
     rows.find((row) => row.area === areas[0]);
@@ -2174,22 +2039,26 @@ export const buildJeongsiReport = async (
       areaLevels[analysis.diagnosis.strengths[0]],
       narrowSpread
     ) ?? JEONGSI_COMMENTARY_FALLBACK.scoreStrength;
+  const englishGrade = analysis.input.score.english.grade;
+  const weakestRow = rowOf(analysis.diagnosis.weaknesses);
+  // 영어는 백분위가 없어 국어, 수학, 탐구 비교에서 빠진다. 3등급 이하면 실제 약점은 영어다(검수 2026-12-15)
+  const englishWeakness =
+    englishGrade >= ENGLISH_WEAKNESS_GRADE
+      ? `가장 큰 약점은 영어 ${englishGrade}등급으로, 영어 반영비율이 높거나 등급 간 점수 차가 큰 대학에서 환산점수를 잃습니다.${
+          weakestRow?.percentile != null
+            ? ` 국어, 수학, 탐구 가운데서는 ${weakestRow.label} 백분위 ${weakestRow.percentile}점이 가장 낮습니다.`
+            : ""
+        }`
+      : null;
   const weaknessFallback =
+    englishWeakness ??
     composeAreaCommentFallback(
       rowOf(analysis.diagnosis.weaknesses),
       "약점",
       areaLevels[analysis.diagnosis.weaknesses[0]],
       narrowSpread
-    ) ?? JEONGSI_COMMENTARY_FALLBACK.scoreWeakness;
-  // PART 3 총평은 신중히 볼 곳을 이름으로 밝혀야 한다(실측: 이름을 빼고
-  // "이 대학들에 원서를 쓸 때는"으로 써 가리키는 대상이 없었다).
-  const firstCaution = recommendationEntries.find(
-    (entry) =>
-      entry.chance === "낮음" ||
-      entry.chance === "매우낮음" ||
-      (entry.gap !== null && roundGapForDisplay(entry.gap.points) < 0)
-  );
-
+    ) ??
+    JEONGSI_COMMENTARY_FALLBACK.scoreWeakness;
   // 목록이 빈 파트의 총평은 코드가 쓴다. 비어 있는 목록을 모델에 맡기자
   // "목록 대학들은 모두 영어 반영 비율이 높아", "모든 대학이 기준컷 이상"처럼
   // 없는 대학을 설명했다(실측). 호출도 하지 않는다.
@@ -2229,7 +2098,7 @@ export const buildJeongsiReport = async (
             strengthLabel
               ? `강점인 ${strengthLabel} 비중이 큰 대학일수록 같은 성적이 더 높게 환산된다는 점은 그대로입니다.`
               : "영역별 반영비율에 따라 같은 성적의 환산 결과가 달라진다는 점은 그대로입니다.",
-            `${retryAdvice} 다시 확인할 때, 반영비율을 먼저 보는 편이 합리적입니다.`,
+            `${retryAdvice} 다시 확인할 때, 반영비율을 먼저 보시는 게 좋습니다.`,
           ].join(" ")
         : null),
     jeongsiRecommendation:
@@ -2238,8 +2107,8 @@ export const buildJeongsiReport = async (
             `${reasonLabel}으로는 기준컷 자료로 지원 가능하다고 판단할 수 있는 대학이 없습니다.`,
             `${preference.risk} 성향의 기본 배분(${formatCardAllocation(preference.risk)})을 채울 원서를 찾으려면 ${retryAdvice} 다시 확인해야 합니다.`,
             strengthLabel
-              ? `조건을 넓힐 때는 강점인 ${strengthLabel} 비중이 큰 대학부터 살피는 편이 합리적입니다.`
-              : "조건을 넓힐 때는 반영비율이 성적에 맞는 대학부터 살피는 편이 합리적입니다.",
+              ? `조건을 넓힐 때는 강점인 ${strengthLabel} 비중이 큰 대학부터 살펴보시면 좋겠습니다.`
+              : "조건을 넓힐 때는 반영비율이 성적에 맞는 대학부터 살펴보시면 좋겠습니다.",
           ].join(" ")
         : null,
     jeongsiCombination:
@@ -2247,7 +2116,7 @@ export const buildJeongsiReport = async (
         ? [
             "지원 가능한 대학이 없어 가군, 나군, 다군 조합을 구성하지 못했습니다.",
             `${blocked ? "응시 과목 조건이 맞는" : `${widenAdvice} 지원 가능한`} 대학이 생기면, 군마다 한 장씩 ${formatCardAllocation(preference.risk)}을 기본으로 조합을 구성할 수 있습니다.`,
-            "그때는 희망 학과, 대학 선호, 합격 여유 중 무엇을 앞세울지를 먼저 정하는 편이 합리적입니다.",
+            "그때는 희망 학과, 대학 선호, 합격 여유 중 무엇을 앞세울지를 먼저 정해 두시는 게 좋습니다.",
           ].join(" ")
         : null,
   };
@@ -2281,14 +2150,6 @@ export const buildJeongsiReport = async (
   // 다시 쓰기 요청이 같은 프롬프트를 이어 쓰므로 파트별 프롬프트를 남겨 둔다.
   // PART 5 는 모델에 맡기지 않는다(아래 detailSentences).
   const prompts: Record<ModelSectionId, string> = {
-    jeongsiScoreAnalysis: buildScoreAnalysisPrompt({
-      rows,
-      overallFacts: scoreFacts,
-      averagePercentile: analysis.diagnosis.averagePercentile,
-      totalStandardScore: analysis.diagnosis.totalStandardScore,
-      strengthAreas: analysis.diagnosis.strengths,
-      weaknessAreas: analysis.diagnosis.weaknesses,
-    }),
     jeongsiUniversityMatch: buildUniversityMatchPrompt({
       areaSummary,
       facts: matchFacts,
@@ -2297,35 +2158,14 @@ export const buildJeongsiReport = async (
       items: advantageItems,
       selection: selectionNotes,
     }),
-    jeongsiRecommendation: buildRecommendationPrompt({
-      areaSummary,
-      overallFacts: recommendationFacts,
-      risk: preference.risk,
-      items: recommendationEntries,
-      selection: selectionNotes,
-    }),
-    jeongsiCombination: buildCombinationPrompt({
-      risk: preference.risk,
-      allocationFact,
-      combinations: combinationItems,
-      standings: combinationStandings,
-      selection: selectionNotes,
-    }),
   };
 
-  const [scoreRaw, matchRaw, recommendationRaw, combinationRaw] =
-    await Promise.all([
-      request("jeongsiScoreAnalysis", prompts.jeongsiScoreAnalysis),
-      emptyOverall.jeongsiUniversityMatch
-        ? skip("jeongsiUniversityMatch")
-        : request("jeongsiUniversityMatch", prompts.jeongsiUniversityMatch),
-      emptyOverall.jeongsiRecommendation
-        ? skip("jeongsiRecommendation")
-        : request("jeongsiRecommendation", prompts.jeongsiRecommendation),
-      emptyOverall.jeongsiCombination
-        ? skip("jeongsiCombination")
-        : request("jeongsiCombination", prompts.jeongsiCombination),
-    ]);
+  report("jeongsiScoreAnalysis", "done");
+  const matchRaw = await (emptyOverall.jeongsiUniversityMatch
+    ? skip("jeongsiUniversityMatch")
+    : request("jeongsiUniversityMatch", prompts.jeongsiUniversityMatch));
+  report("jeongsiRecommendation", "done");
+  report("jeongsiCombination", "done");
   // PART 5 는 항목마다 판정 하나를 옮기는 1문장뿐이라 모델에 맡기지 않고
   // 코드 판정 문장을 그대로 쓴다. 모델은 값을 주어로 세우고 판정 문장을
   // 서술어로 이어 붙여 주어·서술어가 맞지 않는 문장을 만들었다(실측:
@@ -2335,11 +2175,7 @@ export const buildJeongsiReport = async (
 
   // 3) 해설을 검증한다. 규칙을 어긴 칸만 한 번 다시 요청하고, 그래도
   //    어기면 코드 문장으로 바꾼다(commentary-validation.ts).
-  const scoreCommentary = parseScoreAnalysisCommentary(scoreRaw);
   const matchCommentary = parseUniversityMatchCommentary(matchRaw);
-  const recommendationCommentary =
-    parseRecommendationCommentary(recommendationRaw);
-  const combinationCommentary = parseCombinationCommentary(combinationRaw);
 
   // 1차 호출 자체가 실패한 파트(응답 null)는 다시 요청하지 않고 폴백으로 둔다.
   const resolveSection = (
@@ -2392,59 +2228,17 @@ export const buildJeongsiReport = async (
   const checkAreaRoles = (text: string): string[] =>
     findWeaknessCalledStrength(text, strengthLabels, weaknessLabels);
 
-  // PART 1 은 수준 표현도 코드 판정에 있는 말만 쓴다(숫자 대조와 같은 원칙)
-  const part1Source = [
-    ...scoreFacts.flatMap((fact) => [fact.value, fact.meaning, fact.sentence]),
-    strengthFallback,
-    weaknessFallback,
-  ].join(" ");
-  const checkPart1 = (text: string): string[] => [
-    ...findPart1Problems(text),
-    ...findUngroundedLevels(text, part1Source),
-  ];
-  const [
-    [scoreOverall, scoreStrength, scoreWeakness],
-    [matchOverall, ...matchReasons],
-    [recommendationOverall],
-    [combinationOverall, ...combinationDifferences],
-  ] = await Promise.all([
-    resolveSection("jeongsiScoreAnalysis", scoreRaw, [
-      createFieldSlot(
-        "overallComment",
-        scoreCommentary.overallComment,
-        TEXT_RULE.scoreOverall,
-        scoreFacts.map(composeFactSentence).join(" "),
-        checkAgainst(scoreFacts, areaLevels),
-        undefined,
-        checkPart1
-      ),
-      createFieldSlot(
-        "strengthComment",
-        narrowSpread !== undefined ||
-          scoreCommentary.strengthComment ===
-            JEONGSI_COMMENTARY_FALLBACK.scoreStrength
-          ? strengthFallback
-          : scoreCommentary.strengthComment,
-        TEXT_RULE.scoreStrength,
-        strengthFallback,
-        checkAgainst(scoreFacts, areaLevels),
-        undefined,
-        checkPart1
-      ),
-      createFieldSlot(
-        "weaknessComment",
-        narrowSpread !== undefined ||
-          scoreCommentary.weaknessComment ===
-            JEONGSI_COMMENTARY_FALLBACK.scoreWeakness
-          ? weaknessFallback
-          : scoreCommentary.weaknessComment,
-        TEXT_RULE.scoreWeakness,
-        weaknessFallback,
-        checkAgainst(scoreFacts, areaLevels),
-        undefined,
-        checkPart1
-      ),
-    ]),
+  // 총평은 판정 문장을 옮겨 적는 칸이라 코드가 쓴다(ModelSectionId 주석)
+  const scoreOverall = scoreFacts.map(composeFactSentence).join(" ");
+  const recommendationOverall =
+    emptyOverall.jeongsiRecommendation ?? recommendationFallback;
+  const combinationOverall =
+    emptyOverall.jeongsiCombination ?? combinationOverallFallback;
+  const combinationDifferences = differenceIndexes.map((index) =>
+    composeDifferenceFallback(combinationItems[index], combinationItems)
+  );
+  const [scoreStrength, scoreWeakness] = [strengthFallback, weaknessFallback];
+  const [[matchOverall, ...matchReasons]] = await Promise.all([
     resolveSection("jeongsiUniversityMatch", matchRaw, [
       createFieldSlot(
         "overallComment",
@@ -2479,94 +2273,6 @@ export const buildJeongsiReport = async (
             ...findUnsupportedSoleClaim(text, matchFactPools[index]),
           ],
           fallback: () => matchFacts[index].map(composeFactSentence).join(" "),
-        })
-      ),
-    ]),
-    resolveSection("jeongsiRecommendation", recommendationRaw, [
-      createFieldSlot(
-        "overallComment",
-        emptyOverall.jeongsiRecommendation ??
-          recommendationCommentary.overallComment,
-        TEXT_RULE.recommendationOverall,
-        emptyOverall.jeongsiRecommendation ?? recommendationFallback,
-        checkAgainst(
-          recommendationOverallInput,
-          recommendationFacts,
-          recommendationEntries,
-          recommendationOpenings
-        ),
-        (raw) => {
-          const normalized = normalizeTierCounts(
-            normalizeCardAllocation(raw, preference.risk),
-            tierCounts,
-            preference.risk
-          );
-          // 목록이 빈 리포트는 빈 목록 안내 문구를 그대로 둔다
-          return recommendationEntries.length > 0
-            ? ensureListSize(normalized, recommendationOverallInput.listSize)
-            : normalized;
-        },
-        (text) => [
-          ...(firstCaution && !text.includes(firstCaution.university)
-            ? [
-                `신중히 볼 곳은 ${firstCaution.university}처럼 대학 이름으로 밝혀 씁니다`,
-              ]
-            : []),
-          // PART 4 와 같은 판정: 배분을 채운 조합이 없으면 성향대로 둘 수 있다고 쓰지 않는다
-          ...(!recommendationOverallInput.allocationAvailable &&
-          splitSentences(text).some((sentence) => RISK_FIT_CLAIM.test(sentence))
-            ? [
-                `성향 배분 문장은 재료의 판단대로 씁니다: ${composeFactSentence(recommendationFacts[1])}`,
-              ]
-            : []),
-        ]
-      ),
-    ]),
-    resolveSection("jeongsiCombination", combinationRaw, [
-      createFieldSlot(
-        "overallComment",
-        emptyOverall.jeongsiCombination ??
-          (combinationCommentary.overallComment ===
-          JEONGSI_COMMENTARY_FALLBACK.combinationOverall
-            ? combinationOverallFallback
-            : combinationCommentary.overallComment),
-        TEXT_RULE.combinationOverall,
-        emptyOverall.jeongsiCombination ?? combinationOverallFallback,
-        checkAgainst(
-          combinationItems,
-          formatCardAllocation(preference.risk),
-          allocationFact
-        ),
-        (raw) => normalizeCardAllocation(raw, preference.risk),
-        (text) => [
-          ...checkAllocationClaim(text),
-          ...checkRiskFitClaim(text),
-          ...checkCompositionClaim(text),
-        ]
-      ),
-      ...differenceIndexes.map((index) =>
-        createSlot({
-          target: { field: "difference", index },
-          raw: resolveItemComment(
-            combinationCommentary.byIndex,
-            index,
-            composeDifferenceFallback(combinationItems[index], combinationItems)
-          ),
-          rule: TEXT_RULE.combinationDifference,
-          checkNumbers: checkAgainst(combinationItems[index]),
-          fallback: () =>
-            composeDifferenceFallback(
-              combinationItems[index],
-              combinationItems
-            ),
-          extraCheck: (text) => [
-            ...(namesEverySlot(combinationItems[index], text)
-              ? ["다른 조합과 달라지는 칸만 짚습니다"]
-              : []),
-            ...findWrongSlotTier(combinationItems[index], text),
-            ...findUnearnedAxisClaim(text, combinationStandings[index]),
-            ...findReachSlotOverstatement(combinationItems[index].slots, text),
-          ],
         })
       ),
     ]),
@@ -2847,14 +2553,14 @@ export const buildJeongsiReport = async (
   const recommendationSection: JeongsiRecommendationSection = {
     sectionId: "jeongsiRecommendation",
     title: SECTION_TITLE.jeongsiRecommendation,
-    // 상향·적정·안정은 비어도 칸을 둔다(비었다는 것이 정보다). 스나이핑은
+    // 소신·적정·안정은 비어도 칸을 둔다(비었다는 것이 정보다). 스나이핑은
     // 고를 후보가 있을 때만 싣는다.
     groups: RECOMMENDATION_TIER_ORDER.map((tier) => ({
       tier,
       items: recommendationItems.filter(
         (_item, index) => recommendationEntries[index].tier === tier
       ),
-    })).filter((group) => group.tier !== "소신" || group.items.length > 0),
+    })).filter((group) => group.tier !== "상향" || group.items.length > 0),
     overallComment: uniqueRecommendationOverall,
     notices,
     ...(notListedRows.length > 0 ? { notListed: notListedRows } : {}),
@@ -2930,34 +2636,37 @@ export const buildJeongsiReport = async (
   };
 
   // 가운데 점으로 잇는 말투는 쓰지 않는다. 원문 고유명(대학·학과)의 점만 남긴다.
-  const content = removeInterpunctsFromContent(
-    {
-      meta: {
-        reportId,
-        input: analysis.input,
-        createdAt: options.createdAt ?? new Date().toISOString(),
-        version: JEONGSI_REPORT_VERSION,
+  // 대학명·학과명 뒤 조사는 저장 직전에 이름의 받침에 맞춘다(name-particles.ts)
+  const content = fixNameParticlesInContent(
+    removeInterpunctsFromContent(
+      {
+        meta: {
+          reportId,
+          input: analysis.input,
+          createdAt: options.createdAt ?? new Date().toISOString(),
+          version: JEONGSI_REPORT_VERSION,
+        },
+        sections: JEONGSI_SECTION_ORDER.map(
+          (sectionId) => sectionById[sectionId]
+        ).filter((section): section is JeongsiSection => section !== null),
       },
-      sections: JEONGSI_SECTION_ORDER.map(
-        (sectionId) => sectionById[sectionId]
-      ).filter((section): section is JeongsiSection => section !== null),
-    },
-    [
-      ...analysis.ineligiblePlans.flatMap(({ plan }) => [
-        plan.university,
-        plan.department,
-      ]),
-      // 비교하지 못한 곳은 "대학 학과(군)" 문자열로 싣는다. 원문 고유명의 점을 지킨다
-      ...(analysis.notCompared ?? []).flatMap((entry) => [
-        entry.university,
-        entry.department,
-      ]),
-      ...(analysis.percentileReference ?? []).flatMap((entry) => [
-        entry.university,
-        entry.department,
-      ]),
-      ...flattened.map(({ evaluation }) => evaluation.plan.category),
-    ]
+      [
+        ...analysis.ineligiblePlans.flatMap(({ plan }) => [
+          plan.university,
+          plan.department,
+        ]),
+        // 비교하지 못한 곳은 "대학 학과(군)" 문자열로 싣는다. 원문 고유명의 점을 지킨다
+        ...(analysis.notCompared ?? []).flatMap((entry) => [
+          entry.university,
+          entry.department,
+        ]),
+        ...(analysis.percentileReference ?? []).flatMap((entry) => [
+          entry.university,
+          entry.department,
+        ]),
+        ...flattened.map(({ evaluation }) => evaluation.plan.category),
+      ]
+    )
   );
 
   // 페이지 간 대학명·모집단위·모집군·구분·가능성·지원 자격이 하나라도 어긋나면

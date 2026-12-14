@@ -259,14 +259,6 @@
   },
   {
     "university": "가천대학교",
-    "campus": "메디컬캠퍼스(인천)",
-    "department": "약학과",
-    "category": "약학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "가천대학교",
     "department": "운동재활학과",
     "category": "재활학",
     "group": "다",
@@ -306,14 +298,6 @@
     "department": "의료산업경영학과",
     "category": "의료경영학",
     "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "가천대학교",
-    "campus": "메디컬캠퍼스(인천)",
-    "department": "의예과",
-    "category": "의학",
-    "group": "가",
     "reason": "noPublicResults"
   },
   {
@@ -378,13 +362,6 @@
     "department": "패션산업학과",
     "category": "패션디자인",
     "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "가천대학교",
-    "department": "한의예과",
-    "category": "한의학",
-    "group": "가",
     "reason": "noPublicResults"
   },
   {
@@ -699,38 +676,10 @@
   },
   {
     "university": "강남대학교",
-    "department": "부동산건설학부",
-    "category": "부동산학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "강남대학교",
-    "department": "인공지능융합공학부",
-    "category": "인공지능",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "강남대학교",
     "department": "자유전공학부",
     "category": "자유전공",
     "group": "나",
     "reason": "formulaUnsupported"
-  },
-  {
-    "university": "강남대학교",
-    "department": "전자반도체공학부",
-    "category": "반도체공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "강남대학교",
-    "department": "컴퓨터공학부",
-    "category": "컴퓨터공학",
-    "group": "가",
-    "reason": "noPublicResults"
   },
   {
     "university": "강서대학교",
@@ -745,14 +694,6 @@
     "department": "AI콘텐츠공학과",
     "category": "인공지능",
     "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "강원대학교",
-    "campus": "도계캠퍼스",
-    "department": "간호학과",
-    "category": "간호학",
-    "group": "나",
     "reason": "noPublicResults"
   },
   {
@@ -789,14 +730,6 @@
   },
   {
     "university": "강원대학교",
-    "campus": "삼척캠퍼스",
-    "department": "공학대학 자유전공학과",
-    "category": "자유전공",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "강원대학교",
     "campus": "강릉캠퍼스",
     "department": "관광경영학과",
     "category": "관광학",
@@ -817,14 +750,6 @@
     "department": "국제통상학과",
     "category": "국제통상학",
     "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "강원대학교",
-    "campus": "삼척캠퍼스",
-    "department": "기계공학과",
-    "category": "기계공학",
-    "group": "나",
     "reason": "noPublicResults"
   },
   {
@@ -861,14 +786,6 @@
   },
   {
     "university": "강원대학교",
-    "campus": "삼척캠퍼스",
-    "department": "도시건축학과(5년제)",
-    "category": "건축학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "강원대학교",
     "campus": "강릉캠퍼스",
     "department": "도시계획·부동산학과",
     "category": "도시계획학",
@@ -885,40 +802,10 @@
   },
   {
     "university": "강원대학교",
-    "department": "디지털밀리터리학과",
-    "category": "디지털밀리터리",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "강원대학교",
     "campus": "강릉캠퍼스",
     "department": "무역학과",
     "category": "무역학",
     "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "강원대학교",
-    "campus": "삼척캠퍼스",
-    "department": "미래토목건설공학과",
-    "category": "토목공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "강원대학교",
-    "department": "반도체물리학과",
-    "category": "반도체공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "강원대학교",
-    "campus": "도계캠퍼스",
-    "department": "방사선학과",
-    "category": "방사선학",
-    "group": "나",
     "reason": "noPublicResults"
   },
   {
@@ -963,14 +850,6 @@
   },
   {
     "university": "강원대학교",
-    "campus": "도계캠퍼스",
-    "department": "소방방재학부",
-    "category": "소방학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "강원대학교",
     "campus": "강릉캠퍼스",
     "department": "수산생명의학과",
     "category": "수산생명의학",
@@ -984,19 +863,6 @@
     "category": "수학",
     "group": "다",
     "reason": "noPublicResults"
-  },
-  {
-    "university": "강원대학교",
-    "department": "스포츠과학과",
-    "category": "체육학",
-    "group": "가",
-    "reason": "suneungWeightLow",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 60
-      }
-    ]
   },
   {
     "university": "강원대학교",
@@ -1021,14 +887,6 @@
     "category": "화학공학",
     "group": "다",
     "reason": "quotaUnpublished"
-  },
-  {
-    "university": "강원대학교",
-    "campus": "도계캠퍼스",
-    "department": "안경광학과",
-    "category": "안경광학",
-    "group": "나",
-    "reason": "noPublicResults"
   },
   {
     "university": "강원대학교",
@@ -1111,14 +969,6 @@
   },
   {
     "university": "강원대학교",
-    "campus": "삼척캠퍼스",
-    "department": "전기공학과",
-    "category": "전기공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "강원대학교",
     "campus": "원주캠퍼스",
     "department": "전기공학과",
     "category": "전기공학",
@@ -1167,18 +1017,10 @@
   },
   {
     "university": "강원대학교",
-    "campus": "삼척캠퍼스",
-    "department": "첨단AI공학과",
-    "category": "인공지능",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "강원대학교",
     "department": "체육교육과",
     "category": "체육교육",
     "group": "나",
-    "reason": "suneungWeightLow",
+    "reason": "formulaUnsupported",
     "percentileCuts": [
       {
         "year": 2026,
@@ -1193,14 +1035,6 @@
     "category": "체육학",
     "group": "가",
     "reason": "quotaUnpublished"
-  },
-  {
-    "university": "강원대학교",
-    "campus": "도계캠퍼스",
-    "department": "치위생학과",
-    "category": "치위생학",
-    "group": "나",
-    "reason": "noPublicResults"
   },
   {
     "university": "강원대학교",
@@ -1281,26 +1115,10 @@
   },
   {
     "university": "건국대학교",
-    "campus": "글로컬캠퍼스",
-    "department": "간호학과",
-    "category": "간호학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "건국대학교",
     "department": "국어국문학과",
     "category": "국어국문학",
     "group": "나",
     "reason": "quotaUnpublished"
-  },
-  {
-    "university": "건국대학교",
-    "campus": "글로컬캠퍼스",
-    "department": "녹색기술융합학과",
-    "category": "자유전공",
-    "group": "다",
-    "reason": "noPublicResults"
   },
   {
     "university": "건국대학교",
@@ -1314,44 +1132,12 @@
     "department": "리빙디자인학과",
     "category": "디자인",
     "group": "나",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "건국대학교",
-    "campus": "글로컬캠퍼스",
-    "department": "메카트로닉스공학과",
-    "category": "메카트로닉스공학",
-    "group": "다",
     "reason": "noPublicResults"
   },
   {
     "university": "건국대학교",
     "department": "문과대학자유전공학부",
     "category": "자유전공",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "건국대학교",
-    "campus": "글로컬캠퍼스",
-    "department": "바이오메디컬공학과",
-    "category": "바이오메디컬",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "건국대학교",
-    "campus": "글로컬캠퍼스",
-    "department": "바이오의약학과",
-    "category": "약학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "건국대학교",
-    "campus": "글로컬캠퍼스",
-    "department": "뷰티화장품학과",
-    "category": "뷰티학",
     "group": "다",
     "reason": "noPublicResults"
   },
@@ -1374,14 +1160,6 @@
     "department": "산업디자인학과",
     "category": "산업디자인",
     "group": "다",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "건국대학교",
-    "campus": "글로컬캠퍼스",
-    "department": "생명공학과",
-    "category": "생명공학",
-    "group": "다",
     "reason": "noPublicResults"
   },
   {
@@ -1393,22 +1171,6 @@
   },
   {
     "university": "건국대학교",
-    "campus": "글로컬캠퍼스",
-    "department": "소방방재융합학과",
-    "category": "소방학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "건국대학교",
-    "campus": "글로컬캠퍼스",
-    "department": "식품영양학과",
-    "category": "식품영양학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "건국대학교",
     "department": "식품융합학부",
     "category": "식품공학",
     "group": "나",
@@ -1416,18 +1178,10 @@
   },
   {
     "university": "건국대학교",
-    "campus": "글로컬캠퍼스",
-    "department": "에너지신소재공학과",
-    "category": "신소재공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "건국대학교",
     "department": "영상디자인학과",
     "category": "영상학",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "noPublicResults"
   },
   {
     "university": "건국대학교",
@@ -1455,18 +1209,11 @@
     "department": "음악교육과",
     "category": "음악교육",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "noPublicResults"
   },
   {
     "university": "건국대학교",
     "department": "의상디자인학과–예체능계",
-    "category": "패션디자인",
-    "group": "나",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "건국대학교",
-    "department": "의상디자인학과–인문계",
     "category": "패션디자인",
     "group": "나",
     "reason": "noPublicResults"
@@ -1532,21 +1279,13 @@
     "department": "체육교육과",
     "category": "체육교육",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "noPublicResults"
   },
   {
     "university": "건국대학교",
     "department": "커뮤니케이션디자인학과",
     "category": "커뮤니케이션학",
     "group": "나",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "건국대학교",
-    "campus": "글로컬캠퍼스",
-    "department": "컴퓨터공학과",
-    "category": "컴퓨터공학",
-    "group": "다",
     "reason": "noPublicResults"
   },
   {
@@ -1681,7 +1420,7 @@
     "department": "경호보안학과",
     "category": "경호학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "noPublicResults"
   },
   {
     "university": "경기대학교",
@@ -1831,7 +1570,7 @@
     "department": "스포츠과학부",
     "category": "체육학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "noPublicResults"
   },
   {
     "university": "경기대학교",
@@ -2176,7 +1915,7 @@
     "department": "체육교육과",
     "category": "체육교육",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "noPublicResults"
   },
   {
     "university": "경남대학교",
@@ -2198,56 +1937,56 @@
     "department": "간호학과",
     "category": "간호학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경동대학교",
     "department": "건설시스템공학과",
     "category": "건설공학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경동대학교",
     "department": "건축공학과",
     "category": "건축공학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경동대학교",
     "department": "건축디자인학과",
     "category": "건축학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경동대학교",
     "department": "경영학과",
     "category": "경영학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경동대학교",
     "department": "경찰학과",
     "category": "경찰학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경동대학교",
     "department": "군사학과",
     "category": "군사학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경동대학교",
     "department": "디자인학과",
     "category": "디자인",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경동대학교",
@@ -2255,49 +1994,49 @@
     "department": "물리치료학과",
     "category": "물리치료학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경동대학교",
     "department": "보건행정학과",
     "category": "보건행정학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경동대학교",
     "department": "사회복지학과",
     "category": "사회복지학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경동대학교",
     "department": "소프트웨어융합보안학과",
     "category": "정보보안",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경동대학교",
     "department": "스포츠마케팅학과",
     "category": "체육학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경동대학교",
     "department": "외식사업학과",
     "category": "외식경영학",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경동대학교",
     "department": "유아교육과",
     "category": "유아교육",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경동대학교",
@@ -2305,7 +2044,7 @@
     "department": "응급구조학과",
     "category": "응급구조학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경동대학교",
@@ -2313,7 +2052,7 @@
     "department": "임상병리학과",
     "category": "임상병리학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경동대학교",
@@ -2321,14 +2060,14 @@
     "department": "작업치료학과",
     "category": "작업치료학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경동대학교",
     "department": "체육학과",
     "category": "체육학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경동대학교",
@@ -2336,7 +2075,7 @@
     "department": "치기공학과",
     "category": "치기공학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경동대학교",
@@ -2344,42 +2083,42 @@
     "department": "치위생학과",
     "category": "치위생학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경동대학교",
     "department": "컴퓨터공학과",
     "category": "컴퓨터공학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경동대학교",
     "department": "항공서비스학과",
     "category": "항공서비스학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경동대학교",
     "department": "행정학과",
     "category": "행정학",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경동대학교",
     "department": "호텔관광경영학과",
     "category": "호텔경영학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경동대학교",
     "department": "호텔조리학과",
     "category": "호텔경영학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "경북대학교",
@@ -2390,37 +2129,9 @@
   },
   {
     "university": "경북대학교",
-    "department": "IT 첨단자율학부",
-    "category": "자유전공",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경북대학교",
     "campus": "상주캠퍼스",
     "department": "건설방재공학과",
     "category": "토목공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경북대학교",
-    "department": "건축학부(건축공학전공)",
-    "category": "건축학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경북대학교",
-    "department": "건축학부(건축학전공)",
-    "category": "건축학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경북대학교",
-    "department": "고분자공학과",
-    "category": "고분자공학",
     "group": "가",
     "reason": "noPublicResults"
   },
@@ -2440,13 +2151,6 @@
   },
   {
     "university": "경북대학교",
-    "department": "금속재료공학과",
-    "category": "재료공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경북대학교",
     "campus": "상주캠퍼스",
     "department": "나노신소재공학과",
     "category": "나노공학",
@@ -2462,13 +2166,6 @@
   },
   {
     "university": "경북대학교",
-    "department": "농업생명과학대학 자율학부",
-    "category": "자유전공",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경북대학교",
     "campus": "상주캠퍼스",
     "department": "동물생명공학과",
     "category": "동물과학",
@@ -2480,20 +2177,13 @@
     "department": "디자인학과",
     "category": "디자인",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "noPublicResults"
   },
   {
     "university": "경북대학교",
     "department": "물리교육과",
     "category": "물리학",
     "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경북대학교",
-    "department": "물리학과",
-    "category": "물리학",
-    "group": "나",
     "reason": "noPublicResults"
   },
   {
@@ -2505,22 +2195,8 @@
   },
   {
     "university": "경북대학교",
-    "department": "바이오섬유소재학과",
-    "category": "섬유공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경북대학교",
     "department": "사회과학대학 자율학부",
     "category": "자유전공",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경북대학교",
-    "department": "산림과학·조경학부",
-    "category": "산림학",
     "group": "가",
     "reason": "noPublicResults"
   },
@@ -2534,31 +2210,10 @@
   },
   {
     "university": "경북대학교",
-    "department": "생명공학부",
-    "category": "생명공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경북대학교",
     "department": "생물교육과",
     "category": "생물학",
     "group": "가",
     "reason": "quotaUnpublished"
-  },
-  {
-    "university": "경북대학교",
-    "department": "생물학과",
-    "category": "생물학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경북대학교",
-    "department": "섬유시스템공학과",
-    "category": "섬유공학",
-    "group": "가",
-    "reason": "noPublicResults"
   },
   {
     "university": "경북대학교",
@@ -2578,20 +2233,6 @@
   },
   {
     "university": "경북대학교",
-    "department": "수학교육과",
-    "category": "수학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경북대학교",
-    "department": "스마트생물산업기계공학과",
-    "category": "기계공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경북대학교",
     "campus": "상주캠퍼스",
     "department": "스마트플랜트공학과",
     "category": "기계공학",
@@ -2600,22 +2241,8 @@
   },
   {
     "university": "경북대학교",
-    "department": "신소재공학과",
-    "category": "신소재공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경북대학교",
     "department": "심리학과",
     "category": "심리학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경북대학교",
-    "department": "에너지공학부",
-    "category": "에너지공학",
     "group": "가",
     "reason": "noPublicResults"
   },
@@ -2643,13 +2270,6 @@
   },
   {
     "university": "경북대학교",
-    "department": "응용화학공학부",
-    "category": "응용화학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경북대학교",
     "department": "인공지능시스템학과",
     "category": "인공지능",
     "group": "가",
@@ -2672,45 +2292,10 @@
   },
   {
     "university": "경북대학교",
-    "department": "자연과학대학 자율학부",
-    "category": "자유전공",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경북대학교",
-    "department": "전기공학과",
-    "category": "전기공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경북대학교",
-    "department": "전자공학부(인공지능전공)",
-    "category": "전자공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경북대학교",
     "campus": "상주캠퍼스",
     "department": "정밀기계공학과",
     "category": "기계공학",
     "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경북대학교",
-    "department": "지구시스템과학부",
-    "category": "지구과학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경북대학교",
-    "department": "첨단기술융합대학 자율학부2",
-    "category": "자유전공",
-    "group": "나",
     "reason": "noPublicResults"
   },
   {
@@ -2723,20 +2308,6 @@
   },
   {
     "university": "경북대학교",
-    "campus": "상주캠퍼스",
-    "department": "체육학부(체육학전공)",
-    "category": "체육학",
-    "group": "나",
-    "reason": "suneungWeightLow",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 53
-      }
-    ]
-  },
-  {
-    "university": "경북대학교",
     "department": "컴퓨터학부(첨단AI컴퓨팅전공)",
     "category": "컴퓨터공학",
     "group": "나",
@@ -2744,37 +2315,9 @@
   },
   {
     "university": "경북대학교",
-    "department": "토목공학과",
-    "category": "토목공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경북대학교",
-    "department": "통계학과",
-    "category": "통계학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경북대학교",
-    "department": "화학과",
-    "category": "화학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경북대학교",
     "department": "화학교육과",
     "category": "화학",
     "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경북대학교",
-    "department": "환경공학과",
-    "category": "환경공학",
-    "group": "나",
     "reason": "noPublicResults"
   },
   {
@@ -4262,20 +3805,6 @@
   },
   {
     "university": "경희대학교",
-    "department": "경영회계계열",
-    "category": "회계학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경희대학교",
-    "department": "경제학과",
-    "category": "경제학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경희대학교",
     "campus": "국제캠퍼스",
     "department": "골프산업학과",
     "category": "체육학",
@@ -4446,13 +3975,6 @@
   },
   {
     "university": "경희대학교",
-    "department": "약과학과",
-    "category": "제약학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경희대학교",
     "campus": "국제캠퍼스",
     "department": "연극영화학과 영화연출 및 제작",
     "category": "영화",
@@ -4569,13 +4091,6 @@
   },
   {
     "university": "경희대학교",
-    "department": "의상학과",
-    "category": "의류학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경희대학교",
     "campus": "국제캠퍼스",
     "department": "일본어학과",
     "category": "일어일문학",
@@ -4626,20 +4141,6 @@
   },
   {
     "university": "경희대학교",
-    "department": "정치외교학과",
-    "category": "정치학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경희대학교",
-    "department": "조리&푸드디자인학과",
-    "category": "조리학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경희대학교",
     "campus": "국제캠퍼스",
     "department": "중국어학과",
     "category": "중어중문학",
@@ -4648,25 +4149,11 @@
   },
   {
     "university": "경희대학교",
-    "department": "지리학과(인문)",
-    "category": "지리학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경희대학교",
     "campus": "국제캠퍼스",
     "department": "체육학과",
     "category": "체육학",
     "group": "나",
     "reason": "formulaUnsupported"
-  },
-  {
-    "university": "경희대학교",
-    "department": "치의예과",
-    "category": "치의학",
-    "group": "나",
-    "reason": "noPublicResults"
   },
   {
     "university": "경희대학교",
@@ -4728,13 +4215,6 @@
   },
   {
     "university": "경희대학교",
-    "department": "한의예과(자연)",
-    "category": "한의학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "경희대학교",
     "campus": "국제캠퍼스",
     "department": "화학공학과",
     "category": "화학공학",
@@ -4771,23 +4251,9 @@
   },
   {
     "university": "계명대학교",
-    "department": "건축학과(5년제)",
-    "category": "건축학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "계명대학교",
     "department": "경영학과(야)",
     "category": "경영학",
     "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "계명대학교",
-    "department": "공중보건학과",
-    "category": "보건학",
-    "group": "가",
     "reason": "noPublicResults"
   },
   {
@@ -4799,38 +4265,10 @@
   },
   {
     "university": "계명대학교",
-    "department": "교통공학과",
-    "category": "교통공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "계명대학교",
     "department": "기독교학과",
     "category": "신학",
     "group": "가",
     "reason": "quotaUnpublished"
-  },
-  {
-    "university": "계명대학교",
-    "department": "도시계획학과",
-    "category": "도시계획학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "계명대학교",
-    "department": "디지펜게임공학과",
-    "category": "게임공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "계명대학교",
-    "department": "로봇공학과",
-    "category": "로봇공학",
-    "group": "가",
-    "reason": "noPublicResults"
   },
   {
     "university": "계명대학교",
@@ -4848,31 +4286,10 @@
   },
   {
     "university": "계명대학교",
-    "department": "산업공학과",
-    "category": "산업공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "계명대학교",
     "department": "수학과",
     "category": "수학",
     "group": "다",
     "reason": "quotaUnpublished"
-  },
-  {
-    "university": "계명대학교",
-    "department": "식품가공학과",
-    "category": "식품학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "계명대학교",
-    "department": "신소재공학과",
-    "category": "신소재공학",
-    "group": "가",
-    "reason": "noPublicResults"
   },
   {
     "university": "계명대학교",
@@ -4883,13 +4300,6 @@
   },
   {
     "university": "계명대학교",
-    "department": "자동차공학과",
-    "category": "자동차공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "계명대학교",
     "department": "철학과",
     "category": "철학",
     "group": "가",
@@ -4897,31 +4307,10 @@
   },
   {
     "university": "계명대학교",
-    "department": "통계학과",
-    "category": "통계학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "계명대학교",
     "department": "피아노과",
     "category": "음악",
     "group": "다",
     "reason": "quotaUnpublished"
-  },
-  {
-    "university": "계명대학교",
-    "department": "혁신신약학과",
-    "category": "약학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "계명대학교",
-    "department": "환경공학과",
-    "category": "환경공학",
-    "group": "가",
-    "reason": "noPublicResults"
   },
   {
     "university": "고려대학교",
@@ -4951,7 +4340,7 @@
     "department": "국제스포츠학부",
     "category": "국제학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "고려대학교",
@@ -5289,23 +4678,6 @@
   },
   {
     "university": "고려대학교",
-    "department": "체육교육과",
-    "category": "체육교육",
-    "group": "가",
-    "reason": "suneungWeightLow",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 87
-      },
-      {
-        "year": 2025,
-        "cut70": 88.55
-      }
-    ]
-  },
-  {
-    "university": "고려대학교",
     "campus": "세종캠퍼스",
     "department": "컴퓨터소프트웨어학과",
     "category": "컴퓨터공학",
@@ -5357,14 +4729,14 @@
     "department": "기독교상담학과",
     "category": "신학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "고신대학교",
     "department": "미디어영상마케팅학과",
     "category": "영화",
     "group": "나",
-    "reason": "suneungWeightLow",
+    "reason": "formulaUnsupported",
     "percentileCuts": [
       {
         "year": 2026,
@@ -5377,14 +4749,14 @@
     "department": "바이오과학수사학과",
     "category": "생명과학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "고신대학교",
     "department": "사회복지학과",
     "category": "사회복지학",
     "group": "나",
-    "reason": "suneungWeightLow",
+    "reason": "formulaUnsupported",
     "percentileCuts": [
       {
         "year": 2026,
@@ -5397,7 +4769,7 @@
     "department": "시각디자인학과",
     "category": "시각디자인",
     "group": "나",
-    "reason": "suneungWeightLow",
+    "reason": "formulaUnsupported",
     "percentileCuts": [
       {
         "year": 2026,
@@ -5417,7 +4789,7 @@
     "department": "신학과",
     "category": "신학",
     "group": "나",
-    "reason": "suneungWeightLow",
+    "reason": "formulaUnsupported",
     "percentileCuts": [
       {
         "year": 2026,
@@ -5430,7 +4802,7 @@
     "department": "언어청각치료학과",
     "category": "언어치료학",
     "group": "나",
-    "reason": "suneungWeightLow",
+    "reason": "formulaUnsupported",
     "percentileCuts": [
       {
         "year": 2026,
@@ -5456,14 +4828,14 @@
     "department": "음악콘텐츠학과",
     "category": "문화콘텐츠학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "고신대학교",
     "department": "응급구조학과",
     "category": "응급구조학",
     "group": "나",
-    "reason": "suneungWeightLow",
+    "reason": "formulaUnsupported",
     "percentileCuts": [
       {
         "year": 2026,
@@ -5489,7 +4861,7 @@
     "department": "자율전공학부",
     "category": "자유전공",
     "group": "나",
-    "reason": "suneungWeightLow",
+    "reason": "formulaUnsupported",
     "percentileCuts": [
       {
         "year": 2026,
@@ -5509,7 +4881,7 @@
     "department": "재활치료학과",
     "category": "재활학",
     "group": "나",
-    "reason": "suneungWeightLow",
+    "reason": "formulaUnsupported",
     "percentileCuts": [
       {
         "year": 2026,
@@ -5522,7 +4894,7 @@
     "department": "한국어교육학과",
     "category": "한국어학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "공주교육대학교",
@@ -5539,143 +4911,87 @@
   },
   {
     "university": "광운대학교",
-    "department": "건축공학과",
-    "category": "건축공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "광운대학교",
-    "department": "반도체시스템공학부 반도체시스템공학전공",
-    "category": "반도체공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "광운대학교",
     "department": "스포츠융합과학과",
     "category": "체육학",
     "group": "다",
     "reason": "suneungWeightLow"
   },
   {
-    "university": "광운대학교",
-    "department": "전자재료공학과",
-    "category": "재료공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "광운대학교",
-    "department": "전자통신공학과",
-    "category": "전자공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "광운대학교",
-    "department": "컴퓨터정보공학부",
-    "category": "컴퓨터공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "광운대학교",
-    "department": "화학공학과",
-    "category": "화학공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "광운대학교",
-    "department": "화학과",
-    "category": "화학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "광운대학교",
-    "department": "환경공학과",
-    "category": "환경공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
     "university": "광주대학교",
     "department": "간호학과",
     "category": "간호학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "광주대학교",
     "department": "건축학과",
     "category": "건축학",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "광주대학교",
     "department": "공과대학",
     "category": "자유전공",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "광주대학교",
     "department": "글로벌콘텐츠학부",
     "category": "문화콘텐츠학",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "noPublicResults"
   },
   {
     "university": "광주대학교",
     "department": "보건복지대학",
     "category": "보건학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "광주대학교",
     "department": "보건행정학과",
     "category": "보건행정학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "광주대학교",
     "department": "유아교육과",
     "category": "유아교육",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "광주대학교",
     "department": "인문사회과학대학",
     "category": "인문학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "광주대학교",
     "department": "작업치료학과",
     "category": "작업치료학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "광주대학교",
     "department": "창의융합학부",
     "category": "자유전공",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "광주여자대학교",
     "department": "AI미디어콘텐츠학과",
     "category": "미디어학",
     "group": "나",
-    "reason": "suneungWeightLow",
+    "reason": "formulaUnsupported",
     "percentileCuts": [
       {
         "year": 2026,
@@ -5688,35 +5004,35 @@
     "department": "간호학과",
     "category": "간호학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "광주여자대학교",
     "department": "글로벌융합학부",
     "category": "자유전공",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "광주여자대학교",
     "department": "물리치료학과",
     "category": "물리치료학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "광주여자대학교",
     "department": "반려동물보건학과",
     "category": "반려동물학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "광주여자대학교",
     "department": "유아교육과",
     "category": "유아교육",
     "group": "가",
-    "reason": "suneungWeightLow",
+    "reason": "formulaUnsupported",
     "percentileCuts": [
       {
         "year": 2026,
@@ -5729,7 +5045,7 @@
     "department": "융합학부(통합선발)",
     "category": "자유전공",
     "group": "가",
-    "reason": "suneungWeightLow",
+    "reason": "formulaUnsupported",
     "percentileCuts": [
       {
         "year": 2026,
@@ -5742,7 +5058,7 @@
     "department": "자유전공학부",
     "category": "자유전공",
     "group": "나",
-    "reason": "suneungWeightLow",
+    "reason": "formulaUnsupported",
     "percentileCuts": [
       {
         "year": 2026,
@@ -5755,14 +5071,14 @@
     "department": "초등특수교육과",
     "category": "특수교육",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "광주여자대학교",
     "department": "치위생학과",
     "category": "치위생학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "국립경국대학교",
@@ -5826,7 +5142,7 @@
     "department": "가구리빙디자인학과",
     "category": "디자인",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "국립공주대학교",
@@ -5884,7 +5200,7 @@
     "department": "도자문화융합디자인학과",
     "category": "디자인",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "국립공주대학교",
@@ -5914,14 +5230,14 @@
     "department": "만화애니메이션학부",
     "category": "만화애니메이션",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "국립공주대학교",
     "department": "무용학과",
     "category": "무용",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "국립공주대학교",
@@ -5950,7 +5266,7 @@
     "department": "미술교육과",
     "category": "미술교육",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "국립공주대학교",
@@ -6031,13 +5347,6 @@
   },
   {
     "university": "국립공주대학교",
-    "department": "스포츠과학과",
-    "category": "체육학",
-    "group": "가",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "국립공주대학교",
     "campus": "예산캠퍼스",
     "department": "식물자원학과",
     "category": "식물과학",
@@ -6090,13 +5399,6 @@
     "category": "원예학",
     "group": "가",
     "reason": "quotaUnpublished"
-  },
-  {
-    "university": "국립공주대학교",
-    "department": "음악교육과",
-    "category": "음악교육",
-    "group": "가",
-    "reason": "suneungWeightLow"
   },
   {
     "university": "국립공주대학교",
@@ -6164,7 +5466,7 @@
     "department": "주얼리·금속디자인학과",
     "category": "디자인",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "국립공주대학교",
@@ -6193,7 +5495,7 @@
     "department": "체육교육과",
     "category": "체육교육",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "국립공주대학교",
@@ -6520,38 +5822,10 @@
   },
   {
     "university": "국립금오공과대학교",
-    "department": "광시스템공학과",
-    "category": "전자공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립금오공과대학교",
-    "department": "기계공학부",
-    "category": "기계공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립금오공과대학교",
-    "department": "기계공학부 스마트모빌리티전공",
-    "category": "기계공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립금오공과대학교",
     "department": "미래융합대학 자율전공학부",
     "category": "자유전공",
     "group": "나",
     "reason": "newUnit"
-  },
-  {
-    "university": "국립금오공과대학교",
-    "department": "바이오메디컬공학과",
-    "category": "바이오메디컬",
-    "group": "나",
-    "reason": "noPublicResults"
   },
   {
     "university": "국립금오공과대학교",
@@ -6562,34 +5836,6 @@
   },
   {
     "university": "국립금오공과대학교",
-    "department": "산업·빅데이터공학부",
-    "category": "산업공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립금오공과대학교",
-    "department": "자율전공학부",
-    "category": "자유전공",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립금오공과대학교",
-    "department": "재료공학부",
-    "category": "재료공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립금오공과대학교",
-    "department": "전자공학부",
-    "category": "전자공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립금오공과대학교",
     "department": "첨단융합대학 자율전공학부",
     "category": "자유전공",
     "group": "가",
@@ -6597,24 +5843,10 @@
   },
   {
     "university": "국립금오공과대학교",
-    "department": "컴퓨터공학부",
-    "category": "컴퓨터공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립금오공과대학교",
     "department": "컴퓨터공학부 인공지능공학전공",
     "category": "컴퓨터공학",
     "group": "가",
     "reason": "newUnit"
-  },
-  {
-    "university": "국립금오공과대학교",
-    "department": "화학소재공학부",
-    "category": "화학",
-    "group": "가",
-    "reason": "noPublicResults"
   },
   {
     "university": "국립금오공과대학교",
@@ -6629,20 +5861,6 @@
     "category": "정보보안",
     "group": "가",
     "reason": "newUnit"
-  },
-  {
-    "university": "국립목포대학교",
-    "department": "간호학과",
-    "category": "간호학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립목포대학교",
-    "department": "건축·토목·환경공학부",
-    "category": "건축학",
-    "group": "가",
-    "reason": "noPublicResults"
   },
   {
     "university": "국립목포대학교",
@@ -6667,27 +5885,6 @@
   },
   {
     "university": "국립목포대학교",
-    "department": "기계조선해양공학부",
-    "category": "기계공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립목포대학교",
-    "department": "도시계획 및 조경학부",
-    "category": "도시계획학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립목포대학교",
-    "department": "반도체공학과",
-    "category": "반도체공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립목포대학교",
     "department": "사회복지학과",
     "category": "사회복지학",
     "group": "다",
@@ -6697,28 +5894,6 @@
     "university": "국립목포대학교",
     "department": "수산생명의학과",
     "category": "수산생명의학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립목포대학교",
-    "department": "수학교육과",
-    "category": "수학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립목포대학교",
-    "campus": "담양캠퍼스",
-    "department": "스마트모빌리티학부",
-    "category": "스마트모빌리티",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립목포대학교",
-    "department": "식품·제약공학부",
-    "category": "식품학",
     "group": "다",
     "reason": "noPublicResults"
   },
@@ -6745,30 +5920,9 @@
   },
   {
     "university": "국립목포대학교",
-    "department": "약학과",
-    "category": "약학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립목포대학교",
-    "department": "에너지화학공학과",
-    "category": "에너지공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립목포대학교",
     "department": "영어교육과",
     "category": "영어영문학",
     "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립목포대학교",
-    "department": "원예산림학부",
-    "category": "원예학",
-    "group": "다",
     "reason": "noPublicResults"
   },
   {
@@ -6786,20 +5940,6 @@
     "reason": "noPublicResults"
   },
   {
-    "university": "국립목포대학교",
-    "department": "패션의류학과",
-    "category": "패션디자인",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립목포대학교",
-    "department": "환경교육과",
-    "category": "환경학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
     "university": "국립목포해양대학교",
     "department": "해군사관학부(남)",
     "category": "군사학",
@@ -6812,19 +5952,6 @@
     "category": "군사학",
     "group": "가",
     "reason": "noPublicResults"
-  },
-  {
-    "university": "국립목포해양대학교",
-    "department": "해양스포츠학과",
-    "category": "체육학",
-    "group": "가",
-    "reason": "suneungWeightLow",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 14
-      }
-    ]
   },
   {
     "university": "국립부경대학교",
@@ -6842,13 +5969,6 @@
   },
   {
     "university": "국립부경대학교",
-    "department": "건축공학과<4년>",
-    "category": "건축공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립부경대학교",
     "department": "건축학과<5년>",
     "category": "건축학",
     "group": "나",
@@ -6860,19 +5980,6 @@
     "category": "디자인",
     "group": "가",
     "reason": "suneungWeightLow"
-  },
-  {
-    "university": "국립부경대학교",
-    "department": "나노융합반도체공학부",
-    "category": "반도체공학",
-    "group": "나",
-    "reason": "newUnit",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 69
-      }
-    ]
   },
   {
     "university": "국립부경대학교",
@@ -6918,19 +6025,6 @@
   },
   {
     "university": "국립부경대학교",
-    "department": "전자정보통신공학부",
-    "category": "전자공학",
-    "group": "가",
-    "reason": "newUnit",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 71
-      }
-    ]
-  },
-  {
-    "university": "국립부경대학교",
     "department": "정치외교학과",
     "category": "정치학",
     "group": "나",
@@ -6959,13 +6053,6 @@
   },
   {
     "university": "국립부경대학교",
-    "department": "컴퓨터·인공지능공학부",
-    "category": "인공지능",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립부경대학교",
     "department": "토목공학과",
     "category": "토목공학",
     "group": "나",
@@ -6983,7 +6070,7 @@
     "department": "해양스포츠학과",
     "category": "체육학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "newUnit"
   },
   {
     "university": "국립부경대학교",
@@ -7369,19 +6456,6 @@
   },
   {
     "university": "국립한국교통대학교",
-    "department": "스포츠의학과",
-    "category": "체육학",
-    "group": "가",
-    "reason": "suneungWeightLow",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 40
-      }
-    ]
-  },
-  {
-    "university": "국립한국교통대학교",
     "campus": "증평캠퍼스",
     "department": "식품공학과",
     "category": "식품공학",
@@ -7398,87 +6472,10 @@
   },
   {
     "university": "국립한국해양대학교",
-    "department": "기계공학부 냉동공조공학전공",
-    "category": "냉동공조공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립한국해양대학교",
-    "department": "데이터사이언스전공",
-    "category": "데이터사이언스",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립한국해양대학교",
-    "department": "전자전기정보공학부 전자정보통신공학전공",
-    "category": "전자공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립한국해양대학교",
-    "department": "전자전기정보공학부 전파모빌리티융합공학전공",
-    "category": "정보통신공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립한국해양대학교",
-    "department": "조선해양시스템공학부",
-    "category": "조선공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립한국해양대학교",
-    "department": "항해융합학부",
-    "category": "항해융합",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립한국해양대학교",
-    "department": "해양건축공학과",
-    "category": "해양학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립한국해양대학교",
     "department": "해양경찰학부",
     "category": "해양학",
     "group": "가",
     "reason": "newUnit"
-  },
-  {
-    "university": "국립한국해양대학교",
-    "department": "해양공학과",
-    "category": "해양학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국립한국해양대학교",
-    "department": "해양스포츠과학과",
-    "category": "해양학",
-    "group": "가",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "국립한국해양대학교",
-    "department": "환경공학과",
-    "category": "환경공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국민대학교",
-    "department": "AI디자인학과",
-    "category": "디자인",
-    "group": "가",
-    "reason": "suneungWeightLow"
   },
   {
     "university": "국민대학교",
@@ -7498,13 +6495,6 @@
     "university": "국민대학교",
     "department": "KMU International Business school",
     "category": "경영학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국민대학교",
-    "department": "KMU International College",
-    "category": "자유전공",
     "group": "다",
     "reason": "noPublicResults"
   },
@@ -7549,20 +6539,6 @@
     "category": "경제학",
     "group": "다",
     "reason": "noPublicResults"
-  },
-  {
-    "university": "국민대학교",
-    "department": "공간디자인학과",
-    "category": "디자인",
-    "group": "가",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "국민대학교",
-    "department": "공업디자인학과",
-    "category": "디자인",
-    "group": "가",
-    "reason": "suneungWeightLow"
   },
   {
     "university": "국민대학교",
@@ -7755,13 +6731,6 @@
   },
   {
     "university": "국민대학교",
-    "department": "시각디자인학과",
-    "category": "시각디자인",
-    "group": "가",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "국민대학교",
     "department": "식품영양학과",
     "category": "식품영양학",
     "group": "다",
@@ -7800,14 +6769,7 @@
     "department": "연극전공",
     "category": "예술",
     "group": "다",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "국민대학교",
-    "department": "영상디자인학과",
-    "category": "영상학",
-    "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "국민대학교",
@@ -7821,7 +6783,7 @@
     "department": "영화전공",
     "category": "영화",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "국민대학교",
@@ -7832,23 +6794,9 @@
   },
   {
     "university": "국민대학교",
-    "department": "의상디자인학과",
-    "category": "패션디자인",
-    "group": "가",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "국민대학교",
     "department": "인공지능학부",
     "category": "인공지능",
     "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "국민대학교",
-    "department": "인문기술융합학부 미래융합전공(B)",
-    "category": "인문학",
-    "group": "나",
     "reason": "noPublicResults"
   },
   {
@@ -7864,13 +6812,6 @@
     "category": "자동차공학",
     "group": "다",
     "reason": "quotaUnpublished"
-  },
-  {
-    "university": "국민대학교",
-    "department": "자동차ㆍ운송디자인학과",
-    "category": "디자인",
-    "group": "가",
-    "reason": "suneungWeightLow"
   },
   {
     "university": "국민대학교",
@@ -8066,126 +7007,119 @@
     "department": "AI경영학과",
     "category": "인공지능",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "남부대학교",
     "department": "AI기계공학부",
     "category": "기계공학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "남부대학교",
     "department": "AI전기공학과",
     "category": "전기공학",
     "group": "나",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "남부대학교",
-    "department": "간호학과",
-    "category": "간호학",
-    "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "남부대학교",
     "department": "경찰행정학과",
     "category": "경찰학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "남부대학교",
     "department": "무도경호학과",
     "category": "체육학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "남부대학교",
     "department": "물리치료학과",
     "category": "물리치료학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "남부대학교",
     "department": "방사선학과",
     "category": "방사선학",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "남부대학교",
     "department": "사회복지학과",
     "category": "사회복지학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "남부대학교",
     "department": "스포츠레저학과",
     "category": "체육학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "남부대학교",
     "department": "식품영양학과",
     "category": "식품영양학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "남부대학교",
     "department": "유아교육과",
     "category": "유아교육",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "남부대학교",
     "department": "응급구조학과",
     "category": "응급구조학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "남부대학교",
     "department": "자유전공학부",
     "category": "자유전공",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "남부대학교",
     "department": "초등특수교육과",
     "category": "특수교육",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "남부대학교",
     "department": "한국어학과",
     "category": "한국어학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "남부대학교",
     "department": "향장미용학과",
     "category": "미용학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "남부대학교",
     "department": "호텔조리학과",
     "category": "호텔경영학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "남서울대학교",
@@ -8217,14 +7151,6 @@
   },
   {
     "university": "단국대학교",
-    "campus": "천안캠퍼스",
-    "department": "경영공학과",
-    "category": "경영학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "단국대학교",
     "department": "고분자시스템공학부 고분자공학전공",
     "category": "고분자공학",
     "group": "가",
@@ -8239,102 +7165,11 @@
   },
   {
     "university": "단국대학교",
-    "department": "과학교육과",
-    "category": "과학교육",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "단국대학교",
     "campus": "천안캠퍼스",
     "department": "글로벌한국어과",
     "category": "한국어학",
     "group": "가",
     "reason": "quotaUnpublished"
-  },
-  {
-    "university": "단국대학교",
-    "campus": "천안캠퍼스",
-    "department": "녹지조경학전공",
-    "category": "조경학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "단국대학교",
-    "campus": "천안캠퍼스",
-    "department": "동물생명공학전공",
-    "category": "동물과학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "단국대학교",
-    "department": "모바일시스템공학과",
-    "category": "모바일공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "단국대학교",
-    "campus": "천안캠퍼스",
-    "department": "물리학과",
-    "category": "물리학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "단국대학교",
-    "campus": "천안캠퍼스",
-    "department": "미생물학전공",
-    "category": "미생물학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "단국대학교",
-    "department": "사이버보안학과",
-    "category": "정보보안",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "단국대학교",
-    "campus": "천안캠퍼스",
-    "department": "생명과학전공",
-    "category": "생명과학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "단국대학교",
-    "department": "소프트웨어학과",
-    "category": "소프트웨어공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "단국대학교",
-    "department": "수학교육과",
-    "category": "수학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "단국대학교",
-    "campus": "천안캠퍼스",
-    "department": "식량생명공학전공",
-    "category": "농학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "단국대학교",
-    "campus": "천안캠퍼스",
-    "department": "식품영양학과",
-    "category": "식품영양학",
-    "group": "나",
-    "reason": "noPublicResults"
   },
   {
     "university": "단국대학교",
@@ -8349,14 +7184,6 @@
         "cut70": 96
       }
     ]
-  },
-  {
-    "university": "단국대학교",
-    "campus": "천안캠퍼스",
-    "department": "에너지공학과",
-    "category": "에너지공학",
-    "group": "가",
-    "reason": "noPublicResults"
   },
   {
     "university": "단국대학교",
@@ -8384,14 +7211,6 @@
   {
     "university": "단국대학교",
     "campus": "천안캠퍼스",
-    "department": "의생명시스템학전공",
-    "category": "의생명과학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "단국대학교",
-    "campus": "천안캠퍼스",
     "department": "의예과",
     "category": "의학",
     "group": "다",
@@ -8405,23 +7224,8 @@
   },
   {
     "university": "단국대학교",
-    "department": "인공지능학과",
-    "category": "인공지능",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "단국대학교",
     "department": "인프라건설공학과",
     "category": "토목공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "단국대학교",
-    "campus": "천안캠퍼스",
-    "department": "임상병리학과",
-    "category": "임상병리학",
     "group": "가",
     "reason": "noPublicResults"
   },
@@ -8434,25 +7238,9 @@
   },
   {
     "university": "단국대학교",
-    "campus": "천안캠퍼스",
-    "department": "제약공학과",
-    "category": "제약학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "단국대학교",
     "department": "체육교육과",
     "category": "체육교육",
     "group": "다",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "단국대학교",
-    "campus": "천안캠퍼스",
-    "department": "치위생학과",
-    "category": "치위생학",
-    "group": "나",
     "reason": "noPublicResults"
   },
   {
@@ -8468,14 +7256,6 @@
         "cut70": 96
       }
     ]
-  },
-  {
-    "university": "단국대학교",
-    "campus": "천안캠퍼스",
-    "department": "코스메디컬소재학과",
-    "category": "화장품학",
-    "group": "가",
-    "reason": "noPublicResults"
   },
   {
     "university": "단국대학교",
@@ -8518,14 +7298,6 @@
     "department": "화학공학과",
     "category": "화학공학",
     "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "단국대학교",
-    "campus": "천안캠퍼스",
-    "department": "화학과",
-    "category": "화학",
-    "group": "나",
     "reason": "noPublicResults"
   },
   {
@@ -8695,27 +7467,6 @@
     "reason": "formulaUnsupported"
   },
   {
-    "university": "대구교육대학교",
-    "department": "초등교육과",
-    "category": "초등교육",
-    "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "대구대학교",
-    "department": "IT·공과계열",
-    "category": "컴퓨터공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "대구대학교",
-    "department": "간호학과",
-    "category": "간호학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
     "university": "대구대학교",
     "department": "건축공학과",
     "category": "건축공학",
@@ -8829,13 +7580,6 @@
   },
   {
     "university": "대구대학교",
-    "department": "물리치료학과",
-    "category": "물리치료학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "대구대학교",
     "department": "미디어커뮤니케이션학부",
     "category": "미디어학",
     "group": "나",
@@ -8847,13 +7591,6 @@
     "category": "반려동물학",
     "group": "나",
     "reason": "quotaUnpublished"
-  },
-  {
-    "university": "대구대학교",
-    "department": "보건바이오계열",
-    "category": "보건학",
-    "group": "다",
-    "reason": "noPublicResults"
   },
   {
     "university": "대구대학교",
@@ -9046,13 +7783,6 @@
   },
   {
     "university": "대구대학교",
-    "department": "재활과학계열",
-    "category": "재활학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "대구대학교",
     "department": "재활상담심리치료학과",
     "category": "재활학",
     "group": "다",
@@ -9216,7 +7946,7 @@
     "department": "신학과",
     "category": "신학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "대전대학교",
@@ -9378,13 +8108,6 @@
     "category": "패션디자인",
     "group": "다",
     "reason": "quotaUnpublished"
-  },
-  {
-    "university": "대전대학교",
-    "department": "한의예과",
-    "category": "한의학",
-    "group": "가",
-    "reason": "noPublicResults"
   },
   {
     "university": "대전대학교",
@@ -9675,74 +8398,9 @@
   },
   {
     "university": "동국대학교",
-    "department": "문화유산학과",
-    "category": "고고학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "동국대학교",
-    "department": "미술학부 조소전공",
-    "category": "미술",
-    "group": "나",
-    "reason": "suneungWeightLow",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 49
-      }
-    ]
-  },
-  {
-    "university": "동국대학교",
-    "department": "산업시스템공학과",
-    "category": "산업공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "동국대학교",
-    "campus": "바이오메디캠퍼스",
-    "department": "생명과학과",
-    "category": "생명과학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "동국대학교",
     "department": "수학교육과",
     "category": "수학",
     "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "동국대학교",
-    "department": "시스템반도체학부",
-    "category": "반도체공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "동국대학교",
-    "campus": "바이오메디캠퍼스",
-    "department": "식품바이오융합공학과",
-    "category": "식품공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "동국대학교",
-    "campus": "바이오메디캠퍼스",
-    "department": "약학과",
-    "category": "약학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "동국대학교",
-    "department": "에너지신소재공학과",
-    "category": "신소재공학",
-    "group": "가",
     "reason": "noPublicResults"
   },
   {
@@ -9769,29 +8427,6 @@
   },
   {
     "university": "동국대학교",
-    "campus": "바이오메디캠퍼스",
-    "department": "융합환경과학과",
-    "category": "환경학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "동국대학교",
-    "department": "의료인공지능공학과",
-    "category": "의공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "동국대학교",
-    "campus": "바이오메디캠퍼스",
-    "department": "의생명공학과",
-    "category": "의생명공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "동국대학교",
     "campus": "WISE캠퍼스(경주)",
     "department": "의예과",
     "category": "의학",
@@ -9808,37 +8443,10 @@
   },
   {
     "university": "동국대학교",
-    "department": "전자전기공학부",
-    "category": "전기전자공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "동국대학교",
-    "department": "정보통신공학과",
-    "category": "정보통신공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "동국대학교",
     "department": "지리교육과",
     "category": "지리학",
     "group": "다",
     "reason": "noPublicResults"
-  },
-  {
-    "university": "동국대학교",
-    "department": "체육교육과",
-    "category": "체육교육",
-    "group": "가",
-    "reason": "suneungWeightLow",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 63
-      }
-    ]
   },
   {
     "university": "동국대학교",
@@ -10175,252 +8783,238 @@
     "department": "AI미디어콘텐츠학과",
     "category": "미디어학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "AI보안학과",
     "category": "정보보안",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "간호학과",
     "category": "간호학",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "건축학과",
     "category": "건축학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "경찰행정학과",
     "category": "경찰학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "공연예술무용학과",
     "category": "예술",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "국제학부",
     "category": "국제학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "동신대학교",
     "department": "국제한국어학과",
     "category": "국제학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "군사학과",
     "category": "군사학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "도시계획학과",
     "category": "도시계획학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "물리치료학과",
     "category": "물리치료학",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "뮤지컬·실용음악학과",
     "category": "뮤지컬",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "미래에너지기술학부",
     "category": "에너지공학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "반려동물학과",
     "category": "반려동물학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "방사선학과",
     "category": "방사선학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "보건행정학과",
     "category": "보건행정학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "뷰티미용학과",
     "category": "뷰티학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "사회복지학과",
     "category": "사회복지학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "산림조경학과",
     "category": "산림학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "상담심리학과",
     "category": "상담학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "생활체육학과",
     "category": "체육학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "소방안전학과",
     "category": "소방학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "스포츠의학과",
     "category": "체육학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "식품영양학과",
     "category": "식품영양학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "안경광학과",
     "category": "안경광학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "언어치료학과",
     "category": "언어치료학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "유아교육학과",
     "category": "유아교육",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "응급구조학과",
     "category": "응급구조학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "자유전공학부",
     "category": "자유전공",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "작업치료학과",
     "category": "작업치료학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "전기공학과",
     "category": "전기공학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "태권도학과",
     "category": "태권도",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "토목환경공학과",
     "category": "토목공학",
     "group": "다",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "동신대학교",
-    "department": "한의예과",
-    "category": "한의학",
-    "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동신대학교",
     "department": "호텔관광경영학과",
     "category": "호텔경영학",
     "group": "다",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "동아대학교",
-    "department": "융합생명공학과",
-    "category": "생명공학",
-    "group": "가",
-    "reason": "noPublicResults"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동아대학교",
@@ -10589,689 +9183,490 @@
     "department": "AI다문화상담학과",
     "category": "인공지능",
     "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "동의대학교",
-    "department": "간호학과",
-    "category": "간호학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 69
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "건축공학과",
     "category": "건축공학",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "건축학과(5년제)",
     "category": "건축학",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "경기지도학과",
     "category": "체육학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "경영정보학과",
     "category": "경영학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "경영학과",
     "category": "경영학",
     "group": "다",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "동의대학교",
-    "department": "경찰행정학과",
-    "category": "경찰학",
-    "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "공과대학자유전공학부(자유전공:유형Ⅱ)",
     "category": "자유전공",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "광고홍보학과",
     "category": "광고홍보학",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "국어국문학과",
     "category": "국어국문학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "국제관광경영학과",
     "category": "국제학",
     "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 47
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "금융경영학과",
     "category": "경영학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "기계공학과",
     "category": "기계공학",
     "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 52
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "도시공학과",
     "category": "도시공학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "디자인조형학과",
     "category": "디자인",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "디지털융합학과",
     "category": "자유전공",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "디지털콘텐츠학과",
     "category": "디지털콘텐츠",
     "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 56
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "라이프복지학과",
     "category": "사회복지학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "레저스포츠학과",
     "category": "체육학",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "로봇공학과",
     "category": "로봇공학",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "무역학과",
     "category": "무역학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "문헌정보학과",
     "category": "문헌정보학",
     "group": "가",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "동의대학교",
-    "department": "물리치료학과",
-    "category": "물리치료학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 64
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "미디어커뮤니케이션학과",
     "category": "미디어학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "미래모빌리티학과",
     "category": "자동차공학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "바이오의약학과",
     "category": "약학",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "방사선학과",
     "category": "방사선학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "법학과",
     "category": "법학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "부동산자산경영학과",
     "category": "부동산학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "사회복지학과",
     "category": "사회복지학",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "산업경영빅데이터공학과",
     "category": "산업공학",
     "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 53
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "상경대학자유전공학부(자유전공:유형Ⅱ)",
     "category": "경영학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "소방방재행정학과",
     "category": "소방학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "소프트웨어융합대학(자유전공:유형Ⅱ)",
     "category": "컴퓨터공학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "스마트창업경영학과",
     "category": "경영학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "스마트항만물류학과",
     "category": "물류학",
     "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 53
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "스마트호스피탈리티학과",
     "category": "호텔경영학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "시니어스포츠지도학과",
     "category": "체육학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "식품공학과",
     "category": "식품공학",
     "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 48
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "식품영양학과",
     "category": "식품영양학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "신소재공학과",
     "category": "신소재공학",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "심리학과",
     "category": "심리학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "아동학과",
     "category": "아동학",
     "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 42
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "영어영문학과",
     "category": "영어영문학",
     "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 54
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "영화학과",
     "category": "영화",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "외식경영학과",
     "category": "외식경영학",
     "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 41
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "유아교육과",
     "category": "유아교육",
     "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 55
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "유통물류학과",
     "category": "물류학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "응급구조학과",
     "category": "응급구조학",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "의료경영학과",
     "category": "의료경영학",
     "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 55
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "의생명공학과",
     "category": "의생명공학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "인문사회과학대학자유전공학부(자유전공:유형Ⅱ)",
     "category": "자유전공",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "일본학과",
     "category": "일본학",
     "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "동의대학교",
-    "department": "임상병리학과",
-    "category": "임상병리학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 61
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "자동차공학과",
     "category": "자동차공학",
     "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 58
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "자유전공(자유전공:유형Ⅰ)",
     "category": "자유전공",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "재무부동산학과",
     "category": "부동산학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "전기공학과",
     "category": "전기공학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "전자공학과",
     "category": "전자공학",
     "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 55
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "조선해양공학과",
     "category": "조선공학",
     "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 53
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "중어중국학과",
     "category": "중어중문학",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "창업투자경영학과",
     "category": "경영학",
     "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 52
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "첨단에너지공학과",
     "category": "에너지공학",
     "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 56
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "체육학과",
     "category": "체육학",
     "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "동의대학교",
-    "department": "치위생학과",
-    "category": "치위생학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 63
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "태권도학과",
     "category": "태권도",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "토목공학과",
     "category": "토목공학",
     "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 54
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "패션디자인학과",
     "category": "패션디자인",
     "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 55
-      }
-    ]
-  },
-  {
-    "university": "동의대학교",
-    "department": "한의예과(수학 미적분/기하 응시자)",
-    "category": "한의학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 95
-      }
-    ]
-  },
-  {
-    "university": "동의대학교",
-    "department": "한의예과(수학 확률과통계 응시자)",
-    "category": "한의학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 96
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "행정학과",
     "category": "행정학",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "호텔·컨벤션경영학과",
     "category": "호텔경영학",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "화장품공학과",
     "category": "화장품학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "화학공학과",
     "category": "화학공학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "환경공학과",
     "category": "환경공학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "동의대학교",
     "department": "회계학과",
     "category": "회계학",
     "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 54
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "명지대학교",
@@ -11682,7 +10077,7 @@
     "department": "사회복지학과",
     "category": "사회복지학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "배재대학교",
@@ -11963,19 +10358,6 @@
     "category": "컴퓨터공학",
     "group": "나",
     "reason": "newUnit"
-  },
-  {
-    "university": "백석대학교",
-    "department": "관광학부(항공서비스)",
-    "category": "관광학",
-    "group": "나",
-    "reason": "suneungWeightLow",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 64
-      }
-    ]
   },
   {
     "university": "백석대학교",
@@ -12770,20 +11152,6 @@
   },
   {
     "university": "삼육대학교",
-    "department": "간호학과",
-    "category": "간호학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "삼육대학교",
-    "department": "건축학과(5년제)",
-    "category": "건축학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "삼육대학교",
     "department": "경영학과",
     "category": "경영학",
     "group": "가",
@@ -12798,30 +11166,9 @@
   },
   {
     "university": "삼육대학교",
-    "department": "데이터클라우드공학과",
-    "category": "데이터사이언스",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "삼육대학교",
     "department": "동물자원과학과",
     "category": "동물과학",
     "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "삼육대학교",
-    "department": "물리치료학과",
-    "category": "물리치료학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "삼육대학교",
-    "department": "미래융합자유전공학부",
-    "category": "자유전공",
-    "group": "나",
     "reason": "noPublicResults"
   },
   {
@@ -12888,20 +11235,6 @@
   },
   {
     "university": "삼육대학교",
-    "department": "체육학과",
-    "category": "체육학",
-    "group": "가",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "삼육대학교",
-    "department": "컴퓨터공학부",
-    "category": "컴퓨터공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "삼육대학교",
     "department": "항공관광외국어학부",
     "category": "항공서비스학",
     "group": "다",
@@ -12934,27 +11267,6 @@
     "campus": "천안캠퍼스",
     "department": "AI반도체공학과",
     "category": "반도체공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "상명대학교",
-    "department": "SW융합학부 게임전공",
-    "category": "게임공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "상명대학교",
-    "department": "SW융합학부 전기공학전공",
-    "category": "전기공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "상명대학교",
-    "department": "SW융합학부 컴퓨터과학전공",
-    "category": "컴퓨터공학",
     "group": "나",
     "reason": "noPublicResults"
   },
@@ -13007,37 +11319,9 @@
   },
   {
     "university": "상명대학교",
-    "department": "생명화학공학부 생명공학전공",
-    "category": "생명공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "상명대학교",
-    "department": "생명화학공학부 화공신소재전공",
-    "category": "화학공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "상명대학교",
-    "department": "생명화학공학부 화학에너지공학전공",
-    "category": "화학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "상명대학교",
     "campus": "천안캠퍼스",
     "department": "소프트웨어학과",
     "category": "소프트웨어공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "상명대학교",
-    "department": "수학교육과",
-    "category": "수학",
     "group": "나",
     "reason": "noPublicResults"
   },
@@ -13051,13 +11335,6 @@
   },
   {
     "university": "상명대학교",
-    "department": "식품영양학전공",
-    "category": "식품영양학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "상명대학교",
     "department": "융합경영학과",
     "category": "융합경영",
     "group": "나",
@@ -13065,22 +11342,8 @@
   },
   {
     "university": "상명대학교",
-    "department": "의류학과",
-    "category": "의류학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "상명대학교",
     "campus": "천안캠퍼스",
     "department": "자유전공(공학계열)",
-    "category": "자유전공",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "상명대학교",
-    "department": "자유전공(이공계열)",
     "category": "자유전공",
     "group": "나",
     "reason": "noPublicResults"
@@ -13106,20 +11369,6 @@
     "campus": "천안캠퍼스",
     "department": "정보통신공학과",
     "category": "정보통신공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "상명대학교",
-    "department": "지능·데이터융합학부 데이터과학전공",
-    "category": "데이터사이언스",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "상명대학교",
-    "department": "지능·데이터융합학부 휴먼AI공학전공",
-    "category": "인공지능",
     "group": "나",
     "reason": "noPublicResults"
   },
@@ -13321,21 +11570,7 @@
   },
   {
     "university": "서울과학기술대학교",
-    "department": "산업공학부(ITM전공)_자연",
-    "category": "산업공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "서울과학기술대학교",
     "department": "산업공학부(산업정보시스템전공)_인문",
-    "category": "산업공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "서울과학기술대학교",
-    "department": "산업공학부(산업정보시스템전공)_자연",
     "category": "산업공학",
     "group": "가",
     "reason": "noPublicResults"
@@ -13372,13 +11607,6 @@
     "university": "서울대학교",
     "department": "디자인과",
     "category": "디자인",
-    "group": "나",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "서울대학교",
-    "department": "음악학과",
-    "category": "음악",
     "group": "나",
     "reason": "suneungWeightLow"
   },
@@ -13464,7 +11692,7 @@
     "department": "스포츠과학과",
     "category": "체육학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "서울시립대학교",
@@ -13542,41 +11770,6 @@
     "category": "인공지능",
     "group": "가",
     "reason": "newUnit"
-  },
-  {
-    "university": "서울여자대학교",
-    "department": "공예_컬렉터블디자인전공",
-    "category": "디자인",
-    "group": "가",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "서울여자대학교",
-    "department": "산업디자인학과",
-    "category": "산업디자인",
-    "group": "가",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "서울여자대학교",
-    "department": "수학과",
-    "category": "수학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "서울여자대학교",
-    "department": "스포츠운동과학과",
-    "category": "체육학",
-    "group": "나",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "서울여자대학교",
-    "department": "시각디자인전공",
-    "category": "시각디자인",
-    "group": "나",
-    "reason": "suneungWeightLow"
   },
   {
     "university": "서원대학교",
@@ -13758,7 +11951,7 @@
     "department": "음악교육과",
     "category": "음악교육",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "서원대학교",
@@ -13786,7 +11979,7 @@
     "department": "체육교육과",
     "category": "체육교육",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "noPublicResults"
   },
   {
     "university": "서원대학교",
@@ -14017,7 +12210,7 @@
     "department": "체육교육과",
     "category": "체육교육",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "noPublicResults"
   },
   {
     "university": "성결대학교",
@@ -14067,7 +12260,7 @@
     "department": "건설환경공학부(전공예약)",
     "category": "건설공학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "성균관대학교",
@@ -14084,52 +12277,32 @@
   },
   {
     "university": "성균관대학교",
-    "department": "글로벌경영학과",
-    "category": "경영학",
-    "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 97
-      }
-    ]
-  },
-  {
-    "university": "성균관대학교",
-    "department": "글로벌경제학과",
-    "category": "경제학",
-    "group": "다",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "성균관대학교",
     "campus": "자연과학캠퍼스",
     "department": "글로벌바이오메디컬공학과",
     "category": "바이오메디컬",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "성균관대학교",
     "department": "디자인학과",
     "category": "디자인",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "noPublicResults"
   },
   {
     "university": "성균관대학교",
     "department": "미술학과 동양화",
     "category": "미술",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "noPublicResults"
   },
   {
     "university": "성균관대학교",
     "department": "미술학과 서양화",
     "category": "미술",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "noPublicResults"
   },
   {
     "university": "성균관대학교",
@@ -14142,51 +12315,10 @@
   {
     "university": "성균관대학교",
     "campus": "자연과학캠퍼스",
-    "department": "반도체융합공학과",
-    "category": "반도체공학",
-    "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 97
-      }
-    ]
-  },
-  {
-    "university": "성균관대학교",
-    "campus": "자연과학캠퍼스",
-    "department": "배터리학과",
-    "category": "배터리공학",
-    "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 96
-      }
-    ]
-  },
-  {
-    "university": "성균관대학교",
-    "department": "사회과학계열",
-    "category": "자유전공",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 93
-      }
-    ]
-  },
-  {
-    "university": "성균관대학교",
-    "campus": "자연과학캠퍼스",
     "department": "스포츠과학과",
     "category": "체육학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "noPublicResults"
   },
   {
     "university": "성균관대학교",
@@ -14205,24 +12337,10 @@
   {
     "university": "성균관대학교",
     "campus": "자연과학캠퍼스",
-    "department": "양자정보공학과",
-    "category": "정보통신공학",
-    "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 93
-      }
-    ]
-  },
-  {
-    "university": "성균관대학교",
-    "campus": "자연과학캠퍼스",
     "department": "에너지학과",
     "category": "에너지공학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "성균관대학교",
@@ -14241,24 +12359,10 @@
   {
     "university": "성균관대학교",
     "campus": "자연과학캠퍼스",
-    "department": "의예과",
-    "category": "의학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 99
-      }
-    ]
-  },
-  {
-    "university": "성균관대학교",
-    "campus": "자연과학캠퍼스",
     "department": "인공지능학과",
     "category": "인공지능",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "newUnit"
   },
   {
     "university": "성균관대학교",
@@ -14279,7 +12383,7 @@
     "department": "자유전공계열",
     "category": "자유전공",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "noPublicResults"
   },
   {
     "university": "성균관대학교",
@@ -14303,19 +12407,6 @@
     "category": "인공지능",
     "group": "가",
     "reason": "formulaUnsupported"
-  },
-  {
-    "university": "성신여자대학교",
-    "department": "디자인과",
-    "category": "디자인",
-    "group": "다",
-    "reason": "suneungWeightLow",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 58
-      }
-    ]
   },
   {
     "university": "성신여자대학교",
@@ -14380,32 +12471,6 @@
   },
   {
     "university": "성신여자대학교",
-    "department": "스포츠과학부(스포츠레저전공)",
-    "category": "체육학",
-    "group": "가",
-    "reason": "suneungWeightLow",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 51
-      }
-    ]
-  },
-  {
-    "university": "성신여자대학교",
-    "department": "스포츠과학부(운동재활전공)",
-    "category": "체육학",
-    "group": "가",
-    "reason": "suneungWeightLow",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 59
-      }
-    ]
-  },
-  {
-    "university": "성신여자대학교",
     "department": "융합AI반도체공학과",
     "category": "반도체공학",
     "group": "가",
@@ -14456,7 +12521,7 @@
     "department": "AI컴퓨터학부",
     "category": "인공지능",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "세명대학교",
@@ -14470,166 +12535,84 @@
     "department": "건축학과",
     "category": "건축학",
     "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "세명대학교",
-    "department": "경영학과",
-    "category": "경영학",
-    "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "세명대학교",
-    "department": "경찰학과",
-    "category": "경찰학",
-    "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "세명대학교",
     "department": "광고홍보학과",
     "category": "광고홍보학",
     "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "세명대학교",
-    "department": "동물보건학과",
-    "category": "동물보건학",
-    "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "세명대학교",
     "department": "미디어콘텐츠창작학과",
     "category": "미디어학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "세명대학교",
     "department": "바이오식품영양학부",
     "category": "식품공학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "세명대학교",
     "department": "바이오제약산업학부",
     "category": "제약학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "세명대학교",
     "department": "바이오코스메틱학과",
     "category": "화장품학",
     "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "세명대학교",
-    "department": "반려동물산업학과",
-    "category": "반려동물학",
-    "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "세명대학교",
     "department": "법학과",
     "category": "법학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "세명대학교",
     "department": "보건안전공학과",
     "category": "보건안전학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "세명대학교",
     "department": "부동산지적학과",
     "category": "부동산학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "세명대학교",
     "department": "뷰티케어학과",
     "category": "뷰티학",
     "group": "다",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "세명대학교",
-    "department": "사회복지학과",
-    "category": "사회복지학",
-    "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "세명대학교",
-    "department": "상담심리학과",
-    "category": "상담학",
-    "group": "다",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "세명대학교",
-    "department": "소방방재학과",
-    "category": "소방학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 59
-      }
-    ]
-  },
-  {
-    "university": "세명대학교",
-    "department": "스마트IT학부",
-    "category": "스마트IT",
-    "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "세명대학교",
     "department": "실내디자인학과",
     "category": "디자인",
     "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "세명대학교",
-    "department": "아트&산업디자인학과",
-    "category": "디자인",
-    "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "세명대학교",
-    "department": "영화웹툰애니메이션학과",
-    "category": "영화",
-    "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "세명대학교",
     "department": "외국어학부",
     "category": "외국어",
     "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 54
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "세명대학교",
@@ -14640,38 +12623,17 @@
   },
   {
     "university": "세명대학교",
-    "department": "자율전공학부",
-    "category": "자유전공",
-    "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "세명대학교",
     "department": "작업치료학과",
     "category": "작업치료학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "세명대학교",
     "department": "재난안전학과",
     "category": "재난안전학",
     "group": "다",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "세명대학교",
-    "department": "전기전자공학과",
-    "category": "전기전자공학",
-    "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "세명대학교",
-    "department": "패션디자인학과",
-    "category": "패션디자인",
-    "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "세명대학교",
@@ -14691,28 +12653,21 @@
     "department": "항공서비스학과",
     "category": "항공서비스학",
     "group": "나",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "세명대학교",
     "department": "호텔경영학과",
     "category": "호텔경영학",
     "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "세명대학교",
     "department": "회계세무금융학과",
     "category": "금융학",
     "group": "다",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "세종대학교",
-    "department": "AI로봇학과",
-    "category": "로봇공학",
-    "group": "가",
-    "reason": "noPublicResults"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "세종대학교",
@@ -14835,13 +12790,6 @@
   },
   {
     "university": "세종대학교",
-    "department": "양자지능정보학과",
-    "category": "물리학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "세종대학교",
     "department": "에너지자원공학과",
     "category": "에너지공학",
     "group": "가",
@@ -14866,28 +12814,7 @@
     "department": "음악과",
     "category": "음악",
     "group": "나",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "세종대학교",
-    "department": "인공지능데이터사이언스학과",
-    "category": "인공지능",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "세종대학교",
-    "department": "인문사회계열",
-    "category": "인문학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "세종대학교",
-    "department": "자유전공학부",
-    "category": "자유전공",
-    "group": "다",
-    "reason": "noPublicResults"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "세종대학교",
@@ -14901,20 +12828,13 @@
     "department": "체육학과",
     "category": "체육학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "세종대학교",
     "department": "컴퓨터공학과",
     "category": "컴퓨터공학",
     "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "세종대학교",
-    "department": "콘텐츠소프트웨어학과",
-    "category": "컴퓨터공학",
-    "group": "다",
     "reason": "noPublicResults"
   },
   {
@@ -14950,7 +12870,7 @@
     "department": "AI융합콘텐츠학부",
     "category": "인공지능",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "세한대학교",
@@ -14958,14 +12878,14 @@
     "department": "간호학과",
     "category": "간호학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "세한대학교",
     "department": "공공안전학부",
     "category": "공공안전",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "세한대학교",
@@ -14973,7 +12893,7 @@
     "department": "글로벌복지한국어학과",
     "category": "사회복지학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "세한대학교",
@@ -14981,7 +12901,7 @@
     "department": "글로벌스포츠복지학부",
     "category": "사회복지학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "세한대학교",
@@ -14989,7 +12909,7 @@
     "department": "기술교육과",
     "category": "기술교육",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "세한대학교",
@@ -14997,14 +12917,14 @@
     "department": "물리치료학과",
     "category": "물리치료학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "세한대학교",
     "department": "사회문화복지학부",
     "category": "사회복지학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "세한대학교",
@@ -15012,7 +12932,7 @@
     "department": "유아교육과",
     "category": "유아교육",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "세한대학교",
@@ -15020,28 +12940,28 @@
     "department": "특수교육과",
     "category": "특수교육",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "세한대학교",
     "department": "항공서비스학과",
     "category": "항공서비스학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "세한대학교",
     "department": "항공운항학과",
     "category": "항공공학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "세한대학교",
     "department": "항공정비학과",
     "category": "항공공학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "송원대학교",
@@ -15178,31 +13098,10 @@
   },
   {
     "university": "수원대학교",
-    "department": "간호학과",
-    "category": "간호학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "수원대학교",
-    "department": "건설환경에너지공학부",
-    "category": "건설공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "수원대학교",
     "department": "건축학과",
     "category": "건축학",
     "group": "나",
     "reason": "newUnit"
-  },
-  {
-    "university": "수원대학교",
-    "department": "기계공학부",
-    "category": "기계공학",
-    "group": "나",
-    "reason": "noPublicResults"
   },
   {
     "university": "수원대학교",
@@ -15213,66 +13112,10 @@
   },
   {
     "university": "수원대학교",
-    "department": "바이오공학과",
-    "category": "바이오공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "수원대학교",
-    "department": "반도체공학과",
-    "category": "반도체공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "수원대학교",
     "department": "소방재난공학과",
     "category": "소방학",
     "group": "나",
     "reason": "newUnit"
-  },
-  {
-    "university": "수원대학교",
-    "department": "식품영양학과",
-    "category": "식품영양학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "수원대학교",
-    "department": "아동가족복지학과",
-    "category": "아동학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "수원대학교",
-    "department": "의류학과",
-    "category": "의류학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "수원대학교",
-    "department": "자유전공학부",
-    "category": "자유전공",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "수원대학교",
-    "department": "전기전자공학부",
-    "category": "전기전자공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "수원대학교",
-    "department": "화학공학·신소재공학부",
-    "category": "화학공학",
-    "group": "나",
-    "reason": "noPublicResults"
   },
   {
     "university": "숙명여자대학교",
@@ -15307,7 +13150,7 @@
     "department": "산업디자인과",
     "category": "산업디자인",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "noPublicResults"
   },
   {
     "university": "숙명여자대학교",
@@ -15328,7 +13171,7 @@
     "department": "시각·영상디자인과",
     "category": "시각디자인",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "noPublicResults"
   },
   {
     "university": "숙명여자대학교",
@@ -15384,7 +13227,7 @@
     "department": "체육교육과",
     "category": "체육교육",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "noPublicResults"
   },
   {
     "university": "숙명여자대학교",
@@ -15419,7 +13262,7 @@
     "department": "환경디자인과",
     "category": "디자인",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "noPublicResults"
   },
   {
     "university": "순천향대학교",
@@ -15427,34 +13270,6 @@
     "category": "게임공학",
     "group": "다",
     "reason": "newUnit"
-  },
-  {
-    "university": "순천향대학교",
-    "department": "간호학과",
-    "category": "간호학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "순천향대학교",
-    "department": "기계공학과",
-    "category": "기계공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "순천향대학교",
-    "department": "나노화학공학과",
-    "category": "화학공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "순천향대학교",
-    "department": "디스플레이신소재공학과",
-    "category": "디스플레이공학",
-    "group": "다",
-    "reason": "noPublicResults"
   },
   {
     "university": "순천향대학교",
@@ -15472,24 +13287,10 @@
   },
   {
     "university": "순천향대학교",
-    "department": "식품영양학과",
-    "category": "식품영양학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "순천향대학교",
     "department": "에너지공학부",
     "category": "에너지공학",
     "group": "가",
     "reason": "newUnit"
-  },
-  {
-    "university": "순천향대학교",
-    "department": "에너지환경공학과",
-    "category": "에너지공학",
-    "group": "다",
-    "reason": "noPublicResults"
   },
   {
     "university": "순천향대학교",
@@ -15500,38 +13301,10 @@
   },
   {
     "university": "순천향대학교",
-    "department": "의약바이오스쿨(임상병리학전공)",
-    "category": "생명과학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "순천향대학교",
     "department": "자율전공학과",
     "category": "자유전공",
     "group": "다",
     "reason": "newUnit"
-  },
-  {
-    "university": "순천향대학교",
-    "department": "전기공학과",
-    "category": "전기공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "순천향대학교",
-    "department": "전자정보공학과",
-    "category": "전자공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "순천향대학교",
-    "department": "정보보호학과",
-    "category": "정보보안",
-    "group": "가",
-    "reason": "noPublicResults"
   },
   {
     "university": "순천향대학교",
@@ -15542,31 +13315,10 @@
   },
   {
     "university": "순천향대학교",
-    "department": "컴퓨터공학부(소프트웨어공학전공)",
-    "category": "컴퓨터공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "순천향대학교",
-    "department": "컴퓨터공학부(컴퓨터공학전공)",
-    "category": "컴퓨터공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "순천향대학교",
     "department": "헬스케어서비스스쿨",
     "category": "바이오헬스",
     "group": "다",
     "reason": "newUnit"
-  },
-  {
-    "university": "순천향대학교",
-    "department": "화학과",
-    "category": "화학",
-    "group": "가",
-    "reason": "noPublicResults"
   },
   {
     "university": "숭실대학교",
@@ -15745,80 +13497,10 @@
   },
   {
     "university": "아주대학교",
-    "department": "AI컴퓨터공학부",
-    "category": "컴퓨터공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "아주대학교",
-    "department": "건설시스템공학과",
-    "category": "건설공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "아주대학교",
-    "department": "건축학과",
-    "category": "건축학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "아주대학교",
-    "department": "교통시스템공학과",
-    "category": "교통공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "아주대학교",
-    "department": "기계공학과",
-    "category": "기계공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "아주대학교",
-    "department": "자유전공학부(자연)",
-    "category": "자유전공",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "아주대학교",
-    "department": "전자공학과",
-    "category": "전자공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "아주대학교",
-    "department": "첨단스마트산업공학과",
-    "category": "산업공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "아주대학교",
-    "department": "첨단신소재공학과",
-    "category": "신소재공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "아주대학교",
     "department": "첨단에코에너지공학과",
     "category": "에너지공학",
     "group": "다",
     "reason": "newUnit"
-  },
-  {
-    "university": "아주대학교",
-    "department": "프런티어과학학부",
-    "category": "자유전공",
-    "group": "다",
-    "reason": "noPublicResults"
   },
   {
     "university": "안양대학교",
@@ -15826,107 +13508,6 @@
     "category": "인공지능",
     "group": "다",
     "reason": "newUnit"
-  },
-  {
-    "university": "안양대학교",
-    "campus": "강화캠퍼스",
-    "department": "게임콘텐츠학과",
-    "category": "게임공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "안양대학교",
-    "department": "데이터사이언스학과",
-    "category": "데이터사이언스",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "안양대학교",
-    "department": "데이터사이언스학과(야간)",
-    "category": "데이터사이언스",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "안양대학교",
-    "department": "도시정보공학과",
-    "category": "도시공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "안양대학교",
-    "department": "도시정보공학과(야간)",
-    "category": "도시공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "안양대학교",
-    "department": "디지털미디어디자인학과",
-    "category": "디지털미디어디자인",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "안양대학교",
-    "campus": "강화캠퍼스",
-    "department": "스마트시티공학과",
-    "category": "도시공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "안양대학교",
-    "department": "식품영양학과(교직)",
-    "category": "식품영양학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "안양대학교",
-    "department": "이공계열자유전공",
-    "category": "자유전공",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "안양대학교",
-    "department": "정보전기전자공학과",
-    "category": "전기전자공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "안양대학교",
-    "department": "정보전기전자공학과(야간)",
-    "category": "전기전자공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "안양대학교",
-    "campus": "강화캠퍼스",
-    "department": "해양바이오공학과",
-    "category": "바이오공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "안양대학교",
-    "department": "화장품발명디자인학과",
-    "category": "디자인",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "안양대학교",
-    "department": "환경에너지공학과",
-    "category": "환경학",
-    "group": "나",
-    "reason": "noPublicResults"
   },
   {
     "university": "연세대학교",
@@ -15966,13 +13547,6 @@
     "category": "국제학",
     "group": "나",
     "reason": "formulaUnsupported"
-  },
-  {
-    "university": "연세대학교",
-    "department": "기계공학부",
-    "category": "기계공학",
-    "group": "가",
-    "reason": "noPublicResults"
   },
   {
     "university": "연세대학교",
@@ -16107,27 +13681,6 @@
   },
   {
     "university": "연세대학교",
-    "department": "정치외교학과",
-    "category": "정치학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "연세대학교",
-    "department": "지구시스템과학과",
-    "category": "지구과학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "연세대학교",
-    "department": "진리자유학부(인문)",
-    "category": "인문학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "연세대학교",
     "department": "첨단약과학과",
     "category": "제약학",
     "group": "가",
@@ -16202,28 +13755,21 @@
     "department": "체육학부 무용학전공",
     "category": "체육학",
     "group": "나",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "영남대학교",
-    "department": "체육학부 체육학전공",
-    "category": "체육학",
-    "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "영산대학교",
     "department": "AI공학과",
     "category": "인공지능",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "영산대학교",
     "department": "K-공연방송미디어학과",
     "category": "예술",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "영산대학교",
@@ -16231,14 +13777,14 @@
     "department": "간호학과",
     "category": "간호학",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "영산대학교",
     "department": "게임콘텐츠학과",
     "category": "게임공학",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "영산대학교",
@@ -16246,21 +13792,21 @@
     "department": "동양무예학과",
     "category": "동양무예",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "영산대학교",
     "department": "레저스포츠관광학과",
     "category": "체육학",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "영산대학교",
     "department": "만화애니메이션학과",
     "category": "만화애니메이션",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "영산대학교",
@@ -16268,21 +13814,21 @@
     "department": "물리치료학과",
     "category": "물리치료학",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "영산대학교",
     "department": "미용예술학과",
     "category": "뷰티학",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "영산대학교",
     "department": "법행정학부(경찰행정전공)",
     "category": "경찰학",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "영산대학교",
@@ -16290,14 +13836,14 @@
     "department": "상담심리학과",
     "category": "상담학",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "영산대학교",
     "department": "스마트건설교통공학과",
     "category": "토목공학",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "영산대학교",
@@ -16305,28 +13851,28 @@
     "department": "자기설계전공학부",
     "category": "자유전공",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "영산대학교",
     "department": "조리예술학부(K-Food조리전공)",
     "category": "조리학",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "영산대학교",
     "department": "조리예술학부(동양조리전공)",
     "category": "조리학",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "영산대학교",
     "department": "조리예술학부(서양조리전공)",
     "category": "조리학",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "영산대학교",
@@ -16334,7 +13880,7 @@
     "department": "치위생학과",
     "category": "치위생학",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "영산대학교",
@@ -16342,21 +13888,21 @@
     "department": "태권도학과",
     "category": "태권도",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "영산대학교",
     "department": "항공관광학과",
     "category": "항공서비스학",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "영산대학교",
     "department": "호텔관광학과",
     "category": "호텔경영학",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "용인대학교",
@@ -16388,22 +13934,8 @@
   },
   {
     "university": "용인대학교",
-    "department": "체육학과",
-    "category": "체육학",
-    "group": "나",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "용인대학교",
     "department": "태권도학과(겨루기 및 품새)",
     "category": "태권도",
-    "group": "나",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "용인대학교",
-    "department": "특수체육교육과",
-    "category": "체육교육",
     "group": "나",
     "reason": "suneungWeightLow"
   },
@@ -16413,13 +13945,6 @@
     "category": "화학",
     "group": "나",
     "reason": "suneungWeightLow"
-  },
-  {
-    "university": "우석대학교",
-    "department": "한의예과",
-    "category": "한의학",
-    "group": "나",
-    "reason": "noPublicResults"
   },
   {
     "university": "우송대학교",
@@ -16675,164 +14200,24 @@
   },
   {
     "university": "울산대학교",
-    "department": "ICT융합학부",
-    "category": "IT융합",
-    "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "울산대학교",
-    "department": "간호학과",
-    "category": "간호학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 82
-      }
-    ]
-  },
-  {
-    "university": "울산대학교",
-    "department": "건축·도시환경학부",
-    "category": "건축학",
-    "group": "가",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "울산대학교",
-    "department": "경영경제융합학부",
-    "category": "경영학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 67
-      }
-    ]
-  },
-  {
-    "university": "울산대학교",
-    "department": "공공인재학부",
-    "category": "공공인재",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 57
-      }
-    ]
-  },
-  {
-    "university": "울산대학교",
-    "department": "글로벌인문학부",
-    "category": "자유전공",
-    "group": "다",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "울산대학교",
-    "department": "디자인융합학부",
-    "category": "디자인",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 60
-      }
-    ]
-  },
-  {
-    "university": "울산대학교",
-    "department": "미래모빌리티공학부",
-    "category": "자동차공학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 68
-      }
-    ]
-  },
-  {
-    "university": "울산대학교",
-    "department": "바이오메디컬헬스학부",
-    "category": "바이오메디컬",
-    "group": "다",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 61
-      }
-    ]
-  },
-  {
-    "university": "울산대학교",
     "department": "스포츠과학부",
     "category": "체육학",
     "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "울산대학교",
-    "department": "신소재·반도체융합학부",
-    "category": "반도체공학",
-    "group": "나",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "울산대학교",
-    "department": "에너지화학공학부",
-    "category": "에너지공학",
-    "group": "다",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "울산대학교",
     "department": "예술학부(미술)",
     "category": "예술",
     "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "울산대학교",
     "department": "예술학부(음악)",
     "category": "예술",
     "group": "다",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "울산대학교",
-    "department": "의예과",
-    "category": "의학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 99
-      }
-    ]
-  },
-  {
-    "university": "울산대학교",
-    "department": "자율전공학부",
-    "category": "자유전공",
-    "group": "가",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "울산대학교",
-    "department": "전기전자융합학부",
-    "category": "전기전자공학",
-    "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "원광대학교",
@@ -17255,7 +14640,7 @@
     "department": "체육교육과",
     "category": "체육교육",
     "group": "가",
-    "reason": "suneungWeightLow",
+    "reason": "formulaUnsupported",
     "percentileCuts": [
       {
         "year": 2026,
@@ -17687,105 +15072,7 @@
   },
   {
     "university": "인제대학교",
-    "department": "간호학과",
-    "category": "간호학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 76.34
-      }
-    ]
-  },
-  {
-    "university": "인제대학교",
-    "department": "경영계열",
-    "category": "자유전공",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 41.75
-      }
-    ]
-  },
-  {
-    "university": "인제대학교",
-    "department": "공학·건축계열",
-    "category": "건축학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 35.54
-      }
-    ]
-  },
-  {
-    "university": "인제대학교",
     "department": "글로컬리더스학부(이공계열)",
-    "category": "자유전공",
-    "group": "가",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "인제대학교",
-    "department": "물리치료학과",
-    "category": "물리치료학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 66.88
-      }
-    ]
-  },
-  {
-    "university": "인제대학교",
-    "department": "미디어·콘텐츠계열",
-    "category": "미디어학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 33.85
-      }
-    ]
-  },
-  {
-    "university": "인제대학교",
-    "department": "반려동물보건학과",
-    "category": "반려동물학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 42.45
-      }
-    ]
-  },
-  {
-    "university": "인제대학교",
-    "department": "방사선학과",
-    "category": "방사선학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 69.5
-      }
-    ]
-  },
-  {
-    "university": "인제대학교",
-    "department": "사회과학계열",
     "category": "자유전공",
     "group": "가",
     "reason": "formulaUnsupported"
@@ -17799,103 +15086,31 @@
   },
   {
     "university": "인제대학교",
-    "department": "약학과",
-    "category": "약학",
-    "group": "가",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "인제대학교",
     "department": "유아교육과",
     "category": "유아교육",
     "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 45
-      }
-    ]
-  },
-  {
-    "university": "인제대학교",
-    "department": "의생명보건·의료공학계열",
-    "category": "의생명과학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 46.94
-      }
-    ]
-  },
-  {
-    "university": "인제대학교",
-    "department": "의예과",
-    "category": "의학",
-    "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "인제대학교",
     "department": "임상병리학과",
     "category": "임상병리학",
     "group": "다",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "인제대학교",
-    "department": "자유전공학부",
-    "category": "자유전공",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 47.5
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "인제대학교",
     "department": "작업치료학과",
     "category": "작업치료학",
     "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 56.25
-      }
-    ]
-  },
-  {
-    "university": "인제대학교",
-    "department": "컴퓨터·AI·게임·스마트물류계열",
-    "category": "물류학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2025,
-        "cut70": 33.04
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "인제대학교",
     "department": "특수교육과",
     "category": "특수교육",
     "group": "가",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "인제대학교",
-    "department": "혁신신약·제약공학계열",
-    "category": "제약학",
-    "group": "가",
-    "reason": "formulaUnsupported"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "인천대학교",
@@ -17903,47 +15118,6 @@
     "category": "체육학",
     "group": "가",
     "reason": "suneungWeightLow"
-  },
-  {
-    "university": "인천대학교",
-    "department": "스포츠의학부",
-    "category": "체육학",
-    "group": "가",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "인천대학교",
-    "department": "체육교육과",
-    "category": "체육교육",
-    "group": "가",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "인하대학교",
-    "department": "간호학과",
-    "category": "간호학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "인하대학교",
-    "department": "건축학부",
-    "category": "건축학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "인하대학교",
-    "department": "경영융합학부",
-    "category": "경영학",
-    "group": "나",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 84
-      }
-    ]
   },
   {
     "university": "인하대학교",
@@ -17961,119 +15135,9 @@
   },
   {
     "university": "인하대학교",
-    "department": "공간정보공학과",
-    "category": "공간정보공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "인하대학교",
-    "department": "공학융합학부",
-    "category": "자유전공",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "인하대학교",
-    "department": "기계공학과",
-    "category": "기계공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "인하대학교",
-    "department": "반도체시스템공학과",
-    "category": "반도체공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "인하대학교",
-    "department": "사회과학융합학부",
-    "category": "사회학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 82
-      }
-    ]
-  },
-  {
-    "university": "인하대학교",
-    "department": "생명과학과",
-    "category": "생명과학",
-    "group": "다",
-    "reason": "newUnit"
-  },
-  {
-    "university": "인하대학교",
-    "department": "신소재공학과",
-    "category": "신소재공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "인하대학교",
-    "department": "에너지자원공학과",
-    "category": "에너지공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "인하대학교",
-    "department": "인공지능공학과",
-    "category": "인공지능",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "인하대학교",
-    "department": "인문융합학부",
-    "category": "인문학",
-    "group": "가",
-    "reason": "formulaUnsupported",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 82
-      }
-    ]
-  },
-  {
-    "university": "인하대학교",
-    "department": "자연과학융합학부",
-    "category": "자유전공",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "인하대학교",
     "department": "자유전공융합학부(인문)",
     "category": "자유전공",
     "group": "가",
-    "reason": "formulaUnsupported"
-  },
-  {
-    "university": "인하대학교",
-    "department": "전기전자공학부",
-    "category": "전기전자공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "인하대학교",
-    "department": "첨단바이오의약학과",
-    "category": "약학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "인하대학교",
-    "department": "항공우주공학과",
-    "category": "항공우주공학",
-    "group": "나",
     "reason": "noPublicResults"
   },
   {
@@ -18091,41 +15155,6 @@
     "reason": "newUnit"
   },
   {
-    "university": "인하대학교",
-    "department": "환경공학과",
-    "category": "환경공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "전남대학교",
-    "department": "가정교육과",
-    "category": "가정교육",
-    "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "간호학과",
-    "category": "간호학",
-    "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "campus": "여수캠퍼스",
-    "department": "건축디자인학과",
-    "category": "건축학",
-    "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 65
-      }
-    ]
-  },
-  {
     "university": "전남대학교",
     "department": "건축학부",
     "category": "건축학",
@@ -18137,20 +15166,6 @@
         "cut70": 79
       }
     ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "경영학부",
-    "category": "경영학",
-    "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "경제학부",
-    "category": "경제학",
-    "group": "나",
-    "reason": "maxScoreUnpublished"
   },
   {
     "university": "전남대학교",
@@ -18167,44 +15182,11 @@
   },
   {
     "university": "전남대학교",
-    "department": "교육학과",
-    "category": "교육학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 71
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "국어교육과",
-    "category": "국어교육",
-    "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "국어국문학과",
-    "category": "국어국문학",
-    "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
     "campus": "여수캠퍼스",
     "department": "국제학부(영어학전공)",
     "category": "국제학",
     "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 63
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "전남대학교",
@@ -18212,7 +15194,7 @@
     "department": "국제학부(일본학전공)",
     "category": "국제학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "전남대학교",
@@ -18220,7 +15202,7 @@
     "department": "국제학부(중국학전공)",
     "category": "국제학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "전남대학교",
@@ -18228,13 +15210,7 @@
     "department": "글로벌비즈니스학과",
     "category": "글로벌비즈니스",
     "group": "다",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 59
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "전남대학교",
@@ -18242,7 +15218,7 @@
     "department": "기계공학계열",
     "category": "기계공학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
+    "reason": "newUnit"
   },
   {
     "university": "전남대학교",
@@ -18263,7 +15239,7 @@
     "department": "기계설계공학과",
     "category": "기계공학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
+    "reason": "newUnit"
   },
   {
     "university": "전남대학교",
@@ -18271,7 +15247,7 @@
     "department": "기계시스템공학과",
     "category": "기계공학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
+    "reason": "newUnit"
   },
   {
     "university": "전남대학교",
@@ -18279,7 +15255,7 @@
     "department": "기관시스템공학과",
     "category": "기관공학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "전남대학교",
@@ -18287,59 +15263,7 @@
     "department": "냉동공조공학과",
     "category": "냉동공조공학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "농생명화학과",
-    "category": "농학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 74
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "농업경제학과",
-    "category": "농학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 77
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "독일언어문학과",
-    "category": "독어독문학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 72
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "동물자원학부",
-    "category": "동물과학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 73
-      }
-    ]
+    "reason": "newUnit"
   },
   {
     "university": "전남대학교",
@@ -18347,20 +15271,7 @@
     "department": "메카트로닉스공학과",
     "category": "메카트로닉스공학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "문헌정보학과",
-    "category": "문헌정보학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 72
-      }
-    ]
+    "reason": "newUnit"
   },
   {
     "university": "전남대학교",
@@ -18368,20 +15279,7 @@
     "department": "문화관광경영학과",
     "category": "문화학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "문화인류고고학과",
-    "category": "인류학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 75
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "전남대학교",
@@ -18389,7 +15287,7 @@
     "department": "문화콘텐츠학부",
     "category": "문화콘텐츠학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "전남대학교",
@@ -18397,34 +15295,7 @@
     "department": "물류교통학과",
     "category": "물류학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "물리교육과",
-    "category": "물리학",
-    "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "물리학과",
-    "category": "물리학",
-    "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "미디어커뮤니케이션학과",
-    "category": "미디어학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 75
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "전남대학교",
@@ -18444,28 +15315,7 @@
     "department": "미술학과(이론전공)",
     "category": "미술",
     "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "바이오에너지공학과",
-    "category": "에너지공학",
-    "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "분자생명공학과",
-    "category": "생명공학",
-    "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "불어불문학과",
-    "category": "불어불문학",
-    "group": "나",
-    "reason": "maxScoreUnpublished"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "전남대학교",
@@ -18482,64 +15332,11 @@
   },
   {
     "university": "전남대학교",
-    "department": "사학과",
-    "category": "역사학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 70
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "사회학과",
-    "category": "사회학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 77
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "산림자원학과",
-    "category": "산림학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 79
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "산업공학과",
-    "category": "산업공학",
-    "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
     "campus": "여수캠퍼스",
     "department": "산업기술융합공학과(야간)",
     "category": "산업공학",
     "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "생명과학기술학부",
-    "category": "생명과학",
-    "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "전남대학교",
@@ -18556,111 +15353,11 @@
   },
   {
     "university": "전남대학교",
-    "department": "생물교육과",
-    "category": "생물학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 81
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "생물학과",
-    "category": "생물학",
-    "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "생활복지학과",
-    "category": "사회복지학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 76
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
     "campus": "여수캠퍼스",
     "department": "석유화학소재공학과",
     "category": "화학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "campus": "여수캠퍼스",
-    "department": "수산생명의학과",
-    "category": "수산생명의학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 63
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "수의예과",
-    "category": "수의학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 94
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "수학과",
-    "category": "수학",
-    "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "수학교육과",
-    "category": "수학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 81
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "식품공학과",
-    "category": "식품공학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 77
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "식품영양과학부",
-    "category": "식품영양학",
-    "group": "나",
-    "reason": "maxScoreUnpublished"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "전남대학교",
@@ -18677,37 +15374,11 @@
   },
   {
     "university": "전남대학교",
-    "department": "심리학과",
-    "category": "심리학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 81
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "약학부",
-    "category": "약학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 94
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
     "campus": "여수캠퍼스",
     "department": "양식생물학과",
     "category": "생명과학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "newUnit"
   },
   {
     "university": "전남대학교",
@@ -18731,186 +15402,11 @@
   },
   {
     "university": "전남대학교",
-    "department": "역사교육과",
-    "category": "역사학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 74
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "영어교육과",
-    "category": "영어영문학",
-    "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "영어영문학과",
-    "category": "영어영문학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 73
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "원예생명공학과",
-    "category": "원예학",
-    "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "유아교육과",
-    "category": "유아교육",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 75
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "윤리교육과",
-    "category": "윤리교육",
-    "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "융합바이오시스템기계공학과",
-    "category": "기계공학",
-    "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
     "campus": "여수캠퍼스",
     "department": "융합생명공학과",
     "category": "생명공학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "음악교육과",
-    "category": "음악교육",
-    "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "응용생물학과",
-    "category": "생물학",
-    "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "응용식물학과",
-    "category": "식물학",
-    "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "campus": "여수캠퍼스",
-    "department": "의공학부",
-    "category": "의공학",
-    "group": "다",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "의류학과",
-    "category": "의류학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 76
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "의학과",
-    "category": "의학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 97
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "인공지능학부",
-    "category": "인공지능",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 70
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "일어일문학과",
-    "category": "일어일문학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 72
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "임산공학과",
-    "category": "임산공학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 80
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "자율전공학부(1년)",
-    "category": "자유전공",
-    "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "자율전공학부(4년)",
-    "category": "자유전공",
-    "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "newUnit"
   },
   {
     "university": "전남대학교",
@@ -18931,7 +15427,7 @@
     "department": "전기전자컴퓨터공학계열",
     "category": "전기전자공학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
+    "reason": "newUnit"
   },
   {
     "university": "전남대학교",
@@ -18948,150 +15444,18 @@
   },
   {
     "university": "전남대학교",
-    "department": "정치외교학과",
-    "category": "정치학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 79
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "조경학과",
-    "category": "조경학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 74
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
     "campus": "여수캠퍼스",
     "department": "조선해양공학과",
     "category": "조선공학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "중어중문학과",
-    "category": "중어중문학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 74
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "지구과학교육과",
-    "category": "지구과학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 58
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "지구환경과학부",
-    "category": "지구과학",
-    "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "지리교육과",
-    "category": "지리학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 76
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "지리학과",
-    "category": "지리학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 75
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "department": "지역·바이오시스템공학과",
-    "category": "바이오시스템공학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 77
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
-    "campus": "여수캠퍼스",
-    "department": "창의융합학부",
-    "category": "자유전공",
-    "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "철학과",
-    "category": "철학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 76
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "전남대학교",
     "department": "체육교육과",
     "category": "체육교육",
     "group": "나",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "치의학과",
-    "category": "치의학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 98
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "전남대학교",
@@ -19108,25 +15472,11 @@
   },
   {
     "university": "전남대학교",
-    "department": "통계학과",
-    "category": "통계학",
-    "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "특수교육학부",
-    "category": "특수교육",
-    "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
     "campus": "여수캠퍼스",
     "department": "해양경찰학과",
     "category": "해양학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "newUnit"
   },
   {
     "university": "전남대학교",
@@ -19134,15 +15484,7 @@
     "department": "해양바이오식품학과",
     "category": "해양학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "campus": "여수캠퍼스",
-    "department": "해양수산자율전공계열",
-    "category": "자유전공",
-    "group": "가",
-    "reason": "maxScoreUnpublished"
+    "reason": "newUnit"
   },
   {
     "university": "전남대학교",
@@ -19150,20 +15492,7 @@
     "department": "해양융합과학과",
     "category": "조선공학",
     "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "행정학과",
-    "category": "행정학",
-    "group": "가",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 76
-      }
-    ]
+    "reason": "newUnit"
   },
   {
     "university": "전남대학교",
@@ -19171,7 +15500,7 @@
     "department": "화공생명공학과",
     "category": "화학공학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
+    "reason": "newUnit"
   },
   {
     "university": "전남대학교",
@@ -19179,7 +15508,7 @@
     "department": "화공환경공학계열",
     "category": "화학공학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
+    "reason": "newUnit"
   },
   {
     "university": "전남대학교",
@@ -19196,31 +15525,11 @@
   },
   {
     "university": "전남대학교",
-    "department": "화학과",
-    "category": "화학",
-    "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "전남대학교",
-    "department": "화학교육과",
-    "category": "화학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 68
-      }
-    ]
-  },
-  {
-    "university": "전남대학교",
     "campus": "여수캠퍼스",
     "department": "환경시스템공학과",
     "category": "환경학",
     "group": "다",
-    "reason": "maxScoreUnpublished"
+    "reason": "newUnit"
   },
   {
     "university": "전남대학교",
@@ -19237,31 +15546,10 @@
   },
   {
     "university": "전북대학교",
-    "department": "간호학과",
-    "category": "간호학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "전북대학교",
     "department": "고고문화인류학과",
     "category": "고고학",
     "group": "가",
     "reason": "quotaUnpublished"
-  },
-  {
-    "university": "전북대학교",
-    "department": "공학계열1",
-    "category": "공학계열",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "전북대학교",
-    "department": "공학계열2",
-    "category": "공학계열",
-    "group": "나",
-    "reason": "noPublicResults"
   },
   {
     "university": "전북대학교",
@@ -19283,13 +15571,6 @@
     "category": "국제학",
     "group": "나",
     "reason": "quotaUnpublished"
-  },
-  {
-    "university": "전북대학교",
-    "department": "농업생명과학계열",
-    "category": "농학",
-    "group": "가",
-    "reason": "noPublicResults"
   },
   {
     "university": "전북대학교",
@@ -19321,13 +15602,6 @@
   },
   {
     "university": "전북대학교",
-    "department": "스마트팜학과",
-    "category": "농학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "전북대학교",
     "department": "스페인·중남미학과",
     "category": "스페인어문학",
     "group": "가",
@@ -19342,31 +15616,10 @@
   },
   {
     "university": "전북대학교",
-    "department": "이차전지공학과",
-    "category": "배터리공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "전북대학교",
     "department": "일본학과",
     "category": "일본학",
     "group": "가",
     "reason": "quotaUnpublished"
-  },
-  {
-    "university": "전북대학교",
-    "department": "자연과학계열1",
-    "category": "자연과학계열",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "전북대학교",
-    "department": "자연과학계열2",
-    "category": "자연과학계열",
-    "group": "가",
-    "reason": "noPublicResults"
   },
   {
     "university": "전북대학교",
@@ -19412,45 +15665,10 @@
   },
   {
     "university": "제주대학교",
-    "department": "간호학과",
-    "category": "간호학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "건축공학과",
-    "category": "건축공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "건축학과",
-    "category": "건축학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
     "department": "글로벌자율학부",
     "category": "자유전공",
     "group": "다",
     "reason": "quotaUnpublished"
-  },
-  {
-    "university": "제주대학교",
-    "department": "기계시스템공학과",
-    "category": "기계공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "데이터사이언스학과",
-    "category": "데이터사이언스",
-    "group": "나",
-    "reason": "noPublicResults"
   },
   {
     "university": "제주대학교",
@@ -19482,103 +15700,6 @@
   },
   {
     "university": "제주대학교",
-    "department": "바이오메디컬정보학과",
-    "category": "의료IT",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "생명공학부",
-    "category": "생명공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "생물학과",
-    "category": "생물학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "생활환경복지학과",
-    "category": "환경학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "수산생명의학과",
-    "category": "수산생명의학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "수학과",
-    "category": "수학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "수학교육과",
-    "category": "수학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "스마트팜학부(식물자원환경전공)",
-    "category": "농학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "스마트팜학부(원예과학전공)",
-    "category": "농학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "스포츠과학과",
-    "category": "체육학",
-    "group": "나",
-    "reason": "suneungWeightLow",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 44
-      }
-    ]
-  },
-  {
-    "university": "제주대학교",
-    "department": "식품생명공학과",
-    "category": "식품공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "식품영양학과",
-    "category": "식품영양학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "원자력공학과",
-    "category": "원자핵공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
     "department": "음악학부(관·현악전공)",
     "category": "음악",
     "group": "다",
@@ -19604,124 +15725,6 @@
     "category": "음악",
     "group": "다",
     "reason": "suneungWeightLow"
-  },
-  {
-    "university": "제주대학교",
-    "department": "인공지능학과",
-    "category": "인공지능",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "전기공학과",
-    "category": "전기공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "전자공학과",
-    "category": "전자공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "지구해양과학과",
-    "category": "지구과학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "체육교육과",
-    "category": "체육교육",
-    "group": "다",
-    "reason": "suneungWeightLow",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 63
-      }
-    ]
-  },
-  {
-    "university": "제주대학교",
-    "department": "초등교육학부",
-    "category": "초등교육",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "컴퓨터공학과",
-    "category": "컴퓨터공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "토목공학과",
-    "category": "토목공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "통신공학과",
-    "category": "정보통신공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "패션의류학과",
-    "category": "패션디자인",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "해양산업경찰학과",
-    "category": "경찰학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "해양생명과학과",
-    "category": "해양생명과학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "해양시스템공학과",
-    "category": "조선공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "화공그린에너지학과",
-    "category": "화학공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "화학·코스메틱스학과",
-    "category": "화장품학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "제주대학교",
-    "department": "환경공학과",
-    "category": "환경공학",
-    "group": "나",
-    "reason": "noPublicResults"
   },
   {
     "university": "조선대학교",
@@ -20165,87 +16168,6 @@
     "reason": "noPublicResults"
   },
   {
-    "university": "중앙대학교",
-    "department": "경영학부 경영학전공",
-    "category": "경영학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "중앙대학교",
-    "department": "경제학부",
-    "category": "경제학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "중앙대학교",
-    "department": "사회기반시스템공학부 건설환경플랜트공학전공",
-    "category": "건설공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "중앙대학교",
-    "department": "사회복지학부",
-    "category": "사회복지학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "중앙대학교",
-    "campus": "다빈치캠퍼스",
-    "department": "생명자원공학부 동물생명공학전공",
-    "category": "동물과학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "중앙대학교",
-    "campus": "다빈치캠퍼스",
-    "department": "생명자원공학부 식물생명공학전공",
-    "category": "식물과학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "중앙대학교",
-    "department": "소프트웨어학부",
-    "category": "소프트웨어공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "중앙대학교",
-    "campus": "다빈치캠퍼스",
-    "department": "식품공학부 식품영양학전공",
-    "category": "식품영양학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "중앙대학교",
-    "department": "심리학과",
-    "category": "심리학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "중앙대학교",
-    "campus": "다빈치캠퍼스",
-    "department": "예술공학부",
-    "category": "예술공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "중앙대학교",
-    "department": "화학공학과",
-    "category": "화학공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
     "university": "진주교육대학교",
     "department": "초등교육과",
     "category": "초등교육",
@@ -20261,13 +16183,6 @@
   },
   {
     "university": "차의과학대학교",
-    "department": "글로벌미래인재대학",
-    "category": "자유전공",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "차의과학대학교",
     "department": "약학과",
     "category": "약학",
     "group": "나",
@@ -20278,28 +16193,21 @@
     "department": "AI로봇산업학과",
     "category": "로봇공학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "newUnit"
   },
   {
     "university": "창신대학교",
     "department": "AI융합경영학과",
     "category": "인공지능",
     "group": "가",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "창신대학교",
-    "department": "간호학과",
-    "category": "간호학",
-    "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "newUnit"
   },
   {
     "university": "창신대학교",
     "department": "미용예술학과",
     "category": "뷰티학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "noPublicResults"
   },
   {
     "university": "청운대학교",
@@ -20970,13 +16878,6 @@
   },
   {
     "university": "충남대학교",
-    "department": "간호학과",
-    "category": "간호학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "충남대학교",
     "department": "경상대학 자율전공",
     "category": "자유전공",
     "group": "나",
@@ -20988,20 +16889,6 @@
     "category": "자유전공",
     "group": "가",
     "reason": "newUnit"
-  },
-  {
-    "university": "충남대학교",
-    "department": "기계공학교육과",
-    "category": "기계공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "충남대학교",
-    "department": "기술교육과",
-    "category": "기술교육",
-    "group": "나",
-    "reason": "noPublicResults"
   },
   {
     "university": "충남대학교",
@@ -21033,20 +16920,6 @@
   },
   {
     "university": "충남대학교",
-    "department": "메카트로닉스공학과",
-    "category": "메카트로닉스공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "충남대학교",
-    "department": "물리학과",
-    "category": "물리학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "충남대학교",
     "department": "사회과학대학 자율전공",
     "category": "자유전공",
     "group": "가",
@@ -21065,13 +16938,6 @@
     "category": "자유전공",
     "group": "가",
     "reason": "newUnit"
-  },
-  {
-    "university": "충남대학교",
-    "department": "생명정보융합학과",
-    "category": "생명정보학",
-    "group": "나",
-    "reason": "noPublicResults"
   },
   {
     "university": "충남대학교",
@@ -21096,13 +16962,6 @@
   },
   {
     "university": "충남대학교",
-    "department": "스마트시티건축공학과",
-    "category": "건축공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "충남대학교",
     "department": "식물자원학과",
     "category": "식물과학",
     "group": "가",
@@ -21117,31 +16976,10 @@
   },
   {
     "university": "충남대학교",
-    "department": "신소재공학과",
-    "category": "신소재공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "충남대학교",
-    "department": "에너지공학과",
-    "category": "에너지공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "충남대학교",
     "department": "원예학과",
     "category": "원예학",
     "group": "가",
     "reason": "newUnit"
-  },
-  {
-    "university": "충남대학교",
-    "department": "유기재료공학과",
-    "category": "유기재료공학",
-    "group": "나",
-    "reason": "noPublicResults"
   },
   {
     "university": "충남대학교",
@@ -21166,20 +17004,6 @@
   },
   {
     "university": "충남대학교",
-    "department": "전기․전자․통신공학교육과",
-    "category": "기술교육",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "충남대학교",
-    "department": "정보통신융합학부",
-    "category": "정보통신공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "충남대학교",
     "department": "지식융합학부 자율전공",
     "category": "자유전공",
     "group": "가",
@@ -21191,27 +17015,6 @@
     "category": "토목공학",
     "group": "가",
     "reason": "newUnit"
-  },
-  {
-    "university": "충남대학교",
-    "department": "컴퓨터인공지능학부",
-    "category": "인공지능",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "충남대학교",
-    "department": "토목공학과",
-    "category": "토목공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "충남대학교",
-    "department": "화학과",
-    "category": "화학",
-    "group": "가",
-    "reason": "noPublicResults"
   },
   {
     "university": "충남대학교",
@@ -21740,7 +17543,7 @@
     "department": "체육교육과",
     "category": "체육교육",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "maxScoreUnpublished"
   },
   {
     "university": "충북대학교",
@@ -21975,37 +17778,9 @@
   },
   {
     "university": "한경국립대학교",
-    "department": "식물생명환경학과",
-    "category": "식물과학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한경국립대학교",
     "department": "영미언어문화학과",
     "category": "영어영문학",
     "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한국공학대학교",
-    "department": "AI로봇전공",
-    "category": "로봇공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한국공학대학교",
-    "department": "AI융합 자율전공",
-    "category": "자유전공",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한국공학대학교",
-    "department": "IT경영전공",
-    "category": "기술경영학",
-    "group": "나",
     "reason": "noPublicResults"
   },
   {
@@ -22017,48 +17792,6 @@
   },
   {
     "university": "한국공학대학교",
-    "department": "경영학전공",
-    "category": "경영학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한국공학대학교",
-    "department": "기계공학과",
-    "category": "기계공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한국공학대학교",
-    "department": "기계설계전공",
-    "category": "기계공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한국공학대학교",
-    "department": "나노반도체공학전공",
-    "category": "반도체공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한국공학대학교",
-    "department": "데이터사이언스경영전공",
-    "category": "기술경영학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한국공학대학교",
-    "department": "디자인공학부",
-    "category": "디자인",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한국공학대학교",
     "department": "메카트로닉스공학부(AI로봇전공)",
     "category": "메카트로닉스공학",
     "group": "나",
@@ -22066,100 +17799,9 @@
   },
   {
     "university": "한국공학대학교",
-    "department": "메카트로닉스전공",
-    "category": "메카트로닉스공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한국공학대학교",
-    "department": "반도체시스템전공",
-    "category": "반도체공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한국공학대학교",
-    "department": "생명화학공학과",
-    "category": "화학공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한국공학대학교",
-    "department": "소프트웨어전공",
-    "category": "소프트웨어공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한국공학대학교",
-    "department": "신소재공학과",
-    "category": "신소재공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한국공학대학교",
-    "department": "에너지공학전공",
-    "category": "에너지공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한국공학대학교",
-    "department": "인공지능학과",
-    "category": "인공지능",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한국공학대학교",
-    "department": "임베디드시스템전공",
-    "category": "컴퓨터공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한국공학대학교",
-    "department": "자유전공학부",
-    "category": "자유전공",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한국공학대학교",
-    "department": "전기공학전공",
-    "category": "전기공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한국공학대학교",
     "department": "전자공학부(임베디드시스템전공)",
     "category": "전자공학",
     "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한국공학대학교",
-    "department": "전자공학전공",
-    "category": "전자공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한국공학대학교",
-    "department": "지능형모빌리티전공",
-    "category": "자동차공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한국공학대학교",
-    "department": "컴퓨터공학전공",
-    "category": "컴퓨터공학",
-    "group": "나",
     "reason": "noPublicResults"
   },
   {
@@ -22297,13 +17939,6 @@
   },
   {
     "university": "한국기술교육대학교",
-    "department": "공학융합계열(자율전공)",
-    "category": "자유전공",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한국기술교육대학교",
     "department": "미래융합학부 자율전공[인문]",
     "category": "자유전공",
     "group": "다",
@@ -22317,53 +17952,11 @@
     "reason": "noPublicResults"
   },
   {
-    "university": "한국기술교육대학교",
-    "department": "자율전공(인문)",
-    "category": "자유전공",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한국기술교육대학교",
-    "department": "자율전공(자연)",
-    "category": "자유전공",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한국성서대학교",
-    "department": "AI융합학부",
-    "category": "인공지능",
-    "group": "다",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "한국성서대학교",
-    "department": "간호학과",
-    "category": "간호학",
-    "group": "다",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "한국성서대학교",
-    "department": "사회복지학과",
-    "category": "사회복지학",
-    "group": "다",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "한국성서대학교",
-    "department": "성서학과",
-    "category": "신학",
-    "group": "다",
-    "reason": "suneungWeightLow"
-  },
-  {
     "university": "한국성서대학교",
     "department": "영유아보육학과",
     "category": "아동학",
     "group": "다",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "한국외국어대학교",
@@ -22563,7 +18156,7 @@
     "department": "노인체육복지학과",
     "category": "노인복지학",
     "group": "가",
-    "reason": "suneungWeightLow",
+    "reason": "maxScoreUnpublished",
     "percentileCuts": [
       {
         "year": 2026,
@@ -22573,24 +18166,17 @@
   },
   {
     "university": "한국체육대학교",
-    "department": "노인체육복지학과",
-    "category": "노인복지학",
-    "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "한국체육대학교",
     "department": "사회체육학과",
     "category": "체육학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "maxScoreUnpublished"
   },
   {
     "university": "한국체육대학교",
     "department": "스포츠산업학과",
     "category": "체육학",
     "group": "가",
-    "reason": "suneungWeightLow",
+    "reason": "maxScoreUnpublished",
     "percentileCuts": [
       {
         "year": 2026,
@@ -22603,7 +18189,7 @@
     "department": "스포츠청소년지도학과",
     "category": "체육학",
     "group": "가",
-    "reason": "suneungWeightLow",
+    "reason": "maxScoreUnpublished",
     "percentileCuts": [
       {
         "year": 2026,
@@ -22613,17 +18199,10 @@
   },
   {
     "university": "한국체육대학교",
-    "department": "스포츠청소년지도학과",
-    "category": "체육학",
-    "group": "가",
-    "reason": "maxScoreUnpublished"
-  },
-  {
-    "university": "한국체육대학교",
     "department": "운동건강관리학과",
     "category": "체육학",
     "group": "가",
-    "reason": "suneungWeightLow",
+    "reason": "maxScoreUnpublished",
     "percentileCuts": [
       {
         "year": 2026,
@@ -22636,7 +18215,7 @@
     "department": "태권도학과",
     "category": "태권도",
     "group": "가",
-    "reason": "suneungWeightLow",
+    "reason": "maxScoreUnpublished",
     "percentileCuts": [
       {
         "year": 2026,
@@ -22649,7 +18228,7 @@
     "department": "특수체육교육과",
     "category": "체육교육",
     "group": "가",
-    "reason": "suneungWeightLow",
+    "reason": "maxScoreUnpublished",
     "percentileCuts": [
       {
         "year": 2026,
@@ -22938,48 +18517,6 @@
   },
   {
     "university": "한림대학교",
-    "department": "데이터사이언스학부",
-    "category": "데이터사이언스",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한림대학교",
-    "department": "바이오메디컬학과",
-    "category": "바이오메디컬",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한림대학교",
-    "department": "반도체·디스플레이스쿨",
-    "category": "반도체공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한림대학교",
-    "department": "생명과학과",
-    "category": "생명과학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한림대학교",
-    "department": "식품영양학과",
-    "category": "식품영양학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한림대학교",
-    "department": "언어청각학부",
-    "category": "언어치료학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한림대학교",
     "department": "의생명과학대학 자율전공",
     "category": "자유전공",
     "group": "나",
@@ -22987,51 +18524,10 @@
   },
   {
     "university": "한림대학교",
-    "department": "의학과",
-    "category": "의학",
-    "group": "나",
-    "reason": "maxScoreUnpublished",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 98
-      }
-    ]
-  },
-  {
-    "university": "한림대학교",
-    "department": "인공지능컴퓨팅학부",
-    "category": "인공지능",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한림대학교",
-    "department": "자연과학대학 자율전공",
-    "category": "자유전공",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한림대학교",
     "department": "체육학과",
     "category": "체육학",
     "group": "나",
     "reason": "suneungWeightLow"
-  },
-  {
-    "university": "한림대학교",
-    "department": "화학과",
-    "category": "화학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한림대학교",
-    "department": "환경생명공학과",
-    "category": "환경과학",
-    "group": "다",
-    "reason": "noPublicResults"
   },
   {
     "university": "한밭대학교",
@@ -23125,81 +18621,9 @@
     "reason": "noPublicResults"
   },
   {
-    "university": "한세대학교",
-    "department": "간호학과",
-    "category": "간호학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한세대학교",
-    "department": "디자인학부",
-    "category": "디자인",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한세대학교",
-    "department": "인문사회학부",
-    "category": "인문학",
-    "group": "가",
-    "reason": "newUnit"
-  },
-  {
-    "university": "한세대학교",
-    "department": "자유전공학부",
-    "category": "자유전공",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한세대학교",
-    "department": "첨단융합학부",
-    "category": "첨단융합",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한신대학교",
-    "department": "AI·SW계열",
-    "category": "인공지능",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한신대학교",
-    "department": "AI시스템반도체학",
-    "category": "반도체공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한신대학교",
-    "department": "첨단융합계열",
-    "category": "자유전공",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
     "university": "한양대학교",
     "department": "건설환경공학과",
     "category": "건설공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "건축학부(건축공학전공)",
-    "category": "건축학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "건축학부(건축학전공)",
-    "category": "건축학",
     "group": "가",
     "reason": "noPublicResults"
   },
@@ -23232,14 +18656,6 @@
   },
   {
     "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "교통·물류공학과",
-    "category": "교통공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한양대학교",
     "department": "국어국문학과",
     "category": "국어국문학",
     "group": "가",
@@ -23249,14 +18665,6 @@
     "university": "한양대학교",
     "department": "국제학부",
     "category": "국제학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "기계공학과",
-    "category": "기계공학",
     "group": "가",
     "reason": "noPublicResults"
   },
@@ -23287,14 +18695,6 @@
     "category": "자유전공",
     "group": "가",
     "reason": "suneungWeightLow"
-  },
-  {
-    "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "로봇공학과",
-    "category": "로봇공학",
-    "group": "나",
-    "reason": "noPublicResults"
   },
   {
     "university": "한양대학교",
@@ -23332,30 +18732,6 @@
   },
   {
     "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "바이오신약융합학부(바이오나노공학전공)",
-    "category": "제약학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "바이오신약융합학부(분자의약전공)",
-    "category": "제약학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "보험계리학과",
-    "category": "보험학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한양대학교",
     "department": "생명공학과",
     "category": "생명공학",
     "group": "나",
@@ -23382,14 +18758,6 @@
   },
   {
     "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "수리데이터사이언스학과",
-    "category": "데이터사이언스",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한양대학교",
     "department": "수학과",
     "category": "수학",
     "group": "나",
@@ -23398,33 +18766,6 @@
       {
         "year": 2026,
         "cut70": 93
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "스포츠과학부",
-    "category": "체육학",
-    "group": "가",
-    "reason": "suneungWeightLow",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 79
-      }
-    ]
-  },
-  {
-    "university": "한양대학교",
-    "department": "스포츠산업과학부(스포츠사이언스전공)",
-    "category": "체육학",
-    "group": "나",
-    "reason": "suneungWeightLow",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 89
       }
     ]
   },
@@ -23463,25 +18804,17 @@
   },
   {
     "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "에너지바이오학과",
-    "category": "에너지공학",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한양대학교",
     "department": "연극영화학과(연기)",
     "category": "화학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "noPublicResults"
   },
   {
     "university": "한양대학교",
     "department": "연극영화학과(연출및스탭)",
     "category": "화학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "noPublicResults"
   },
   {
     "university": "한양대학교",
@@ -23518,14 +18851,6 @@
   },
   {
     "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "인공지능학과",
-    "category": "인공지능",
-    "group": "나",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한양대학교",
     "department": "전기·생체공학부(전기공학전공)",
     "category": "전기공학",
     "group": "나",
@@ -23533,34 +18858,10 @@
   },
   {
     "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "전자공학부",
-    "category": "전자공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한양대학교",
     "department": "정보시스템학과(상경)",
     "category": "경영학",
     "group": "나",
     "reason": "formulaUnsupported"
-  },
-  {
-    "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "차세대반도체융합공학부",
-    "category": "반도체공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "차세대반도체융합공학부(반도체·디스플레이공학전공)",
-    "category": "반도체공학",
-    "group": "가",
-    "reason": "noPublicResults"
   },
   {
     "university": "한양대학교",
@@ -23577,26 +18878,10 @@
   },
   {
     "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "컴퓨터학부(컴퓨터전공)",
-    "category": "컴퓨터공학",
-    "group": "가",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "한양대학교",
     "department": "파이낸스경영학과",
     "category": "경영학",
     "group": "나",
     "reason": "formulaUnsupported"
-  },
-  {
-    "university": "한양대학교",
-    "campus": "ERICA캠퍼스",
-    "department": "해양융합공학과",
-    "category": "조선공학",
-    "group": "나",
-    "reason": "noPublicResults"
   },
   {
     "university": "한양대학교",
@@ -23664,90 +18949,77 @@
     "department": "AI융합대학(통합선발)",
     "category": "자유전공",
     "group": "나",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "호남대학교",
-    "department": "간호학과",
-    "category": "간호학",
-    "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "호남대학교",
     "department": "물리치료학과",
     "category": "물리치료학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "noPublicResults"
   },
   {
     "university": "호남대학교",
     "department": "반려동물보건산업학과",
     "category": "보건학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "호남대학교",
     "department": "사회혁신대학(통합선발)",
     "category": "사회학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "호남대학교",
     "department": "유아교육학과",
     "category": "유아교육",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "호남대학교",
     "department": "응급구조학과",
     "category": "응급구조학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "호남대학교",
     "department": "임상병리학과",
     "category": "임상병리학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "호남대학교",
     "department": "작업치료학과",
     "category": "작업치료학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "호남대학교",
     "department": "창의문화스포츠대학(통합선발)",
     "category": "체육학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "호남대학교",
     "department": "치기공학과",
     "category": "치기공학",
     "group": "나",
-    "reason": "suneungWeightLow",
-    "percentileCuts": [
-      {
-        "year": 2026,
-        "cut70": 28
-      }
-    ]
+    "reason": "quotaUnpublished"
   },
   {
     "university": "호남대학교",
     "department": "치위생학과",
     "category": "치위생학",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "quotaUnpublished"
   },
   {
     "university": "호서대학교",
@@ -23968,115 +19240,70 @@
     "department": "간호학과",
     "category": "간호학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "호원대학교",
     "department": "경영학과",
     "category": "경영학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "호원대학교",
     "department": "물리치료학과",
     "category": "물리치료학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "호원대학교",
     "department": "유아교육과",
     "category": "유아교육",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "호원대학교",
     "department": "응급구조학과",
     "category": "응급구조학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "호원대학교",
     "department": "자동차기계공학과",
     "category": "자동차공학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "호원대학교",
     "department": "자유전공학부",
     "category": "자유전공",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "호원대학교",
     "department": "치위생학과",
     "category": "치위생학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "호원대학교",
     "department": "한국어학과",
     "category": "한국어학",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "호원대학교",
     "department": "호텔외식조리학과",
     "category": "호텔경영학",
     "group": "가",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "홍익대학교",
-    "campus": "세종캠퍼스",
-    "department": "AID융합과학기술대학자율전공",
-    "category": "인공지능",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "홍익대학교",
-    "campus": "세종캠퍼스",
-    "department": "AI기계융합공학과",
-    "category": "기계공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "홍익대학교",
-    "department": "건설환경공학과",
-    "category": "건설공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "홍익대학교",
-    "campus": "세종캠퍼스",
-    "department": "건축공학부",
-    "category": "건축공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "홍익대학교",
-    "department": "건축학부 건축학전공(5년제)",
-    "category": "건축학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "홍익대학교",
-    "department": "건축학부 실내건축학전공",
-    "category": "건축학",
-    "group": "다",
-    "reason": "noPublicResults"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "홍익대학교",
@@ -24084,15 +19311,7 @@
     "department": "게임학부 게임그래픽디자인전공(미술계)",
     "category": "게임공학",
     "group": "가",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "홍익대학교",
-    "campus": "세종캠퍼스",
-    "department": "게임학부 게임소프트웨어전공(공학계)",
-    "category": "게임공학",
-    "group": "다",
-    "reason": "noPublicResults"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "홍익대학교",
@@ -24107,29 +19326,7 @@
     "department": "금속조형디자인과",
     "category": "디자인",
     "group": "나",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "홍익대학교",
-    "department": "기계·시스템디자인공학과",
-    "category": "기계공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "홍익대학교",
-    "campus": "세종캠퍼스",
-    "department": "나노반도체공학과",
-    "category": "반도체공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "홍익대학교",
-    "department": "도시공학과",
-    "category": "도시공학",
-    "group": "다",
-    "reason": "noPublicResults"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "홍익대학교",
@@ -24137,36 +19334,21 @@
     "department": "디자인컨버전스학부",
     "category": "디자인",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "홍익대학교",
     "department": "디자인학부",
     "category": "디자인",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "홍익대학교",
     "department": "미술대학자율전공",
     "category": "자유전공",
     "group": "나",
-    "reason": "suneungWeightLow"
-  },
-  {
-    "university": "홍익대학교",
-    "campus": "세종캠퍼스",
-    "department": "바이오화학융합공학과",
-    "category": "화학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "홍익대학교",
-    "department": "산업·데이터공학과",
-    "category": "산업공학",
-    "group": "다",
-    "reason": "noPublicResults"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "홍익대학교",
@@ -24178,17 +19360,10 @@
   },
   {
     "university": "홍익대학교",
-    "department": "서울캠퍼스자율전공(자연·예능)",
-    "category": "자유전공",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "홍익대학교",
     "department": "섬유미술·패션디자인과",
     "category": "패션디자인",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "홍익대학교",
@@ -24201,47 +19376,17 @@
   {
     "university": "홍익대학교",
     "campus": "세종캠퍼스",
-    "department": "세종캠퍼스자율전공(자연·예능)",
-    "category": "자유전공",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "홍익대학교",
-    "campus": "세종캠퍼스",
-    "department": "소프트웨어융합학과",
-    "category": "소프트웨어공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "홍익대학교",
-    "department": "수학교육과",
-    "category": "수학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "홍익대학교",
-    "department": "신소재·화공시스템공학부",
-    "category": "신소재공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "홍익대학교",
-    "campus": "세종캠퍼스",
     "department": "영상·애니메이션학부",
     "category": "만화애니메이션",
     "group": "가",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "홍익대학교",
     "department": "예술학과",
     "category": "예술",
     "group": "나",
-    "reason": "suneungWeightLow"
+    "reason": "formulaUnsupported"
   },
   {
     "university": "홍익대학교",
@@ -24249,36 +19394,6 @@
     "category": "자유전공",
     "group": "나",
     "reason": "formulaUnsupported"
-  },
-  {
-    "university": "홍익대학교",
-    "department": "전자·전기공학부",
-    "category": "전기전자공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "홍익대학교",
-    "campus": "세종캠퍼스",
-    "department": "전자전기융합공학과",
-    "category": "전기전자공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "홍익대학교",
-    "campus": "세종캠퍼스",
-    "department": "조선해양모빌리티공학과",
-    "category": "조선공학",
-    "group": "다",
-    "reason": "noPublicResults"
-  },
-  {
-    "university": "홍익대학교",
-    "department": "컴퓨터공학과",
-    "category": "컴퓨터공학",
-    "group": "다",
-    "reason": "noPublicResults"
   },
   {
     "university": "화성의과학대학교",

@@ -7,9 +7,11 @@
 
 import { z } from "zod/v4";
 
+import { MAX_EXTRA_INTERESTS } from "@/libs/jeongsi/types";
 import type { JeongsiInput } from "@/libs/jeongsi/types";
 
 import {
+  APPLY_PRIORITY_OPTIONS,
   EXAM_YEAR_OPTIONS,
   INQUIRY_SUBJECT_OPTIONS,
   KOREAN_ELECTIVE_OPTIONS,
@@ -20,6 +22,7 @@ import {
   MAX_PERCENTILE,
   MAX_RAW_SCORE,
   MIN_GRADE,
+  PREFERRED_REGION_OPTIONS,
   RISK_APPETITE_OPTIONS,
   STUDENT_GENDER_OPTIONS,
   SUNEUNG_GRADE_OPTIONS,
@@ -122,6 +125,22 @@ const JeongsiPreferenceSchema = z.object({
   }),
   scope: z
     .enum(TARGET_SCOPE_OPTIONS, { error: "희망 범위가 올바르지 않습니다." })
+    .optional(),
+  interests: z
+    .array(
+      z
+        .string()
+        .trim()
+        .min(1, "관심 분야를 입력해주세요.")
+        .max(50, "관심 분야는 50자 이내로 입력해주세요.")
+    )
+    .max(MAX_EXTRA_INTERESTS, "관심 분야는 희망 학과를 포함해 3개까지입니다.")
+    .optional(),
+  priority: z
+    .enum(APPLY_PRIORITY_OPTIONS, { error: "지원 기준이 올바르지 않습니다." })
+    .optional(),
+  region: z
+    .enum(PREFERRED_REGION_OPTIONS, { error: "선호 지역이 올바르지 않습니다." })
     .optional(),
   risk: z.enum(RISK_APPETITE_OPTIONS, {
     error: "지원 성향을 선택해주세요.",

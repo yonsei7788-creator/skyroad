@@ -4,11 +4,9 @@ import {
   composeAreaCommentFallback,
   findEnglishPercentile,
   findWrongAverageScope,
-  findUnearnedAxisClaim,
   findUnsupportedSoleClaim,
   buildJeongsiReport,
   buildRecommendationNotices,
-  findWrongSlotTier,
   formatRatioSummary,
   withTopicParticle,
   type JeongsiBuildProgress,
@@ -16,7 +14,6 @@ import {
 } from "../build";
 import { splitSentences } from "../commentary-validation";
 import { SINGLE_COMBINATION_SENTENCE } from "../prompts";
-import type { RecommendationPromptEntry } from "../prompts";
 import { JEONGSI_COMMENTARY_FALLBACK } from "../schemas";
 import { JEONGSI_SECTION_ORDER } from "../../report-types";
 import type {
@@ -120,17 +117,17 @@ const createEvaluation = (
   advantageScore,
 });
 
-const 상향Plan = createPlan("가대학교", "컴퓨터공학부", "가");
+const 소신Plan = createPlan("가대학교", "컴퓨터공학부", "가");
 const 적정Plan = createPlan("나대학교", "소프트웨어학과", "나");
 const 안정Plan = createPlan("다대학교", "정보통신공학과", "다");
 
 // 엔진이 최신 학년도 우선으로 담아 주더라도 리포트는 연도 순으로 싣는다.
-const 상향Eval = createEvaluation(
-  상향Plan,
+const 소신Eval = createEvaluation(
+  소신Plan,
   912.4,
   920.1,
   -0.84,
-  "상향",
+  "소신",
   "낮음",
   88,
   [
@@ -218,9 +215,9 @@ const analysis: JeongsiAnalysis = {
     blockedByRestrictions: false,
   },
   ineligiblePlans: [],
-  advantageousPlans: [상향Eval, 적정Eval],
+  advantageousPlans: [소신Eval, 적정Eval],
   recommendations: {
-    상향: [상향Eval],
+    소신: [소신Eval],
     적정: [적정Eval],
     안정: [안정Eval],
   },
@@ -229,7 +226,7 @@ const analysis: JeongsiAnalysis = {
     {
       id: "combo-balanced",
       label: "균형 조합",
-      가: 상향Eval,
+      가: 소신Eval,
       나: 적정Eval,
       다: 안정Eval,
       recommended: true,
@@ -295,7 +292,7 @@ describe("buildJeongsiReport — 종합 의견과 최종 지원 우선순위", (
 
   it("2순위가 더 위험한 구분이면 결과를 받친다고 쓰지 않는다", async () => {
     // Arrange
-    const order = ["소신", "상향", "적정", "안정"];
+    const order = ["상향", "소신", "적정", "안정"];
 
     // Act
     const content = await buildJeongsiReport(analysis, {
@@ -308,12 +305,12 @@ describe("buildJeongsiReport — 종합 의견과 최종 지원 우선순위", (
       throw new Error("종합 의견 섹션이 있어야 합니다");
     }
 
-    // Assert: "받치고"는 2순위가 1순위보다 안전할 때만 (실측 2026-12-13: 상향으로 바꿔 받친다)
+    // Assert: "더 안전하게"는 2순위가 1순위보다 안전할 때만 (실측 2026-12-13: 소신으로 바꿔 받친다)
     for (const row of finalOpinion.priorities) {
       if (!row.first || !row.second) continue;
       const safer =
         order.indexOf(row.second.tier) > order.indexOf(row.first.tier);
-      expect(row.note.includes("받치고")).toBe(safer);
+      expect(row.note.includes("더 안전하게 두고 싶다면")).toBe(safer);
       expect(row.note.includes("지금보다 위험한")).toBe(
         order.indexOf(row.second.tier) < order.indexOf(row.first.tier)
       );
@@ -321,29 +318,22 @@ describe("buildJeongsiReport — 종합 의견과 최종 지원 우선순위", (
   });
 });
 
-describe("findUnearnedAxisClaim", () => {
-  it("가장 높지 않은 기준을 높인다고 쓴 문장을 잡는다", () => {
-    // Arrange & Act & Assert (실측 2026-12-13: 선호도가 가장 낮은 조합에 "선호도를 높입니다")
-    expect(
-      findUnearnedAxisClaim(
-        "나군 상향 원서로 부산외국어대학교를 배치해 대학 선호도를 높입니다.",
-        { fit: "same", prestige: "lowest", safety: "highest" }
-      )
-    ).toHaveLength(1);
-  });
-
-  it("가장 높은 기준을 말하거나 견준 위치가 없으면 통과한다", () => {
-    // Arrange & Act & Assert
-    expect(
-      findUnearnedAxisClaim("가군 적정 원서를 두어 합격 여유를 확보합니다.", {
-        fit: "same",
-        prestige: "lowest",
-        safety: "highest",
-      })
-    ).toEqual([]);
-    expect(findUnearnedAxisClaim("대학 선호도를 높입니다.", undefined)).toEqual(
-      []
+describe("buildJeongsiReport — 코드 문장과 글자 수 상한", () => {
+  it("추천 총평은 코드가 같은 재료로 쓴 문장이 상한 안에 들어간다", async () => {
+    // Arrange & Act: 모델 없이 만들면 총평은 재료 문장 그대로다
+    const content = await buildJeongsiReport(analysis, {
+      reportId: "report-limit",
+    });
+    const recommendation = content.sections.find(
+      (section) => section.sectionId === "jeongsiRecommendation"
     );
+    if (recommendation?.sectionId !== "jeongsiRecommendation") {
+      throw new Error("추천 섹션이 있어야 합니다");
+    }
+
+    // Assert: 재료가 상한보다 길면 모델이 지시를 지켜도 걸린다(실측 2026-12-13)
+    expect(recommendation.overallComment.length).toBeLessThanOrEqual(380);
+    expect(JSON.stringify(content.sections)).not.toContain("편이 합리적");
   });
 });
 
@@ -394,7 +384,7 @@ describe("buildJeongsiReport — AI 호출 전면 실패", () => {
     );
     // 강점·약점 폴백도 그 영역의 실제 성적으로 쓴다(안내문 대신)
     expect(score.strengthComment).toBe(
-      "수학 백분위 97점은 국어, 수학, 탐구 중 1순위로, 평균 대비 +3.3점 앞선 강점입니다. 수학 반영비율이 높은 대학에서 환산점수가 유리하게 잡히므로, 수학 비중이 큰 대학을 원서 후보로 먼저 살피는 편이 합리적입니다."
+      "수학 백분위 97점은 국어, 수학, 탐구 중 1순위로, 평균 대비 +3.3점 앞선 강점입니다. 수학 반영비율이 높은 대학에서 환산점수가 유리하게 잡히므로, 수학 비중이 큰 대학을 원서 후보로 먼저 살펴보시면 좋겠습니다."
     );
     expect(score.weaknessComment).not.toBe(
       JEONGSI_COMMENTARY_FALLBACK.scoreWeakness
@@ -427,7 +417,7 @@ describe("buildJeongsiReport — AI 호출 전면 실패", () => {
       "jeongsiRecommendation"
     );
     expect(recommendation.groups.map((group) => group.tier)).toEqual([
-      "상향",
+      "소신",
       "적정",
       "안정",
     ]);
@@ -453,8 +443,8 @@ describe("buildJeongsiReport — AI 호출 전면 실패", () => {
     });
     // 판정 근거는 PART 5 와 같은 값을 싣는다
     expect(recommendation.groups[0].items[0].judgement).toMatchObject({
-      unitKey: 상향Plan.id,
-      tier: "상향",
+      unitKey: 소신Plan.id,
+      tier: "소신",
       chance: "낮음",
       metric: "convertedScore",
       referenceCut: 920.1,
@@ -465,7 +455,7 @@ describe("buildJeongsiReport — AI 호출 전면 실패", () => {
 
 describe("buildJeongsiReport — AI 응답 반영", () => {
   const respondBySection = (prompt: string): Record<string, unknown> | null => {
-    if (prompt.includes("해설 3개(총평, 강점, 약점)")) {
+    if (prompt.includes("해설 2개(강점, 약점)")) {
       return {
         overallComment: ["총평 1입니다.", "총평 2입니다.", "총평 3입니다."],
         strengthComment: ["강점 1입니다.", "강점 2입니다."],
@@ -498,7 +488,7 @@ describe("buildJeongsiReport — AI 응답 반영", () => {
           {
             index: 2,
             comment:
-              "안정 코멘트로, 비교적 높은 확률로 결과를 기대할 수 있는 라인입니다.",
+              "안정 코멘트로, 비교적 높은 확률로 결과를 기대할 수 있는 원서입니다.",
           },
         ],
       };
@@ -562,32 +552,34 @@ describe("buildJeongsiReport — AI 응답 반영", () => {
     expect(comments).toEqual([
       "컷 흐름이 상승(2024 915.2 → 2026 920.1)인 곳으로 기준컷에 환산점수 7.7점 모자라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다.",
       "나군 적정 원서로 기준컷을 환산점수 3.9점 넘겨, 당해 지원자 분포에 따라 결과가 갈리는 구조입니다.",
-      "24명을 뽑는 모집단위로 기준컷을 환산점수 18.2점 넘겨, 비교적 높은 확률로 결과를 기대할 수 있는 라인입니다.",
+      "24명을 뽑는 모집단위로 기준컷을 환산점수 18.2점 넘겨, 비교적 높은 확률로 결과를 기대할 수 있는 원서입니다.",
     ]);
   });
 
-  it("PART 1·3·4 해설을 병렬로 호출하고 PART 2·5 는 호출하지 않는다", async () => {
+  it("모델을 부르지 않고 모든 해설을 코드 판정 문장으로 쓴다", async () => {
     // Arrange
-    let active = 0;
-    let maxActive = 0;
-    const client: JeongsiGeminiClient = {
-      call: async <T>() => {
-        active += 1;
-        maxActive = Math.max(maxActive, active);
-        await Promise.resolve();
-        active -= 1;
-        return { data: null as T, tokensUsed: { input: 0, output: 0 } };
-      },
-    };
-
-    // Act
-    await buildJeongsiReport(analysis, {
-      geminiClient: client,
-      reportId: "report-5",
+    const prompts: string[] = [];
+    const client = createClient((prompt) => {
+      prompts.push(prompt);
+      return Promise.resolve(null);
     });
 
-    // Assert: PART 2·5 는 코드가 실제 점수·판정 문장으로 쓰고 모델을 부르지 않는다
-    expect(maxActive).toBe(JEONGSI_SECTION_ORDER.length - 3);
+    // Act
+    const [withModel, withoutModel] = await Promise.all([
+      buildJeongsiReport(analysis, {
+        geminiClient: client,
+        reportId: "report-5",
+        createdAt: "2026-12-13T00:00:00.000Z",
+      }),
+      buildJeongsiReport(analysis, {
+        reportId: "report-5",
+        createdAt: "2026-12-13T00:00:00.000Z",
+      }),
+    ]);
+
+    // Assert: 모델이 쓰던 칸은 생성할 때마다 새 유형의 어색한 문장이 나왔다(2026-12-13)
+    expect(prompts).toHaveLength(0);
+    expect(withModel).toEqual(withoutModel);
   });
 
   it("진행률 콜백을 파트마다 한 번씩 호출한다", async () => {
@@ -609,149 +601,75 @@ describe("buildJeongsiReport — AI 응답 반영", () => {
       JEONGSI_SECTION_ORDER.length
     );
   });
-
-  it("호출 실패 파트의 진행률 status 는 fallback 으로 보고한다", async () => {
-    // Arrange
-    const events: JeongsiBuildProgress[] = [];
-    const client = createClient((prompt) =>
-      prompt.includes("지원 조합")
-        ? Promise.reject(new Error("503"))
-        : Promise.resolve(null)
-    );
-
-    // Act
-    await buildJeongsiReport(analysis, {
-      geminiClient: client,
-      reportId: "report-7",
-      onProgress: (progress) => events.push(progress),
-    });
-
-    // Assert
-    const fallbacks = events.filter((event) => event.status === "fallback");
-    expect(fallbacks.map((event) => event.sectionId)).toEqual([
-      "jeongsiCombination",
-    ]);
-  });
 });
 
 describe("buildJeongsiReport — 해설 검증과 다시 쓰기", () => {
-  it("규칙을 어긴 칸만 고칠 점과 함께 다시 요청해 고친 문장을 쓴다", async () => {
-    // Arrange: PART 3 총평이 1문장으로 와 규칙(3문장)을 어긴다
-    // (PART 2 총평은 모델을 부르지 않고 코드가 실제 점수로 쓴다 — specs/014 D1)
-    const repairPrompts: string[] = [];
+  it("영역 차이가 작은 학생은 강점, 약점 해설도 코드가 쓰고 모델을 부르지 않는다", async () => {
+    // Arrange: 국어, 수학, 탐구 백분위를 같게 둔다
+    const prompts: string[] = [];
     const client = createClient((prompt) => {
-      if (!prompt.includes("지원 가능 대학")) {
-        return Promise.resolve(null);
-      }
-      if (prompt.includes("## 다시 쓰기")) {
-        repairPrompts.push(prompt);
-        return Promise.resolve({
-          overallComment: [
-            "고친 1입니다.",
-            "고친 2입니다.",
-            "가대학교는 신중히 봅니다.",
-          ],
-        });
-      }
-      return Promise.resolve({ overallComment: "짧은 총평입니다." });
+      prompts.push(prompt);
+      return Promise.resolve(null);
     });
+    const even: JeongsiAnalysis = {
+      ...analysis,
+      diagnosis: {
+        ...analysis.diagnosis,
+        areas: analysis.diagnosis.areas.map((area) => ({
+          ...area,
+          percentile: area.percentile === null ? null : 93,
+        })),
+      },
+    };
 
     // Act
-    const content = await buildJeongsiReport(analysis, {
-      geminiClient: client,
-      reportId: "report-r1",
-    });
+    const [withModel, withoutModel] = await Promise.all([
+      buildJeongsiReport(even, { geminiClient: client, reportId: "report-e" }),
+      buildJeongsiReport(even, { reportId: "report-e" }),
+    ]);
 
-    // Assert
-    const recommendation = findSection<JeongsiRecommendationSection>(
-      content.sections,
-      "jeongsiRecommendation"
-    );
-    expect(recommendation.overallComment).toBe(
-      "고친 1입니다. 고친 2입니다. 가대학교는 신중히 봅니다."
-    );
-    const match = findSection<JeongsiUniversityMatchSection>(
-      content.sections,
-      "jeongsiUniversityMatch"
-    );
-    expect(match.items[0].reason).toMatch(
-      // PART 2 대학별 설명은 AI 문장이 아니라 환산식 실제 점수로 코드가 쓴다(specs/014 D1)
-      /^이 대학 환산식으로 내 점수는 912\.4점\(만점 1000점\)입니다\. 기준컷과 비교하면 환산점수 −7\.7점으로 상향에 해당합니다\./
-    );
-    expect(repairPrompts).toHaveLength(1);
-    expect(repairPrompts[0]).toContain("  - 문장 3개로 씁니다");
+    // Assert: 코드 문장을 모델 문장용 검사에 넣어 다시 쓰게 하지 않는다(실측 2026-12-13)
+    expect(prompts).toHaveLength(0);
+    expect(withModel.sections).toEqual(withoutModel.sections);
   });
 
-  it("PART 3 은 AI 총평만 쓰고 AI 코멘트는 코드 문장으로 둔다", async () => {
-    // Arrange: AI 가 해석 문구 없는 코멘트를 함께 보낸다
-    const client = createClient((prompt) =>
-      Promise.resolve(
-        prompt.includes("지원 가능 대학")
-          ? {
-              overallComment: [
-                "전략 1입니다.",
-                "전략 2입니다.",
-                "가대학교는 신중히 봅니다.",
-              ],
-              items: [
-                { index: 0, comment: "상향 원서로 도전해 볼 만합니다." },
-                { index: 1, comment: "적정 원서로 무난합니다." },
-                { index: 2, comment: "안정 원서로 든든합니다." },
-              ],
-            }
-          : null
-      )
+  it("총평과 조합 해설은 AI 응답과 관계없이 코드 판정 문장으로 쓴다", async () => {
+    // Arrange: 모델이 총평을 보내도 쓰지 않는다
+    const client = createClient(() =>
+      Promise.resolve({
+        overallComment: ["전략 1입니다.", "전략 2입니다.", "전략 3입니다."],
+        strengthComment: ["강점 1입니다.", "강점 2입니다."],
+        weaknessComment: ["약점 1입니다.", "약점 2입니다."],
+      })
     );
 
     // Act
-    const content = await buildJeongsiReport(analysis, {
-      geminiClient: client,
-      reportId: "report-r2",
+    const [withModel, withoutModel] = await Promise.all([
+      buildJeongsiReport(analysis, {
+        geminiClient: client,
+        reportId: "report-r2",
+      }),
+      buildJeongsiReport(analysis, { reportId: "report-r2" }),
+    ]);
+
+    // Assert: 모델이 있든 없든 같은 문장이다
+    const pick = (content: typeof withModel) => ({
+      score: findSection<JeongsiScoreAnalysisSection>(
+        content.sections,
+        "jeongsiScoreAnalysis"
+      ).overallComment,
+      recommendation: findSection<JeongsiRecommendationSection>(
+        content.sections,
+        "jeongsiRecommendation"
+      ),
+      combination: findSection<JeongsiCombinationSection>(
+        content.sections,
+        "jeongsiCombination"
+      ),
     });
-
-    // Assert
-    const recommendation = findSection<JeongsiRecommendationSection>(
-      content.sections,
-      "jeongsiRecommendation"
-    );
-    expect(recommendation.groups[2].items[0].comment).toBe(
-      "24명을 뽑는 모집단위로 기준컷을 환산점수 18.2점 넘겨, 비교적 높은 확률로 결과를 기대할 수 있는 라인입니다."
-    );
-    expect(recommendation.overallComment).toBe(
-      "전략 1입니다. 전략 2입니다. 가대학교는 신중히 봅니다."
-    );
-  });
-
-  it("총평이 문장을 덧붙였으면 앞 문장과 결론 문장을 남긴다", async () => {
-    // Arrange: 두 번 모두 4문장
-    const client = createClient((prompt) =>
-      Promise.resolve(
-        prompt.includes("지원 가능 대학")
-          ? {
-              overallComment: [
-                "하나입니다.",
-                "둘입니다.",
-                "셋입니다.",
-                "가대학교는 신중히 봅니다.",
-              ],
-            }
-          : null
-      )
-    );
-
-    // Act
-    const content = await buildJeongsiReport(analysis, {
-      geminiClient: client,
-      reportId: "report-r3",
-    });
-
-    // Assert
-    const recommendation = findSection<JeongsiRecommendationSection>(
-      content.sections,
-      "jeongsiRecommendation"
-    );
-    expect(recommendation.overallComment).toBe(
-      "하나입니다. 둘입니다. 가대학교는 신중히 봅니다."
+    expect(pick(withModel)).toEqual(pick(withoutModel));
+    expect(pick(withModel).recommendation.overallComment).toContain(
+      "지원 가능 목록은"
     );
   });
 
@@ -784,7 +702,7 @@ describe("buildJeongsiReport — 해설 검증과 다시 쓰기", () => {
     // 판정 + 격차·합격 가능성 + 원서 운용 조언
     expect(splitSentences(detail.items[0].reason)).toHaveLength(3);
     expect(detail.items[0].reason).toMatch(
-      / 기준컷에 환산점수 7\.7점 모자라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다\. 가군 상향 원서로 둔다면, 나머지 나군과 다군에는 적정이나 안정 원서를 두어 결과를 받쳐야 합니다\.$/
+      / 기준컷에 환산점수 7\.7점 모자라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다\. 가군 소신 원서로 둔다면, 나머지 나군과 다군에는 기준컷보다 여유가 있는 원서를 두어 균형을 맞추셔야 합니다\.$/
     );
   });
 
@@ -888,14 +806,14 @@ describe("buildJeongsiReport — PART 4 조합 문장", () => {
   });
 
   it("기본 배분과 같은 조합이 없으면 성향에 맞춘 조합이라는 총평을 쓰지 않는다", async () => {
-    // Arrange: 균형 성향인데 조합이 상향·적정 두 장뿐(안정 없음)
+    // Arrange: 균형 성향인데 조합이 소신·적정 두 장뿐(안정 없음)
     const unmatched: JeongsiAnalysis = {
       ...analysis,
       combinations: [
         {
           id: "combo-unmatched",
-          label: "희망 전공 우선형 (다군 지원처 없음)",
-          가: 상향Eval,
+          label: "관심 전공형 (다군 지원처 없음)",
+          가: 소신Eval,
           나: 적정Eval,
           다: null,
           recommended: true,
@@ -909,7 +827,7 @@ describe("buildJeongsiReport — PART 4 조합 문장", () => {
           ? {
               overallComment: [
                 "정시 원서 구조를 전제로 조합을 고릅니다.",
-                "균형 지원 성향에 맞춰 상향과 적정으로 구성한 조합입니다.",
+                "균형 지원 성향에 맞춰 소신과 적정으로 구성한 조합입니다.",
                 "희망 학과를 먼저 따지는 편이 좋습니다.",
               ],
               items: [],
@@ -934,16 +852,16 @@ describe("buildJeongsiReport — PART 4 조합 문장", () => {
   });
 });
 
-describe("buildJeongsiReport — 소신", () => {
-  it("소신 대학은 보이고, 선정 방법 안내문과 내부 기법 이름은 나오지 않는다", async () => {
+describe("buildJeongsiReport — 상향", () => {
+  it("상향 대학은 보이고, 선정 방법 안내문과 내부 기법 이름은 나오지 않는다", async () => {
     // Arrange
-    const 소신Eval: PlanEvaluation = {
+    const 상향Eval: PlanEvaluation = {
       ...createEvaluation(
         createPlan("라대학교", "컴퓨터공학과", "가"),
         900,
         910,
         -1.0,
-        "소신",
+        "상향",
         "매우낮음",
         70
       ),
@@ -953,7 +871,7 @@ describe("buildJeongsiReport — 소신", () => {
 
     // Act
     const content = await buildJeongsiReport(
-      { ...analysis, sniping: [소신Eval] },
+      { ...analysis, sniping: [상향Eval] },
       { reportId: "report-sosin" }
     );
 
@@ -1018,7 +936,7 @@ describe("buildJeongsiReport — 코드 계산값 보호", () => {
     expect(match.items[0].advantageScore).toBe(88);
     expect(match.items[0].reason).toMatch(
       // PART 2 대학별 설명은 AI 문장이 아니라 환산식 실제 점수로 코드가 쓴다(specs/014 D1)
-      /^이 대학 환산식으로 내 점수는 912\.4점\(만점 1000점\)입니다\. 기준컷과 비교하면 환산점수 −7\.7점으로 상향에 해당합니다\./
+      /^이 대학 환산식으로 내 점수는 912\.4점\(만점 1000점\)입니다\. 기준컷과 비교하면 환산점수 −7\.7점으로 소신에 해당합니다\./
     );
 
     const detail = findSection<JeongsiUniversityDetailSection>(
@@ -1097,7 +1015,7 @@ describe("buildJeongsiReport — geminiClient 미주입", () => {
       JEONGSI_COMMENTARY_FALLBACK.detailReason
     );
     expect(detail.items[0].reason).toMatch(
-      / 기준컷에 환산점수 7\.7점 모자라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다\. 가군 상향 원서로 둔다면, 나머지 나군과 다군에는 적정이나 안정 원서를 두어 결과를 받쳐야 합니다\.$/
+      / 기준컷에 환산점수 7\.7점 모자라, 단순 지원만으로는 결과를 기대하기 쉽지 않은 수준입니다\. 가군 소신 원서로 둔다면, 나머지 나군과 다군에는 기준컷보다 여유가 있는 원서를 두어 균형을 맞추셔야 합니다\.$/
     );
     expect(detail.items[0].convertedScore).toBe(912.4);
   });
@@ -1114,15 +1032,12 @@ describe("buildJeongsiReport — geminiClient 미주입", () => {
 
     // Assert
     expect(events).toHaveLength(JEONGSI_SECTION_ORDER.length);
-    // PART 5 는 모델 없이 코드 문장으로 끝나므로 done 이다
+    // 모델을 부르지 않는 파트는 코드 문장으로 끝나므로 done 이다
     expect(
       events.every(
         (event) =>
           event.status ===
-          (event.sectionId === "jeongsiUniversityDetail" ||
-          event.sectionId === "jeongsiFinalOpinion"
-            ? "done"
-            : "skipped")
+          (event.sectionId === "jeongsiUniversityMatch" ? "skipped" : "done")
       )
     ).toBe(true);
     expect(events.at(-1)?.percent).toBe(100);
@@ -1149,7 +1064,7 @@ describe("buildRecommendationNotices", () => {
     plan: JeongsiAdmissionPlan,
     reason: string
   ): PlanEvaluation => ({
-    ...상향Eval,
+    ...소신Eval,
     plan,
     eligible: false,
     ineligibleReason: reason,
@@ -1189,7 +1104,7 @@ describe("buildRecommendationNotices", () => {
       ),
     ],
     advantageousPlans: [],
-    recommendations: { 상향: [], 적정: [], 안정: [] },
+    recommendations: { 소신: [], 적정: [], 안정: [] },
     sniping: [],
     combinations: [],
   });
@@ -1276,7 +1191,7 @@ describe("buildRecommendationNotices", () => {
         moderateBandSubstituted: true,
         blockedByRestrictions: false,
       },
-      recommendations: { 상향: [], 적정: [], 안정: [] },
+      recommendations: { 소신: [], 적정: [], 안정: [] },
     };
 
     // Act
@@ -1299,13 +1214,13 @@ describe("buildJeongsiReport — 지원 가능 목록이 비었을 때", () => {
     },
     ineligiblePlans: [
       {
-        ...상향Eval,
+        ...소신Eval,
         eligible: false,
         ineligibleReason: "미적분·기하 응시자만 지원 가능",
       },
     ],
     advantageousPlans: [],
-    recommendations: { 상향: [], 적정: [], 안정: [] },
+    recommendations: { 소신: [], 적정: [], 안정: [] },
     sniping: [],
     combinations: [],
   };
@@ -1359,9 +1274,8 @@ describe("buildJeongsiReport — 지원 가능 목록이 비었을 때", () => {
       reportId: "report-13",
     });
 
-    // Assert: 성적 분석(PART 1)만 호출된다
-    expect(prompts).toHaveLength(1);
-    expect(prompts[0]).toContain("해설 3개(총평, 강점, 약점)");
+    // Assert
+    expect(prompts).toHaveLength(0);
   });
 
   it("목록이 빈 파트의 총평은 비어 있는 이유와 같은 말로 코드가 쓴다", async () => {
@@ -1564,45 +1478,6 @@ describe("findWrongAverageScope", () => {
     ).toEqual([]);
     expect(
       findWrongAverageScope("국어, 수학, 탐구 평균 대비 1.2점 높습니다.")
-    ).toEqual([]);
-  });
-});
-
-describe("findWrongSlotTier", () => {
-  const item = {
-    slots: [
-      {
-        group: "가" as const,
-        university: "가대학교",
-        department: "가학과",
-        tier: "상향" as const,
-        chance: "낮음" as const,
-      },
-      {
-        group: "다" as const,
-        university: "다대학교",
-        department: "다학과",
-        tier: "적정" as const,
-        chance: "보통" as const,
-      },
-    ],
-  };
-
-  it("군과 구분을 실제 칸과 다르게 쓰면 잡는다", () => {
-    // Arrange & Act
-    const problems = findWrongSlotTier(
-      item,
-      "다군 안정 원서에 다대학교를 배치합니다."
-    );
-
-    // Assert
-    expect(problems).toEqual(["칸 구분은 실제 구분대로 씁니다: 다군 적정"]);
-  });
-
-  it("실제 칸과 같으면 통과한다", () => {
-    // Arrange & Act & Assert
-    expect(
-      findWrongSlotTier(item, "가군 상향 원서로 가대학교를 둡니다.")
     ).toEqual([]);
   });
 });

@@ -32,6 +32,30 @@ interface SampleSpec {
 
 const SAMPLES: SampleSpec[] = [
   {
+    // 고객사 최종본(2026-12-14)과 같은 조건의 학생
+    label: "실데이터 · 대학 우선 (최종본 사례)",
+    input: {
+      score: {
+        examYear: 2026,
+        korean: { elective: "화법과작문", standardScore: 127, percentile: 92 },
+        math: { elective: "확률과통계", standardScore: 76, percentile: 20 },
+        english: { grade: 2 },
+        inquiry1: { subject: "세계지리", standardScore: 42, percentile: 29 },
+        inquiry2: { subject: "정치와법", standardScore: 45, percentile: 35 },
+        history: { grade: 3 },
+      },
+      preference: {
+        target: "경영학과",
+        targetKind: "department",
+        interests: ["미디어커뮤니케이션학과", "행정학과"],
+        priority: "university",
+        region: "수도권",
+        risk: "균형",
+      },
+      gender: "female",
+    },
+  },
+  {
     label: "실데이터 · 상위권 이과",
     input: {
       score: {

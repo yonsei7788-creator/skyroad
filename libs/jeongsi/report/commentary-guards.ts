@@ -12,9 +12,9 @@ import type { GapValue } from "./cut-format";
 
 const TOTAL_CARDS = 3;
 
-const TIER_DISPLAY_ORDER = ["상향", "적정", "안정"] as const;
+const TIER_DISPLAY_ORDER = ["소신", "적정", "안정"] as const;
 
-/** 성향별 원서 배분 표기. 예) "상향 1장, 적정 1장, 안정 1장" */
+/** 성향별 원서 배분 표기. 예) "소신 1장, 적정 1장, 안정 1장" */
 export const formatCardAllocation = (risk: RiskAppetite): string =>
   TIER_DISPLAY_ORDER.map((tier) => ({
     tier,
@@ -25,7 +25,7 @@ export const formatCardAllocation = (risk: RiskAppetite): string =>
     .join(", ");
 
 const CARD_RUN =
-  /(?:상향|적정|안정|소신)\s*\d장(?:\s*(?:,|·|과|와|및)?\s*(?:상향|적정|안정|소신)\s*\d장)*/g;
+  /(?:소신|적정|안정|상향)\s*\d장(?:\s*(?:,|·|과|와|및)?\s*(?:소신|적정|안정|상향)\s*\d장)*/g;
 
 /** 합이 3장이 아닌 원서 배분 표현을 성향의 배분으로 바꾼다 */
 export const normalizeCardAllocation = (
@@ -41,7 +41,7 @@ export const normalizeCardAllocation = (
   });
 
 /** 목록 곳 수를 세는 구분. 스나이핑은 원서 배분에는 없지만 목록에는 있다 */
-const COUNT_TIER_ORDER = ["상향", "적정", "안정", "소신"] as const;
+const COUNT_TIER_ORDER = ["소신", "적정", "안정", "상향"] as const;
 
 type DisplayTier = (typeof COUNT_TIER_ORDER)[number];
 
@@ -65,17 +65,26 @@ export const formatListSize = (items: { university: string }[]): string =>
 
 const LIST_SUBJECT = /지원 가능 (?:대학|목록)은\s*/;
 
+/** 주어 바로 뒤에 대학 수나 모집단위 수 한쪽만 적은 꼴 */
+const PARTIAL_LIST_SIZE =
+  /지원 가능 (?:대학|목록)은\s*(?:총\s*)?\d+개\s*(?:대학|모집단위)(?:,?\s*\d+개\s*(?:대학|모집단위))?/;
+
 /**
  * 총평이 최종 목록 크기(대학, 모집단위 수)를 빠뜨리면 코드가 센 값을 넣는다.
- * "지원 가능 대학은 상향 3곳…" → "지원 가능 목록은 10개 대학, 12개 모집단위이며, 상향 3곳…"
+ * "지원 가능 대학은 소신 3곳…" → "지원 가능 목록은 10개 대학, 12개 모집단위이며, 소신 3곳…"
  */
 export const ensureListSize = (text: string, listSize: string): string => {
   if (text.includes(listSize)) return text;
+  // 대학 수나 모집단위 수 한쪽만 쓴 총평은 그 자리를 바꾼다. 앞에 덧붙이면
+  // "6개 대학, 8개 모집단위이며, 8개 모집단위(…)"로 겹친다(실측 2026-12-13).
+  if (PARTIAL_LIST_SIZE.test(text)) {
+    return text.replace(PARTIAL_LIST_SIZE, `지원 가능 목록은 ${listSize}`);
+  }
   // 목록 수를 말하지 않은 총평은 문장 수 상한이 있어 덧붙이지 않는다(표지와 PART 2 머리에 있다)
   return text.replace(LIST_SUBJECT, `지원 가능 목록은 ${listSize}이며, `);
 };
 
-/** 구간별 목록 대학 수 표기. 예) "상향 1곳, 적정 3곳, 안정 3곳" */
+/** 구간별 목록 대학 수 표기. 예) "소신 1곳, 적정 3곳, 안정 3곳" */
 export const formatTierCounts = (counts: Map<DisplayTier, number>): string =>
   [...counts]
     .filter(([, count]) => count > 0)
@@ -83,7 +92,7 @@ export const formatTierCounts = (counts: Map<DisplayTier, number>): string =>
     .join(", ");
 
 const LIST_RUN =
-  /(?:상향|적정|안정|소신)\s*\d+곳(?:\s*(?:,|·|과|와|및)?\s*(?:상향|적정|안정|소신)\s*\d+곳)*/g;
+  /(?:소신|적정|안정|상향)\s*\d+곳(?:\s*(?:,|·|과|와|및)?\s*(?:소신|적정|안정|상향)\s*\d+곳)*/g;
 
 /** 대학 수 표현 바로 뒤 이 글자 수 안에 "원서" 가 오면 원서 배분을 말한 것으로 본다 */
 const CARD_CONTEXT_WINDOW = 15;
@@ -91,7 +100,7 @@ const CARD_CONTEXT_WINDOW = 15;
 /**
  * 구간별 대학 수 표현을 실제 목록 수로 고친다.
  * 바로 뒤에서 원서를 수식하는 "N곳" 은 목록 수와 원서 장수를 섞은 것이라
- * 성향의 원서 배분으로 바꾼다. 예) "상향 1곳, 적정 2곳, 안정 3곳으로 구성한 3장의 원서"
+ * 성향의 원서 배분으로 바꾼다. 예) "소신 1곳, 적정 2곳, 안정 3곳으로 구성한 3장의 원서"
  */
 export const normalizeTierCounts = (
   text: string,
@@ -106,7 +115,7 @@ export const normalizeTierCounts = (
     return following.includes("원서")
       ? formatCardAllocation(risk)
       : run.replace(
-          /(상향|적정|안정|소신)(\s*)\d+곳/g,
+          /(소신|적정|안정|상향)(\s*)\d+곳/g,
           (_match, tier: DisplayTier, space: string) =>
             `${tier}${space}${counts.get(tier) ?? 0}곳`
         );
@@ -532,17 +541,26 @@ const OVERCLAIM_PATTERNS: RegExp[] = [
 ];
 
 /**
+ * 조합끼리 견준 합격 여유("합격 여유를 가장 높게 확보합니다")는 코드가 계산해 넘긴
+ * 순위를 옮긴 말이라 결과 단정이 아니다. 단정으로 잡으면 지시대로 쓴 문장이 걸리고
+ * 다시 쓴 답이 더 나빠진다(실측 2026-12-13: "안전성을 탄탄하게 챙기는 구성").
+ */
+const COMPARED_MARGIN = /가장[^.]{0,20}여유|여유[^.]{0,12}가장/;
+
+/**
  * 합격을 보장하는 듯한 문장이 있으면 고칠 점을 돌려준다.
  * 다시 쓰기 요청에 잘못된 문장을 보여 주지 않으므로 고칠 방향만 적는다.
  */
 export const findOverclaims = (text: string): string[] =>
   text
     .split(/(?<=[.!?])\s+/)
-    .some((sentence) =>
-      OVERCLAIM_PATTERNS.some((pattern) => pattern.test(sentence))
+    .some(
+      (sentence) =>
+        !COMPARED_MARGIN.test(sentence) &&
+        OVERCLAIM_PATTERNS.some((pattern) => pattern.test(sentence))
     )
     ? [
-        '합격 가능성은 라벨 정의와 같은 강도로, 기준컷 대비 격차와 "결과를 받쳐 주는 구성입니다", "~편이 합리적입니다" 같은 판단으로 씁니다',
+        '합격 가능성은 라벨 정의와 같은 강도로, 기준컷 대비 격차와 "결과를 받쳐 주는 구성입니다", "~하시길 권합니다" 같은 판단으로 씁니다',
       ]
     : [];
 
@@ -564,23 +582,23 @@ export const findYearCountMentions = (text: string): string[] =>
 // ─── 내부 기법 이름 ───
 
 /**
- * "스나이핑"은 소신 후보를 고르는 내부 기법 이름이라 리포트에 쓰지 않는다
- * (사용자 결정 2026-11-15). 추천 범위 바로 아래 구분은 "소신"으로 부른다.
+ * "스나이핑"은 상향 후보를 고르는 내부 기법 이름이라 리포트에 쓰지 않는다
+ * (사용자 결정 2026-11-15). 추천 범위 바로 아래 구분은 "상향"으로 부른다.
  */
 export const findInternalTerms = (text: string): string[] =>
   text.includes("스나이핑")
-    ? ['추천 범위 바로 아래 구분은 "소신"으로 부릅니다']
+    ? ['추천 범위 바로 아래 구분은 "상향"으로 부릅니다']
     : [];
 
-// ─── 상향, 소신 원서의 효과를 크게 쓴 문장 ───
+// ─── 소신, 상향 원서의 효과를 크게 쓴 문장 ───
 
 /** 원서가 결과를 높이거나 굳힌다는 서술 */
 const RAISES_CHANCE =
   /가능성을\s*(높|키우|끌어올)|가능성이\s*(높아|커)|합격을\s*(노리는\s*데\s*)?(유리|확실)|안정적으로\s*(합격|진학)/;
 
 /**
- * 상향, 소신 원서를 두고 "진학 가능성을 높인다"처럼 쓴 문장 (2026-11-18 생성 실측:
- * 실측 12% 상향 원서를 "희망 계열 진학 가능성을 높이는 데 집중"). 원서의 대학명과
+ * 소신, 상향 원서를 두고 "진학 가능성을 높인다"처럼 쓴 문장 (2026-11-18 생성 실측:
+ * 실측 12% 소신 원서를 "희망 계열 진학 가능성을 높이는 데 집중"). 원서의 대학명과
  * 같은 문장에 있을 때만 본다. 고칠 방향은 긍정형으로 적는다.
  */
 export const findReachSlotOverstatement = (
@@ -588,7 +606,7 @@ export const findReachSlotOverstatement = (
   text: string
 ): string[] => {
   const reaching = slots.filter(
-    (slot) => slot.tier === "상향" || slot.tier === "소신"
+    (slot) => slot.tier === "소신" || slot.tier === "상향"
   );
   const overstated = text
     .split(/(?<=[.!?])\s+/)
@@ -599,7 +617,7 @@ export const findReachSlotOverstatement = (
     );
   return overstated
     ? [
-        "상향과 소신 원서는 한 단계 위를 노리는 원서로 쓰고, 그 원서의 합격 가능성은 라벨(낮음, 매우낮음)과 같은 강도로 씁니다",
+        "소신과 상향 원서는 한 단계 위를 노리는 원서로 쓰고, 그 원서의 합격 가능성은 라벨(낮음, 매우낮음)과 같은 강도로 씁니다",
       ]
     : [];
 };
@@ -608,12 +626,12 @@ export const findReachSlotOverstatement = (
 
 /**
  * "최상위 대학", "명문대"처럼 대학에 등급을 매기는 말. 데이터에 없는 판단이다
- * (2026-11-18 생성 실측: 소신 원서를 "최상위 대학 도전"). 학생 성적의 "최상위"는 보지 않는다.
+ * (2026-11-18 생성 실측: 상향 원서를 "최상위 대학 도전"). 학생 성적의 "최상위"는 보지 않는다.
  */
 const UNIVERSITY_RANK_LABEL =
   /(최상위권?|명문|일류|톱|SKY|인서울)\s*(대학|대|학교|권\s*대학)/;
 
 export const findUniversityRankLabels = (text: string): string[] =>
   UNIVERSITY_RANK_LABEL.test(text)
-    ? ["대학은 이름과 구분(상향, 적정, 안정, 소신)으로 부릅니다"]
+    ? ["대학은 이름과 구분(소신, 적정, 안정, 상향)으로 부릅니다"]
     : [];

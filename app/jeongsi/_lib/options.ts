@@ -6,10 +6,12 @@
 // ============================================================
 
 import type {
+  ApplyPriority,
   ExamYear,
   InquirySubject,
   KoreanElective,
   MathElective,
+  PreferredRegion,
   RiskAppetite,
   ScienceInquirySubject,
   SocialInquirySubject,
@@ -79,6 +81,24 @@ export const RISK_APPETITE_OPTIONS = [
   "공격",
 ] as const satisfies readonly RiskAppetite[];
 
+/** 지원 기준 — 대학을 먼저 볼지 학과를 먼저 볼지 */
+export const APPLY_PRIORITY_OPTIONS = [
+  "university",
+  "major",
+] as const satisfies readonly ApplyPriority[];
+
+export const APPLY_PRIORITY_LABEL: Record<ApplyPriority, string> = {
+  university: "대학 우선",
+  major: "학과 우선",
+};
+
+/** 선호 지역 */
+export const PREFERRED_REGION_OPTIONS = [
+  "전국",
+  "수도권",
+  "서울",
+] as const satisfies readonly PreferredRegion[];
+
 /** 희망 범위 — 후보가 모자랄 때 어디까지 넓혀도 되는지 */
 export const TARGET_SCOPE_OPTIONS = [
   "exact",
@@ -89,8 +109,8 @@ export const TARGET_SCOPE_OPTIONS = [
 /** 지원 성향별 설명. 선택 버튼 아래 보조 문구로 사용 */
 export const RISK_APPETITE_DESCRIPTION: Record<RiskAppetite, string> = {
   안정: "합격 확률을 최우선으로 조합합니다.",
-  균형: "안정과 상향을 고르게 섞습니다.",
-  공격: "상향 지원 비중을 높게 잡습니다.",
+  균형: "안정과 소신을 고르게 섞습니다.",
+  공격: "소신 지원 비중을 높게 잡습니다.",
 };
 
 /**

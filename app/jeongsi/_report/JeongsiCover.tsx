@@ -2,6 +2,7 @@ import { Fragment } from "react";
 
 import type {
   JeongsiCombinationSection,
+  JeongsiFinalOpinionSection,
   JeongsiRecommendationSection,
   JeongsiReportMeta,
   JeongsiScoreAnalysisSection,
@@ -12,8 +13,8 @@ import { TARGET_SCOPE_LABEL } from "@/libs/jeongsi/report/system-prompt";
 import type { RawScoreSplit } from "@/libs/jeongsi/types";
 
 import { ReportPage } from "../../report/_components";
-import { TIER_ORDER, toneStyleOf } from "./JeongsiBadge";
-import { STUDENT_GENDER_LABEL } from "../_lib/options";
+import { TIER_ORDER, tierLabelOf, toneStyleOf } from "./JeongsiBadge";
+import { APPLY_PRIORITY_LABEL, STUDENT_GENDER_LABEL } from "../_lib/options";
 import styles from "./jeongsi-report.module.css";
 
 interface JeongsiCoverProps {
@@ -21,6 +22,7 @@ interface JeongsiCoverProps {
   score?: JeongsiScoreAnalysisSection;
   recommendation?: JeongsiRecommendationSection;
   combination?: JeongsiCombinationSection;
+  finalOpinion?: JeongsiFinalOpinionSection;
 }
 
 interface ScoreCell {
@@ -96,6 +98,7 @@ export const JeongsiCover = ({
   score,
   recommendation,
   combination,
+  finalOpinion,
 }: JeongsiCoverProps) => {
   const { input, createdAt } = meta;
   const { preference } = input;
@@ -106,35 +109,95 @@ export const JeongsiCover = ({
     day: "numeric",
   });
 
-  // 소신은 고른 곳이 있을 때만 보인다. 개수는 최종 목록(소신 포함)에서 센다
-  const tierCounts = TIER_ORDER.map((tier) => ({
-    tier,
-    count:
-      recommendation?.groups.find((group) => group.tier === tier)?.items
-        .length ?? 0,
-  })).filter(({ tier, count }) => tier !== "소신" || count > 0);
   const listedItems =
     recommendation?.groups.flatMap((group) => group.items) ?? [];
+  const tierCounts = TIER_ORDER.map((tier) => ({
+    tier,
+    count: listedItems.filter(
+      (item) =>
+        (item.judgement?.tier ??
+          recommendation?.groups.find((group) => group.items.includes(item))
+            ?.tier) === tier
+    ).length,
+  })).filter(({ count }) => count > 0);
   const universityCount = new Set(listedItems.map((item) => item.university))
     .size;
+  const groupCounts = (["가", "나", "다"] as const)
+    .map((group) => ({
+      group,
+      count: listedItems.filter((item) => item.group === group).length,
+    }))
+    .filter(({ count }) => count > 0);
+  const combinationCount = groupCounts.reduce(
+    (product, { count }) => product * count,
+    1
+  );
 
   const strengthRows =
     score?.rows.filter((row) => score.strengthAreas.includes(row.area)) ?? [];
   const weaknessRows =
     score?.rows.filter((row) => score.weaknessAreas.includes(row.area)) ?? [];
   const labelsOf = (items: typeof strengthRows): string =>
-    items.map((row) => row.label).join(", ") || "—";
-
+    items.map((row) => row.label).join(", ") || "없음";
   const averages = calcPercentileAverages(input.score);
 
-  // 성적 해설은 성적표 바로 아래 단락으로 싣는다(별도 PART 없음)
-  const keyPoints = [
-    recommendation?.overallComment,
-    combination?.overallComment,
-  ]
-    .filter((text): text is string => typeof text === "string")
-    .map(firstSentenceOf)
-    .filter((text) => text.length > 0);
+  const interests = [preference.target, ...(preference.interests ?? [])];
+  const priority = preference.priority ?? "major";
+  // 표지 첫 문장. 입력한 지원 기준과 군별 후보 수만으로 쓴다
+  const intro =
+    listedItems.length === 0
+      ? "입력하신 조건으로 지원 후보를 찾았지만 추천 범위에 드는 모집단위가 없었습니다."
+      : `${
+          priority === "university"
+            ? "학과는 열어 두고 대학을 먼저 보는 기준으로"
+            : `${interests.join(", ")} 분야를 먼저 보는 기준으로`
+        } 지원 후보를 골랐습니다. ${groupCounts
+          .map(({ group, count }) => `${group}군 ${count}곳`)
+          .join(", ")}을 놓고 원서 세 장을 어떻게 쓸지 비교했습니다.`;
+
+  const recommended = combination?.combinations.find(
+    (item) => item.recommended
+  );
+  const keyPoints: { title: string; text: string }[] = [
+    ...(recommended
+      ? [
+          {
+            title: `${recommended.label} 조합`,
+            text: `${recommended.slots
+              .map(
+                (slot) =>
+                  `${slot.group}군 ${slot.university} ${slot.department}`
+              )
+              .join(", ")}을 먼저 비교합니다.`,
+          },
+        ]
+      : []),
+    ...(finalOpinion?.priorities.some((row) => row.second)
+      ? [
+          {
+            title: "지원 전 결정할 부분",
+            // 표지는 한 쪽 고정이라 대학 이름만 적는다. 같은 대학끼리면 학과까지 적는다
+            text: `${finalOpinion.priorities
+              .flatMap((row) => {
+                if (!row.first || !row.second) return [];
+                const sameUniversity =
+                  row.first.university === row.second.university;
+                const nameOf = (choice: {
+                  university: string;
+                  department: string;
+                }) =>
+                  sameUniversity
+                    ? `${choice.university} ${choice.department}`
+                    : choice.university;
+                return [
+                  `${row.group}군은 ${nameOf(row.first)} 또는 ${nameOf(row.second)}`,
+                ];
+              })
+              .join(", ")} 가운데 어디에 쓸지 정하시면 됩니다.`,
+          },
+        ]
+      : []),
+  ];
 
   return (
     <ReportPage showHeader={false} showWatermark={false}>
@@ -152,13 +215,7 @@ export const JeongsiCover = ({
             JEONGSI ADMISSION REPORT / 2027학년도
           </span>
           <h1 className={styles.coverTitle}>정시 지원 분석 리포트</h1>
-          <p className={styles.coverSubtitle}>
-            자체 축적한 과거 입시 데이터와 올해 대학별 환산점수, 모집군, 선발
-            인원을 종합해
-            <br />
-            학생의 강점이 살아나는 모집단위를 선별하고 정시 원서 세 장의
-            조합까지 설계했습니다.
-          </p>
+          <p className={styles.coverSubtitle}>{intro}</p>
         </div>
 
         <div className={styles.coverScoreStrip}>
@@ -185,30 +242,40 @@ export const JeongsiCover = ({
         )}
 
         <div className={styles.coverPrefRow}>
-          {input.gender && (
-            <span>
-              <b>성별</b>
-              {STUDENT_GENDER_LABEL[input.gender]}
-            </span>
-          )}
           <span>
-            <b>희망</b>
-            {preference.target}
+            <b>지원 기준</b>
+            {APPLY_PRIORITY_LABEL[priority]}
+          </span>
+          <span>
+            <b>관심 분야</b>
+            {interests.join(", ")}
             {preference.targetKind === "field" &&
             !parseMajorFieldTarget(preference.target)
               ? " (계열)"
               : ""}
           </span>
-          {preference.scope && (
+          {priority === "major" && preference.scope && (
             <span>
               <b>범위</b>
               {TARGET_SCOPE_LABEL[preference.scope]}
+            </span>
+          )}
+          {preference.region && preference.region !== "전국" && (
+            <span>
+              <b>선호 지역</b>
+              {preference.region}
             </span>
           )}
           <span>
             <b>성향</b>
             {preference.risk}
           </span>
+          {input.gender && (
+            <span>
+              <b>성별</b>
+              {STUDENT_GENDER_LABEL[input.gender]}
+            </span>
+          )}
         </div>
 
         <div className={styles.summaryHeading}>
@@ -218,16 +285,49 @@ export const JeongsiCover = ({
 
         <div className={styles.summaryCards}>
           <div className={styles.summaryCard}>
+            <span className={styles.summaryCardLabel}>검토한 원서 조합</span>
+            <span className={styles.summaryCardValue}>
+              {listedItems.length === 0 ? 0 : combinationCount}
+              <span className={styles.summaryCardUnit}>가지</span>
+            </span>
+            <span className={styles.summaryCardNote}>
+              {groupCounts
+                .map(({ group, count }) => `${group}군 ${count}곳`)
+                .join(" × ")}
+            </span>
+          </div>
+
+          <div className={styles.summaryCard}>
+            <span className={styles.summaryCardLabel}>검토 모집단위</span>
+            <span className={styles.summaryCardValue}>
+              {listedItems.length}
+              <span className={styles.summaryCardUnit}>곳</span>
+            </span>
+            <span className={styles.summaryCardNote}>
+              {universityCount}개 대학
+            </span>
+            <div className={styles.summaryTierCounts}>
+              {tierCounts.map(({ tier, count }) => (
+                <span
+                  key={tier}
+                  className={styles.toneText}
+                  style={toneStyleOf(tier)}
+                >
+                  {tierLabelOf(tier)} {count}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className={styles.summaryCard}>
             <span className={styles.summaryCardLabel}>
-              국어, 수학, 탐구 2과목 평균 백분위
+              국어, 수학, 탐구 평균 백분위
             </span>
             <span className={styles.summaryCardValue}>
               {averages.koreanMathInquiry2.toFixed(1)}
             </span>
             <span className={styles.summaryCardNote}>
-              탐구 상위 1과목 적용 {averages.koreanMathInquiry1.toFixed(1)}
-              <br />
-              상위 2영역 반영 {averages.topTwoAreas.toFixed(1)}
+              강점 {labelsOf(strengthRows)} / 약점 {labelsOf(weaknessRows)}
               {score && (
                 <>
                   <br />
@@ -238,42 +338,7 @@ export const JeongsiCover = ({
           </div>
 
           <div className={styles.summaryCard}>
-            <span className={styles.summaryCardLabel}>지원 가능 목록</span>
-            <span className={styles.summaryCardValue}>
-              {listedItems.length}
-              <span className={styles.summaryCardUnit}>개 모집단위</span>
-            </span>
-            <span className={styles.summaryCardNote}>
-              {universityCount}개 대학 (중복 제외)
-            </span>
-            <div className={styles.summaryTierCounts}>
-              {tierCounts.map(({ tier, count }) => (
-                <span
-                  key={tier}
-                  className={styles.toneText}
-                  style={toneStyleOf(tier)}
-                >
-                  {tier} {count}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className={styles.summaryCard}>
-            <span className={styles.summaryCardLabel}>강점과 약점 영역</span>
-            <span className={styles.summaryCardValueSmall}>
-              <span className={styles.summaryStrength}>
-                {labelsOf(strengthRows)}
-              </span>
-              {" / "}
-              <span className={styles.summaryWeakness}>
-                {labelsOf(weaknessRows)}
-              </span>
-            </span>
-          </div>
-
-          <div className={styles.summaryCard}>
-            <span className={styles.summaryCardLabel}>지원 조합</span>
+            <span className={styles.summaryCardLabel}>추천 조합</span>
             <span className={styles.summaryCardValue}>
               {combination?.combinations.length ?? 0}
               <span className={styles.summaryCardUnit}>가지</span>
@@ -287,11 +352,15 @@ export const JeongsiCover = ({
         {keyPoints.length > 0 && (
           <div className={styles.summaryPoints}>
             {keyPoints.map((point, index) => (
-              <div key={`point-${index}`} className={styles.summaryPoint}>
+              <div key={point.title} className={styles.summaryPoint}>
                 <span className={styles.summaryPointNum}>
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <p className={styles.summaryPointText}>{point}</p>
+                <p className={styles.summaryPointText}>
+                  <b>{point.title}</b>
+                  <br />
+                  {point.text}
+                </p>
               </div>
             ))}
           </div>

@@ -14,6 +14,7 @@ import { JeongsiDivider } from "./JeongsiDivider";
 import styles from "./jeongsi-report.module.css";
 import { JeongsiSectionRenderer } from "./JeongsiSectionRenderer";
 import { JeongsiTableOfContents } from "./JeongsiTableOfContents";
+import { sortDetailItemsByGroup } from "./JeongsiUniversityDetailRenderer";
 import { JEONGSI_BODY_PARTS } from "./part-config";
 
 interface JeongsiReportProps {
@@ -61,11 +62,12 @@ export const JeongsiReport = ({ data }: JeongsiReportProps) => {
           score={findSection("jeongsiScoreAnalysis")}
           recommendation={findSection("jeongsiRecommendation")}
           combination={findSection("jeongsiCombination")}
+          finalOpinion={findSection("jeongsiFinalOpinion")}
         />
 
         <JeongsiTableOfContents
           sections={sections}
-          detailItems={detail?.items ?? []}
+          detailItems={sortDetailItemsByGroup(detail?.items ?? [])}
         />
 
         {parts.map(({ part, sections: partSections }) => {
@@ -89,6 +91,7 @@ export const JeongsiReport = ({ data }: JeongsiReportProps) => {
                   <JeongsiSectionRenderer
                     section={section}
                     partNumber={part.partNumber}
+                    content={data}
                   />
                 </AutoPaginatedSection>
               ))}

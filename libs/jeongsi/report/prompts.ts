@@ -31,7 +31,11 @@ import type {
 } from "../types.ts";
 
 import { formatCardAllocation, parseSimpleRatio } from "./commentary-guards.ts";
-import { formatSignedGap, roundGapForDisplay } from "./cut-format.ts";
+import {
+  formatSignedGap,
+  isSameAsCut,
+  roundGapForDisplay,
+} from "./cut-format.ts";
 import type { GapValue } from "./cut-format.ts";
 import {
   composeChanceSentence,
@@ -89,9 +93,12 @@ const FACT_GUIDE = `## 문장 재료를 쓰는 방법
 /** 문장별 재료 줄. 예) "  - 1문장 — 인용할 값: 수학 40% / 판단: …" */
 const formatFactLines = (facts: JudgedFact[], indent = ""): string =>
   facts
-    .map(
-      (fact, order) =>
-        `${indent}- ${order + 1}문장 — 인용할 값: ${fact.value} / 판단: ${fact.meaning}`
+    .map((fact, order) =>
+      // 코드 문장이 판단뿐인 재료는 옮길 값이 없다. 값 이름을 넘기면 모델이
+      // "<값>의 <판단>"으로 억지로 잇는다(실측 2026-12-13).
+      fact.sentence === fact.meaning
+        ? `${indent}- ${order + 1}문장 — 판단만 씁니다: ${fact.meaning}`
+        : `${indent}- ${order + 1}문장 — 인용할 값: ${fact.value} / 판단: ${fact.meaning}`
     )
     .join("\n");
 
@@ -186,7 +193,7 @@ const PART_PERSPECTIVES = {
   recommendation: {
     role: "지원 라인 설계자",
     focus:
-      "각 대학이 왜 그 구분(상향, 적정, 안정)에 놓였고, 원서 3장 안에서 어떤 쓰임인가",
+      "각 대학이 왜 그 구분(소신, 적정, 안정)에 놓였고, 원서 3장 안에서 어떤 쓰임인가",
     elsewhere:
       "반영비율과 활용지표의 상세 해석은 PART 1과 PART 4가 다룹니다. 이 파트는 기준컷 대비 격차와 구분의 의미에 집중합니다.",
   },
@@ -289,7 +296,7 @@ export const buildScoreAnalysisPrompt = (
   input: ScoreAnalysisPromptInput
 ): string => `## 작업
 
-학생의 수능 성적 진단 결과에 해설 3개(총평, 강점, 약점)를 붙입니다.
+학생의 수능 성적 진단 결과에 해설 2개(강점, 약점)를 붙입니다.
 
 ${buildPartPerspective(PART_PERSPECTIVES.score)}
 
@@ -312,18 +319,14 @@ ${buildAreaTable(input.rows)}
 각 해설 필드는 문장 하나를 배열 원소 하나로 씁니다.
 
 {
-  "overallComment": ["1문장", "2문장", "3문장"],
   "strengthComment": ["1문장", "2문장"],
   "weaknessComment": ["1문장", "2문장"]
 }
 
 ## 필드별 작성 지침
 
-### overallComment — 문장 3개, 합계 300자 이내
-아래 재료로 한 문장씩 씁니다.
-${formatFactLines(input.overallFacts)}
-
-- 권장 작성 형태: 인용할 값 "<값>", 판단 "<판단>" → "<값>의 성적은 <판단의 내용을 컨설턴트의 말로 푼 문장>" (<> 자리는 그 문장 재료로 채웁니다. 판단의 방향은 재료에 적힌 그대로 씁니다.)
+### 코드가 쓴 총평 (화면에 함께 표시됩니다. 같은 문장을 되풀이하지 않고 이어지는 조언을 씁니다)
+${input.overallFacts.map((fact) => fact.sentence).join(" ")}
 
 ### strengthComment — 문장 2개, 합계 200자 이내
 1문장: 강점 영역의 백분위를 표의 숫자 그대로 인용하고, 국어, 수학, 탐구 가운데 가장 높은 영역임을 씁니다.
@@ -333,7 +336,7 @@ ${formatFactLines(input.overallFacts)}
 1문장: 약점 영역의 백분위를 표의 숫자 그대로 인용하고, 국어, 수학, 탐구 가운데 가장 낮은 영역임을 씁니다.
 2문장: 컨설턴트로서 이 약점이 어떤 반영비율의 대학에서 환산 손실로 이어지는지, 원서 선택에서 어떻게 피하거나 줄이면 되는지 조언합니다. 이 파트의 입력에는 대학별 활용지표가 없으므로, 반영방식은 반영비율 기준으로 말합니다.
 
-세 필드 모두 위에 지정된 개수의 문장으로 배열을 채웁니다.`;
+두 필드 모두 위에 지정된 개수의 문장으로 배열을 채웁니다.`;
 
 // ─── PART 2. 나에게 유리한 대학 분석 ───
 
@@ -480,7 +483,7 @@ ${itemBlock}
 - 권장 작성 형태 (<> 자리는 재료의 값으로 채웁니다):
   - 인용할 값 "<영역> <비율>%", 판단 "목록 대학 중 <영역> 비중이 가장 커, 강점 영역의 백분위 <값>점이 환산점수를 가장 크게 끌어올립니다" → "<영역>을 <비율>% 반영해 목록 대학 중 비중이 가장 크므로, 강점인 <영역> 백분위 <값>점이 환산점수를 가장 크게 끌어올립니다."
   - 인용할 값 "<영역> <비율>%", 판단 "목록 대학 중 <영역> 비중이 가장 작아, 약점 영역의 환산 손실이 가장 적습니다" → "약점인 <영역>은 <비율>%만 반영되어 목록 대학 중 비중이 가장 작고, 그만큼 환산 손실도 가장 적습니다."
-  - 인용할 값 "<대학명>와 같은 반영 구조", 판단 "…모집군과 합격 가능성으로 원서를 고르는 편이 합리적입니다" → "<대학명>와 반영 구조가 같아, 두 대학 중에서는 모집군과 합격 가능성으로 원서를 고르는 편이 합리적입니다."
+  - 인용할 값 "<대학명>와 같은 반영 구조", 판단 "…모집군과 합격 가능성으로 원서를 고르시는 게 낫습니다" → "<대학명>와 반영 구조가 같아, 두 대학 중에서는 모집군과 합격 가능성으로 원서를 고르시는 게 낫습니다."
 
 ## 출력 규칙
 
@@ -578,13 +581,13 @@ export const composeTrendLead = (
 };
 
 /**
- * 구간별 격차 범위. 예) "상향 환산점수 −8.0~−3.1점, 적정 평균 백분위 −0.4~+1.2점"
+ * 구간별 격차 범위. 예) "소신 환산점수 −8.0~−3.1점, 적정 평균 백분위 −0.4~+1.2점"
  * 한 구분 안에 판정 지표가 섞이면 단위가 달라 범위를 만들 수 없으므로 곳 수만 쓴다.
  */
 export const formatTierGapRanges = (
   items: RecommendationPromptEntry[]
 ): string =>
-  (["상향", "적정", "안정", "소신"] as const)
+  (["소신", "적정", "안정", "상향"] as const)
     .flatMap((tier) => {
       const gaps = items.flatMap((item) =>
         item.tier === tier && item.gap !== null ? [item.gap] : []
@@ -618,7 +621,7 @@ export const collectCautionItems = (
     return [
       item.gap === null
         ? `${item.university} ${item.department}`
-        : `${item.university} ${item.department}(${formatSignedGap(item.gap)})`,
+        : `${item.university} ${item.department}(${isSameAsCut(item.gap) ? "기준컷과 같은 점수" : formatSignedGap(item.gap)})`,
     ];
   });
 
@@ -682,7 +685,7 @@ export const buildRecommendationPrompt = (
   const task =
     input.items.length === 0
       ? "지원 가능 대학 목록이 비어 있습니다. 아래 사실을 근거로 지원 전략 총평 1개만 작성합니다."
-      : `코드가 상향, 적정, 안정으로 분류한 지원 가능 대학 ${input.items.length}곳의 지원 전략 총평 1개를 작성합니다. 대학별 한 줄 코멘트는 코드가 씁니다.`;
+      : `코드가 소신, 적정, 안정으로 분류한 지원 가능 대학 ${input.items.length}곳의 지원 전략 총평 1개를 작성합니다. 대학별 한 줄 코멘트는 코드가 씁니다.`;
 
   return `## 작업
 
@@ -696,7 +699,7 @@ ${FACT_GUIDE}
 
 ## 기준컷 대비 격차
 
-- 구분(상향, 적정, 안정)과 합격 가능성은 기준컷 대비 격차로 코드가 확정한 결과입니다. 모든 대학을 학생의 대학별 환산점수와 그 대학의 환산점수 입결로 비교했습니다.
+- 구분(소신, 적정, 안정)과 합격 가능성은 기준컷 대비 격차로 코드가 확정한 결과입니다. 모든 대학을 학생의 대학별 환산점수와 그 대학의 환산점수 입결로 비교했습니다.
 - 표의 "격차 문구"는 코드가 격차의 방향과 크기를 확정해 쓴 문구입니다.
 ${buildSelectionNotes(input.selection)}
 ### 지원 가능 대학 (코드 분류 결과)
@@ -708,16 +711,19 @@ ${body}
 overallComment는 문장 하나를 배열 원소 하나로 씁니다.
 
 {
-  "overallComment": ["1문장 (100자 이내)", "2문장 (90자 이내)", "3문장 (110자 이내)"]
+  "overallComment": ["1문장 (120자 이내)", "2문장 (100자 이내)", "3문장 (150자 이내)"]
 }
 
 ## 필드별 작성 지침
 
-### overallComment — 문장 3개, 합계 300자 이내
+### overallComment — 문장 3개, 합계 380자 이내
 아래 재료로 한 문장씩 씁니다.
 ${formatFactLines(input.overallFacts)}
 
-- 권장 작성 형태: 인용할 값 "<값>", 판단 "<판단>" → "지원 가능 대학은 <값>으로, <판단의 내용을 컨설턴트의 말로 푼 문장>" (<> 자리는 그 문장 재료로 채웁니다. 판단의 내용은 재료에 적힌 그대로 씁니다.)
+- 권장 작성 형태 (<> 자리는 그 문장 재료로 채웁니다. 판단의 내용은 재료에 적힌 그대로 씁니다.)
+  - 1문장: "지원 가능 목록은 <값>이고, <판단을 컨설턴트의 말로 푼 문장>"
+  - 2문장: "<값>이라, <판단을 컨설턴트의 말로 푼 문장>"
+  - 3문장: "신중히 볼 곳은 <값>이며, <판단을 컨설턴트의 말로 푼 문장>" ("판단만 씁니다"로 적힌 줄은 판단의 내용만 씁니다)
 
 ## 출력 전 자가 점검
 1. overallComment 세 문장이 재료의 판단을 각각 담고 있는가?`;
@@ -747,21 +753,21 @@ export const COMBINATION_LABEL_SENTENCES: Record<
   string,
   { criterion: string; tradeoff: string }
 > = {
-  "희망 전공 우선형": {
+  "관심 전공형": {
     criterion:
-      "상향, 적정, 안정을 몇 장씩 둘지 정한 뒤, 그 안에서 희망 전공에 가장 가까운 학과로 채운 조합입니다.",
+      "소신, 적정, 안정을 몇 장씩 둘지 정한 뒤, 그 안에서 희망 전공에 가장 가까운 학과로 채운 조합입니다.",
     tradeoff:
       "원하는 전공으로 진학할 가능성을 얻는 대신, 대학 선호도나 합격 여유는 덜 따지는 선택입니다.",
   },
-  "대학 선호도 우선형": {
+  "대학 우선형": {
     criterion:
-      "상향, 적정, 안정을 몇 장씩 둘지 정한 뒤, 그 안에서 대학 선호도가 가장 높은 곳으로 채운 조합입니다.",
+      "소신, 적정, 안정을 몇 장씩 둘지 정한 뒤, 그 안에서 대학 선호도가 가장 높은 곳으로 채운 조합입니다.",
     tradeoff:
       "선호도 높은 대학에 진학할 가능성을 얻는 대신, 희망 전공과의 일치도나 합격 여유는 덜 따지는 선택입니다.",
   },
-  "합격 가능성 확보형": {
+  "합격 우선형": {
     criterion:
-      "세 원서의 구분과 기준컷 대비 여유를 함께 보아, 합격 여유가 가장 크게 나오도록 고른 조합입니다.",
+      "성향의 기본 배분보다 한 단계 안전한 배분을 정한 뒤, 그 안에서 기준컷 대비 여유가 큰 원서로 채운 조합입니다.",
     tradeoff:
       "합격 가능성을 얻는 대신, 대학과 학과 선호는 덜 따지는 선택입니다.",
   },
@@ -769,17 +775,17 @@ export const COMBINATION_LABEL_SENTENCES: Record<
 
 /** 정해진 선정 기준 → 모델의 해석 문장 → 정해진 맞바꿈 순으로 전략 설명을 잇는다 */
 /**
- * 조합 라벨의 기본 이름. 빈 군이 있으면 엔진이 "희망 전공 우선형 (다군 지원처 없음)"
+ * 조합 라벨의 기본 이름. 빈 군이 있으면 엔진이 "관심 전공형 (다군 지원처 없음)"
  * 처럼 덧붙여, 라벨로 정해진 문장을 찾지 못하고 1문장만 나갔다(실측).
  */
 /**
  * 엔진은 조합이 모자라면 앞선 조합에 쓰인 대학을 빼고 첫 축으로 다시 만든
  * "<라벨> 대안"을 더한다(engine/combination.ts). 이 조합도 정해진 문장이
- * 있어야 카드 문장 구조가 같다(실측: "희망 전공 우선형 대안"이 1문장).
+ * 있어야 카드 문장 구조가 같다(실측: "관심 전공형 대안"이 1문장).
  */
 /**
  * 조합 라벨에서 지원처 없음 같은 괄호 설명을 뗀다. 괄호는 끝에만 오지 않는다
- * (실측: "희망 전공 우선형 (나·다군 지원처 없음) 대안" 의 정해진 문장을 못 찾음).
+ * (실측: "관심 전공형 (나·다군 지원처 없음) 대안" 의 정해진 문장을 못 찾음).
  */
 const stripLabelNote = (label: string): string =>
   label.replace(/\s*\([^)]*\)/g, "");
@@ -791,9 +797,9 @@ const AXIS_NAME: Record<CombinationAxisKey, string> = {
   safety: "합격 여유",
 };
 const AXIS_OF_LABEL: Record<string, CombinationAxisKey> = {
-  "희망 전공 우선형": "fit",
-  "대학 선호도 우선형": "prestige",
-  "합격 가능성 확보형": "safety",
+  "관심 전공형": "fit",
+  "대학 우선형": "prestige",
+  "합격 우선형": "safety",
 };
 /** 위치 표현: [문장 중간에 잇는 꼴, 문장을 맺는 꼴] */
 const RANK_PHRASE: Record<CombinationRank, [string, string]> = {
@@ -847,7 +853,7 @@ const findLabelSentences = (label: string, standing?: CombinationStanding) => {
   const original = COMBINATION_LABEL_SENTENCES[alternativeOf];
   return original
     ? {
-        criterion: `앞선 조합에 쓰인 대학을 빼고 ${alternativeOf} 기준으로 다시 고른 조합입니다.`,
+        criterion: `앞선 조합에 쓰인 대학을 먼저 빼고 ${alternativeOf} 기준으로 다시 고른 조합입니다. 그 군에 남은 다른 대학이 없으면 앞선 조합의 대학을 그대로 둡니다.`,
         // 원래 조합의 맞바꿈 문장을 그대로 쓰면 같은 섹션에 같은 문장이 된다
         tradeoff: `앞선 조합과 다른 대학으로 비교할 선택지를 얻는 대신, ${alternativeOf}에서 먼저 고른 대학은 빠진 선택입니다.`,
       }
@@ -861,7 +867,7 @@ export const composeCombinationStrategy = (
 ): string => {
   const sentences = findLabelSentences(label, standing);
   if (!sentences) return difference;
-  // 견준 위치가 없으면(조합 하나, 소신 포함형) 맞바꿈을 주장하지 않는다
+  // 견준 위치가 없으면(조합 하나, 상향 포함형) 맞바꿈을 주장하지 않는다
   const isAxisLabel = stripLabelNote(label) in AXIS_OF_LABEL;
   return isAxisLabel && !standing
     ? `${sentences.criterion} ${difference}`

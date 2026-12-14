@@ -92,10 +92,8 @@ describe("buildScoreAnalysisPrompt", () => {
     expect(prompt).toContain("국어, 수학, 탐구 표준점수 합: 403");
     expect(prompt).toContain("코드가 판정한 강점 영역: 수학");
     expect(prompt).toContain("코드가 판정한 약점 영역: 영어");
-    // 총평은 문장마다 코드가 판정한 재료로 쓴다
-    expect(prompt).toContain(
-      "- 1문장 — 인용할 값: 국·수·탐 평균 백분위 93.7점 / 판단: 판단 하나입니다."
-    );
+    // 총평은 코드가 쓰고, 모델에는 겹치지 않게 참고로만 싣는다
+    expect(prompt).toContain("### 코드가 쓴 총평");
     expect(prompt).toContain("## 문장 재료를 쓰는 방법");
   });
 
@@ -111,7 +109,7 @@ describe("buildScoreAnalysisPrompt", () => {
     });
 
     // Assert
-    expect(prompt).toContain("overallComment — 문장 3개, 합계 300자 이내");
+    expect(prompt).not.toContain("overallComment");
     expect(prompt).toContain("strengthComment — 문장 2개, 합계 200자 이내");
     expect(prompt).toContain("weaknessComment — 문장 2개, 합계 200자 이내");
     expect(prompt).toContain("지정된 영역 없음");
@@ -229,7 +227,7 @@ describe("buildRecommendationPrompt", () => {
           chance: "보통",
         },
         {
-          tier: "상향",
+          tier: "소신",
           university: "서울대학교",
           department: "경영대학",
           group: "나",
@@ -255,7 +253,7 @@ describe("buildRecommendationPrompt", () => {
       "| 0 | 안정 | 나군 | 기준컷을 평균 백분위 10.9점 넘겨 |"
     );
     expect(prompt).toContain(
-      "| 1 | 상향 | 나군 | 기준컷에 평균 백분위 1.2점 모자라 |"
+      "| 1 | 소신 | 나군 | 기준컷에 평균 백분위 1.2점 모자라 |"
     );
     expect(prompt).not.toContain("세종대학교");
     expect(prompt).not.toContain("751.2");
@@ -322,7 +320,7 @@ describe("buildRecommendationPrompt", () => {
   it("기준컷에 못 미친 곳은 여유 대신 컷과의 거리로 위치를 말한다", () => {
     // Arrange
     const base = {
-      tier: "상향" as const,
+      tier: "소신" as const,
       department: "컴퓨터공학과",
       group: "가" as const,
       quota: 20,
@@ -347,7 +345,7 @@ describe("buildRecommendationPrompt", () => {
     ]);
 
     // Assert
-    expect(openings[0]).toBe("상향 2곳 중 기준컷에 가장 가까운 곳으로");
+    expect(openings[0]).toBe("소신 2곳 중 기준컷에 가장 가까운 곳으로");
     expect(openings.join(" ")).not.toContain("여유");
   });
 
@@ -382,7 +380,7 @@ describe("buildRecommendationPrompt", () => {
       selection: { notices: [], blockedByRestrictions: false },
       items: [
         {
-          tier: "상향",
+          tier: "소신",
           university: "가대학교",
           department: "컴퓨터공학부",
           group: "가",
@@ -410,7 +408,7 @@ describe("buildRecommendationPrompt", () => {
 
     // Assert
     expect(prompt).toContain(
-      "| 0 | 상향 | 가군 | 기준컷에 평균 백분위 1.3점 모자라 |"
+      "| 0 | 소신 | 가군 | 기준컷에 평균 백분위 1.3점 모자라 |"
     );
     expect(prompt).toContain(
       "| 1 | 안정 | 다군 | 공개 기준컷이 없어 비교하지 못한 곳으로 |"
@@ -447,24 +445,24 @@ describe("buildCombinationPrompt", () => {
     const prompt = buildCombinationPrompt({
       risk: "균형",
       allocationFact: {
-        value: "모든 조합이 상향 1장, 적정 1장, 안정 1장",
+        value: "모든 조합이 소신 1장, 적정 1장, 안정 1장",
         meaning: "판정 문장입니다.",
       },
       selection: { notices: [], blockedByRestrictions: false },
       combinations: [
         {
           id: "a",
-          label: "희망 전공 우선형",
+          label: "관심 전공형",
           slots: [slot("가", "가대학교"), slot("다", "다대학교")],
         },
         {
           id: "b",
-          label: "대학 선호도 우선형",
+          label: "대학 우선형",
           slots: [slot("가", "가대학교"), slot("다", "라대학교")],
         },
         {
           id: "c",
-          label: "합격 가능성 확보형",
+          label: "합격 우선형",
           slots: [slot("가", "마대학교"), slot("다", "바대학교")],
         },
       ],
@@ -484,7 +482,7 @@ describe("buildCombinationPrompt", () => {
     const prompt = buildCombinationPrompt({
       risk: "공격",
       allocationFact: {
-        value: "모든 조합이 상향 1장, 적정 1장, 안정 1장",
+        value: "모든 조합이 소신 1장, 적정 1장, 안정 1장",
         meaning: "판정 문장입니다.",
       },
       selection: { notices: [], blockedByRestrictions: false },
@@ -497,7 +495,7 @@ describe("buildCombinationPrompt", () => {
               group: "가",
               university: "가대학교",
               department: "컴퓨터공학부",
-              tier: "상향",
+              tier: "소신",
               chance: "낮음",
             },
           ],
@@ -508,14 +506,14 @@ describe("buildCombinationPrompt", () => {
     // Assert
     expect(prompt).toContain("- index 0: 균형 조합");
     expect(prompt).toContain(
-      "  - 가군: 가대학교 컴퓨터공학부 (상향 / 합격 가능성 낮음)"
+      "  - 가군: 가대학교 컴퓨터공학부 (소신 / 합격 가능성 낮음)"
     );
     expect(prompt).toContain(
       "items[].difference — 각 1문장, 항목마다 90자 이내"
     );
     // 기본 배분과 같은 조합은 코드가 판정해 재료로 준다
     expect(prompt).toContain(
-      "  - 인용할 값: 모든 조합이 상향 1장, 적정 1장, 안정 1장 / 판단: 판정 문장입니다."
+      "  - 인용할 값: 모든 조합이 소신 1장, 적정 1장, 안정 1장 / 판단: 판정 문장입니다."
     );
   });
 });
@@ -582,7 +580,7 @@ describe("buildJeongsiSystemPrefix", () => {
 
     // Assert
     expect(prefix).toContain("희망 계열: 공학계열");
-    expect(prefix).toContain("상향 2장, 적정 1장의 배분");
+    expect(prefix).toContain("소신 2장, 적정 1장의 배분");
   });
 });
 
@@ -735,14 +733,14 @@ describe("composeCombinationStrategy", () => {
   it("엔진이 더한 대안 조합도 선정 기준과 맞바꿈 문장으로 감싼다", () => {
     // Act
     const strategy = composeCombinationStrategy(
-      "희망 전공 우선형 대안",
+      "관심 전공형 대안",
       "세 칸 모두 다른 조합과 겹치지 않습니다."
     );
 
     // Assert: 기준 + 차이 + 맞바꿈의 세 문장
     expect(
       strategy.startsWith(
-        "앞선 조합에 쓰인 대학을 빼고 희망 전공 우선형 기준으로 다시 고른 조합입니다."
+        "앞선 조합에 쓰인 대학을 먼저 빼고 관심 전공형 기준으로 다시 고른 조합입니다. 그 군에 남은 다른 대학이 없으면 앞선 조합의 대학을 그대로 둡니다."
       )
     ).toBe(true);
     expect(strategy).toContain(
@@ -753,34 +751,34 @@ describe("composeCombinationStrategy", () => {
   it("라벨 중간에 지원처 없음 설명이 있어도 정해진 문장을 찾는다", () => {
     // Act
     const strategy = composeCombinationStrategy(
-      "희망 전공 우선형 (나·다군 지원처 없음) 대안",
+      "관심 전공형 (나·다군 지원처 없음) 대안",
       "가군 안정 원서에 가대학교를 두었습니다."
     );
 
     // Assert
     expect(strategy).toBe(
-      "앞선 조합에 쓰인 대학을 빼고 희망 전공 우선형 기준으로 다시 고른 조합입니다. 가군 안정 원서에 가대학교를 두었습니다. 앞선 조합과 다른 대학으로 비교할 선택지를 얻는 대신, 희망 전공 우선형에서 먼저 고른 대학은 빠진 선택입니다."
+      "앞선 조합에 쓰인 대학을 먼저 빼고 관심 전공형 기준으로 다시 고른 조합입니다. 그 군에 남은 다른 대학이 없으면 앞선 조합의 대학을 그대로 둡니다. 가군 안정 원서에 가대학교를 두었습니다. 앞선 조합과 다른 대학으로 비교할 선택지를 얻는 대신, 관심 전공형에서 먼저 고른 대학은 빠진 선택입니다."
     );
   });
 
   it("맞바꿈 문장은 유형 이름이 아니라 조합끼리 견준 위치로 쓴다", () => {
     // Arrange & Act
     const strategy = composeCombinationStrategy(
-      "합격 가능성 확보형",
+      "합격 우선형",
       "다군 안정 원서에 서경대학교 미래융합학부를 두어 결과를 받쳐 줍니다.",
       { fit: "same", prestige: "lowest", safety: "highest" }
     );
 
     // Assert
     expect(strategy).toBe(
-      "세 원서의 구분과 기준컷 대비 여유를 함께 보아, 합격 여유가 가장 크게 나오도록 고른 조합입니다. 다군 안정 원서에 서경대학교 미래융합학부를 두어 결과를 받쳐 줍니다. 조합들 가운데 합격 여유가 가장 높고, 희망 전공과의 일치도는 다른 조합과 같으며 대학 선호도는 가장 낮은 선택입니다."
+      "성향의 기본 배분보다 한 단계 안전한 배분을 정한 뒤, 그 안에서 기준컷 대비 여유가 큰 원서로 채운 조합입니다. 다군 안정 원서에 서경대학교 미래융합학부를 두어 결과를 받쳐 줍니다. 조합들 가운데 합격 여유가 가장 높고, 희망 전공과의 일치도는 다른 조합과 같으며 대학 선호도는 가장 낮은 선택입니다."
     );
   });
 
   it("세 원서가 모두 희망 학과라 일치도가 같으면 덜 따진다고 쓰지 않는다", () => {
     // Arrange & Act (실측 2026-12-13: 간호학과 세 장인데 "전공 일치도는 덜 따지는")
     const strategy = composeCombinationStrategy(
-      "대학 선호도 우선형 (다군 지원처 없음)",
+      "대학 우선형 (다군 지원처 없음)",
       "해석입니다.",
       { fit: "same", prestige: "highest", safety: "middle" }
     );
@@ -792,14 +790,11 @@ describe("composeCombinationStrategy", () => {
 
   it("견준 위치가 없으면 맞바꿈을 주장하지 않는다", () => {
     // Arrange & Act
-    const strategy = composeCombinationStrategy(
-      "합격 가능성 확보형",
-      "해석입니다."
-    );
+    const strategy = composeCombinationStrategy("합격 우선형", "해석입니다.");
 
     // Assert
     expect(strategy).toBe(
-      "세 원서의 구분과 기준컷 대비 여유를 함께 보아, 합격 여유가 가장 크게 나오도록 고른 조합입니다. 해석입니다."
+      "성향의 기본 배분보다 한 단계 안전한 배분을 정한 뒤, 그 안에서 기준컷 대비 여유가 큰 원서로 채운 조합입니다. 해석입니다."
     );
   });
 
@@ -823,17 +818,17 @@ describe("isFullyDistinct", () => {
     });
     const shared = {
       id: "a",
-      label: "희망 전공 우선형",
+      label: "관심 전공형",
       slots: [slot("가대학교"), { ...slot("나대학교"), group: "나" as const }],
     };
     const partly = {
       id: "b",
-      label: "대학 선호도 우선형",
+      label: "대학 우선형",
       slots: [slot("가대학교"), { ...slot("라대학교"), group: "나" as const }],
     };
     const unique = {
       id: "c",
-      label: "합격 가능성 확보형",
+      label: "합격 우선형",
       slots: [slot("마대학교"), { ...slot("바대학교"), group: "나" as const }],
     };
     const all = [shared, partly, unique];
@@ -848,17 +843,17 @@ describe("composeFullyDistinctSentence", () => {
   it("지원처가 없는 군이 있으면 칸 수를 그대로 적는다", () => {
     // Arrange / Act
     const twoSlots = composeFullyDistinctSentence(
-      "희망 전공 우선형 (다군 지원처 없음)",
+      "관심 전공형 (다군 지원처 없음)",
       2
     );
-    const threeSlots = composeFullyDistinctSentence("합격 가능성 확보형", 3);
+    const threeSlots = composeFullyDistinctSentence("합격 우선형", 3);
 
     // Assert
     expect(twoSlots).toBe(
-      "두 칸 모두 다른 조합과 겹치지 않아, 희망 전공 우선형 기준만으로 고른 별도의 선택지입니다."
+      "두 칸 모두 다른 조합과 겹치지 않아, 관심 전공형 기준만으로 고른 별도의 선택지입니다."
     );
     expect(threeSlots).toBe(
-      "세 칸 모두 다른 조합과 겹치지 않아, 합격 가능성 확보형 기준만으로 고른 별도의 선택지입니다."
+      "세 칸 모두 다른 조합과 겹치지 않아, 합격 우선형 기준만으로 고른 별도의 선택지입니다."
     );
   });
 });
@@ -876,17 +871,17 @@ describe("composeOverlapSentence", () => {
     const combos = [
       {
         id: "1",
-        label: "대학 선호도 우선형",
+        label: "대학 우선형",
         slots: [slot("가", "A대학교"), slot("다", "B대학교")],
       },
       {
         id: "2",
-        label: "합격 가능성 확보형",
+        label: "합격 우선형",
         slots: [slot("가", "A대학교"), slot("다", "C대학교")],
       },
       {
         id: "3",
-        label: "희망 전공 우선형",
+        label: "관심 전공형",
         slots: [slot("가", "D대학교"), slot("다", "B대학교")],
       },
       {
@@ -901,7 +896,7 @@ describe("composeOverlapSentence", () => {
 
     // Assert
     expect(sentence).toBe(
-      "합격 가능성 확보형과 비교하면 다군(B대학교 전자공학과) 칸만 다르고, 나머지 칸은 같습니다."
+      "합격 우선형과 비교하면 다군(B대학교 전자공학과) 칸만 다르고, 나머지 칸은 같습니다."
     );
   });
 });

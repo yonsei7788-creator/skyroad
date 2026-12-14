@@ -37,7 +37,7 @@ const describeReason = (
   source: SafeCapSource
 ): string => {
   if (reason === "1개년 입결") {
-    return "공개 입결이 적은 곳";
+    return "공개된 합격 점수가 적은 곳";
   }
   if (reason === "모집군 변경") {
     return describePastGroups(source.pastGroups ?? []) ?? "모집군이 바뀐 곳";
@@ -48,6 +48,12 @@ const describeReason = (
   }
   if (reason === "합격선 변동 큼") {
     return "최근 두 해 사이 합격선이 크게 움직인 곳";
+  }
+  if (reason === "가산점 환산식") {
+    return "가산점이 포함된 점수로 비교한 곳";
+  }
+  if (reason === "수능 외 전형 요소") {
+    return "학생부나 실기가 함께 반영되는데 수능 성적만으로 비교한 곳";
   }
   return "대학 환산점수 입결이 없어 평균 백분위로 비교한 곳";
 };
@@ -62,5 +68,7 @@ export const describeSafeCapReasons = (
   }
   // 사유를 "~이고, ~" 로 잇는다. 끝말은 "값·곳" 이라 뒤에 "이라"가 붙는다.
   // 입결 연도 수("1개년", "한 해뿐")는 리포트에 쓰지 않는다(사용자 결정 2026-11-15).
-  return reasons.map((reason) => describeReason(reason, source)).join("이고, ");
+  // 셋 이상을 "~이고"로 이으면 문장이 늘어진다(검수 2026-12-15). 쉼표로 나열한다
+  const phrases = reasons.map((reason) => describeReason(reason, source));
+  return phrases.join(phrases.length > 2 ? ", " : "이고, ");
 };

@@ -129,6 +129,9 @@ export interface UnitJudgement {
     year: number;
     cut50: number | null;
     cut70: number;
+    /** 그 학년도 최초·최종 모집인원 (원문). 없으면 생략 */
+    initialQuota?: number;
+    finalQuota?: number;
   } | null;
 }
 
@@ -237,10 +240,10 @@ export interface RecommendationItem {
   outsideTargetCategory?: true;
   /**
    * 희망 전공과의 관계 (outsideTargetCategory 일 때만). similar 는 같거나 가까운
-   * 계열그룹의 유사 전공, sameField 는 계열만 같은 다른 전공. 이 필드가 생기기 전
+   * 계열그룹의 유사 전공, sameField 는 계열만 같은 다른 전공, open 은 입학 뒤 전공을 고르는 자유전공. 이 필드가 생기기 전
    * 리포트에는 없다(유사 전공으로 본다).
    */
-  fitKind?: "similar" | "sameField";
+  fitKind?: "similar" | "sameField" | "open" | "other";
   /** AI: 한 줄 코멘트 */
   comment: string;
 }
@@ -300,6 +303,9 @@ export interface CombinationSlot {
   department: string;
   tier: Exclude<AdmissionTier, "지원불가">;
   chance: PassChance;
+  /** 내 값과 기준컷 대비 차이 (판정 지표 단위). 이 필드가 생기기 전 리포트에는 없다 */
+  studentValue?: number;
+  gapPoints?: number;
 }
 
 export interface CombinationItem {
@@ -406,6 +412,8 @@ export interface UniversityDetailItem {
   selectionNote?: string;
   /** 대학 입학처 주소. 이 필드가 생기기 전 리포트에는 없다 */
   admissionsUrl?: string;
+  /** 전형명 (원문). 없으면 생략 */
+  admissionType?: string;
   /** 탐구 변환표. 변환표준점수를 쓰는 대학만 있다 */
   conversionTable?: ConversionTableInfo;
   /** 검산용 점수 내역 (영역별 점수, 영어·한국사·선택과목 가감, 합계) */

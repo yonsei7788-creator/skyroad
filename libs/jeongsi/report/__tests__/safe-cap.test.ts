@@ -9,7 +9,7 @@ describe("describeSafeCapReasons", () => {
     });
 
     // Assert
-    expect(reason).toBe("공개 입결이 적은 곳");
+    expect(reason).toBe("공개된 합격 점수가 적은 곳");
   });
 
   it("여러 사유는 이고로 잇고 원문 모집군 학년도를 밝힌다", () => {
@@ -21,7 +21,9 @@ describe("describeSafeCapReasons", () => {
     });
 
     // Assert
-    expect(reason).toBe("공개 입결이 적은 곳이고, 2026 입결은 다군 모집 때 값");
+    expect(reason).toBe(
+      "공개된 합격 점수가 적은 곳이고, 2026 입결은 다군 모집 때 값"
+    );
   });
 
   it("사유가 없으면 null 을 돌려준다", () => {

@@ -24,8 +24,8 @@ import {
 describe("formatCardAllocation", () => {
   it("성향별 배분은 항상 3장이다", () => {
     // Arrange & Act & Assert
-    expect(formatCardAllocation("균형")).toBe("상향 1장, 적정 1장, 안정 1장");
-    expect(formatCardAllocation("공격")).toBe("상향 2장, 적정 1장");
+    expect(formatCardAllocation("균형")).toBe("소신 1장, 적정 1장, 안정 1장");
+    expect(formatCardAllocation("공격")).toBe("소신 2장, 적정 1장");
     expect(formatCardAllocation("안정")).toBe("적정 2장, 안정 1장");
   });
 });
@@ -34,20 +34,20 @@ describe("normalizeCardAllocation", () => {
   it("합이 3장이 아닌 배분을 성향 배분으로 고친다", () => {
     // Arrange
     const text =
-      "균형 성향에 맞춰 상향 1장, 적정 1장, 안정 2장으로 배분합니다.";
+      "균형 성향에 맞춰 소신 1장, 적정 1장, 안정 2장으로 배분합니다.";
 
     // Act
     const result = normalizeCardAllocation(text, "균형");
 
     // Assert
     expect(result).toBe(
-      "균형 성향에 맞춰 상향 1장, 적정 1장, 안정 1장으로 배분합니다."
+      "균형 성향에 맞춰 소신 1장, 적정 1장, 안정 1장으로 배분합니다."
     );
   });
 
   it("합이 3장이면 표현을 그대로 둔다", () => {
     // Arrange
-    const text = "상향 2장과 적정 1장으로 씁니다.";
+    const text = "소신 2장과 적정 1장으로 씁니다.";
 
     // Act & Assert
     expect(normalizeCardAllocation(text, "균형")).toBe(text);
@@ -177,7 +177,7 @@ describe("normalizeRatioCitation", () => {
 
 describe("normalizeTierCounts", () => {
   const counts = countByTier([
-    { tier: "상향" },
+    { tier: "소신" },
     { tier: "적정" },
     { tier: "적정" },
     { tier: "적정" },
@@ -187,28 +187,28 @@ describe("normalizeTierCounts", () => {
   it("원서를 말하는 문장의 대학 수 표현을 원서 배분으로 바꾼다", () => {
     // Arrange
     const text =
-      "상향 1곳, 적정 2곳, 안정 3곳으로 구성한 3장의 원서는 균형 성향에 맞습니다.";
+      "소신 1곳, 적정 2곳, 안정 3곳으로 구성한 3장의 원서는 균형 성향에 맞습니다.";
 
     // Act
     const result = normalizeTierCounts(text, counts, "균형");
 
     // Assert
     expect(result).toBe(
-      "상향 1장, 적정 1장, 안정 1장으로 구성한 3장의 원서는 균형 성향에 맞습니다."
+      "소신 1장, 적정 1장, 안정 1장으로 구성한 3장의 원서는 균형 성향에 맞습니다."
     );
   });
 
   it("같은 문장에 원서가 있어도 목록을 말하는 대학 수는 목록 수로 고친다", () => {
     // Arrange
     const text =
-      "상향 1곳, 적정 2곳, 안정 3곳으로 구성된 지원 가능 대학 목록은 상향 1장, 적정 1장, 안정 1장으로 원서를 배분하는 전략에 맞습니다.";
+      "소신 1곳, 적정 2곳, 안정 3곳으로 구성된 지원 가능 대학 목록은 소신 1장, 적정 1장, 안정 1장으로 원서를 배분하는 전략에 맞습니다.";
 
     // Act
     const result = normalizeTierCounts(text, counts, "균형");
 
     // Assert
     expect(result).toBe(
-      "상향 1곳, 적정 3곳, 안정 1곳으로 구성된 지원 가능 대학 목록은 상향 1장, 적정 1장, 안정 1장으로 원서를 배분하는 전략에 맞습니다."
+      "소신 1곳, 적정 3곳, 안정 1곳으로 구성된 지원 가능 대학 목록은 소신 1장, 적정 1장, 안정 1장으로 원서를 배분하는 전략에 맞습니다."
     );
   });
 
@@ -237,11 +237,11 @@ describe("normalizeGapDirection", () => {
 
   it("기준컷에 못 미친 항목을 넘었다고 쓰면 방향을 고친다", () => {
     // Arrange
-    const text = "기준컷을 1.3백분위점 넘겨, 소신 지원으로 걸어 볼 만합니다.";
+    const text = "기준컷을 1.3백분위점 넘겨, 상향 지원으로 걸어 볼 만합니다.";
 
     // Act & Assert
     expect(normalizeGapDirection(text, percentileGap(-1.3))).toBe(
-      "기준컷에 평균 백분위 1.3점 모자라, 소신 지원으로 걸어 볼 만합니다."
+      "기준컷에 평균 백분위 1.3점 모자라, 상향 지원으로 걸어 볼 만합니다."
     );
   });
 
@@ -268,7 +268,7 @@ describe("normalizeGapDirection", () => {
   it("방향·크기·단위가 맞는 표현은 그대로 둔다", () => {
     // Arrange
     const above = "기준컷을 환산점수 12.2점 상회하며, 여유가 많습니다.";
-    const below = "기준컷 대비 평균 백분위 1.3점 낮아 소신 지원에 가깝습니다.";
+    const below = "기준컷 대비 평균 백분위 1.3점 낮아 상향 지원에 가깝습니다.";
 
     // Act & Assert
     expect(normalizeGapDirection(above, convertedGap(12.2))).toBe(above);
@@ -432,25 +432,25 @@ describe("정시 해설 보정 — 뜻이 뒤집히는 표현과 학과명 주�
   });
 });
 
-describe("countByTier·normalizeTierCounts - 소신", () => {
-  it("소신 곳 수도 세어 문장의 곳 수를 실제 값으로 둔다", () => {
+describe("countByTier·normalizeTierCounts - 상향", () => {
+  it("상향 곳 수도 세어 문장의 곳 수를 실제 값으로 둔다", () => {
     // Arrange
     const counts = countByTier([
-      { tier: "상향" },
-      { tier: "적정" },
       { tier: "소신" },
+      { tier: "적정" },
+      { tier: "상향" },
     ]);
 
     // Act
     const text = normalizeTierCounts(
-      "상향 1곳, 적정 1곳, 소신 0곳으로 구성됩니다.",
+      "소신 1곳, 적정 1곳, 상향 0곳으로 구성됩니다.",
       counts,
       "균형"
     );
 
     // Assert
-    expect(counts.get("소신")).toBe(1);
-    expect(text).toBe("상향 1곳, 적정 1곳, 소신 1곳으로 구성됩니다.");
+    expect(counts.get("상향")).toBe(1);
+    expect(text).toBe("소신 1곳, 적정 1곳, 상향 1곳으로 구성됩니다.");
   });
 });
 
@@ -506,7 +506,7 @@ describe("findYearCountMentions", () => {
   it("기준컷과 격차, 다음 해 실측 비율 문장은 그대로 둔다", () => {
     // Arrange
     const sentences = [
-      "기준컷보다 환산점수 12.5점 높고 과거 유사 모집단위의 70%컷 초과 비율이 61%입니다.",
+      "기준컷보다 환산점수 12.5점 높고 과거 비슷한 격차의 다음 해 70%컷 통과 비율이 61%입니다.",
       "공개 입결이 적은 곳이라 안정 대신 적정으로 판단했습니다.",
     ];
 
@@ -518,25 +518,25 @@ describe("findYearCountMentions", () => {
 });
 
 describe("findInternalTerms", () => {
-  it("내부 기법 이름이 나오면 소신으로 부르게 한다", () => {
+  it("내부 기법 이름이 나오면 상향으로 부르게 한다", () => {
     // Arrange & Act & Assert
     expect(findInternalTerms("가군 스나이핑 원서로 둡니다.")).toEqual([
-      '추천 범위 바로 아래 구분은 "소신"으로 부릅니다',
+      '추천 범위 바로 아래 구분은 "상향"으로 부릅니다',
     ]);
-    expect(findInternalTerms("가군 소신 원서로 둡니다.")).toEqual([]);
+    expect(findInternalTerms("가군 상향 원서로 둡니다.")).toEqual([]);
   });
 });
 
 describe("findReachSlotOverstatement", () => {
   const slots = [
-    { university: "고려대학교", tier: "상향" },
+    { university: "고려대학교", tier: "소신" },
     { university: "건국대학교", tier: "적정" },
   ];
 
-  it("상향 원서를 두고 진학 가능성을 높인다고 쓰면 고칠 방향을 준다", () => {
+  it("소신 원서를 두고 진학 가능성을 높인다고 쓰면 고칠 방향을 준다", () => {
     // Arrange
     const text =
-      "가군 상향 원서로 고려대학교 경제학과를 두어, 희망 계열 진학 가능성을 높이는 데 집중합니다.";
+      "가군 소신 원서로 고려대학교 경제학과를 두어, 희망 계열 진학 가능성을 높이는 데 집중합니다.";
 
     // Act & Assert
     expect(findReachSlotOverstatement(slots, text)).toHaveLength(1);
@@ -546,7 +546,7 @@ describe("findReachSlotOverstatement", () => {
     // Arrange
     const texts = [
       "나군 적정 원서에 건국대학교 경영학과를 두어, 희망 학과 진학 가능성을 높이는 역할을 합니다.",
-      "가군 상향 원서로 고려대학교 경제학과를 두어, 한 단계 위를 노립니다.",
+      "가군 소신 원서로 고려대학교 경제학과를 두어, 한 단계 위를 노립니다.",
     ];
 
     // Act & Assert
@@ -579,23 +579,55 @@ describe("ensureListSize", () => {
   it("총평이 목록 크기를 빠뜨리면 코드가 센 값을 첫 문장에 넣는다", () => {
     // Arrange
     const text =
-      "지원 가능 대학은 상향 3곳, 적정 4곳으로, 고루 있는 구성입니다.";
+      "지원 가능 대학은 소신 3곳, 적정 4곳으로, 고루 있는 구성입니다.";
 
     // Act
     const result = ensureListSize(text, "10개 대학, 12개 모집단위");
 
     // Assert
     expect(result).toBe(
-      "지원 가능 목록은 10개 대학, 12개 모집단위이며, 상향 3곳, 적정 4곳으로, 고루 있는 구성입니다."
+      "지원 가능 목록은 10개 대학, 12개 모집단위이며, 소신 3곳, 적정 4곳으로, 고루 있는 구성입니다."
+    );
+  });
+
+  it("대학 수나 모집단위 수 한쪽만 쓴 총평은 그 자리를 바꾼다", () => {
+    // Arrange (실측 2026-12-13: 앞에 덧붙여 "8개 모집단위"가 두 번 나왔다)
+    const text =
+      "지원 가능 목록은 8개 모집단위(소신 4곳, 적정 4곳)이며, 안정 선택지가 없습니다.";
+
+    // Act
+    const result = ensureListSize(text, "6개 대학, 8개 모집단위");
+
+    // Assert
+    expect(result).toBe(
+      "지원 가능 목록은 6개 대학, 8개 모집단위(소신 4곳, 적정 4곳)이며, 안정 선택지가 없습니다."
     );
   });
 
   it("목록 크기가 이미 있으면 그대로 둔다", () => {
     // Arrange
     const text =
-      "지원 가능 목록은 10개 대학, 12개 모집단위(상향 3곳)로, 구성입니다.";
+      "지원 가능 목록은 10개 대학, 12개 모집단위(소신 3곳)로, 구성입니다.";
 
     // Act & Assert
     expect(ensureListSize(text, "10개 대학, 12개 모집단위")).toBe(text);
+  });
+});
+
+describe("findOverclaims — 조합끼리 견준 합격 여유", () => {
+  it("코드가 넘긴 순위를 옮긴 비교 문장은 단정으로 보지 않는다", () => {
+    // Arrange & Act & Assert
+    expect(
+      findOverclaims(
+        "가군 적정 원서에 가대학교 기계공학과를 두어, 조합들 가운데 합격 여유를 가장 높게 확보합니다."
+      )
+    ).toEqual([]);
+  });
+
+  it("결과를 손에 넣는다는 서술은 그대로 잡는다", () => {
+    // Arrange & Act & Assert
+    expect(
+      findOverclaims("이 조합으로 합격 가능성을 확보합니다.")
+    ).toHaveLength(1);
   });
 });

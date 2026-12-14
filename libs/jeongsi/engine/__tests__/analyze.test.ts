@@ -26,7 +26,7 @@ import type {
 // 입결은 백분위 컷으로 둔다. 아래 "기준 점수"는 예전 환산점수 표기를 그대로
 // 쓰고, 같은 격차에 2.0 을 더한 백분위 컷으로 바꾼다(판정 구간이 실측 기반으로
 // 올라간 만큼 픽스처의 구분이 그대로 유지되게).
-//   870 → +4.91 → 안정 / 893 → +2.62 → 적정 / 908 → +1.12 → 상향 / 950 → -3.08 → 지원불가
+//   870 → +4.91 → 안정 / 893 → +2.62 → 적정 / 908 → +1.12 → 소신 / 950 → -3.08 → 지원불가
 const STUDENT_PERCENTILE = 93.833;
 const FIXTURE_GAP_SHIFT = 2.0;
 const toPercentileCut = (points: number): number =>
@@ -39,8 +39,8 @@ const toConvertedCut = (points: number): number =>
   Math.round((points - FIXTURE_GAP_SHIFT * 10) * 1000) / 1000;
 const plans: JeongsiAdmissionPlan[] = [
   makePlan({
-    id: "상향대학교-컴퓨터공학과-가",
-    university: "상향대학교",
+    id: "소신대학교-컴퓨터공학과-가",
+    university: "소신대학교",
     region: "서울",
     group: "가",
   }),
@@ -110,7 +110,7 @@ const cutOf = (
   });
 
 const results: JeongsiResultEntry[] = [
-  cutOf("상향대학교-컴퓨터공학과-가", "상향대학교", "가", 908),
+  cutOf("소신대학교-컴퓨터공학과-가", "소신대학교", "가", 908),
   cutOf("적정대학교-컴퓨터공학부-나", "적정대학교", "나", 893),
   cutOf("안정대학교-컴퓨터공학과-다", "안정대학교", "다", 870),
   cutOf("지방대학교-컴퓨터공학과-가", "지방대학교", "가", 870),
@@ -158,7 +158,7 @@ const universitiesOf = (evaluations: PlanEvaluation[]): string[] =>
 const allRecommended = (
   recommendations: Record<string, PlanEvaluation[]>
 ): PlanEvaluation[] => [
-  ...recommendations.상향,
+  ...recommendations.소신,
   ...recommendations.적정,
   ...recommendations.안정,
 ];
@@ -260,7 +260,7 @@ describe("analyzeJeongsi", () => {
       ].map((evaluation) => evaluation.plan.university);
     };
 
-    it("남학생이면 여자대학교를 목록·소신·조합 어디에도 넣지 않는다", async () => {
+    it("남학생이면 여자대학교를 목록·상향·조합 어디에도 넣지 않는다", async () => {
       // Arrange & Act
       const universities = await analysisFor("male");
 
@@ -285,13 +285,13 @@ describe("analyzeJeongsi", () => {
     });
   });
 
-  it("입결 대비 위치로 상향·적정·안정을 분류한다", async () => {
+  it("입결 대비 위치로 소신·적정·안정을 분류한다", async () => {
     // Arrange & Act
     const analysis = await analyzeJeongsi(makeInput());
 
     // Assert
-    expect(universitiesOf(analysis.recommendations.상향)).toContain(
-      "상향대학교"
+    expect(universitiesOf(analysis.recommendations.소신)).toContain(
+      "소신대학교"
     );
     expect(universitiesOf(analysis.recommendations.적정)).toContain(
       "적정대학교"
@@ -391,7 +391,7 @@ describe("analyzeJeongsi", () => {
     const analysis = await analyzeJeongsi(makeInput());
 
     // Assert
-    (["상향", "적정", "안정"] as const).forEach((tier) => {
+    (["소신", "적정", "안정"] as const).forEach((tier) => {
       const universities = universitiesOf(analysis.recommendations[tier]);
       expect(universities.length).toBeLessThanOrEqual(3);
       expect(new Set(universities).size).toBe(universities.length);
@@ -726,9 +726,9 @@ describe("analyzeJeongsi - 빈 밴드 처리", () => {
     expect(analysis.recommendations.안정.length).toBeGreaterThan(0);
   });
 
-  it("상향이 비면 빈 배열 그대로 둔다", async () => {
+  it("소신이 비면 빈 배열 그대로 둔다", async () => {
     // Arrange
-    // 안정 하나만 있는 상황 — 상향을 억지로 만들지 않는다
+    // 안정 하나만 있는 상황 — 소신을 억지로 만들지 않는다
     const onlySafe = [
       makePlan({
         id: "안정만대학교-컴퓨터공학과-가",
@@ -745,7 +745,7 @@ describe("analyzeJeongsi - 빈 밴드 처리", () => {
     const analysis = await analyzeJeongsi(makeInput());
 
     // Assert
-    expect(analysis.recommendations.상향).toEqual([]);
+    expect(analysis.recommendations.소신).toEqual([]);
     expect(analysis.recommendations.안정.length).toBeGreaterThan(0);
   });
 });
@@ -815,7 +815,7 @@ describe("countFilledBands", () => {
     const counts = countFilledBands(classifications);
 
     // Assert
-    expect(counts).toEqual({ 상향: 0, 적정: 0, 안정: 0 });
+    expect(counts).toEqual({ 소신: 0, 적정: 0, 안정: 0 });
   });
 });
 
@@ -866,7 +866,7 @@ describe("analyzeJeongsi - 희망 계열 전멸 (선택과목 제한)", () => {
     const analysis = await analyzeJeongsi(socialTrackInput());
 
     // Assert
-    expect(analysis.recommendations.상향).toEqual([]);
+    expect(analysis.recommendations.소신).toEqual([]);
     expect(analysis.recommendations.적정).toEqual([]);
     expect(analysis.recommendations.안정).toEqual([]);
     expect(analysis.combinations).toEqual([]);
@@ -1142,7 +1142,7 @@ describe("analyzeJeongsi - selection 메타정보", () => {
   });
 });
 
-describe("analyzeJeongsi - 소신", () => {
+describe("analyzeJeongsi - 상향", () => {
   afterEach(() => {
     resetJeongsiDataSource();
     clearJeongsiDataCache();
@@ -1167,7 +1167,7 @@ describe("analyzeJeongsi - 소신", () => {
       cut70: { metric: "convertedScore", value },
     });
 
-  it("추천 범위 바로 아래 환산점수 입결 모집단위를 소신으로 고르고 추천 목록에는 넣지 않는다", async () => {
+  it("추천 범위 바로 아래 환산점수 입결 모집단위를 상향으로 고르고 추천 목록에는 넣지 않는다", async () => {
     // Arrange
     useFixtureData(
       [...plans, snipingPlan("스나대학교-컴퓨터공학과-가", "스나대학교", "가")],
@@ -1183,7 +1183,7 @@ describe("analyzeJeongsi - 소신", () => {
     // Assert
     expect(universitiesOf(analysis.sniping)).toEqual(["스나대학교"]);
     const [picked] = analysis.sniping;
-    expect(picked.tier).toBe("소신");
+    expect(picked.tier).toBe("상향");
     expect(picked.chance).toBe("매우낮음");
     expect(picked.historicalPassRate).not.toBeNull();
     expect(
@@ -1191,7 +1191,7 @@ describe("analyzeJeongsi - 소신", () => {
     ).not.toContain("스나대학교");
   });
 
-  it("평균 백분위 입결만 있는 모집단위도 추천에 넣되 안정과 소신으로는 매기지 않는다", async () => {
+  it("평균 백분위 입결만 있는 모집단위도 추천에 넣되 안정과 상향으로는 매기지 않는다", async () => {
     // Arrange: 적정 구간 격차의 백분위 입결만 있는 모집단위
     const percentilePlan = snipingPlan(
       "백분위대학교-컴퓨터공학과-나",
@@ -1228,7 +1228,7 @@ describe("analyzeJeongsi - 소신", () => {
     ).toBe(true);
   });
 
-  it("전년 경쟁률이 크게 오르고 충원이 많았던 곳을 먼저 소신으로 고른다 (실측 신호 순서)", async () => {
+  it("전년 경쟁률이 크게 오르고 충원이 많았던 곳을 먼저 상향으로 고른다 (실측 신호 순서)", async () => {
     // Arrange: 격차와 적합도가 같은 세 곳. 신호가 없으면 id 순서로 "가무신호"가 뽑힌다
     const withCompetitions = (
       id: string,
@@ -1279,7 +1279,7 @@ describe("analyzeJeongsi - 소신", () => {
     expect(rankOf("나급등대학교")).toBe(2);
   });
 
-  it("희망 학과와 같은 분류가 아닌 모집단위는 소신으로 고르지 않는다", async () => {
+  it("희망 학과와 같은 분류가 아닌 모집단위는 상향으로 고르지 않는다", async () => {
     // Arrange
     // 학과명에 희망 학과가 들어 있을 뿐 분류가 다른 곳(적합도 FIT_PARTIAL)
     const partialPlan = makePlan({
@@ -1310,7 +1310,7 @@ describe("analyzeJeongsi - 소신", () => {
     expect(universitiesOf(analysis.sniping)).not.toContain("부분대학교");
   });
 
-  it("백분위 입결이나 과거 모집군이 다른 곳은 소신으로 고르지 않는다", async () => {
+  it("백분위 입결이나 과거 모집군이 다른 곳은 상향으로 고르지 않는다", async () => {
     // Arrange
     const percentileCut = makeResult({
       planKey: "백분위대학교-컴퓨터공학과-가",
@@ -1344,7 +1344,7 @@ describe("analyzeJeongsi - 소신", () => {
     expect(analysis.sniping).toEqual([]);
   });
 
-  it("공격 성향이면 소신을 넣은 조합을 하나 더 보인다", async () => {
+  it("공격 성향이면 상향을 넣은 조합을 하나 더 보인다", async () => {
     // Arrange
     useFixtureData(
       [...plans, snipingPlan("스나대학교-컴퓨터공학과-가", "스나대학교", "가")],
@@ -1360,7 +1360,7 @@ describe("analyzeJeongsi - 소신", () => {
     // Assert
     const withSniping = analysis.combinations.filter((combination) =>
       (["가", "나", "다"] as const).some(
-        (group) => combination[group]?.tier === "소신"
+        (group) => combination[group]?.tier === "상향"
       )
     );
     expect(withSniping).toHaveLength(1);

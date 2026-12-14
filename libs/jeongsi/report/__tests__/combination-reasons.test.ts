@@ -35,7 +35,7 @@ const analysisOf = (
   ineligiblePlans: [],
   advantageousPlans: [],
   recommendations: {
-    상향: slots.filter((slot) => slot.tier === "상향"),
+    소신: slots.filter((slot) => slot.tier === "소신"),
     적정: slots.filter((slot) => slot.tier === "적정"),
     안정: slots.filter((slot) => slot.tier === "안정"),
   },
@@ -71,7 +71,7 @@ describe("composeRecommendedSlotReasons", () => {
     // Assert
     expect(
       reason.startsWith(
-        "테스트대학교 컴퓨터공학과는 내 환산점수가 기준컷보다 20.0점 높고 과거 유사 모집단위의 70%컷 초과 비율이 45%라 합격을 목표로 하는 적정 원서로 배치했습니다."
+        "테스트대학교 컴퓨터공학과는 내 환산점수가 기준컷보다 20.0점 높고 과거 비슷한 격차의 다음 해 70%컷 통과 비율이 45%라 합격을 목표로 하는 적정 원서로 배치했습니다."
       )
     ).toBe(true);
   });
@@ -86,10 +86,10 @@ describe("composeRecommendedSlotReasons", () => {
     );
   });
 
-  it("기준컷보다 높은 상향은 '높지만'으로 잇고 높은 컷 비교는 싣지 않는다", () => {
+  it("기준컷보다 높은 소신은 '높지만'으로 잇고 높은 컷 비교는 싣지 않는다", () => {
     // Arrange
     const slot = makeEvaluation({
-      tier: "상향",
+      tier: "소신",
       chance: "낮음",
       convertedScore: 890,
       gapRatio: 1,
@@ -102,7 +102,7 @@ describe("composeRecommendedSlotReasons", () => {
 
     // Assert
     expect(reason).toContain(
-      "기준컷보다 10.0점 높지만 과거 유사 모집단위의 70%컷 초과 비율이 30%라 한 단계 위를 노리는 상향 원서로 배치했습니다."
+      "기준컷보다 10.0점 높지만 과거 비슷한 격차의 다음 해 70%컷 통과 비율이 30%라 한 단계 위를 노리는 소신 원서로 배치했습니다."
     );
     expect(reason).not.toContain("두 학년도 70%컷");
   });

@@ -267,13 +267,22 @@ export const composeScoreReason = (
   const total = breakdown.totalScore;
   const sentences: string[] = [];
 
-  const head = `이 대학 환산식으로 내 점수는 ${formatPoint(breakdown.convertedScore)}점(만점 ${formatPoint(total)}점)입니다`;
+  // 가산점으로 만점을 넘으면 그 이유를 함께 밝힌다(만점보다 높은 점수가 오류처럼 보였다)
+  const score = formatPoint(breakdown.convertedScore);
+  const head =
+    breakdown.convertedScore > total + 0.05
+      ? `이 대학 환산식으로 내 점수는 ${score}점으로, 가산점이 더해져 만점 ${formatPoint(total)}점을 넘었습니다`
+      : `이 대학 환산식으로 내 점수는 ${score}점(만점 ${formatPoint(total)}점)입니다`;
   if (judgement) {
     const gap = judgement.gapPoints;
     const unit = judgement.metric === "percentile" ? "평균 백분위" : "환산점수";
-    sentences.push(
-      `${head}. 기준컷과 비교하면 ${unit} ${formatSigned(gap)}점으로 ${judgement.tier}에 해당합니다.`
-    );
+    const position =
+      Math.abs(gap) < 0.05
+        ? `기준컷과 같은 수준이라`
+        : judgement.metric === "percentile"
+          ? `이 대학 입결은 평균 백분위로 공개되어, 내 평균 백분위로 견주면 ${formatSigned(gap)}점 차이로`
+          : `기준컷과 비교하면 ${unit} ${formatSigned(gap)}점으로`;
+    sentences.push(`${head}. ${position} ${judgement.tier}에 해당합니다.`);
   } else {
     sentences.push(`${head}.`);
   }
@@ -285,7 +294,9 @@ export const composeScoreReason = (
     sentences.push("영어 등급은 이 대학 환산점수에 반영되지 않습니다.");
   } else if (Math.abs(english) < 0.05) {
     sentences.push(
-      `영어 ${englishGrade}등급도 1등급과 같은 점수로 환산됩니다.`
+      englishGrade === 1
+        ? "영어 1등급이라 영어에서 잃는 점수가 없습니다."
+        : `영어 ${englishGrade}등급이어도 1등급과 같은 점수로 환산됩니다.`
     );
   } else {
     const rank = englishRankPhrase(index, items);
@@ -324,37 +335,48 @@ export const composeScoreReasons = (
         /^국어, 수학, 탐구 성적이 모두 같았을 때와 견주면 /,
         ""
       );
-      const named = `${item.university}도 ${body}`;
-      return used.has(named) ? `${item.university}에서는 ${body}` : named;
+      // "○○대학교도 영어 1등급도…"처럼 조사가 겹쳐 "에서는"으로 대학을 밝힌다
+      return `${item.university}에서는 ${body}`;
     });
     sentences.forEach((sentence) => used.add(sentence));
     return sentences.join(" ");
   });
 };
 
-/** 반영비율로 더 받는 가장 큰 점수 (만점 대비 %) */
-const maxGainPercent = (breakdown: ScoreBreakdown): number =>
-  Math.max(0, ...computeAreaEffects(breakdown).map((effect) => effect.percent));
+/**
+ * 반영비율로 생기는 득실의 합 (만점 대비 %). 더 받는 점수만 보면 다른 영역에서 더 크게
+ * 잃는 대학이 "가장 유리"로 나왔다. 만점이 대학마다 달라 점수가 아닌 %로 견준다.
+ */
+const netEffectPercent = (breakdown: ScoreBreakdown): number =>
+  computeAreaEffects(breakdown).reduce(
+    (total, effect) => total + effect.percent,
+    0
+  );
+
+const formatSignedPercent = (percent: number): string =>
+  `만점 대비 ${formatSigned(Math.round(percent * 10) / 10)}%`;
 
 /**
  * 목록 안에서 견준 판단 문장. "강점이 산다" 같은 영역 서술 대신, 반영비율로
- * 더 받는 점수(만점 대비 %)를 목록 대학끼리 비교한다.
+ * 생기는 득실의 합(만점 대비 %)을 목록 대학끼리 비교한다.
  */
 export const composeGainVerdicts = (items: ScoreReasonInput[]): string[] => {
-  const gains = items.map((item) => maxGainPercent(item.breakdown));
-  const max = Math.max(...gains);
-  const min = Math.min(...gains);
-  return gains.map((gain) => {
+  const nets = items.map((item) => netEffectPercent(item.breakdown));
+  const max = Math.max(...nets);
+  const min = Math.min(...nets);
+  return nets.map((net) => {
     if (items.length < 2 || max - min < MEANINGFUL_PERCENT) {
-      return "반영비율로 생기는 득실이 목록 대학끼리 비슷해, 기준컷 대비 차이로 고르는 편이 합리적입니다.";
+      return items.length < 2
+        ? "목록에 견줄 다른 대학이 없어, 기준컷 대비 차이로 판단하시면 됩니다."
+        : "반영비율에 따른 득실을 합하면 목록 대학끼리 비슷해, 기준컷 대비 차이로 고르시는 게 낫습니다.";
     }
-    if (gain === max) {
-      return "반영비율로 더 받는 점수가 목록에서 가장 커, 같은 성적이 가장 유리하게 환산되는 대학입니다.";
+    if (net === max) {
+      return `반영비율에 따른 득실을 합하면 ${formatSignedPercent(net)}로 목록에서 가장 커, 같은 성적이 가장 유리하게 환산되는 대학입니다.`;
     }
-    if (gain === min) {
-      return "반영비율로 더 받는 점수가 목록에서 가장 작아, 반영방식보다 기준컷 대비 차이를 보고 고를 대학입니다.";
+    if (net === min) {
+      return `반영비율에 따른 득실을 합하면 ${formatSignedPercent(net)}로 목록에서 가장 작아, 반영방식보다 기준컷 대비 차이를 보고 고를 대학입니다.`;
     }
-    return "반영비율로 더 받는 점수는 목록 중간 수준이라, 기준컷 대비 차이와 함께 판단할 대학입니다.";
+    return "반영비율에 따른 득실의 합은 목록 중간 수준이라, 기준컷 대비 차이와 함께 판단할 대학입니다.";
   });
 };
 
@@ -367,27 +389,21 @@ export const composeMatchOverall = (
   englishGrade: number
 ): string => {
   const sentences: string[] = [];
-  const gains = items.map((item) => ({
-    university: item.university,
-    points: Math.max(
-      0,
-      ...computeAreaEffects(item.breakdown).map((effect) => effect.points)
-    ),
-    percent: maxGainPercent(item.breakdown),
-  }));
-  const sortedGains = [...gains].sort((a, b) => b.percent - a.percent);
-  const [bestGain] = sortedGains;
-  const worstGain = sortedGains[sortedGains.length - 1];
-  if (
-    items.length >= 2 &&
-    bestGain.percent - worstGain.percent >= MEANINGFUL_PERCENT
-  ) {
+  const nets = items
+    .map((item) => ({
+      university: item.university,
+      percent: netEffectPercent(item.breakdown),
+    }))
+    .sort((a, b) => b.percent - a.percent);
+  const [best] = nets;
+  const worst = nets[nets.length - 1];
+  if (items.length >= 2 && best.percent - worst.percent >= MEANINGFUL_PERCENT) {
     sentences.push(
-      `목록 ${items.length}곳 중 반영비율로 더 받는 점수가 가장 큰 곳은 ${bestGain.university}(${formatPoint(bestGain.points)}점)이고, 가장 작은 곳은 ${worstGain.university}(${formatPoint(worstGain.points)}점)입니다.`
+      `목록 ${items.length}곳 중 반영비율에 따른 득실을 합해 가장 유리한 곳은 ${best.university}(${formatSignedPercent(best.percent)})이고, 가장 불리한 곳은 ${worst.university}(${formatSignedPercent(worst.percent)})입니다.`
     );
   } else {
     sentences.push(
-      `목록 ${items.length}곳은 반영비율로 더 받거나 덜 받는 점수가 서로 비슷합니다.`
+      `목록 ${items.length}곳은 반영비율에 따른 득실을 합하면 서로 비슷합니다. 영역별로 더 받는 점수가 커도 다른 영역에서 그만큼 덜 받는 곳이 있습니다.`
     );
   }
 
@@ -410,7 +426,7 @@ export const composeMatchOverall = (
     const [most] = english;
     const least = english[english.length - 1];
     sentences.push(
-      `영어 ${englishGrade}등급으로 1등급보다 낮게 환산되는 점수는 ${most.university}가 ${formatPoint(most.loss)}점으로 가장 크고, ${least.university}가 ${formatPoint(least.loss)}점으로 가장 작습니다.`
+      `영어 ${englishGrade}등급으로 1등급보다 낮게 환산되는 점수는 만점 대비로 견주면 ${most.university}가 ${formatPoint(most.loss)}점(${formatPoint(most.percent)}%)으로 가장 크고, ${least.university}가 ${formatPoint(least.loss)}점(${formatPoint(least.percent)}%)으로 가장 작습니다.`
     );
   } else if (englishGrade === 1) {
     sentences.push(
@@ -422,7 +438,7 @@ export const composeMatchOverall = (
     );
   }
   sentences.push(
-    "이 득실은 기준컷 대비 차이(PART 2)와 함께 보고, 기준컷 대비 차이가 비슷한 대학 사이에서 고르는 기준으로 쓰는 편이 합리적입니다."
+    "이 득실은 기준컷 대비 차이(PART 2)와 함께 보고, 기준컷 대비 차이가 비슷한 대학 사이에서 고르는 기준으로 쓰시면 됩니다."
   );
   return sentences.join(" ");
 };

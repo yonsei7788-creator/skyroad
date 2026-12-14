@@ -42,35 +42,35 @@ describe("tierForGap - 모든 대학 공통 고정 구간", () => {
     expect(tierForGap(GAP_BANDS.안정하한 - 0.001)).toBe("적정");
   });
 
-  it("적정 하한 바로 위는 적정, 바로 아래는 상향이다", () => {
+  it("적정 하한 바로 위는 적정, 바로 아래는 소신이다", () => {
     // Arrange & Act & Assert
     expect(tierForGap(GAP_BANDS.적정하한)).toBe("적정");
-    expect(tierForGap(GAP_BANDS.적정하한 - 0.001)).toBe("상향");
+    expect(tierForGap(GAP_BANDS.적정하한 - 0.001)).toBe("소신");
   });
 
-  it("상향 하한 바로 위는 상향, 바로 아래는 소신, 소신 하한 아래는 지원불가다", () => {
+  it("소신 하한 바로 위는 소신, 바로 아래는 상향, 상향 하한 아래는 지원불가다", () => {
     // Arrange & Act & Assert
-    expect(tierForGap(GAP_BANDS.상향하한)).toBe("상향");
-    expect(tierForGap(GAP_BANDS.상향하한 - 0.001)).toBe("소신");
-    expect(tierForGap(SNIPING_MIN_GAP)).toBe("소신");
+    expect(tierForGap(GAP_BANDS.소신하한)).toBe("소신");
+    expect(tierForGap(GAP_BANDS.소신하한 - 0.001)).toBe("상향");
+    expect(tierForGap(SNIPING_MIN_GAP)).toBe("상향");
     expect(tierForGap(SNIPING_MIN_GAP - 0.001)).toBe("지원불가");
-    expect(chanceFor("소신")).toBe("매우낮음");
+    expect(chanceFor("상향")).toBe("매우낮음");
   });
 
   it("안정 상한을 넘으면 추천 범위 밖이다", () => {
     // Arrange & Act & Assert
     expect(isWithinRecommendRange(GAP_BANDS.안정상한)).toBe(true);
     expect(isWithinRecommendRange(GAP_BANDS.안정상한 + 0.001)).toBe(false);
-    expect(isWithinRecommendRange(GAP_BANDS.상향하한 - 0.001)).toBe(false);
+    expect(isWithinRecommendRange(GAP_BANDS.소신하한 - 0.001)).toBe(false);
   });
 });
 
 describe("chanceFor - 구분으로 합격 가능성", () => {
-  it("안정 높음, 적정 보통, 상향 낮음, 지원불가 매우낮음이다", () => {
+  it("안정 높음, 적정 보통, 소신 낮음, 지원불가 매우낮음이다", () => {
     // Arrange & Act & Assert
     expect(chanceFor("안정")).toBe("높음");
     expect(chanceFor("적정")).toBe("보통");
-    expect(chanceFor("상향")).toBe("낮음");
+    expect(chanceFor("소신")).toBe("낮음");
     expect(chanceFor("지원불가")).toBe("매우낮음");
   });
 });
@@ -112,6 +112,39 @@ describe("classifyPlan - 환산점수 기준 입결", () => {
     // Assert
     expect(result.tier).toBe("적정");
     expect(result.chance).toBe("보통");
+  });
+
+  it("기준컷 격차가 적정이어도 가장 최근 70%컷보다 낮으면 상향으로 둔다", () => {
+    // Arrange
+    // 가중평균 = (900x0.5 + 800x0.3) / 0.8 = 862.5 → 격차 3.667(적정)이지만 2026 컷 900 미만
+    const risingCuts = [
+      makeResult({
+        admissionYear: 2025,
+        cut70: { metric: "convertedScore", value: 800 },
+      }),
+      makeResult({
+        admissionYear: 2026,
+        cut70: { metric: "convertedScore", value: 900 },
+      }),
+    ];
+
+    // Act
+    const result = classifyPlan(convertedInput({ results: risingCuts }));
+
+    // Assert
+    expect(result.gapRatio).toBeCloseTo(3.667, 2);
+    expect(result.tier).toBe("상향");
+    expect(result.belowLatestCut).toBe(true);
+    expect(result.safeCapped).toBe(false);
+  });
+
+  it("가장 최근 70%컷 이상이면 기준컷 격차대로 둔다", () => {
+    // Arrange & Act
+    const result = classifyPlan(convertedInput({ results: twoYears }));
+
+    // Assert
+    expect(result.belowLatestCut).toBe(false);
+    expect(result.tier).toBe("적정");
   });
 
   it("2개년 입결이면 안정 구간 격차를 안정으로 분류한다", () => {
@@ -249,6 +282,32 @@ describe("classifyPlan - 환산점수 기준 입결", () => {
     expect(steady.safeCapReasons).toEqual([]);
   });
 
+  it("가산점 환산식의 환산점수 입결과 수능 비율이 낮은 전형은 안정 구간이어도 적정으로 둔다", () => {
+    // Arrange — 만점 1000, 두 해 컷 850
+    const results = [2025, 2026].map((year) =>
+      makeResult({
+        admissionYear: year as 2025 | 2026,
+        cut70: { metric: "convertedScore", value: 850 },
+      })
+    );
+
+    // Act
+    const plain = classifyPlan(convertedInput({ results }));
+    const bonus = classifyPlan(convertedInput({ results, bonusFormula: true }));
+    const mixed = classifyPlan(convertedInput({ results, suneungWeight: 70 }));
+    const mostlySuneung = classifyPlan(
+      convertedInput({ results, suneungWeight: 90 })
+    );
+
+    // Assert
+    expect(plain.tier).toBe("안정");
+    expect(bonus.tier).toBe("적정");
+    expect(bonus.safeCapReasons).toEqual(["가산점 환산식"]);
+    expect(mixed.tier).toBe("적정");
+    expect(mixed.safeCapReasons).toEqual(["수능 외 전형 요소"]);
+    expect(mostlySuneung.tier).toBe("안정");
+  });
+
   it("모집인원이 소수 모집 기준보다 많으면 안정으로 둔다", () => {
     // Arrange
     const quota = SMALL_QUOTA_MAX + 1;
@@ -287,13 +346,20 @@ describe("classifyPlan - 환산점수 기준 입결", () => {
     expect(result.safeCapReasons).toEqual(["백분위 입결"]);
   });
 
+  // 2027 모집인원은 수시 이월 전 최초 인원이라 과거도 최초 인원끼리 견준다
+  const withInitial = twoYears.map((entry) => ({
+    ...entry,
+    initialQuota: 30,
+    finalQuota: 45,
+  }));
+
   it("모집인원이 크게 늘면 기준컷을 낮추고 그 값을 남긴다", () => {
     // Arrange
-    // 평균 모집인원 30 → 올해 60 (+100%) → clamp 0.4 x 1.2 = 0.48 (만점의 0.48% = 4.8점)
+    // 최초 인원 평균 30 → 올해 60 (+100%) → clamp 0.4 x 1.2 = 0.48 (만점의 0.48% = 4.8점)
 
     // Act
     const expanded = classifyPlan(
-      convertedInput({ results: twoYears, quota: 60 })
+      convertedInput({ results: withInitial, quota: 60 })
     );
 
     // Assert
@@ -308,12 +374,36 @@ describe("classifyPlan - 환산점수 기준 입결", () => {
   it("모집인원 변화가 10% 미만이면 보정하지 않는다", () => {
     // Arrange & Act
     const deadZone = classifyPlan(
-      convertedInput({ results: twoYears, quota: 32 })
+      convertedInput({ results: withInitial, quota: 32 })
     );
 
     // Assert
     expect(deadZone.referenceCut?.value).toBe(878.125);
     expect(deadZone.quotaChange?.cutAdjustment).toBe(0);
+  });
+
+  it("최종 인원이 아니라 최초 인원과 견준다", () => {
+    // Arrange: 최초 30, 최종 45. 올해 최초 30이면 변화가 없다
+
+    // Act
+    const same = classifyPlan(
+      convertedInput({ results: withInitial, quota: 30 })
+    );
+
+    // Assert
+    expect(same.quotaChange?.pastAverageQuota).toBe(30);
+    expect(same.quotaChange?.cutAdjustment).toBe(0);
+  });
+
+  it("과거 최초 인원이 없으면 모집인원 보정을 하지 않는다", () => {
+    // Arrange & Act
+    const unknown = classifyPlan(
+      convertedInput({ results: twoYears, quota: 60 })
+    );
+
+    // Assert
+    expect(unknown.quotaChange).toBeNull();
+    expect(unknown.referenceCut?.value).toBe(878.125);
   });
 
   it("경쟁률·추가합격은 기준컷 보정에 쓰지 않고 표시용으로 남긴다", () => {
@@ -369,7 +459,7 @@ describe("classifyPlan - 백분위 기준 입결", () => {
     // Assert
     expect(result.gapRatio).toBeCloseTo(0.833, 2);
     expect(result.gapPoints).toBeCloseTo(0.833, 3);
-    expect(result.tier).toBe("상향");
+    expect(result.tier).toBe("소신");
     expect(result.chance).toBe("낮음");
   });
 

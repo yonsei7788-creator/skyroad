@@ -100,8 +100,21 @@ export interface SuneungScore {
   history: { grade: SuneungGrade };
 }
 
-/** 희망 지역 (예전 입력에만 있다. 2026-11-15 입력에서 뺐고 분석에 쓰지 않는다) */
+/**
+ * 선호 지역. 후보를 걸러내지 않고, 조합 유형(수도권 우선형)과 표지 표기에만 쓴다
+ * (사용자 결정 2026-12-14, 고객사 최종본 기준). "수도권"은 서울을 포함한다.
+ */
 export type PreferredRegion = "서울" | "수도권" | "전국";
+
+/**
+ * 지원 기준 (고객사 최종본 "지원 기준: 대학 우선").
+ * - university: 학과를 제한하지 않고 모든 모집단위에서 고른다. 관심 분야는 우선순위에만 쓴다.
+ * - major: 희망 학과와 관심 분야 안에서 고른다(기존 동작).
+ */
+export type ApplyPriority = "university" | "major";
+
+/** 관심 분야 추가 입력 최대 개수 (희망 학과 1개 + 추가 2개 = 3개) */
+export const MAX_EXTRA_INTERESTS = 2;
 
 /** 지원 성향 */
 export type RiskAppetite = "안정" | "균형" | "공격";
@@ -122,7 +135,11 @@ export interface JeongsiPreference {
   targetKind: "department" | "field";
   /** 희망 범위. 이 필드가 생기기 전 입력에는 없고, 없으면 related 로 본다 */
   scope?: TargetScope;
-  /** 예전 입력에만 있다. 분석에 쓰지 않는다(사용자 결정 2026-11-15) */
+  /** 추가 관심 분야 (최대 MAX_EXTRA_INTERESTS 개). target 과 같은 방식으로 정규화한다 */
+  interests?: string[];
+  /** 지원 기준. 이 필드가 생기기 전 입력에는 없고, 없으면 major 로 본다 */
+  priority?: ApplyPriority;
+  /** 선호 지역. 없으면 전국으로 본다 */
   region?: PreferredRegion;
   risk: RiskAppetite;
 }
@@ -398,6 +415,8 @@ export interface JeongsiAdmissionPlan {
    * 원문에 없는 해와 값은 싣지 않는다. 스나이핑 우선순위 신호에만 쓴다.
    */
   recentCompetitions?: RecentCompetition[];
+  /** 전형명 (원문 20 시트). 리포트 표기에만 쓴다 */
+  admissionType?: string;
   /**
    * 환산점수 입결이 원문에 있지만 그해 환산식이 2027 과 달라 판정에 쓰지 않은 학년도
    * (2025, 2026). 원문 30_수능반영방법의 학년도별 환산식을 비교해 정한다. 없으면 생략.
@@ -479,6 +498,10 @@ export interface JeongsiResultEntry {
   department: string;
   group: AdmissionGroup;
   quota: number;
+  /** 그 학년도 최초 모집인원 (원문). 없으면 생략 */
+  initialQuota?: number;
+  /** 그 학년도 최종 모집인원 (수시 이월 반영, 원문). 없으면 생략 */
+  finalQuota?: number;
   /** 경쟁률. 미공개면 생략 (실데이터 입결의 약 1/4) */
   competitionRate?: number;
   /** 충원인원 */
@@ -502,14 +525,16 @@ export type SafeCapReason =
   | "모집군 변경"
   | "백분위 입결"
   | "소수 모집"
-  | "합격선 변동 큼";
+  | "합격선 변동 큼"
+  | "가산점 환산식"
+  | "수능 외 전형 요소";
 
 /** 지원 가능성 분류 */
 /**
- * 지원 가능성 분류. 스나이핑은 추천 범위(상향하한) 바로 아래로, 합격 가능성은
+ * 지원 가능성 분류. 스나이핑은 추천 범위(소신하한) 바로 아래로, 합격 가능성은
  * 낮지만 시도해 볼 곳이다(specs/014 마지막 피드백). 그 아래는 지원불가.
  */
-export type AdmissionTier = "안정" | "적정" | "상향" | "소신" | "지원불가";
+export type AdmissionTier = "안정" | "적정" | "소신" | "상향" | "지원불가";
 
 /** 합격 가능성 라벨 */
 export type PassChance = "높음" | "보통" | "낮음" | "매우낮음";
@@ -590,6 +615,8 @@ export interface PlanEvaluation {
   additionalPass: { year: ResultYear; quota: number; count: number } | null;
   /** 격차는 안정 구간이지만 safeCapReasons 때문에 적정으로 낮췄는지 */
   safeCapped: boolean;
+  /** 기준컷 격차는 소신 이상이지만 가장 최근 학년도 70%컷보다 낮아 상향으로 본 곳 */
+  belowLatestCut?: boolean;
   /** 안정으로 매기지 않는 사유 (1개년 입결·모집군 변경·백분위 입결) */
   safeCapReasons: SafeCapReason[];
   /** 기준컷에 쓴 입결 중 2027 과 모집군이 다른 학년도 (원문 군) */
@@ -641,7 +668,7 @@ export interface PlanEvaluation {
 /** PART 4 — 가·나·다군 지원 조합 하나 */
 export interface GroupCombination {
   id: string;
-  /** 조합의 성격 라벨 (예: "균형 조합", "소신지원형") */
+  /** 조합의 성격 라벨 (예: "균형 조합", "상향지원형") */
   label: string;
   가: PlanEvaluation | null;
   나: PlanEvaluation | null;
@@ -652,7 +679,7 @@ export interface GroupCombination {
   matchesRiskAllocation: boolean;
   /**
    * 함께 제시된 조합들과 견준 위치. 조합 설명은 유형 이름이 아니라 이 값으로 쓴다.
-   * 조합이 하나뿐이거나 소신 포함형이면 없다.
+   * 조합이 하나뿐이거나 상향 포함형이면 없다.
    */
   standing?: CombinationStanding;
 }
@@ -676,6 +703,8 @@ export interface CandidateSelection {
   poolStage: 1 | 2;
   /** 적정 밴드가 비어 가장 가까운 항목으로 대체했는지 */
   moderateBandSubstituted: boolean;
+  /** 선호 지역 안에서 다 채우지 못해 지역 밖 대학을 담은 구분 (선호 지역이 전국이면 없음) */
+  outsideRegionTiers?: ("소신" | "적정" | "안정")[];
   /**
    * 희망 계열 후보가 전부 선택과목 제한에 걸려 지원 자체가 불가능한 상태.
    * 이때 recommendations / combinations / advantageousPlans 가 모두 비고,
@@ -685,7 +714,7 @@ export interface CandidateSelection {
   blockedByRestrictions: boolean;
   /**
    * 희망 범위 후보 중 추천 범위를 벗어나 뺀 곳의 수.
-   * tooHigh: 기준컷이 성적보다 높아 상향 하한에도 못 미치는 곳
+   * tooHigh: 기준컷이 성적보다 높아 소신 하한에도 못 미치는 곳
    * tooLow: 기준컷이 성적보다 크게 낮아 안정 상한을 넘는 곳
    */
   outOfRange?: { tooHigh: number; tooLow: number };
@@ -698,7 +727,7 @@ export type PassRateScope = "smallQuota" | "all";
  * 비교하지 못한 모집단위의 사유 (원문 근거). 리포트가 "왜 이 대학은 없는지"를 밝힌다.
  * - formulaUnsupported: 대학 환산식을 원문만으로 정확히 계산할 수 없음
  * - maxScoreUnpublished: 환산에 필요한 최고점·만점이 원문에 없음
- * - suneungWeightLow: 전형 총점에서 수능 비율이 80% 미만
+ * - suneungWeightLow: 전형 총점에서 수능 비율이 50% 미만
  * - quotaUnpublished: 2027 모집인원이 원문에 없거나 0명
  * - noPublicResults: 공개 입결이 없음
  * - newUnit: 2027 신설 모집단위라 입결이 없음
@@ -738,10 +767,10 @@ export interface NotComparedEntry {
 
 /**
  * 희망 학과와 같은 분류로 비교했지만 목록(PART 3)에 넣지 않은 모집단위와 그 이유.
- * - belowRange: 기준컷 대비 격차가 소신 하한에도 못 미침
- * - snipingRegrouped: 소신 구간이지만 과거 입결의 모집군이 2027 과 달라 실측 비율을 붙일 수 없음
- * - snipingSameUniversity: 소신 구간이지만 같은 대학의 다른 모집단위가 소신에 이미 있음
- * - snipingListFull: 소신 구간이지만 소신 후보(SNIPING_SIZE 곳)가 찼음
+ * - belowRange: 기준컷 대비 격차가 상향 하한에도 못 미침
+ * - snipingRegrouped: 상향 구간이지만 과거 입결의 모집군이 2027 과 달라 실측 비율을 붙일 수 없음
+ * - snipingSameUniversity: 상향 구간이지만 같은 대학의 다른 모집단위가 상향에 이미 있음
+ * - snipingListFull: 상향 구간이지만 상향 후보(SNIPING_SIZE 곳)가 찼음
  * - aboveRange: 격차가 안정 상한보다 커 성적보다 크게 낮은 곳
  * - ineligible: 응시 과목 조건(선택과목 제한 등)으로 지원할 수 없음
  * - sameUniversityListed: 같은 구분에 같은 대학의 다른 모집단위가 이미 있음
@@ -769,6 +798,14 @@ export interface NotListedEntry {
   gapRatio: number | null;
   /** ineligible 이면 엔진이 적은 사유 */
   ineligibleReason?: string;
+  /** 기준컷이 평균 백분위라 격차가 백분위 점수인 곳 */
+  percentileCut?: boolean;
+  /** 여유는 안정 구간이지만 근거가 부족해 적정으로 본 곳의 사유 */
+  safeCapReasons?: SafeCapReason[];
+  pastGroups?: { year: number; group: AdmissionGroup }[];
+  resultYears?: number[];
+  /** 가장 최근 70%컷보다 낮아 상향으로 본 곳 */
+  belowLatestCut?: boolean;
 }
 
 /**
@@ -808,6 +845,8 @@ export interface SafetyReviewEntry {
   safeCapReasons: SafeCapReason[];
   /** 희망 계열(후보 범위) 안의 모집단위인지. false 면 같은 대계열의 다른 계열 */
   inTargetField: boolean;
+  /** 희망 학과와 분류가 같은 곳 (예: 의예과 희망의 의학과) */
+  sameCategory?: boolean;
 }
 
 /** 엔진 전체 산출물. 이 값이 AI 프롬프트의 입력이 된다. */
@@ -827,7 +866,7 @@ export interface JeongsiAnalysis {
    * 구분별 추천 — 각 최대 4곳. 리포트의 대학 목록 전체다.
    * advantageousPlans·combinations 의 모집단위는 모두 이 안에 있다.
    */
-  recommendations: Record<"상향" | "적정" | "안정", PlanEvaluation[]>;
+  recommendations: Record<"소신" | "적정" | "안정", PlanEvaluation[]>;
   /**
    * 스나이핑 후보 (최대 SNIPING_SIZE 곳). 리포트 목록(PART 3·5)에 별도 칸으로 싣고,
    * 공격 성향이면 이 중 한 곳을 넣은 조합을 하나 더 보인다.

@@ -1,5 +1,5 @@
 // ============================================================
-// 상향 / 적정 / 안정 / 지원불가 분류 + 합격 가능성 라벨
+// 소신 / 적정 / 안정 / 지원불가 분류 + 합격 가능성 라벨
 //
 // 판정 척도는 "판정 격차(gapRatio)" 하나다 (specs/014 B2, 사용자 결정 2026-11-14).
 //   - 환산점수 입결: (내 환산점수 − 기준컷) ÷ 만점 × 100  → 만점 대비 %
@@ -32,21 +32,21 @@ import type {
  * 견줘(cut-movement.ts, 2026-12-12 재측정: 서울대·서강대·연세대·홍익대 추가로 적정하한
  * 1.7 → 1.5), 기준컷 대비
  * 격차가 g 인 학생이 다음 해 컷을 넘은 비율이
- *   상향하한 10%, 적정하한 40%, 안정하한 75%, 안정상한 90% 가 되는 격차다.
- * 상향하한 미만은 지원불가, 안정상한 초과는 성적보다 크게 낮은 곳이라 추천하지 않는다.
+ *   소신하한 10%, 적정하한 40%, 안정하한 75%, 안정상한 90% 가 되는 격차다.
+ * 소신하한 미만은 지원불가, 안정상한 초과는 성적보다 크게 낮은 곳이라 추천하지 않는다.
  * 데이터를 다시 만들면 classify.test 의 실측 대조 테스트가 이 값을 다시 확인한다.
  */
 export const GAP_BANDS = {
-  상향하한: -0.4,
+  소신하한: -0.4,
   적정하한: 1.5,
   안정하한: 4.0,
   안정상한: 6.3,
 } as const;
 
 /**
- * 스나이핑 구간 하한 (판정 격차). 상향하한 미만 ~ 이 값 이상이 스나이핑이다
+ * 스나이핑 구간 하한 (판정 격차). 소신하한 미만 ~ 이 값 이상이 스나이핑이다
  * (specs/014 마지막 피드백, 사용자 결정 2026-11-15). 실측(cut-movement) 통과율은
- * 이 구간에서 4~10% 다(SNIPING_PASS_RATE_MIN ~ 상향하한). 합격 가능성이 낮다는
+ * 이 구간에서 4~10% 다(SNIPING_PASS_RATE_MIN ~ 소신하한). 합격 가능성이 낮다는
  * 사실을 그대로 밝히고 싣는다.
  */
 export const SNIPING_MIN_GAP = -2.0;
@@ -91,26 +91,28 @@ export const COMPETITION_SIGNAL_PASS_RATES = {
 
 /** 구간 경계가 뜻하는 다음 해 컷 통과 실측 비율 */
 export const GAP_BAND_PASS_RATES = {
-  상향하한: 0.1,
+  소신하한: 0.1,
   적정하한: 0.4,
   안정하한: 0.75,
   안정상한: 0.9,
 } as const;
 
 /**
- * 소수 모집 기준 (2027 모집인원). 이 인원 이하는 컷이 더 크게 움직여 안정으로 매기지 않는다.
+ * 소수 모집 기준 (2027 최초 모집인원). 이 인원 이하는 컷이 더 크게 움직여 안정으로 매기지 않는다.
  *
- * 실측(cut-movement, 2025 기준컷 → 2026 컷, 환산점수·같은 군, 2026-12-13 재측정): 모집인원 5명
- * 이하 184곳은 안정 하한(+4.0)의 다음 해 컷 통과 비율이 71%로, 6명 이상 394곳(80%)과 전체 기준
- * (75%)보다 낮았다. 안정 상한(+6.3)에서도 88%로 6명 이상(93%)보다 낮다. 그래서 격차가 안정
- * 구간이어도 적정으로 두고(SafeCapReason "소수 모집"), 실측 비율은 소수 모집끼리 잰 값을 쓴다.
+ * 실측(cut-movement, 2025 기준컷 → 2026 컷, 환산점수·같은 군, 2026-12-15 재측정): 2026 최초
+ * 모집인원 5명 이하 296곳은 안정 하한(+4.0)의 다음 해 컷 통과 비율이 66%로, 6명 이상 294곳(89%)과
+ * 전체 기준(75%)보다 낮았다. 안정 상한(+6.3)에서도 84%로 6명 이상(98%)보다 낮다. 그래서 격차가
+ * 안정 구간이어도 적정으로 두고(SafeCapReason "소수 모집"), 실측 비율은 소수 모집끼리 잰 값을 쓴다.
+ * 판정하는 2027 인원이 수시 이월 전 최초 인원이라 실측도 최초 인원으로 나눈다(최종 인원으로
+ * 나누면 184곳 71%, 394곳 80%였다).
  */
 export const SMALL_QUOTA_MAX = 5;
 
 /** 위 실측의 안정 하한 통과 비율. cut-movement.test 가 데이터와 대조한다 */
 export const SMALL_QUOTA_SAFE_PASS_RATES = {
-  smallQuota: 0.71,
-  others: 0.8,
+  smallQuota: 0.66,
+  others: 0.89,
 } as const;
 
 /** 소수 모집 모집단위인지 */
@@ -147,7 +149,14 @@ const cutSwingOf = (yearCuts: YearCut[]): number => {
  *   백분위 입결로 두 해를 비교할 수 있는 곳은 16곳뿐이라 같은 비율을 쓸 근거가 없다.
  * - 소수 모집: 2027 모집인원이 SMALL_QUOTA_MAX 이하. 컷이 더 크게 움직였다(실측).
  * - 합격선 변동 큼: 이 모집단위의 컷이 학년도 사이에 LARGE_CUT_SWING_MIN 이상 움직였다.
+ * - 가산점 환산식: 가산점이 있는 환산식의 환산점수 입결. 공개 입결을 대학이 낸 최종
+ *   환산점수(가산점 포함)로 보고 비교하지만, 원문에 포함 여부가 적혀 있지 않다(사용자 결정 2026-12-13).
+ * - 수능 외 전형 요소: 수능 비율이 CONDITIONAL_SUNEUNG_WEIGHT 미만. 학생부, 실기가 함께
+ *   반영되는데 판정은 수능 성적만으로 한다(사용자 결정 2026-12-13).
  */
+
+/** 이 비율(%) 미만이면 수능 성적만으로 안정이라 하지 않는다 */
+export const CONDITIONAL_SUNEUNG_WEIGHT = 80;
 export type { SafeCapReason } from "../types";
 
 /** 기준컷에 쓴 입결 중 2027 과 모집군이 다른 학년도 (원문 군) */
@@ -213,6 +222,10 @@ export interface ClassifyInput {
   group: AdmissionGroup;
   /** 2027 최종 모집인원 (원문 "발표전"이면 undefined) */
   finalQuota?: number;
+  /** 환산식에 가산점이 있는지 (plan.formula.bonus) */
+  bonusFormula?: boolean;
+  /** 전형 총점 중 수능 비율(%). 100이면 undefined (plan.suneungWeight) */
+  suneungWeight?: number;
 }
 
 /** 2027 최종 모집인원과 최신 입결 학년도 모집인원 (스나이핑 신호) */
@@ -250,6 +263,9 @@ export interface LatestAdmitCuts {
   year: ResultYear;
   cut50: number | null;
   cut70: number;
+  /** 그 학년도 최초·최종 모집인원 (원문, 표시용). 원문에 없으면 생략 */
+  initialQuota?: number;
+  finalQuota?: number;
 }
 
 /** 분류 결과 */
@@ -275,8 +291,10 @@ export interface ClassifyResult {
   pastGroups: PastGroup[];
   /** 2027 최종 모집인원 변화. 최종 인원이 아직 없으면 null */
   finalQuotaChange: FinalQuotaChange | null;
-  /** 추천 범위(상향하한 ~ 안정상한) 안인지 */
+  /** 추천 범위(소신하한 ~ 안정상한) 안인지 */
   withinRecommendRange: boolean;
+  /** 기준컷 격차는 소신 이상이지만 가장 최근 학년도 70%컷보다 낮아 상향으로 본 곳 */
+  belowLatestCut: boolean;
   /** 판정 지표로 본 학생 값 (기준컷과 같은 척도) */
   studentValue: number | null;
   /** 최신 입결 학년도 합격자 50%·70% 컷 */
@@ -441,10 +459,15 @@ export const quotaAdjustmentInGap = (
 };
 
 /** 입결 학년도 모집인원 평균. 없으면 null */
+/**
+ * 입결 학년도의 최초 모집인원 평균. 2027 모집인원은 수시 이월 전 최초 인원이라
+ * 과거도 최초 인원끼리 견준다(최종 인원은 이월이 더해져 늘 커 보인다).
+ * 최초 인원이 원문에 없으면 견줄 수 없어 보정하지 않는다.
+ */
 const averagePastQuota = (results: JeongsiResultEntry[]): number | null => {
   const quotas = results
     .filter((entry) => RESULT_YEARS.includes(entry.admissionYear))
-    .map((entry) => entry.quota)
+    .map((entry) => entry.initialQuota ?? 0)
     .filter((value) => Number.isFinite(value) && value > 0);
   if (quotas.length === 0) {
     return null;
@@ -482,7 +505,17 @@ const pickLatestAdmitCuts = (
       entry.cut50.value > 0
         ? entry.cut50.value
         : null;
-    return { year: entry.admissionYear, cut50, cut70: picked.cut.value };
+    return {
+      year: entry.admissionYear,
+      cut50,
+      cut70: picked.cut.value,
+      ...(entry.initialQuota !== undefined
+        ? { initialQuota: entry.initialQuota }
+        : {}),
+      ...(entry.finalQuota !== undefined
+        ? { finalQuota: entry.finalQuota }
+        : {}),
+    };
   }
   return null;
 };
@@ -495,18 +528,18 @@ export const tierForGap = (gap: number): AdmissionTier => {
   if (gap >= GAP_BANDS.적정하한) {
     return "적정";
   }
-  if (gap >= GAP_BANDS.상향하한) {
-    return "상향";
+  if (gap >= GAP_BANDS.소신하한) {
+    return "소신";
   }
   if (gap >= SNIPING_MIN_GAP) {
-    return "소신";
+    return "상향";
   }
   return "지원불가";
 };
 
 /**
  * 구분으로 합격 가능성을 정한다. 구간이 실측 통과율로 정해져 있어
- * 안정 높음(75% 이상), 적정 보통(40~75%), 상향 낮음(10~40%),
+ * 안정 높음(75% 이상), 적정 보통(40~75%), 소신 낮음(10~40%),
  * 스나이핑 매우낮음(약 4~10%) 이다.
  */
 export const chanceFor = (tier: AdmissionTier): PassChance => {
@@ -516,15 +549,15 @@ export const chanceFor = (tier: AdmissionTier): PassChance => {
   if (tier === "적정") {
     return "보통";
   }
-  if (tier === "상향") {
+  if (tier === "소신") {
     return "낮음";
   }
   return "매우낮음";
 };
 
-/** 추천 범위(상향하한 ~ 안정상한) 안인지 */
+/** 추천 범위(소신하한 ~ 안정상한) 안인지 */
 export const isWithinRecommendRange = (gap: number): boolean =>
-  gap >= GAP_BANDS.상향하한 && gap <= GAP_BANDS.안정상한;
+  gap >= GAP_BANDS.소신하한 && gap <= GAP_BANDS.안정상한;
 
 /** 기준컷에 쓴 학년도 중 원문 모집군이 2027 군과 다른 해 */
 const collectPastGroups = (
@@ -576,6 +609,7 @@ const classifyWithoutResults = (): ClassifyResult => ({
   pastGroups: [],
   finalQuotaChange: null,
   withinRecommendRange: false,
+  belowLatestCut: false,
   studentValue: null,
   latestAdmitCuts: null,
   tier: UNKNOWN_CUT_TIER,
@@ -641,10 +675,30 @@ export const classifyPlan = (input: ClassifyInput): ClassifyResult => {
     ...(cutSwingOf(yearCuts) / unitPerGap >= LARGE_CUT_SWING_MIN
       ? ["합격선 변동 큼" as const]
       : []),
+    ...(metric === "convertedScore" && input.bonusFormula
+      ? ["가산점 환산식" as const]
+      : []),
+    ...(input.suneungWeight !== undefined &&
+    input.suneungWeight < CONDITIONAL_SUNEUNG_WEIGHT
+      ? ["수능 외 전형 요소" as const]
+      : []),
   ];
   const bandTier = tierForGap(gapRatio);
   const safeCapped = bandTier === "안정" && safeCapReasons.length > 0;
-  const tier: AdmissionTier = safeCapped ? "적정" : bandTier;
+  // 가장 최근 학년도 70%컷에 못 미치면 기준컷 격차와 상관없이 상향으로 본다.
+  // 두 해를 묶은 기준컷은 컷이 크게 오른 곳에서 최근 컷보다 낮게 잡혀, 작년 컷보다
+  // 낮은 학생이 안정으로 나왔다(사용자 결정 2026-12-15, 고객사 최종본 기준).
+  const [latestYearCut] = [...yearCuts].sort((a, b) => b.year - a.year);
+  const belowLatestCut =
+    latestYearCut !== undefined &&
+    bandTier !== "지원불가" &&
+    bandTier !== "상향" &&
+    studentValue < latestYearCut.value;
+  const tier: AdmissionTier = belowLatestCut
+    ? "상향"
+    : safeCapped
+      ? "적정"
+      : bandTier;
 
   return {
     referenceCut: { metric, value: roundTo3(refCutValue) },
@@ -662,7 +716,8 @@ export const classifyPlan = (input: ClassifyInput): ClassifyResult => {
             cutAdjustment: roundTo3(cutAdjustment),
           },
     additionalPass: pickAdditionalPass(input.results),
-    safeCapped,
+    safeCapped: safeCapped && !belowLatestCut,
+    belowLatestCut,
     safeCapReasons,
     pastGroups,
     finalQuotaChange: pickFinalQuotaChange(input.results, input.finalQuota),

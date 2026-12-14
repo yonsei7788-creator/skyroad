@@ -1,11 +1,17 @@
 import type {
+  AdvantageItem,
   JeongsiUniversityMatchSection,
   ScoreBreakdown,
   UnitJudgement,
 } from "@/libs/jeongsi/report-types";
 import type { ScoreArea } from "@/libs/jeongsi/types";
 
-import { JeongsiGroupChip, toneStyleOf } from "./JeongsiBadge";
+import {
+  JeongsiGroupChip,
+  JeongsiTierBadge,
+  tierLabelOf,
+  toneStyleOf,
+} from "./JeongsiBadge";
 import styles from "./jeongsi-report.module.css";
 import { JeongsiPartHeading } from "./JeongsiPartHeading";
 import {
@@ -107,7 +113,7 @@ export const ScoreTable = ({ breakdown, judgement }: ScoreTableProps) => (
           {formatGapPoints(judgement.gapPoints)}
           <span className={styles.scoreCellMax}>
             {" "}
-            {judgement.tier} / 기준컷{" "}
+            {tierLabelOf(judgement.tier)} / 기준컷{" "}
             {formatJudgementValue(judgement.referenceCut)}
           </span>
         </span>
@@ -115,6 +121,129 @@ export const ScoreTable = ({ breakdown, judgement }: ScoreTableProps) => (
     )}
   </div>
 );
+
+/** 점수에 들어가는 영역 (반영비율이나 받은 점수가 있는 영역) */
+const reflectedAreasOf = (item: AdvantageItem): ScoreArea[] =>
+  (item.breakdown?.areas ?? [])
+    .filter((area) => area.ratio > 0 || area.earned > 0)
+    .map((area) => area.area);
+
+const AREA_ORDER: ScoreArea[] = ["korean", "math", "english", "inquiry"];
+
+interface MethodGroup {
+  key: string;
+  title: string;
+  lead: string;
+  items: AdvantageItem[];
+}
+
+/**
+ * 반영하는 영역이 같은 대학끼리 묶는다(고객사 최종본 2026-12-14).
+ * 묶음 순서는 처음 나온 순서, 묶음 안 순서는 원래 순서(유리한 순)를 지킨다.
+ */
+const groupByMethod = (items: AdvantageItem[]): MethodGroup[] => {
+  const groups = new Map<string, MethodGroup>();
+  for (const item of items) {
+    const reflected = AREA_ORDER.filter((area) =>
+      reflectedAreasOf(item).includes(area)
+    );
+    const excluded = AREA_ORDER.filter((area) => !reflected.includes(area));
+    const key = reflected.join("-") || "none";
+    const names = reflected.map((area) => AREA_LABEL[area]).join(", ");
+    const group = groups.get(key) ?? {
+      key,
+      title:
+        reflected.length === 0
+          ? "반영 영역을 따로 확인할 대학"
+          : excluded.length === 0
+            ? "네 영역을 모두 반영하는 대학"
+            : `${names} 영역을 반영하는 대학`,
+      lead:
+        reflected.length === 0
+          ? "영역별 점수 내역이 없어 환산점수만 비교했습니다."
+          : excluded.length === 0
+            ? "국어, 수학, 영어, 탐구가 모두 점수에 들어가는 반영방식입니다."
+            : `${excluded.map((area) => AREA_LABEL[area]).join(", ")} 영역이 점수에서 빠지는 반영방식입니다.`,
+      items: [],
+    };
+    group.items.push(item);
+    groups.set(key, group);
+  }
+  return [...groups.values()];
+};
+
+/** 영역별로 받는 점수 칸. 만점은 PART 4 계산 내역에 싣고 여기서는 받은 점수만 보인다 */
+const MethodTiles = ({ item }: { item: AdvantageItem }) => {
+  const { breakdown } = item;
+  if (!breakdown) return null;
+  return (
+    <div className={styles.scoreTable}>
+      {breakdown.areas
+        .filter((area) => area.ratio > 0 || area.earned > 0)
+        .map((area) => (
+          <div key={area.area} className={styles.scoreCell}>
+            <span className={styles.scoreCellLabel}>
+              {AREA_LABEL[area.area]} {formatPoint(area.ratio)}%
+            </span>
+            <span className={styles.scoreCellValue}>
+              {formatPoint(area.earned)}
+            </span>
+          </div>
+        ))}
+      {!!breakdown.englishAdjustment && (
+        <div className={styles.scoreCell}>
+          <span className={styles.scoreCellLabel}>영어</span>
+          <span className={styles.scoreCellValue}>
+            {formatSignedPoint(breakdown.englishAdjustment)}
+          </span>
+        </div>
+      )}
+      {breakdown.historyAdjustment !== 0 && (
+        <div className={styles.scoreCell}>
+          <span className={styles.scoreCellLabel}>한국사</span>
+          <span className={styles.scoreCellValue}>
+            {formatSignedPoint(breakdown.historyAdjustment)}
+          </span>
+        </div>
+      )}
+      {breakdown.bonusAdjustment !== 0 && (
+        <div className={styles.scoreCell}>
+          <span className={styles.scoreCellLabel}>가산점</span>
+          <span className={styles.scoreCellValue}>
+            {formatSignedPoint(breakdown.bonusAdjustment)}
+          </span>
+        </div>
+      )}
+      {!!breakdown.baseScore && (
+        <div className={styles.scoreCell}>
+          <span className={styles.scoreCellLabel}>기본점수</span>
+          <span className={styles.scoreCellValue}>
+            {formatPoint(breakdown.baseScore)}
+          </span>
+        </div>
+      )}
+      <div className={`${styles.scoreCell} ${styles.scoreCellTotal}`}>
+        <span className={styles.scoreCellLabel}>내 점수</span>
+        <span className={styles.scoreCellValue}>
+          {formatPoint(breakdown.convertedScore)}
+        </span>
+      </div>
+      {item.judgement && (
+        <div
+          className={`${styles.scoreCell} ${styles.scoreCellTotal}`}
+          style={toneStyleOf(item.judgement.tier)}
+        >
+          <span className={styles.scoreCellLabel}>
+            기준컷 대비 ({METRIC_NAME[item.judgement.metric]})
+          </span>
+          <span className={`${styles.scoreCellValue} ${styles.toneText}`}>
+            {formatGapPoints(item.judgement.gapPoints)}
+          </span>
+        </div>
+      )}
+    </div>
+  );
+};
 
 interface JeongsiUniversityMatchRendererProps {
   data: JeongsiUniversityMatchSection;
@@ -126,65 +255,60 @@ export const JeongsiUniversityMatchRenderer = ({
   partNumber,
 }: JeongsiUniversityMatchRendererProps) => {
   const { items, overallComment } = data;
+  const groups = groupByMethod(items);
 
   return (
     <>
-      {/* Block 1: 제목 */}
       <JeongsiPartHeading
         partNumber={partNumber}
         title={data.title}
-        lead="추천 대학(PART 2)을 반영방식이 내 성적 구조에 유리한 순서로 놓고, 대학 환산식을 그대로 적용한 영역별 점수를 함께 보였습니다."
+        lead="지원 후보를 점수에 들어가는 영역이 같은 대학끼리 묶었습니다. 같은 성적도 어느 영역을 얼마나 반영하느냐에 따라 환산점수가 달라집니다."
       />
 
-      {/* Block 2~N: 순위 목록. 대학 한 곳이 쪽 나눔 단위 1개다.
-          첫 대학만 목록 머리선과 한 블록으로 묶는다. */}
-      {items.length === 0 ? (
+      {items.length === 0 && (
         <div className={styles.emptyNotice}>
           희망 조건에 맞는 대학이 산출되지 않았습니다.
         </div>
-      ) : (
-        items.map((item, index) => {
-          const row = (
+      )}
+
+      {/* 묶음 제목은 첫 대학과 한 블록으로 묶어 쪽 끝에 제목만 남지 않게 한다 */}
+      {groups.flatMap((group) =>
+        group.items.map((item, index) => {
+          const card = (
             <div
               key={`${item.university}-${item.department}-${item.group}`}
-              className={styles.rankItem}
+              className={styles.methodCard}
             >
-              <span className={styles.rankNumber}>{index + 1}</span>
-              <div className={styles.rankBody}>
-                <div className={styles.rankTitleRow}>
-                  <span className={styles.rankTitle}>
-                    {item.university}{" "}
-                    <span className={styles.rankDept}>{item.department}</span>
-                  </span>
+              <div className={styles.rankTitleRow}>
+                <span className={styles.rankTitle}>
+                  {item.university}{" "}
+                  <span className={styles.rankDept}>{item.department}</span>
+                </span>
+                <span className={styles.chipRow}>
                   <JeongsiGroupChip group={item.group} />
-                </div>
-                <div className={styles.chipRow}>
-                  <span className={styles.specChip}>
-                    반영 {item.ratioSummary}
-                  </span>
-                  <span className={styles.specChip}>{item.metricSummary}</span>
-                </div>
-                {item.breakdown && (
-                  <ScoreTable
-                    breakdown={item.breakdown}
-                    judgement={item.judgement}
-                  />
-                )}
-                <p className={styles.rankReason}>{item.reason}</p>
+                  {item.judgement && (
+                    <JeongsiTierBadge tier={item.judgement.tier} />
+                  )}
+                </span>
               </div>
+              <MethodTiles item={item} />
+              <p className={styles.rankReason}>{item.reason}</p>
             </div>
           );
           return index === 0 ? (
-            <div key="rank-first" className={styles.rankList}>
-              {row}
+            <div key={`group-${group.key}`} className={styles.methodGroup}>
+              <div className={styles.methodGroupHead}>
+                <span className={styles.methodGroupTitle}>{group.title}</span>
+                <p className={styles.partLead}>{group.lead}</p>
+              </div>
+              {card}
             </div>
           ) : (
-            row
+            card
           );
         })
       )}
 
-      {/* Block 3: 총평 */}
       <div className={styles.insightBox}>
         <span className={styles.insightLabel}>반영방식 총평</span>
         <p className={styles.insightText}>{overallComment}</p>

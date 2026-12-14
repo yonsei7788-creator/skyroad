@@ -28,11 +28,11 @@ const GROUPS: AdmissionGroup[] = ["가", "나", "다"];
 
 type SlotTier = Exclude<AdmissionTier, "지원불가">;
 
-const TIER_ORDER: SlotTier[] = ["상향", "적정", "안정", "소신"];
+const TIER_ORDER: SlotTier[] = ["소신", "적정", "안정", "상향"];
 
 const TIER_RANK: Record<SlotTier, number> = {
-  소신: 0,
-  상향: 1,
+  상향: 0,
+  소신: 1,
   적정: 2,
   안정: 3,
 };
@@ -47,7 +47,7 @@ export const SWAP_OPTIONS_PER_GROUP = 3;
 const asSlotTier = (tier: AdmissionTier): SlotTier | null =>
   tier === "지원불가" ? null : tier;
 
-/** "상향 1장, 적정 1장, 안정 1장" (0장인 구분은 뺀다) */
+/** "소신 1장, 적정 1장, 안정 1장" (0장인 구분은 뺀다) */
 export const describeComposition = (tiers: SlotTier[]): string =>
   TIER_ORDER.map((tier) => [tier, tiers.filter((t) => t === tier).length])
     .filter(([, count]) => (count as number) > 0)
@@ -72,17 +72,17 @@ const describeOverallRisk = (tiers: SlotTier[]): string => {
 
 /** 원서 한 장이 주는 것 */
 const GAIN: Record<SlotTier, string> = {
-  // 상향 구간은 기준컷 바로 아래부터 조금 위까지라 "기준컷이 더 높다"고 쓰지 않는다
-  상향: "기준컷 근처에서 한 단계 위 대학에 도전합니다.",
+  // 소신 구간은 기준컷 바로 아래부터 조금 위까지라 "기준컷이 더 높다"고 쓰지 않는다
+  소신: "기준컷 근처에서 한 단계 위 대학에 도전합니다.",
   적정: "성적과 기준컷이 비슷한 대학에서 합격을 노립니다.",
   안정: "기준컷보다 여유 있는 곳으로 전체 불합격 위험을 줄입니다.",
-  소신: "추천 범위 바로 아래지만 기준컷이 성적보다 높은 대학에 도전합니다.",
+  상향: "추천 범위 바로 아래지만 기준컷이 성적보다 높은 대학에 도전합니다.",
 };
 
-/** 위를 노리는 원서의 연결형. "상향 원서라," */
-const REACHING_PHRASE: Record<"상향" | "소신", string> = {
-  상향: "기준컷 근처의 상향 원서라",
-  소신: "기준컷에 못 미치는 소신 원서라",
+/** 위를 노리는 원서의 연결형. "소신 원서라," */
+const REACHING_PHRASE: Record<"소신" | "상향", string> = {
+  소신: "기준컷 근처의 소신 원서라",
+  상향: "기준컷에 못 미치는 상향 원서라",
 };
 
 const fmtPoints = (value: number): string =>
@@ -90,7 +90,7 @@ const fmtPoints = (value: number): string =>
 
 /**
  * 원서 한 장이 감수하는 위험. 실측 비율과 개별 변수(소수 모집, 모집군 변경 등)는 칸별 선택
- * 이유(slotReasons)에 있으므로 되풀이하지 않고, 그 원서가 어렵게 될 때 받쳐 주는 원서(상향, 소신)나
+ * 이유(slotReasons)에 있으므로 되풀이하지 않고, 그 원서가 어렵게 될 때 받쳐 주는 원서(소신, 상향)나
  * 여유가 사라지는 컷 상승 폭(적정, 안정)을 쓴다.
  */
 const describeSlotRisk = (
@@ -99,7 +99,7 @@ const describeSlotRisk = (
   others: { group: AdmissionGroup; slot: PlanEvaluation; tier: SlotTier }[]
 ): string => {
   const parts: string[] = [];
-  if (tier === "상향" || tier === "소신") {
+  if (tier === "소신" || tier === "상향") {
     const [backup] = [...others]
       .filter((other) => isSteady(other.tier))
       .sort((a, b) => TIER_RANK[b.tier] - TIER_RANK[a.tier]);
@@ -144,15 +144,21 @@ const describeSwapEffect = (
   if (TIER_RANK[nextTier] > TIER_RANK[currentTier]) {
     return `${head} ${group}군 원서의 기준컷 대비 여유가 커져 한 단계 위를 노리는 기회는 줄고, ${steadyChange}`;
   }
-  return `${head} 구분은 같은 ${nextTier}이고, 기준컷 대비 격차가 만점 대비 ${formatGap(current.gapRatio)}에서 ${formatGap(next.gapRatio)}로 바뀝니다.`;
+  return `${head} 구분은 같은 ${nextTier}이고, 기준컷 대비 격차가 ${formatGap(current)}에서 ${formatGap(next)}${formatGap(next).endsWith("점") ? "으로" : "로"} 바뀝니다.`;
 };
 
-const formatGap = (gap: number | null): string =>
-  gap === null ? "없음" : `${formatSignedGapRatio(gap)}%`;
+/** 백분위 입결 대학은 백분위 점수로, 환산점수 입결 대학은 만점 대비 %로 쓴다 */
+const formatGap = (evaluation: PlanEvaluation): string => {
+  const gap = evaluation.gapRatio;
+  if (gap === null) return "없음";
+  return evaluation.referenceCut?.metric === "percentile"
+    ? `평균 백분위 ${formatSignedGapRatio(gap)}점`
+    : `만점 대비 ${formatSignedGapRatio(gap)}%`;
+};
 
 /**
  * 대표 조합의 실익, 위험, 원서 교체 효과. 대표 조합이 아니면 null.
- * 바꿀 후보는 같은 군의 PART 3 목록(소신 포함)에서, 조합의 다른 칸과 같은 대학은 빼고,
+ * 바꿀 후보는 같은 군의 PART 3 목록(상향 포함)에서, 조합의 다른 칸과 같은 대학은 빼고,
  * 구분이 다른 후보를 먼저 고른다.
  */
 export const composeCombinationOutlook = (
@@ -161,7 +167,7 @@ export const composeCombinationOutlook = (
 ): CombinationOutlook | null => {
   if (!combination.recommended) return null;
   const listed: PlanEvaluation[] = [
-    ...(["상향", "적정", "안정"] as const).flatMap(
+    ...(["소신", "적정", "안정"] as const).flatMap(
       (tier) => analysis.recommendations[tier]
     ),
     ...(analysis.sniping ?? []),

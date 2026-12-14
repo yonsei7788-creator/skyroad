@@ -145,6 +145,7 @@ export const FIELD_GROUPS: Record<FieldGroupName, readonly string[]> = {
     "윤리교육",
     "유아교육",
     "미술교육",
+    "음악교육",
     "특수교육",
     "초등교육",
     "가정교육",
@@ -161,6 +162,7 @@ export const FIELD_GROUPS: Record<FieldGroupName, readonly string[]> = {
   "컴퓨터·IT": [
     "컴퓨터공학",
     "소프트웨어공학",
+    "스마트IT",
     "인공지능",
     "데이터사이언스",
     "정보보안",
@@ -183,6 +185,7 @@ export const FIELD_GROUPS: Record<FieldGroupName, readonly string[]> = {
     "전자공학",
     "전기공학",
     "반도체공학",
+    "디스플레이공학",
     "제어계측공학",
   ],
   "기계·건설": [
@@ -328,6 +331,8 @@ export const FIELD_GROUPS: Record<FieldGroupName, readonly string[]> = {
     "뷰티학",
     "의료공간디자인",
     "음악",
+    "미술",
+    "디지털미디어디자인",
   ],
   계열무관: ["자유전공", "공학계열", "한양인터칼리지"],
 };
@@ -387,6 +392,7 @@ export const SIMILAR_MAJOR_CLUSTERS: readonly (readonly string[])[] = [
   [
     "컴퓨터공학",
     "소프트웨어공학",
+    "스마트IT",
     "인공지능",
     "데이터사이언스",
     "정보보안",
@@ -616,7 +622,7 @@ export const findFieldGroup = (category: string): FieldGroupName | null =>
  * 면허·자격 연계 트랙 — 대계열 확대를 금지한다.
  *
  * 학과 전환이 자유롭지 않은 트랙이라 계열그룹을 넘는 추천이
- * 사용자에게 쓸모가 없다. 간호 지망생의 상향에 전자공학과가 들어오는
+ * 사용자에게 쓸모가 없다. 간호 지망생의 소신에 전자공학과가 들어오는
  * 식이 된다. 관련 있고 불완전한 추천이 완전하고 무관한 추천보다
  * 낫다(specs/013 §6.1-b).
  */

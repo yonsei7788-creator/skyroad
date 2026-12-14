@@ -1,4 +1,7 @@
-import type { JeongsiSection } from "@/libs/jeongsi/report-types";
+import type {
+  JeongsiReportContent,
+  JeongsiSection,
+} from "@/libs/jeongsi/report-types";
 
 import { JeongsiCombinationRenderer } from "./JeongsiCombinationRenderer";
 import { JeongsiFinalOpinionRenderer } from "./JeongsiFinalOpinionRenderer";
@@ -10,11 +13,14 @@ import { JeongsiUniversityMatchRenderer } from "./JeongsiUniversityMatchRenderer
 interface JeongsiSectionRendererProps {
   section: JeongsiSection;
   partNumber: string;
+  /** 리포트 전체. 다른 섹션의 값을 함께 보여야 하는 쪽(접수 전 확인)에 쓴다 */
+  content?: JeongsiReportContent;
 }
 
 export const JeongsiSectionRenderer = ({
   section,
   partNumber,
+  content,
 }: JeongsiSectionRendererProps) => {
   switch (section.sectionId) {
     case "jeongsiScoreAnalysis":
@@ -45,7 +51,11 @@ export const JeongsiSectionRenderer = ({
       );
     case "jeongsiFinalOpinion":
       return (
-        <JeongsiFinalOpinionRenderer data={section} partNumber={partNumber} />
+        <JeongsiFinalOpinionRenderer
+          data={section}
+          partNumber={partNumber}
+          content={content}
+        />
       );
     default:
       return null;

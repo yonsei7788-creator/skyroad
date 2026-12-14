@@ -2,7 +2,7 @@
 // 모집단위 판정 설명 (PART 5) — 학생이 리포트를 읽다 묻게 되는 질문에 답한다.
 //
 //   - 왜 이 구분인가: 기준컷을 어떻게 만들었고, 내 점수가 어느 구간에 드는지
-//   - 전년도 컷보다 높은데 왜 상향인가: 한 해 컷이 아니라 기준컷과 실측 비율로 판정한다
+//   - 전년도 컷보다 높은데 왜 소신인가: 한 해 컷이 아니라 기준컷과 실측 비율로 판정한다
 //   - 어떤 성적이 유리하고 불리했나: 영어 등급 손실, 강점·약점 영역 반영비율
 //   - 판정이 바뀌는 조건: 2027 컷이 얼마나 움직이면 70%컷 위아래가 바뀌는지, 이 학과의 실제 컷 변동 폭
 //   - 합격선을 움직일 변수: 소수 모집, 모집인원 변화, 최종 모집인원, 경쟁률·충원율, 반영방식 변경, 모집군 변경
@@ -37,6 +37,7 @@ import {
   resolveAreaRatios,
   scoringRange,
 } from "../engine/convert-score.ts";
+import { NEUTRAL_GROUP, findFieldGroup } from "../engine/field-groups.ts";
 import type {
   NotComparedGroup,
   NotListedRow,
@@ -61,8 +62,8 @@ import type { AreaEffect } from "./score-effects.ts";
 type ExplainedTier = Exclude<AdmissionTier, "지원불가">;
 
 const TIER_RANK: Record<ExplainedTier, number> = {
-  소신: 0,
-  상향: 1,
+  상향: 0,
+  소신: 1,
   적정: 2,
   안정: 3,
 };
@@ -98,17 +99,25 @@ const signedGap = (gap: number): string => {
 /** 소수 첫째 자리까지, 끝의 .0 은 뗀다 (비율, 백분위, 인원) */
 const fmtTrim = (value: number): string => String(Math.round(value * 10) / 10);
 
-const bandRange = (tier: ExplainedTier): string => {
+/** 구간 범위. 백분위로 판정한 곳은 같은 경계를 백분위 점수로 쓴다 */
+const bandRange = (tier: ExplainedTier, percentile = false): string =>
+  percentile
+    ? bandRangeOf(tier)
+        .replace("만점 대비 ", "평균 백분위 ")
+        .replace(/%/g, "점")
+    : bandRangeOf(tier);
+
+const bandRangeOf = (tier: ExplainedTier): string => {
   if (tier === "안정") {
     return `만점 대비 ${signed(GAP_BANDS.안정하한)}% 이상 ${signed(GAP_BANDS.안정상한)}% 이하`;
   }
   if (tier === "적정") {
     return `만점 대비 ${signed(GAP_BANDS.적정하한)}% 이상 ${signed(GAP_BANDS.안정하한)}% 미만`;
   }
-  if (tier === "상향") {
-    return `만점 대비 ${signed(GAP_BANDS.상향하한)}% 이상 ${signed(GAP_BANDS.적정하한)}% 미만`;
+  if (tier === "소신") {
+    return `만점 대비 ${signed(GAP_BANDS.소신하한)}% 이상 ${signed(GAP_BANDS.적정하한)}% 미만`;
   }
-  return `만점 대비 ${signed(SNIPING_MIN_GAP)}% 이상 ${signed(GAP_BANDS.상향하한)}% 미만`;
+  return `만점 대비 ${signed(SNIPING_MIN_GAP)}% 이상 ${signed(GAP_BANDS.소신하한)}% 미만`;
 };
 
 /** 안정 제한 사유를 지킨 구분 (엔진 classifyPlan 과 같은 규칙) */
@@ -159,6 +168,32 @@ const describeReferenceCut = (evaluation: PlanEvaluation): string | null => {
     : `기준컷 ${fmt(ref)}점은 대학이 공개한 ${adjusted}입니다.${single}`;
 };
 
+/** 기준컷이 백분위 입결인지 (학생 값도 평균 백분위로 견준다) */
+const isPercentileCut = (evaluation: PlanEvaluation): boolean =>
+  evaluation.referenceCut?.metric === "percentile";
+
+/** 기준컷과 같은 척도의 학생 값. 백분위 입결이면 격차가 백분위점이라 컷에 더하면 된다 */
+const cutScaleValueOf = (evaluation: PlanEvaluation): number =>
+  isPercentileCut(evaluation) && evaluation.referenceCut
+    ? evaluation.referenceCut.value + (evaluation.gapRatio ?? 0)
+    : evaluation.convertedScore;
+
+/**
+ * 수능 외 요소 메모. 원문 메모는 "학생부 10% · 학생부 출결 10%"처럼 비율과 그 내용을 잇는다.
+ * 그대로 쉼표로 늘어놓으면 "수능 90%, 학생부 10%, 출결 10%"가 되어 합이 100%를 넘어 보였다.
+ */
+export const formatSelectionNote = (note: string): string => {
+  const [head, ...details] = note.split(" · ");
+  return details.length > 0 ? `${head}(${details.join(", ")})` : head;
+};
+
+/** 기본점수가 있으면 만점 대비 %를 어떤 폭으로 나눴는지 밝힌다 (만점으로 나누면 값이 달라진다) */
+const baseScoreNote = (evaluation: PlanEvaluation): string => {
+  const { totalScore, baseScore } = evaluation.plan.formula;
+  if (!baseScore) return "";
+  return ` 이 대학은 기본점수 ${fmt(baseScore)}점이 있어, 만점 ${fmt(totalScore)}점에서 이를 뺀 ${fmt(totalScore - baseScore)}점을 기준으로 나눴습니다.`;
+};
+
 /** 구간 판정 문장 */
 const describeBand = (evaluation: PlanEvaluation): string | null => {
   const gap = evaluation.gapRatio;
@@ -166,19 +201,26 @@ const describeBand = (evaluation: PlanEvaluation): string | null => {
   if (gap === null || points === null || !isExplainedTier(evaluation.tier)) {
     return null;
   }
-  const position =
-    Math.round(points * 10) === 0
-      ? "기준컷과 같은 수준으로"
-      : `기준컷보다 ${fmt(Math.abs(points))}점 ${points > 0 ? "높아" : "낮아"}`;
-  const head = `내 환산점수 ${fmt(evaluation.convertedScore)}점은 ${position}, 만점 대비 ${signedGap(gap)}%입니다.`;
+  const same = Math.round(points * 10) === 0;
+  const position = same
+    ? "기준컷과 같은 수준입니다."
+    : `기준컷보다 ${fmt(Math.abs(points))}점 ${points > 0 ? "높아" : "낮아"}`;
+  const head = isPercentileCut(evaluation)
+    ? `내 평균 백분위 ${fmt(cutScaleValueOf(evaluation))}점은 ${same ? position : `${position}, 백분위 ${signedGap(gap)}점 차이입니다.`}`
+    : `내 환산점수 ${fmt(evaluation.convertedScore)}점은 ${same ? position : `${position}, 만점 대비 ${signedGap(gap)}%입니다.${baseScoreNote(evaluation)}`}`;
+  const latest = evaluation.latestAdmitCuts;
+  if (evaluation.belowLatestCut && latest) {
+    const short = latest.cut70 - cutScaleValueOf(evaluation);
+    return `${head} 다만 가장 최근인 ${latest.year} 70%컷 ${fmt(latest.cut70)}점보다 ${fmt(short)}점 낮아 상향으로 판정했습니다.`;
+  }
   if (evaluation.safeCapped) {
     const reason = describeSafeCapReasons(evaluation);
-    return `${head} 격차만 보면 안정 구간(${bandRange("안정")})이지만, ${reason}이라 적정으로 판정했습니다.`;
+    return `${head} 격차만 보면 안정 구간(${bandRange("안정", isPercentileCut(evaluation))})이지만, ${reason}이라 적정으로 판정했습니다.`;
   }
-  return `${head} ${evaluation.tier} 구간(${bandRange(evaluation.tier)})에 듭니다.`;
+  return `${head} ${evaluation.tier} 구간(${bandRange(evaluation.tier, isPercentileCut(evaluation))})에 듭니다.`;
 };
 
-/** 실측 비율 문장. 기준컷보다 높은데 상향인 곳은 그 이유를 먼저 밝힌다 */
+/** 실측 비율 문장. 기준컷보다 높은데 소신인 곳은 그 이유를 먼저 밝힌다 */
 const describeMeasuredRate = (evaluation: PlanEvaluation): string | null => {
   const rate = evaluation.historicalPassRate;
   if (rate === null || rate === undefined) return null;
@@ -186,9 +228,9 @@ const describeMeasuredRate = (evaluation: PlanEvaluation): string | null => {
     evaluation.historicalPassRateScope === "smallQuota"
       ? ` 모집인원 ${SMALL_QUOTA_MAX}명 이하 모집단위끼리 잰 값입니다.`
       : "";
-  const measured = `과거 유사 모집단위의 70%컷 초과 비율은 ${percent(rate)}였습니다.${scope}`;
-  if (evaluation.tier === "상향" && (evaluation.gapPoints ?? 0) > 0) {
-    return `기준컷보다 높아도 상향인 것은 컷이 해마다 움직이기 때문입니다. ${measured}`;
+  const measured = `과거 비슷한 격차의 다음 해 70%컷 통과 비율은 ${percent(rate)}였습니다.${scope}`;
+  if (evaluation.tier === "소신" && (evaluation.gapPoints ?? 0) > 0) {
+    return `기준컷보다 높아도 소신인 것은 컷이 해마다 움직이기 때문입니다. ${measured}`;
   }
   return measured;
 };
@@ -198,10 +240,11 @@ const describeLatestCut = (evaluation: PlanEvaluation): string | null => {
   const latest = evaluation.latestAdmitCuts;
   const ref = evaluation.referenceCut?.value;
   if (!latest || ref === undefined) return null;
-  const diff = evaluation.convertedScore - latest.cut70;
+  // 기준컷과 같은 척도(환산점수 또는 평균 백분위)의 학생 값으로 견준다
+  const diff = cutScaleValueOf(evaluation) - latest.cut70;
   const rounded = Math.round(diff * 10) / 10;
   if (rounded === 0) return null;
-  const lowTier = evaluation.tier === "상향" || evaluation.tier === "소신";
+  const lowTier = evaluation.tier === "소신" || evaluation.tier === "상향";
   if (rounded > 0 && lowTier) {
     return `${latest.year} 70%컷 ${fmt(latest.cut70)}점보다는 ${fmt(diff)}점 높지만, 판정은 한 해 컷이 아니라 위 기준컷과 실측 비율로 합니다.`;
   }
@@ -237,7 +280,12 @@ const describeEnglishFactor = (
   const lossPoints = (lossPercent * scoringRange(formula)) / 100;
   const text = `영어 ${grade}등급이라 1등급보다 환산점수 ${fmt(lossPoints)}점(만점 대비 ${fmt(lossPercent)}%) 덜 받습니다.`;
   const gap = evaluation.gapRatio;
-  if (gap === null || !isExplainedTier(evaluation.tier)) {
+  // 백분위로 판정한 곳은 영어가 판정에 들어가지 않아 "없었다면 ○○ 구간"을 쓰지 않는다
+  if (
+    gap === null ||
+    !isExplainedTier(evaluation.tier) ||
+    isPercentileCut(evaluation)
+  ) {
     return { effect: "불리", text, points: lossPoints };
   }
   const without = cappedTierForGap(gap + lossPercent, evaluation);
@@ -268,7 +316,14 @@ const describeAreaEffectFactors = (
   const loss = [...sorted].reverse().find((effect) => effect.points < 0);
   const gap = evaluation.gapRatio;
   const flipText = (shifted: number, kind: "점수" | "차이"): string => {
-    if (gap === null || !isExplainedTier(evaluation.tier)) return "";
+    // 백분위로 판정한 곳은 환산점수 득실이 판정에 들어가지 않는다
+    if (
+      gap === null ||
+      !isExplainedTier(evaluation.tier) ||
+      isPercentileCut(evaluation)
+    ) {
+      return "";
+    }
     const tier = cappedTierForGap(shifted, evaluation);
     if (!isExplainedTier(tier) || tier === evaluation.tier) return "";
     return ` 이 ${kind}가 없었다면 ${tier} 구간입니다.`;
@@ -301,10 +356,11 @@ const MEANINGFUL_EFFECT_PERCENT = 0.1;
 const describeConditions = (evaluation: PlanEvaluation): string[] => {
   const points = evaluation.gapPoints;
   if (points === null) return [];
+  const mine = isPercentileCut(evaluation) ? "내 평균 백분위" : "내 환산점수";
   const conditions: string[] = [
     points >= 0
-      ? `2027 70%컷이 기준컷보다 ${fmt(points)}점 넘게 오르지 않으면 내 환산점수가 70%컷 위에 있습니다.`
-      : `내 환산점수가 2027 70%컷에 닿으려면 컷이 기준컷보다 ${fmt(Math.abs(points))}점 이상 내려가야 합니다.`,
+      ? `2027 70%컷이 기준컷보다 ${fmt(points)}점 넘게 오르지 않으면 ${mine}가 70%컷 위에 있습니다.`
+      : `${mine}가 2027 70%컷에 닿으려면 컷이 기준컷보다 ${fmt(Math.abs(points))}점 이상 내려가야 합니다.`,
   ];
   const cutOf = (year: 2025 | 2026): number | null =>
     evaluation.cutHistory.find((entry) => entry.year === year)?.cut ?? null;
@@ -317,7 +373,9 @@ const describeConditions = (evaluation: PlanEvaluation): string[] => {
     const swing = to - from;
     const size = Math.abs(swing);
     conditions.push(
-      `이 모집단위의 70%컷은 2025 ${fmt(from)}점에서 2026 ${fmt(to)}점으로 ${signed(swing)}점 움직였습니다.`
+      Math.round(swing * 10) === 0
+        ? `이 모집단위의 70%컷은 2025와 2026 모두 ${fmt(to)}점으로 같았습니다.`
+        : `이 모집단위의 70%컷은 2025 ${fmt(from)}점에서 2026 ${fmt(to)}점으로 ${signed(swing)}점 움직였습니다.`
     );
     if (points >= 0) {
       conditions.push(
@@ -354,7 +412,7 @@ const describeVariables = (evaluation: PlanEvaluation): string[] => {
 
   if (isSmallQuota(plan.quota)) {
     variables.push(
-      `모집인원 ${plan.quota}명: ${SMALL_QUOTA_MAX}명 이하 모집단위는 다음 해 컷이 더 크게 움직였습니다. 안정 하한 격차에서 다음 해 컷을 넘은 비율이 ${percent(SMALL_QUOTA_SAFE_PASS_RATES.smallQuota)}로, 6명 이상(${percent(SMALL_QUOTA_SAFE_PASS_RATES.others)})보다 낮았습니다.`
+      `2027 최초 모집인원 ${plan.quota}명: 최초 인원 ${SMALL_QUOTA_MAX}명 이하 모집단위는 다음 해 컷이 더 크게 움직였습니다. 과거에 이만큼 여유가 있던 경우 다음 해 70%컷을 넘은 비율이 ${percent(SMALL_QUOTA_SAFE_PASS_RATES.smallQuota)}로, 6명 이상(${percent(SMALL_QUOTA_SAFE_PASS_RATES.others)})보다 낮았습니다.`
     );
   }
 
@@ -362,7 +420,7 @@ const describeVariables = (evaluation: PlanEvaluation): string[] => {
   if (quota && Math.abs(quota.cutAdjustment) >= 0.05) {
     const more = quota.currentQuota > quota.pastAverageQuota;
     variables.push(
-      `2027 모집인원 ${quota.currentQuota}명은 입결 학년도 평균 ${fmtTrim(quota.pastAverageQuota)}명보다 ${more ? "많아" : "적어"}, 기준컷을 ${fmt(Math.abs(quota.cutAdjustment))}점 ${more ? "낮춰" : "높여"} 잡았습니다.`
+      `2027 최초 모집인원 ${quota.currentQuota}명은 입결 학년도 최초 인원 평균 ${fmtTrim(quota.pastAverageQuota)}명보다 ${more ? "많아" : "적어"}, 기준컷을 ${fmt(Math.abs(quota.cutAdjustment))}점 ${more ? "낮춰" : "높여"} 잡았습니다.`
     );
   }
 
@@ -401,7 +459,8 @@ const describeVariables = (evaluation: PlanEvaluation): string[] => {
         ? COMPETITION_SIGNAL_PASS_RATES.surgeWithFill
         : COMPETITION_SIGNAL_PASS_RATES.surgeOnly;
       variables.push(
-        `${rates} 경쟁률이 ${percent(COMPETITION_SURGE_RATIO - 1)} 넘게 오른${withFill ? ` 데다 충원율이 ${FILL_RATE_SIGNAL}% 이상인` : ""} 곳은 다음 해 기준컷보다 만점 대비 ${fmt(Math.abs(COMPETITION_SIGNAL_PASS_RATES.gap))}% 낮은 학생이 컷을 넘은 비율이 ${percent(rate)}로, 그 밖(${percent(COMPETITION_SIGNAL_PASS_RATES.others)})보다 높았습니다.`
+        // 쉬운 말로 줄였다(검수: 내부 통계 문장이 길어 상세가 3쪽으로 넘침). 근거 수치는 상수 주석에 있다
+        `${rates} 경쟁률이 크게 오른${withFill ? " 데다 충원이 많았던" : ""} 곳은 다음 해 컷 아래 학생도 합격한 비율이 ${percent(rate)}로, 다른 곳(${percent(COMPETITION_SIGNAL_PASS_RATES.others)})보다 높았습니다.`
       );
     } else {
       variables.push(rates);
@@ -411,7 +470,7 @@ const describeVariables = (evaluation: PlanEvaluation): string[] => {
   const changed = plan.formulaChangedYears ?? [];
   if (changed.length > 0) {
     variables.push(
-      `2027 반영방식이 ${changed.join(", ")} 학년도와 달라, 그해 입결은 기준컷에 쓰지 않았습니다.`
+      `2027 반영방식이 ${changed.join(", ")} 학년도와 달라, 그해 환산점수 입결은 기준컷에 쓰지 않았습니다.`
     );
   }
 
@@ -423,7 +482,9 @@ const describeVariables = (evaluation: PlanEvaluation): string[] => {
   }
 
   if (plan.suneungWeight) {
-    const note = plan.selectionNote ? `(${plan.selectionNote})` : "";
+    const note = plan.selectionNote
+      ? `(${formatSelectionNote(plan.selectionNote)})`
+      : "";
     variables.push(
       `수능 ${plan.suneungWeight}% 전형${note}이라, 이 판정은 수능 성적만으로 본 위치입니다.`
     );
@@ -449,10 +510,16 @@ const describeFit = (
   context: FitContext
 ): string | undefined => {
   if (context.fit >= FIT_SAME_CATEGORY) return undefined;
+  if (context.kind === "other") {
+    return `관심 분야(${context.targetLabel}) 밖의 전공인 ${evaluation.plan.category}입니다. 지원 기준이 대학 우선이라 학과를 제한하지 않고 담았습니다. 이 학과의 교육과정과 입학 후 전공 선택 제도는 리포트 자료에 없어 판단에 넣지 않았으니, 지원 전에 대학의 학과 안내에서 확인하세요.`;
+  }
+  if (context.kind === "open") {
+    return `${evaluation.plan.department}는 입학 뒤 전공을 고르는 자유전공 모집단위입니다. 희망 학과(${context.targetLabel})로 진학할 수 있는지와 전공 배정 방식을 지원 전에 대학 안내에서 확인하세요.`;
+  }
   const scope = context.fieldLabel ?? "같은 계열";
   const relation =
     context.kind === "sameField" ? "계열만 같은 다른 전공" : "가까운 유사 전공";
-  return `희망 학과(${context.targetLabel})와 ${relation}인 ${evaluation.plan.category}입니다. 같은 분류만으로 상향, 적정, 안정 목록을 채우지 못해 ${scope}까지 넓혀 담았습니다. 이 학과의 교육과정과 입학 후 전공 선택 제도는 원문 자료에 없어 판정에 넣지 않았으니, 지원 전에 대학의 학과 안내에서 확인하세요.`;
+  return `희망 학과(${context.targetLabel})와 ${relation}인 ${evaluation.plan.category}입니다. 같은 분류만으로 상향, 소신, 적정, 안정 목록을 채우지 못해 ${scope}까지 넓혀 담았습니다. 이 학과의 교육과정과 입학 후 전공 선택 제도는 리포트 자료에 없어 판정에 넣지 않았으니, 지원 전에 대학의 학과 안내에서 확인하세요.`;
 };
 
 // ─── 조립 ───
@@ -497,45 +564,64 @@ export const composeUnitExplanation = (
 export const NOT_COMPARED_NAMES_PER_REASON = 12;
 
 /** 구분 목록에서 먼저 고르는 기준 (analyze.ts closenessInTier 와 같은 규칙) */
-const TIER_PICK_RULE: Record<"상향" | "적정" | "안정", string> = {
-  상향: "적정 구간에 더 가까운",
+const TIER_PICK_RULE: Record<"소신" | "적정" | "안정", string> = {
+  소신: "적정 구간에 더 가까운",
   적정: "적정 구간 가운데에 더 가까운",
   안정: "안정 하한에 더 가까운",
 };
 
-/** "기준컷보다 만점 대비 2.1% 높은" (수식어) */
-const gapAdjective = (gap: number | null): string => {
+/** "기준컷보다 만점 대비 2.1% 높은" (수식어). 백분위 입결은 백분위 점수로 쓴다 */
+const gapAdjective = (entry: NotListedEntry): string => {
+  const gap = entry.gapRatio;
   if (gap === null) return "기준컷과 견준";
   const size = signedGap(gap).replace(/^[+−±]/, "");
-  return gap >= 0
-    ? `기준컷보다 만점 대비 ${size}% 높은`
-    : `기준컷보다 만점 대비 ${size}% 낮은`;
+  const amount = entry.percentileCut
+    ? `평균 백분위 ${size}점`
+    : `만점 대비 ${size}%`;
+  if (signedGap(gap).startsWith("±")) return "기준컷과 같은 수준인";
+  return `기준컷보다 ${amount} ${gap >= 0 ? "높은" : "낮은"}`;
+};
+
+/** "…높은 적정 구간이지만," 처럼 구분과 그 근거를 붙인 앞부분 */
+const tierClause = (entry: NotListedEntry, tier: string): string => {
+  const position = gapAdjective(entry);
+  if (entry.belowLatestCut) {
+    return `${position} 곳이지만 가장 최근 70%컷보다 낮아 상향으로 보며,`;
+  }
+  const capReason = describeSafeCapReasons({
+    ...entry,
+    resultYears: entry.resultYears ?? [],
+  });
+  if (capReason) {
+    return `${position} 곳으로 여유는 안정 구간이지만 ${capReason}이라 적정으로 보며,`;
+  }
+  return `${position} ${tier} 구간이지만,`;
 };
 
 /** 목록에 넣지 않은 이유 한 문장 */
 export const describeNotListedReason = (entry: NotListedEntry): string => {
-  const position = gapAdjective(entry.gapRatio);
+  const position = gapAdjective(entry);
   switch (entry.reason) {
     case "ineligible":
       return entry.ineligibleReason ?? "응시 과목 조건으로 지원할 수 없습니다.";
     case "belowRange":
-      return `${position} 곳으로, 소신 구간(${signed(SNIPING_MIN_GAP)}% 이상)보다 아래라 넣지 않았습니다.`;
+      return `${position} 곳으로, 상향 구간(${signed(SNIPING_MIN_GAP)}% 이상)보다 아래라 넣지 않았습니다.`;
     case "aboveRange":
       return `${position} 곳으로, 안정 상한(${signed(GAP_BANDS.안정상한)}%)보다 여유가 커 성적보다 크게 낮은 곳이라 넣지 않았습니다.`;
     case "snipingRegrouped":
-      return `${position} 소신 구간이지만, 과거 입결의 모집군이 2027과 달라 실측 비율을 붙일 수 없어 소신 후보로 담지 않았습니다.`;
+      return `${tierClause(entry, "상향")} 과거 입결의 모집군이 2027과 달라 실측 비율을 붙일 수 없어 상향 후보로 담지 않았습니다.`;
     case "snipingSameUniversity":
-      return `${position} 소신 구간이지만, 같은 대학의 다른 모집단위가 소신 후보에 있어 대학당 한 곳만 담았습니다.`;
+      return `${tierClause(entry, "상향")} 같은 대학의 다른 모집단위가 상향 후보에 있어 대학당 한 곳만 담았습니다.`;
     case "snipingListFull":
-      return `${position} 소신 구간이지만, 소신 후보는 ${SNIPING_SIZE}곳까지 담아 먼저 고른 곳이 있었습니다.`;
+      return `${tierClause(entry, "상향")} 상향 후보는 ${SNIPING_SIZE}곳까지 담아 먼저 고른 곳이 있었습니다.`;
     case "sameUniversityListed":
-      return `${position} ${entry.tier} 구간이지만, 같은 대학의 다른 모집단위가 ${entry.tier} 목록에 있어 대학당 한 곳만 담았습니다.`;
+      return `${tierClause(entry, entry.tier)} 같은 대학의 다른 모집단위가 ${entry.tier} 목록에 있어 대학당 한 곳만 담았습니다.`;
     case "tierListFull": {
       const rule =
-        entry.tier === "상향" || entry.tier === "적정" || entry.tier === "안정"
+        entry.tier === "소신" || entry.tier === "적정" || entry.tier === "안정"
           ? TIER_PICK_RULE[entry.tier]
           : "구간 안 위치가 더 맞는";
-      return `${position} ${entry.tier} 구간이지만, ${entry.tier} 목록은 ${RECOMMENDATION_SIZE}곳까지 담고 희망 학과에 더 가까운 곳, ${rule} 곳을 먼저 골라 들지 않았습니다.`;
+      return `${tierClause(entry, entry.tier)} ${entry.tier} 목록은 ${RECOMMENDATION_SIZE}곳까지라 희망 학과에 더 가까운 곳과 ${rule} 곳을 먼저 고르면서 빠졌습니다.`;
     }
   }
 };
@@ -561,7 +647,7 @@ const NOT_COMPARED_REASON_TEXT: Record<NotComparedReason, string> = {
   noPublicResults:
     "공개 입결이 없어 점수 차이와 지원 판정은 제시하기 어렵습니다.",
   suneungWeightLow:
-    "전형 총점에서 수능 비율이 80% 미만이라 수능 성적만으로 위치를 판정하지 않았습니다.",
+    "전형 총점에서 수능 비율이 50% 미만이라 수능 성적만으로 위치를 판정하지 않았습니다.",
   quotaUnpublished: "2027 모집인원이 원문에 없거나 0명입니다.",
 };
 
@@ -590,13 +676,19 @@ export const composeSafetyReviewRows = (
 ): NotListedRow[] =>
   entries.map((entry) => {
     const capped = describeSafeCapReasons({ ...entry, resultYears: [] });
-    const tierText =
-      entry.tier === "안정"
+    const aboveCap = entry.gapRatio > GAP_BANDS.안정상한;
+    const tierText = aboveCap
+      ? `합격 가능성이 높은 곳입니다. 추천 목록은 성적과 비슷한 수준의 대학을 보여 드리려고 기준컷보다 ${signed(GAP_BANDS.안정상한)}% 이내인 곳만 담았지만, 안정 원서가 부족해 결과를 받쳐 줄 원서로 함께 싣습니다`
+      : entry.tier === "안정"
         ? "안정 구간입니다"
         : `여유는 안정 구간이지만 ${capped ? `${capped}이라 ` : ""}'${entry.tier}'으로 봅니다`;
-    const scope = entry.inTargetField
-      ? "희망 계열 안의 다른 전공"
-      : "희망 계열 밖, 같은 대계열의 전공";
+    const scope = entry.sameCategory
+      ? "희망 학과와 같은 분류"
+      : findFieldGroup(entry.category) === NEUTRAL_GROUP
+        ? "입학 뒤 전공을 고르는 모집단위"
+        : entry.inTargetField
+          ? "희망 계열 안의 다른 전공"
+          : "희망 계열 밖, 같은 대계열의 전공";
     return {
       university: entry.university,
       department: entry.department,

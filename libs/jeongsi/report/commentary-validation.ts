@@ -38,7 +38,7 @@ export const JEONGSI_BANNED_WORDS = [
   "중위권",
   "하위권",
   "안전판",
-  // "소신"은 추천 범위 바로 아래 구분의 이름이라 막지 않는다(사용자 결정 2026-11-15)
+  // "상향"은 추천 범위 바로 아래 구분의 이름이라 막지 않는다(사용자 결정 2026-11-15)
   "카드",
   "든든",
   "안전한",
@@ -223,7 +223,7 @@ export const composeGapClause = (gap: GapValue | null): string => {
 
 /**
  * 실측 통과율을 함께 쓴 합격 가능성 문장. 판정 구간이 실측 기반이라 기준컷보다
- * 높아도 상향·적정일 수 있으므로, 그 이유(같은 여유였던 곳의 다음 해 통과 비율)를
+ * 높아도 소신·적정일 수 있으므로, 그 이유(같은 여유였던 곳의 다음 해 통과 비율)를
  * 같은 문장에서 밝힌다. 예)
  *   "기준컷보다 환산점수 13.9점 높지만 같은 여유였던 곳이 다음 해 컷을 넘은 비율이 31%라, …"
  */
@@ -238,7 +238,7 @@ export const composeMeasuredChanceSentence = (
   }
   const rounded = roundGapForDisplay(gap.points);
   const percent = Math.round(passRate * 100);
-  const measured = `과거 유사 모집단위의 70%컷 초과 비율이 ${percent}%`;
+  const measured = `과거 비슷한 격차의 다음 해 70%컷 통과 비율이 ${percent}%`;
   // 안정 구간인데 근거가 부족해 적정으로 둔 곳은, 비율이 높아도 왜 적정인지 밝힌다
   if (basis?.capReason && rounded > 0) {
     return `기준컷보다 ${formatGapAmount(gap)} 높고 ${measured}지만, ${basis.capReason}이라 안정 대신 적정으로 판단해, ${meaning}.`;
@@ -257,13 +257,13 @@ export const composeMeasuredChanceSentence = (
  * 판정 기준을 밝힌다.
  */
 export interface ChanceBasis {
-  tier: "상향" | "적정" | "안정" | "소신";
+  tier: "소신" | "적정" | "안정" | "상향";
   /** 안정 구간인데 적정으로 둔 사유. 해당 없으면 null */
   capReason: string | null;
 }
 
 /**
- * 기준컷보다 높은데 상향·적정인 곳은 "높은데 왜 낮음·보통인가"가 모순처럼
+ * 기준컷보다 높은데 소신·적정인 곳은 "높은데 왜 낮음·보통인가"가 모순처럼
  * 읽힌다. 실측 비율이 없으면 적용한 판정 기준(구간 또는 안정 제한 사유)을 밝힌다.
  */
 const composeRuleChanceSentence = (
@@ -278,10 +278,10 @@ const composeRuleChanceSentence = (
   if (basis.capReason) {
     return `기준컷보다 ${amount} 높지만 ${basis.capReason}이라 안정 대신 적정으로 판단해, ${meaning}.`;
   }
-  if (basis.tier !== "상향") {
+  if (basis.tier !== "소신") {
     return composeChanceSentence(gap, meaning);
   }
-  return `기준컷보다 ${amount} 높지만 판정 기준상 상향 구간이라, ${meaning}.`;
+  return `기준컷보다 ${amount} 높지만 판정 기준상 소신 구간이라, ${meaning}.`;
 };
 
 /** 격차 절 + 정해진 합격 가능성 해석 문구로 된 한 문장 */

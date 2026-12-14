@@ -49,6 +49,9 @@ const MIN_REMAINING_PX = 200;
  */
 const MAX_TITLE_BLOCK_HEIGHT_PX = 80;
 
+/** 넘쳐서 생긴 쪽이 이 비율보다 덜 찼으면 다음 강제 쪽 넘김을 미룬다 */
+const SPILL_FILL_RATIO = 0.45;
+
 interface AutoPaginatedSectionProps {
   children: ReactNode;
   sectionTitle: string;
@@ -64,7 +67,20 @@ interface PageSlice {
 interface BlockBound {
   top: number;
   height: number;
+  /** data-page-break="before" 인 블록. 이 블록부터 새 쪽에서 시작한다 */
+  forceBreak?: boolean;
+  /**
+   * data-page-break="soft" 인 블록. 새 쪽에서 시작하되, 앞 내용이 넘쳐서 생긴
+   * 쪽이 거의 비어 있으면 그 쪽을 이어 채운다
+   */
+  softBreak?: boolean;
 }
+
+const wantsBreakBefore = (el: HTMLElement): boolean =>
+  el.dataset.pageBreak === "before" || el.dataset.pageBreak === "soft";
+
+const isSoftBreak = (el: HTMLElement): boolean =>
+  el.dataset.pageBreak === "soft";
 
 /**
  * 요소의 경계를 측정한다.
@@ -77,6 +93,8 @@ const measureBound = (el: HTMLElement, containerTop: number): BlockBound => {
   return {
     top: rect.top - containerTop - mt,
     height: rect.height + mt + mb,
+    ...(wantsBreakBefore(el) ? { forceBreak: true } : {}),
+    ...(isSoftBreak(el) ? { softBreak: true } : {}),
   };
 };
 
@@ -106,12 +124,22 @@ const collectBlockBounds = (
 
     if (bound.height > maxHeight && child.children.length > 0) {
       const subBounds = collectBlockBounds(child, containerTop, maxHeight);
+      // 쪼개진 블록의 새 쪽 표시는 첫 조각이 이어받는다
+      if (wantsBreakBefore(child) && subBounds.length > 0) {
+        subBounds[0] = {
+          ...subBounds[0],
+          forceBreak: true,
+          ...(isSoftBreak(child) ? { softBreak: true } : {}),
+        };
+      }
 
       // 재귀 분해 결과에서 첫 번째(제목)와 두 번째(콘텐츠)를 합침
       if (subBounds.length >= 2 && subBounds[0].height < MIN_REMAINING_PX) {
         const merged: BlockBound = {
           top: subBounds[0].top,
           height: subBounds[1].top + subBounds[1].height - subBounds[0].top,
+          ...(subBounds[0].forceBreak ? { forceBreak: true } : {}),
+          ...(subBounds[0].softBreak ? { softBreak: true } : {}),
         };
         bounds.push(merged);
         bounds.push(...subBounds.slice(2));
@@ -138,10 +166,25 @@ const buildPageSlices = (blockBounds: BlockBound[]): PageSlice[] => {
   const pages: PageSlice[] = [];
   let pageStart = 0;
   let pageEnd = 0;
+  let pageStartedByBreak = true;
 
   for (let i = 0; i < blockBounds.length; i++) {
     const block = blockBounds[i];
     const blockEnd = block.top + block.height;
+
+    // 새 쪽에서 시작하라고 표시한 블록 (정시 리포트의 대학별 상세).
+    // 부드러운 표시는 앞 내용이 넘쳐서 생긴 쪽이 거의 비어 있으면 이어 채운다
+    const isMostlyEmptySpill =
+      Boolean(block.softBreak) &&
+      !pageStartedByBreak &&
+      pageEnd - pageStart < AVAILABLE_HEIGHT_PX * SPILL_FILL_RATIO;
+    if (block.forceBreak && pageEnd > pageStart && !isMostlyEmptySpill) {
+      pages.push({ offsetY: pageStart, height: pageEnd - pageStart });
+      pageStart = block.top;
+      pageEnd = blockEnd;
+      pageStartedByBreak = true;
+      continue;
+    }
 
     // 이 블록을 현재 페이지에 추가하면 넘치는가?
     const wouldOverflow = blockEnd - pageStart > AVAILABLE_HEIGHT_PX;
@@ -161,7 +204,13 @@ const buildPageSlices = (blockBounds: BlockBound[]): PageSlice[] => {
         height: pageEnd - pageStart,
       });
       pageStart = block.top;
-    } else if (!wouldOverflow && i + 1 < blockBounds.length) {
+      pageStartedByBreak = false;
+    } else if (
+      !wouldOverflow &&
+      i + 1 < blockBounds.length &&
+      // 다음 블록이 새 쪽에서 시작하면 이 블록 뒤에 올 것이 없어 넘길 이유가 없다
+      !blockBounds[i + 1].forceBreak
+    ) {
       // 이 블록은 들어가지만, 이 블록 뒤 남은 공간이 너무 적으면
       // (다음 블록과 함께 못 들어갈 높이) 이 블록까지 포함하고 페이지를 끊음
       const remainingAfter = AVAILABLE_HEIGHT_PX - (blockEnd - pageStart);
@@ -177,6 +226,7 @@ const buildPageSlices = (blockBounds: BlockBound[]): PageSlice[] => {
           });
         }
         pageStart = block.top;
+        pageStartedByBreak = false;
       }
     }
 
@@ -320,7 +370,16 @@ export const AutoPaginatedSection = ({
                 <div
                   style={{
                     // 마지막 페이지: margin 누락 대비 여유 확보
-                    height: `${slice.height + (isLastPage ? 20 : 0)}px`,
+                    // 여유분이 쪽 높이를 넘으면 쪽이 늘어나 빈 종이가 생기므로 남은 만큼만 준다
+                    height: `${
+                      slice.height +
+                      (isLastPage
+                        ? Math.max(
+                            0,
+                            Math.min(20, AVAILABLE_HEIGHT_PX - slice.height)
+                          )
+                        : 0)
+                    }px`,
                     overflow: "hidden",
                     position: "relative",
                   }}

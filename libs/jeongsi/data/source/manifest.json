@@ -1,21 +1,21 @@
 {
-  "sourceFile": "2ee60294-TalkFile_____________________.xlsx.xlsx",
-  "sourceSha256": "5a5ca8d44039dd01d2946dd525e71dff260ad8db4c6c79927d862d6e1dbe7614",
-  "generatedAt": "2026-12-12",
+  "sourceFile": "a857e45a-TalkFile_____________________v3.xlsx.xlsx",
+  "sourceSha256": "fd4158aea02e3b7153427ea673e24b5a9fca94d6d142e740786adf1e70099f50",
+  "generatedAt": "2026-12-14",
   "admissionYear": 2027,
   "counts": {
     "universities": 217,
-    "units": 15160,
-    "formulas": 2519,
+    "units": 15159,
+    "formulas": 2523,
     "english-tables": 758,
-    "history-tables": 478,
+    "history-tables": 480,
     "converted-standard-tables": 79,
-    "bonuses": 996,
+    "bonuses": 1000,
     "grade-score-tables": 47,
     "standard-max": 25,
-    "competitions": 24524,
-    "result-scores": 26286,
-    "changes": 2425,
-    "sources": 9337
+    "competitions": 24593,
+    "result-scores": 26390,
+    "changes": 2424,
+    "sources": 9371
   }
 }

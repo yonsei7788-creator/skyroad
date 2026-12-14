@@ -70,9 +70,9 @@ export const JEONGSI_PART_CONFIG: JeongsiPartConfig[] = [
     partNumber: "PART 2",
     title: "지원 가능 대학과 학과",
     description:
-      "기준컷과의 격차에 모든 대학 같은 구간을 적용해 상향, 적정, 안정을 나눕니다.",
+      "기준컷과의 격차에 모든 대학 같은 구간을 적용해 상향, 소신, 적정, 안정을 나눕니다.",
     tocDescription:
-      "기준컷과의 격차에 모든 대학 같은 구간을 적용해 상향, 적정, 안정으로 나눔",
+      "기준컷과의 격차에 모든 대학 같은 구간을 적용해 상향, 소신, 적정, 안정으로 나눔",
     color: "#2563eb",
     sectionIds: ["jeongsiRecommendation"],
     points: [
@@ -85,8 +85,8 @@ export const JEONGSI_PART_CONFIG: JeongsiPartConfig[] = [
         body: "대학이 공개한 입결 지표로 계산한 내 값과 기준컷의 차이",
       },
       {
-        head: "과거 유사 모집단위의 70%컷 초과 비율",
-        body: "기준컷 대비 같은 격차였던 모집단위가 다음 해 70%컷을 넘은 비율. 과거 통계이며 학생 개인의 합격 확률이 아닙니다",
+        head: "과거 비슷한 격차의 다음 해 70% 컷 통과 비율",
+        body: "기준컷 대비 같은 격차였던 모집단위가 다음 해 70% 컷을 넘은 비율. 과거 통계이며 학생 개인의 합격 확률이 아닙니다",
       },
     ],
   },

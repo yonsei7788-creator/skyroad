@@ -201,7 +201,7 @@ export const findReportInconsistencies = (
   if (analysis) {
     const evaluationsById = new Map(
       [
-        ...(["상향", "적정", "안정"] as const).flatMap(
+        ...(["소신", "적정", "안정"] as const).flatMap(
           (tier) => analysis.recommendations[tier]
         ),
         ...(analysis.sniping ?? []),

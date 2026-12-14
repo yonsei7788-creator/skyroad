@@ -107,7 +107,7 @@ export const checkEligibility = (
 
 /** 여자대학교인지 (대학명이 "여자대학교"로 끝난다. 원문 데이터: 동덕·서울·성신) */
 export const isWomensUniversity = (university: string): boolean =>
-  university.endsWith("여자대학교");
+  university.includes("여자대학교");
 
 /**
  * 남학생이면 여자대학교 모집단위를 뺀다. 남학생은 지원 자격이 없다.

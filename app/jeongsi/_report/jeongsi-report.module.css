@@ -1158,7 +1158,7 @@
   color: var(--js-muted) !important;
 }
 
-/* 모든 대학 공통 축(상향 하한 ~ 안정 상한) 위의 내 위치 */
+/* 모든 대학 공통 축(소신 하한 ~ 안정 상한) 위의 내 위치 */
 .bandTrack {
   position: relative;
   width: 112px;
@@ -2009,4 +2009,199 @@
     page-break-inside: avoid;
     break-inside: avoid;
   }
+}
+
+/* ─── PART 1: 반영방식 묶음 (고객사 최종본 2026-12-14) ─── */
+.methodGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.methodGroupHead {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 12px;
+  border-top: 2px solid var(--js-ink);
+}
+
+.methodGroupTitle {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--js-ink);
+}
+
+.methodCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 0 16px 0;
+  border-bottom: 1px solid var(--js-line);
+}
+
+.formulaLine {
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--js-ink);
+  background: #f8fafc;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── 고객사 최종본 양식: 본문 13px, 소제목 15px, 회색 상자, 머리띠 표 ─── */
+.partLead,
+.insightText,
+.explainText,
+.noticeText,
+.recommendedNote,
+.recommendedReason,
+.recComment,
+.strategyText,
+.summaryPointText {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--js-ink-3);
+}
+
+.notComparedReason {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--js-ink-3);
+}
+
+.tableNote {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--js-muted);
+}
+
+.blockTitle {
+  display: block;
+  padding-top: 14px;
+  border-top: 1px solid var(--js-line);
+  font-size: 15px;
+}
+
+.insightLabel,
+.explainPanelTitle,
+.noticeLabel {
+  font-size: 14px;
+  color: var(--js-ink);
+}
+
+.insightBox,
+.explainPanel,
+.noticeBox {
+  padding: 18px 20px;
+  border: 1px solid var(--js-line);
+  background: #f8fafc;
+  border-radius: 12px;
+  gap: 8px;
+}
+
+.explainBullets,
+.specRow {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--js-ink-3);
+}
+
+.dataTable th {
+  padding: 9px 8px;
+  font-size: 12px;
+  text-align: left;
+  color: var(--js-ink-2);
+  background: #f8fafc;
+}
+
+.dataTable td {
+  text-align: left;
+  color: var(--js-ink-3);
+}
+
+.dataTable th:first-child,
+.dataTable td:first-child {
+  padding-left: 8px;
+}
+
+.formulaLine {
+  padding: 0;
+  font-size: 13px;
+  background: none;
+}
+
+.profileSecondHead {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.recommendedBox {
+  padding: 0;
+  border: none;
+}
+
+.recommendedTitle {
+  font-size: 18px;
+  color: var(--js-ink);
+}
+
+.recommendedGroup {
+  font-size: 14px;
+}
+
+/* 목차의 수록 대학: 줄 단위로 쪽을 나누므로 줄 사이 여백은 두지 않는다 */
+.tocUnivGrid {
+  margin-top: 0;
+}
+
+.tocUnivTitle {
+  margin-bottom: 10px;
+}
+
+.tocUniv {
+  grid-template-columns: 58px minmax(0, 1fr) 28px;
+}
+
+.tocUnivTier {
+  white-space: nowrap;
+}
+
+/* 표지: 원점수 칸과 긴 학과명이 겹쳐도 한 쪽에 들어가도록 위아래 여백을 줄인다 */
+.coverTitleBlock {
+  padding-top: 36px;
+}
+
+.coverScoreStrip {
+  margin-top: 24px;
+}
+
+.summaryHeading {
+  margin-top: 28px;
+}
+
+.summaryPoints {
+  margin-top: 16px;
+}
+
+/* 상세 머리: 긴 학과명이 배지 폭에 밀려 두 줄이 되지 않도록 제목은 전체 폭을 쓰고, 배지는 아래 링크 줄 오른쪽에 둔다 */
+.profileHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.profileHead > .profileTitleBlock {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.profileHead > .profilePills {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
 }

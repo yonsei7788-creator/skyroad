@@ -59,6 +59,7 @@ import {
   expandableCategories,
   fieldGroupDistance,
   findFieldGroup,
+  findMajorField,
   isMedicalCategory,
   majorFieldCategories,
   matchesNeutralPlanField,
@@ -70,6 +71,7 @@ import {
 import type { AdvantageContext } from "./advantage";
 import type { CombinationCandidate, RecommendableTier } from "./combination";
 import type {
+  ApplyPriority,
   AdmissionGroup,
   AdmissionTier,
   JeongsiAdmissionPlan,
@@ -83,6 +85,7 @@ import type {
   NotListedReason,
   PercentileReferenceEntry,
   PlanEvaluation,
+  PreferredRegion,
   SafetyReviewEntry,
   StudentGender,
   SuneungScore,
@@ -126,7 +129,7 @@ const FIELD_GROUP_DISTANCE_BONUS: Record<0 | 1 | 2, number> = {
 };
 
 /** 추천 대상 분류 (지원불가 제외) */
-const RECOMMENDATION_TIERS: RecommendableTier[] = ["상향", "적정", "안정"];
+const RECOMMENDATION_TIERS: RecommendableTier[] = ["소신", "적정", "안정"];
 
 /** 표준 카테고리로 정규화. 매핑에 없으면 입력값을 그대로 쓴다 */
 const toCategory = (name: string): string =>
@@ -147,7 +150,38 @@ const isKnownCategory = (name: string): boolean => {
  * DEPARTMENT_CATEGORY_MAP 을 읽기 전용으로 재사용해 학과명을 표준
  * 카테고리로 정규화한 뒤 비교한다. 0 이면 분석 대상에서 제외된다.
  */
+/** 희망 학과와 추가 관심 분야를 한 줄로 편다. 추가 관심 분야는 학과명으로 본다 */
+export type TargetPreference = Pick<
+  JeongsiPreference,
+  "target" | "targetKind"
+> &
+  Pick<Partial<JeongsiPreference>, "interests">;
+
+export const targetVariantsOf = (
+  preference: TargetPreference
+): Pick<JeongsiPreference, "target" | "targetKind">[] => [
+  { target: preference.target, targetKind: preference.targetKind },
+  ...(preference.interests ?? [])
+    .map((interest) => interest.trim())
+    .filter((interest) => interest && interest !== preference.target.trim())
+    .map((interest) => ({
+      target: interest,
+      targetKind: "department" as const,
+    })),
+];
+
+/** 희망 학과와 관심 분야 가운데 가장 잘 맞는 것의 적합도 */
 export const calcDepartmentFit = (
+  plan: Pick<JeongsiAdmissionPlan, "department" | "category">,
+  preference: TargetPreference
+): number =>
+  Math.max(
+    ...targetVariantsOf(preference).map((variant) =>
+      calcSingleTargetFit(plan, variant)
+    )
+  );
+
+const calcSingleTargetFit = (
   plan: Pick<JeongsiAdmissionPlan, "department" | "category">,
   preference: Pick<JeongsiPreference, "target" | "targetKind">
 ): number => {
@@ -195,18 +229,46 @@ export const calcDepartmentFit = (
 };
 
 /** 희망 전공과의 관계. 직접 일치 > 유사 전공(SIMILAR_MAJOR_CLUSTERS) > 같은 계열의 다른 전공 */
-export type DepartmentFitKind = "exact" | "similar" | "sameField";
+export type DepartmentFitKind =
+  | "exact"
+  | "similar"
+  | "sameField"
+  | "open"
+  | "other";
 
 export const fitKindOf = (
   plan: Pick<JeongsiAdmissionPlan, "department" | "category">,
-  preference: Pick<JeongsiPreference, "target" | "targetKind">
+  preference: TargetPreference & Pick<Partial<JeongsiPreference>, "priority">
 ): DepartmentFitKind => {
   if (calcDepartmentFit(plan, preference) >= FIT_SAME_CATEGORY) {
     return "exact";
   }
-  return fieldGroupDistance(toCategory(preference.target), plan.category) === 0
-    ? "similar"
-    : "sameField";
+  // 자유전공처럼 입학 뒤 전공을 고르는 곳은 어느 계열과도 같은 계열이 아니다
+  if (findFieldGroup(plan.category) === NEUTRAL_GROUP) {
+    return "open";
+  }
+  const categories = targetVariantsOf(preference).map((variant) =>
+    toCategory(variant.target)
+  );
+  if (
+    categories.some(
+      (category) => fieldGroupDistance(category, plan.category) === 0
+    )
+  ) {
+    return "similar";
+  }
+  // 대학 우선은 학과를 제한하지 않아 관심 분야와 대계열이 다른 곳도 담긴다
+  if (
+    preference.priority === "university" &&
+    !categories.some(
+      (category) =>
+        findMajorField(category) !== null &&
+        findMajorField(category) === findMajorField(plan.category)
+    )
+  ) {
+    return "other";
+  }
+  return "sameField";
 };
 
 /**
@@ -222,7 +284,12 @@ export const findResults = (
     return byId;
   }
 
-  const composed = `${plan.university}-${plan.department}-${plan.group}`;
+  // 캠퍼스를 붙인 이름이면 입결 원문의 대학 이름으로 되돌려 찾는다
+  const university =
+    plan.campus && plan.university.endsWith(` ${plan.campus}`)
+      ? plan.university.slice(0, -(plan.campus.length + 1))
+      : plan.university;
+  const composed = `${university}-${plan.department}-${plan.group}`;
   return resultIndex.get(composed) ?? [];
 };
 
@@ -247,7 +314,7 @@ const average = (values: number[]): number | null =>
  * (원문 데이터에 없는 값은 만들지 않는다 — 사용자 결정 2026-11-04).
  *
  * 이 학생 기준 판정 격차의 부호를 뒤집은 값(−gapRatio)을 쓴다. 기준컷이 높은
- * 대학일수록 격차가 작으므로 값이 커진다. "대학 선호도 우선형" 조합의 정렬에만 쓴다.
+ * 대학일수록 격차가 작으므로 값이 커진다. "대학 우선형" 조합의 정렬에만 쓴다.
  */
 const createCutEstimator = (
   score: SuneungScore,
@@ -282,6 +349,8 @@ const createCutEstimator = (
         results,
         group: plan.group,
         finalQuota: plan.finalQuota,
+        bonusFormula: plan.formula.bonus !== undefined,
+        suneungWeight: plan.suneungWeight,
       }).gapRatio;
     }
     gapCache.set(plan.id, gap);
@@ -309,7 +378,7 @@ const createCutEstimator = (
   };
 
   /**
-   * 그 대학 모집단위 중 한 곳이라도 소신 구간(SNIPING_MIN_GAP) 이상인지. 비교할 수 있는
+   * 그 대학 모집단위 중 한 곳이라도 상향 구간(SNIPING_MIN_GAP) 이상인지. 비교할 수 있는
    * 모집단위가 없으면 판단할 근거가 없어 true. 어느 학과로도 닿지 않는 대학은
    * "목록에 넣지 않은 곳"·"비교하지 못한 곳"에 싣지 않는다(사용자 결정 2026-12-13:
    * 하위권 학생에게 연세대·고려대를 뺐다고 알릴 필요가 없다).
@@ -319,10 +388,7 @@ const createCutEstimator = (
     campus?: string;
   }): boolean => {
     const gaps = plans
-      .filter(
-        (plan) =>
-          plan.university === unit.university && plan.campus === unit.campus
-      )
+      .filter((plan) => plan.university === displayUniversityOf(unit))
       .map(gapOf)
       .filter((value): value is number => value !== null);
     return gaps.length === 0 || Math.max(...gaps) >= SNIPING_MIN_GAP;
@@ -354,6 +420,7 @@ export interface PlanClassification {
   quotaChange: PlanEvaluation["quotaChange"];
   additionalPass: PlanEvaluation["additionalPass"];
   safeCapped: boolean;
+  belowLatestCut?: boolean;
   safeCapReasons: PlanEvaluation["safeCapReasons"];
   pastGroups: PlanEvaluation["pastGroups"];
   finalQuotaChange: PlanEvaluation["finalQuotaChange"];
@@ -396,6 +463,8 @@ export const classifyForStudent = (
     results,
     group: plan.group,
     finalQuota: plan.finalQuota,
+    bonusFormula: plan.formula.bonus !== undefined,
+    suneungWeight: plan.suneungWeight,
   });
 
   return {
@@ -414,6 +483,7 @@ export const classifyForStudent = (
     quotaChange: classification.quotaChange,
     additionalPass: classification.additionalPass,
     safeCapped: classification.safeCapped,
+    belowLatestCut: classification.belowLatestCut,
     safeCapReasons: classification.safeCapReasons,
     pastGroups: classification.pastGroups,
     finalQuotaChange: classification.finalQuotaChange,
@@ -446,6 +516,7 @@ export const toEvaluation = (
   quotaChange: classification.quotaChange,
   additionalPass: classification.additionalPass,
   safeCapped: classification.safeCapped,
+  belowLatestCut: classification.belowLatestCut,
   safeCapReasons: classification.safeCapReasons,
   pastGroups: classification.pastGroups,
   finalQuotaChange: classification.finalQuotaChange,
@@ -497,9 +568,9 @@ export const assessPlan = (
  */
 export const countFilledBands = (
   classifications: PlanClassification[]
-): Record<"상향" | "적정" | "안정", number> => {
-  const universitiesByTier: Record<"상향" | "적정" | "안정", Set<string>> = {
-    상향: new Set(),
+): Record<"소신" | "적정" | "안정", number> => {
+  const universitiesByTier: Record<"소신" | "적정" | "안정", Set<string>> = {
+    소신: new Set(),
     적정: new Set(),
     안정: new Set(),
   };
@@ -508,7 +579,7 @@ export const countFilledBands = (
     if (
       !classification.eligible ||
       classification.tier === "지원불가" ||
-      classification.tier === "소신" ||
+      classification.tier === "상향" ||
       !classification.withinRecommendRange
     ) {
       continue;
@@ -517,7 +588,7 @@ export const countFilledBands = (
   }
 
   return {
-    상향: universitiesByTier.상향.size,
+    소신: universitiesByTier.소신.size,
     적정: universitiesByTier.적정.size,
     안정: universitiesByTier.안정.size,
   };
@@ -532,7 +603,7 @@ interface MatchedPlan {
  * 후보 풀 단계 확대 (specs/013 §6.1-b).
  *
  * 1. 희망 학과와 이름이 같거나(FIT_EXACT) 같은 분류(FIT_SAME_CATEGORY)인 모집단위.
- *    세 밴드(상향·적정·안정)가 모두 찼으면 여기서 끝낸다.
+ *    세 밴드(소신·적정·안정)가 모두 찼으면 여기서 끝낸다.
  * 2. 같은 계열(+계열무관)로 넓힌다(사용자 결정 2026-11-15 "범위를 좀 더 넓혀").
  *    의약은 학과(분류)마다 따로 봐 약학 희망에 의예·수의예가 섞이지 않는다.
  * 대계열(인문/자연) 전체로 넓히지 않는다(2026-11-08: 전자공학 희망에 식품영양학과·수학과).
@@ -544,7 +615,68 @@ export interface CandidatePool {
   stage: 1 | 2;
 }
 
+/**
+ * 희망 학과와 추가 관심 분야마다 후보를 모아 합친다. 같은 모집단위가 여러 번 잡히면
+ * 가장 높은 적합도를 쓴다. 지원 기준이 대학 우선이면 학과를 제한하지 않고 남은
+ * 모집단위를 모두 담는다(적합도 FIT_NONE). 의약과 교원 자격 트랙은 희망일 때만 담는다.
+ */
 export const collectCandidatePlans = (
+  plans: JeongsiAdmissionPlan[],
+  preference: TargetPreference &
+    Pick<Partial<JeongsiPreference>, "scope" | "priority">,
+  /** 1단계 뒤 종료 여부 (세 밴드가 모두 찼는가) */
+  shouldStop: (matched: MatchedPlan[]) => boolean
+): CandidatePool => {
+  const variants = targetVariantsOf(preference);
+  const best = new Map<string, MatchedPlan>();
+  let stage: 1 | 2 = 1;
+  for (const variant of variants) {
+    const pool = collectForTarget(
+      plans,
+      { ...variant, scope: preference.scope },
+      shouldStop
+    );
+    if (pool.stage === 2) stage = 2;
+    for (const entry of pool.plans) {
+      const previous = best.get(entry.plan.id);
+      if (!previous || previous.fit < entry.fit) {
+        best.set(entry.plan.id, entry);
+      }
+    }
+  }
+  if (preference.priority === "university") {
+    const targetCategories = variants.map((variant) =>
+      toCategory(variant.target)
+    );
+    const wantsMedical = targetCategories.some(isMedicalCategory);
+    const wantsEducation = targetCategories.some(
+      (category) => findFieldGroup(category) === "교육"
+    );
+    // 예체능(실기)과 보건(면허 과정)은 진로가 정해지는 전공이라 관심 분야일 때만 담는다
+    const wantedFields = new Set(targetCategories.map(findMajorField));
+    const isTrackField = (category: string): boolean => {
+      const field = findMajorField(category);
+      return (
+        (field === "예체능" || field === "보건") && !wantedFields.has(field)
+      );
+    };
+    for (const plan of plans) {
+      if (best.has(plan.id)) continue;
+      if (!wantsMedical && isMedicalCategory(plan.category)) continue;
+      if (isTrackField(plan.category)) continue;
+      if (
+        !wantsEducation &&
+        /교육과$|교육학과$|교육학부$/.test(plan.department)
+      ) {
+        continue;
+      }
+      best.set(plan.id, { plan, fit: FIT_NONE });
+    }
+  }
+  return { plans: [...best.values()], stage };
+};
+
+const collectForTarget = (
   plans: JeongsiAdmissionPlan[],
   preference: Pick<JeongsiPreference, "target" | "targetKind" | "scope">,
   /** 1단계 뒤 종료 여부 (세 밴드가 모두 찼는가) */
@@ -567,7 +699,7 @@ export const collectCandidatePlans = (
   // 1단계: 희망 학과와 이름이 같거나 같은 분류인 모집단위. 이름 일부만 겹치는 곳
   // (FIT_PARTIAL)은 쓰지 않는다("화학" → "화학공학" 같은 오매칭, 수시와 같은 기준).
   for (const plan of plans) {
-    const fit = calcDepartmentFit(plan, preference);
+    const fit = calcSingleTargetFit(plan, preference);
     if (fit < FIT_SAME_CATEGORY || isTeacherTrack(plan)) {
       continue;
     }
@@ -628,7 +760,7 @@ export const collectCandidatePlans = (
  */
 export const countTargetCandidates = (
   plans: JeongsiAdmissionPlan[],
-  preference: Pick<JeongsiPreference, "target" | "targetKind">
+  preference: TargetPreference
 ): number =>
   collectCandidatePlans(plans, preference, (matched) => matched.length > 0)
     .plans.length;
@@ -639,20 +771,27 @@ const MODERATE_TARGET_GAP = (GAP_BANDS.적정하한 + GAP_BANDS.안정하한) / 
 /**
  * 구분 안에서 고르는 순서 (specs/014 C1). 희망 적합도가 먼저이고,
  * 같으면 대학 수준이 높은 곳, 그다음 학생 성적을 최대한 살리는 쪽을 먼저 둔다.
- *   - 상향: 적정에 가장 가까운 곳(격차가 큰 쪽)
+ *   - 소신: 적정에 가장 가까운 곳(격차가 큰 쪽)
  *   - 적정: 합격 가능성이 높음으로 바뀌는 지점(+0.5)에 가까운 곳
  *   - 안정: 안정 하한에 가장 가까운 곳(격차가 작은 쪽). 여유가 큰 곳부터 고르면
  *     합격선이 크게 낮은 대학이 추천됐다(피드백: 강서대).
  */
 const closenessInTier = (tier: RecommendableTier, gap: number): number => {
-  if (tier === "상향") return -gap;
+  if (tier === "소신") return -gap;
   if (tier === "적정") return Math.abs(gap - MODERATE_TARGET_GAP);
   return gap;
 };
 
 const byRecommendationIn =
-  (tier: RecommendableTier) =>
+  (tier: RecommendableTier, priority?: ApplyPriority) =>
   (a: CombinationCandidate, b: CombinationCandidate): number =>
+    // 지원 기준이 대학 우선이어도 희망 학과와 관심 분야 안의 곳을 먼저 고르고, 그 안에서
+    // 대학 수준을 먼저 본다. 관심 분야와 무관한 학과(동물자원, 축산)가 앞섰다
+    // (사용자 결정 2026-12-15 "관심 분야 먼저")
+    (priority === "university"
+      ? Number(b.fit > FIT_NONE) - Number(a.fit > FIT_NONE) ||
+        b.prestige - a.prestige
+      : 0) ||
     b.fit - a.fit ||
     // 같은 구분이면 수준이 높은 대학을 먼저 둔다. 격차 순으로만 고르면 경희대가 적정인
     // 학생에게 합격선이 낮은 대학이 추천됐다(컨설턴트 피드백 2026-12-12).
@@ -680,15 +819,18 @@ const distanceToModerateBand = (candidate: CombinationCandidate): number => {
 const GROUP_ORDER: AdmissionGroup[] = ["가", "나", "다"];
 
 /**
- * 한 구분에서 RECOMMENDATION_SIZE 곳을 고른다. 같은 대학은 한 번만.
+ * 한 구분에서 RECOMMENDATION_SIZE 곳을 고른다 (사용자 결정 2026-12-15).
  *
- * 원서 조합이 이 목록 안에서만 만들어지므로 군이 한쪽에 몰리면 조합을
- * 짤 수 없다. 그래서 먼저 군마다 가장 앞선 한 곳씩 담고(가·나·다), 남은
- * 자리를 순서대로 채운다.
+ *   1. 선호 지역 안의 후보를 먼저 다 본 뒤, 자리가 남을 때만 지역 밖을 본다.
+ *   2. 각 범위에서 희망 학과와 같은 분류(정확 일치)를 먼저 담는다. 정확 일치는 같은
+ *      대학이어도 담는다 — 대학당 한 곳 규칙에 밀려 의예 희망 학생의 의학과가 빠졌다.
+ *   3. 그다음 군마다 가장 앞선 한 곳씩(가·나·다), 남은 자리를 순서대로. 같은 대학은 한 번만.
+ *      원서 조합이 이 목록 안에서만 만들어지므로 군이 한쪽에 몰리면 조합을 짤 수 없다.
  */
-const pickWithinTier = (
+export const pickWithinTier = (
   sorted: CombinationCandidate[],
-  excludedPlanIds: Set<string>
+  excludedPlanIds: Set<string>,
+  inRegion: (candidate: CombinationCandidate) => boolean = () => true
 ): CombinationCandidate[] => {
   const picked: CombinationCandidate[] = [];
   const seenUniversities = new Set<string>();
@@ -696,37 +838,65 @@ const pickWithinTier = (
     picked.push(candidate);
     seenUniversities.add(candidate.evaluation.plan.university);
   };
-  const available = (candidate: CombinationCandidate): boolean =>
+  const isOpen = (candidate: CombinationCandidate): boolean =>
+    picked.length < RECOMMENDATION_SIZE &&
     !excludedPlanIds.has(candidate.evaluation.plan.id) &&
-    !seenUniversities.has(candidate.evaluation.plan.university) &&
     !picked.includes(candidate);
+  const available = (candidate: CombinationCandidate): boolean =>
+    isOpen(candidate) &&
+    !seenUniversities.has(candidate.evaluation.plan.university);
 
-  for (const group of GROUP_ORDER) {
-    if (picked.length >= RECOMMENDATION_SIZE) break;
-    const first = sorted.find(
-      (candidate) =>
-        candidate.evaluation.plan.group === group && available(candidate)
-    );
-    if (first) take(first);
-  }
-  for (const candidate of sorted) {
-    if (picked.length >= RECOMMENDATION_SIZE) break;
-    if (available(candidate)) take(candidate);
+  const pools = [
+    sorted.filter(inRegion),
+    sorted.filter((candidate) => !inRegion(candidate)),
+  ];
+  for (const pool of pools) {
+    for (const candidate of pool) {
+      if (candidate.fit >= FIT_SAME_CATEGORY && isOpen(candidate)) {
+        take(candidate);
+      }
+    }
+    for (const group of GROUP_ORDER) {
+      if (picked.some((item) => item.evaluation.plan.group === group)) {
+        continue;
+      }
+      const first = pool.find(
+        (candidate) =>
+          candidate.evaluation.plan.group === group && available(candidate)
+      );
+      if (first) take(first);
+    }
+    for (const candidate of pool) {
+      if (available(candidate)) take(candidate);
+    }
   }
 
   // 화면 순서는 고른 순서가 아니라 구분 안 정렬 순서를 따른다
   return sorted.filter((candidate) => picked.includes(candidate));
 };
 
+/** 선호 지역 안인지. 서울은 서울만, 수도권은 서울과 수도권. 전국이면 모두 안이다 */
+export const isInPreferredRegion =
+  (region: PreferredRegion | undefined) =>
+  (plan: Pick<JeongsiAdmissionPlan, "region">): boolean => {
+    if (region === "서울") return plan.region === "서울";
+    if (region === "수도권") {
+      return plan.region === "서울" || plan.region === "수도권";
+    }
+    return true;
+  };
+
 /**
- * 분류별 추천. 추천 범위(상향하한 ~ 안정상한) 밖은 넣지 않는다.
+ * 분류별 추천. 추천 범위(소신하한 ~ 안정상한) 밖은 넣지 않는다.
  *
- * 적정이 비면 적정 구간 가까이(SUBSTITUTE_MAX_DISTANCE 이내)에 있는 상향·안정
+ * 적정이 비면 적정 구간 가까이(SUBSTITUTE_MAX_DISTANCE 이내)에 있는 소신·안정
  * 항목으로 채운다. 그 항목의 구분은 바꾸지 않는다 — 리포트는 실제 구분을 함께
- * 보인다. 상향·안정이 비는 것은 정보이므로 그대로 둔다.
+ * 보인다. 소신·안정이 비는 것은 정보이므로 그대로 둔다.
  */
 const pickRecommendations = (
-  candidates: CombinationCandidate[]
+  candidates: CombinationCandidate[],
+  priority?: ApplyPriority,
+  region?: PreferredRegion
 ): {
   picked: Record<RecommendableTier, CombinationCandidate[]>;
   substituted: boolean;
@@ -735,7 +905,7 @@ const pickRecommendations = (
     (candidate) => candidate.evaluation.withinRecommendRange
   );
   const picked: Record<RecommendableTier, CombinationCandidate[]> = {
-    상향: [],
+    소신: [],
     적정: [],
     안정: [],
   };
@@ -743,8 +913,10 @@ const pickRecommendations = (
   for (const tier of RECOMMENDATION_TIERS) {
     const sorted = inRange
       .filter((candidate) => candidate.evaluation.tier === tier)
-      .sort(byRecommendationIn(tier));
-    picked[tier] = pickWithinTier(sorted, new Set());
+      .sort(byRecommendationIn(tier, priority));
+    picked[tier] = pickWithinTier(sorted, new Set(), (candidate) =>
+      isInPreferredRegion(region)(candidate.evaluation.plan)
+    );
   }
 
   let substituted = false;
@@ -759,13 +931,15 @@ const pickRecommendations = (
       .filter(
         (candidate) =>
           candidate.gapRatio !== null &&
+          // 작년 70%컷 미달로 상향이 된 곳은 적정 칸에 넣지 않는다
+          !candidate.evaluation.belowLatestCut &&
           !alreadyPicked.has(candidate.evaluation.plan.id) &&
           distanceToModerateBand(candidate) <= SUBSTITUTE_MAX_DISTANCE
       )
       .sort(
         (a, b) =>
           distanceToModerateBand(a) - distanceToModerateBand(b) ||
-          byRecommendationIn("적정")(a, b)
+          byRecommendationIn("적정", priority)(a, b)
       );
     const seenUniversities = new Set(
       picked.적정.map((candidate) => candidate.evaluation.plan.university)
@@ -784,7 +958,7 @@ const pickRecommendations = (
 
 /** 2027 최종 모집인원이 신호만큼 늘었는지 (최종 인원이 아직 없으면 false) */
 /**
- * 소신(스나이핑) 후보의 우선순위 신호. 숫자가 작을수록 먼저 고른다.
+ * 상향(스나이핑) 후보의 우선순위 신호. 숫자가 작을수록 먼저 고른다.
  * 실측 통과율 순서(classify.ts): 최종 모집인원 증가 23% > 경쟁률 급등+충원 많음 19% >
  * 경쟁률 급등 7~13% > 그 외 4%. 원문 값이 없는 신호는 없는 것으로 본다(추정하지 않음).
  */
@@ -811,7 +985,7 @@ const hasFinalQuotaSignal = (evaluation: PlanEvaluation): boolean =>
   evaluation.finalQuotaChange.ratio >= FINAL_QUOTA_SIGNAL_RATIO;
 
 /**
- * 스나이핑 후보 — 추천 범위 바로 아래(SNIPING_MIN_GAP ~ 상향하한) 모집단위.
+ * 스나이핑 후보 — 추천 범위 바로 아래(SNIPING_MIN_GAP ~ 소신하한) 모집단위.
  *
  * 실측 통과율을 함께 보여야 하므로 환산점수 입결로 판정했고 모집군이 바뀌지
  * 않은(실측 표본과 같은 조건) 곳만 쓴다. 순서: 실측 신호(snipingSignalRank: 최종 모집인원 증가 →
@@ -833,7 +1007,7 @@ const pickSniping = (
     .filter(
       ({ evaluation }) =>
         evaluation.eligible &&
-        evaluation.tier === "소신" &&
+        evaluation.tier === "상향" &&
         evaluation.referenceCut?.metric === "convertedScore" &&
         evaluation.pastGroups.length === 0 &&
         evaluation.historicalPassRate !== null &&
@@ -891,7 +1065,7 @@ export const NOT_LISTED_SIZE = 10;
 
 /** 추천 범위까지의 거리 (판정 격차 단위). 범위 안이면 0 */
 const distanceToRecommendRange = (gap: number): number => {
-  if (gap < GAP_BANDS.상향하한) return GAP_BANDS.상향하한 - gap;
+  if (gap < GAP_BANDS.소신하한) return GAP_BANDS.소신하한 - gap;
   if (gap > GAP_BANDS.안정상한) return gap - GAP_BANDS.안정상한;
   return 0;
 };
@@ -931,7 +1105,7 @@ export const collectNotListed = (
     if (!evaluation.eligible) return "ineligible";
     if (gap === null) return null;
     if (gap < SNIPING_MIN_GAP) return "belowRange";
-    if (gap < GAP_BANDS.상향하한) {
+    if (gap < GAP_BANDS.소신하한 || evaluation.belowLatestCut) {
       if (evaluation.pastGroups.length > 0) return "snipingRegrouped";
       return sniping.some(
         (other) => other.plan.university === evaluation.plan.university
@@ -941,11 +1115,10 @@ export const collectNotListed = (
     }
     if (gap > GAP_BANDS.안정상한) return "aboveRange";
     const { tier } = evaluation;
-    if (tier !== "상향" && tier !== "적정" && tier !== "안정") return null;
-    const sameUniversity = picked[tier].some(
-      (other) => other.evaluation.plan.university === evaluation.plan.university
-    );
-    return sameUniversity ? "sameUniversityListed" : "tierListFull";
+    if (tier !== "소신" && tier !== "적정" && tier !== "안정") return null;
+    // 목록 밖 항목은 모두 희망 학과와 같은 분류라(아래 필터) 대학당 한 곳 규칙에
+    // 걸리지 않는다. 빠진 이유는 구분별 개수 제한이다(사용자 결정 2026-12-15)
+    return "tierListFull";
   };
   return candidates
     .filter(
@@ -965,6 +1138,17 @@ export const collectNotListed = (
         reason,
         tier: evaluation.tier,
         gapRatio: candidate.gapRatio,
+        ...(evaluation.referenceCut?.metric === "percentile"
+          ? { percentileCut: true }
+          : {}),
+        ...(evaluation.safeCapped
+          ? {
+              safeCapReasons: evaluation.safeCapReasons,
+              pastGroups: evaluation.pastGroups,
+              resultYears: evaluation.resultYears,
+            }
+          : {}),
+        ...(evaluation.belowLatestCut ? { belowLatestCut: true } : {}),
         ...(reason === "ineligible" && evaluation.ineligibleReason
           ? { ineligibleReason: evaluation.ineligibleReason }
           : {}),
@@ -1011,17 +1195,23 @@ const buildTargetScope = (
     !(!targetIsEducation && TEACHER_TRACK.test(unit.department));
 };
 
-const displayUniversityOf = (unit: {
+/** 캠퍼스를 붙인 대학 이름. 이미 붙어 있으면(분석용 계획) 그대로 둔다 */
+/** 캠퍼스 표기가 없는 본교 모집단위에 붙이는 이름 */
+export const MAIN_CAMPUS_LABEL = "본캠퍼스";
+
+export const displayUniversityOf = (unit: {
   university: string;
   campus?: string;
 }): string =>
-  unit.campus ? `${unit.university}(${unit.campus})` : unit.university;
+  unit.campus && !unit.university.endsWith(unit.campus)
+    ? `${unit.university} ${unit.campus}`
+    : unit.university;
 
 /** 백분위 참고 목록 최대 곳 수 */
 export const PERCENTILE_REFERENCE_SIZE = 8;
 
 /**
- * 백분위 입결만 있는 같은 분류 모집단위 중 추천 범위 근처(소신 하한 ~ 안정 상한)인 곳.
+ * 백분위 입결만 있는 같은 분류 모집단위 중 추천 범위 근처(상향 하한 ~ 안정 상한)인 곳.
  * 구분 구간은 환산점수로 실측해 백분위에는 쓰지 않는다 — 차이만 싣고 차이 큰 순으로 둔다.
  */
 /** 엔진에 넣지 못한 모집단위의 참고 비교 키 */
@@ -1166,9 +1356,7 @@ export const collectNotCompared = ({
         isReachable(plan)
     )
     .map((plan) => ({
-      university: plan.campus
-        ? `${plan.university}(${plan.campus})`
-        : plan.university,
+      university: plan.university,
       department: plan.department,
       group: plan.group,
       reason: "noComparableResults" as const,
@@ -1203,8 +1391,10 @@ export const collectNotCompared = ({
 export const SAFETY_REVIEW_SIZE = 4;
 
 /**
- * 안정 추천이 없을 때 추가로 검토할 곳 (컨설턴트 요청 2026-12-13).
- * 추천 목록 밖에서 환산점수 입결 기준 여유가 안정 구간(안정하한 ~ 안정상한)인 곳을
+ * 안정 추천이 한 곳 이하일 때 추가로 검토할 곳 (컨설턴트 요청 2026-12-13).
+ * 추천 목록 밖에서 환산점수 입결 기준 여유가 안정 하한 이상인 곳을. 안정 상한을
+ * 넘는 곳도 담는다(사용자 결정 2026-12-15, 고객사 최종본의 한림대 +8.8% 안정 검토).
+ * 고르는 순서는
  * 희망 계열 안의 남은 곳, 그다음 같은 대계열 순으로 고른다. 대학마다 한 곳.
  * 면허 트랙(의약, 보건, 교육)과 대계열을 판정할 수 없는 계열(예체능 등)은 넣지 않는다.
  */
@@ -1245,8 +1435,7 @@ export const collectSafetyReview = ({
       !classification.eligible ||
       gap === null ||
       classification.referenceCut?.metric !== "convertedScore" ||
-      gap < GAP_BANDS.안정하한 ||
-      gap > GAP_BANDS.안정상한
+      gap < GAP_BANDS.안정하한
     ) {
       return [];
     }
@@ -1267,9 +1456,7 @@ export const collectSafetyReview = ({
     seen.add(plan.university);
     picked.push({
       unitKey: plan.id,
-      university: plan.campus
-        ? `${plan.university}(${plan.campus})`
-        : plan.university,
+      university: plan.university,
       department: plan.department,
       category: plan.category,
       group: plan.group,
@@ -1277,6 +1464,7 @@ export const collectSafetyReview = ({
       gapRatio: roundTo3(gap),
       safeCapReasons: classification.safeCapReasons,
       inTargetField: fit >= 0,
+      sameCategory: plan.category === targetCategory,
     });
   }
   return picked;
@@ -1284,18 +1472,37 @@ export const collectSafetyReview = ({
 
 /** 비어 있는 분석 결과 (지원 가능한 모집단위가 없을 때) */
 const emptyRecommendations = (): Record<
-  "상향" | "적정" | "안정",
+  "소신" | "적정" | "안정",
   PlanEvaluation[]
-> => ({ 상향: [], 적정: [], 안정: [] });
+> => ({ 소신: [], 적정: [], 안정: [] });
 
 /** 정시 분석 전체 수행 */
 export const analyzeJeongsi = async (
   input: JeongsiInput
 ): Promise<JeongsiAnalysis> => {
-  const [plans, resultIndex] = await Promise.all([
+  const [sourcePlans, resultIndex] = await Promise.all([
     loadAdmissionPlans(),
     loadAdmissionResultIndex(),
   ]);
+  // 분교·캠퍼스는 대학 이름에 붙여 다른 대학으로 다룬다. 화면에 본교처럼 보였고,
+  // 대학 서열이 본교 모집단위와 섞여 매겨졌다(2026-12-15 검수: 동국대 WISE, 건국대 글로컬)
+  // 캠퍼스 표기가 없는 모집단위는 원문에서 본캠퍼스다. 같은 대학에 다른 캠퍼스가 있으면
+  // "본캠퍼스"를 붙여 분교와 구분한다(검수 2026-12-15: 상명대 서울과 천안이 섞여 보임)
+  const multiCampus = new Set(
+    sourcePlans.filter((plan) => plan.campus).map((plan) => plan.university)
+  );
+  const plans = sourcePlans.map((plan) => {
+    const campus =
+      plan.campus ??
+      (multiCampus.has(plan.university) ? MAIN_CAMPUS_LABEL : undefined);
+    return campus
+      ? {
+          ...plan,
+          campus,
+          university: displayUniversityOf({ ...plan, campus }),
+        }
+      : plan;
+  });
 
   const { score, preference, gender } = input;
   const diagnosis = diagnoseScore(score);
@@ -1463,7 +1670,11 @@ export const analyzeJeongsi = async (
       candidate.evaluation.eligible && candidate.evaluation.tier !== "지원불가"
   );
 
-  const { picked, substituted } = pickRecommendations(applicable);
+  const { picked, substituted } = pickRecommendations(
+    applicable,
+    preference.priority,
+    preference.region
+  );
 
   // PART 3 목록이 리포트의 대학 목록이다. 유리한 대학(PART 2)·원서 조합(PART 4)·
   // 상세(PART 5)는 모두 이 안에서만 고른다(specs/014 A1).
@@ -1531,7 +1742,7 @@ export const analyzeJeongsi = async (
     matched.map((entry) => [entry.plan.id, entry.fit])
   );
   const safetyReview =
-    picked.안정.length === 0 && recommended.length > 0
+    picked.안정.length <= 1 && recommended.length > 0
       ? collectSafetyReview({
           plans: studentPlans,
           classify: classificationOf,
@@ -1543,9 +1754,13 @@ export const analyzeJeongsi = async (
       : [];
   const combinations = addSnipingCombination(
     markRecommendedCombination(
-      buildCombinations(recommended, preference.risk),
+      buildCombinations(recommended, preference.risk, {
+        priority: preference.priority,
+        region: preference.region,
+      }),
       recommended,
-      preference.risk
+      preference.risk,
+      preference.region
     ),
     sniping,
     preference.risk
@@ -1557,13 +1772,19 @@ export const analyzeJeongsi = async (
     selection: {
       poolStage: pool.stage,
       moderateBandSubstituted: substituted,
+      outsideRegionTiers: RECOMMENDATION_TIERS.filter((tier) =>
+        picked[tier].some(
+          (candidate) =>
+            !isInPreferredRegion(preference.region)(candidate.evaluation.plan)
+        )
+      ),
       blockedByRestrictions: false,
       outOfRange: {
         tooHigh: candidates.filter(
           (candidate) =>
             candidate.evaluation.eligible &&
             candidate.gapRatio !== null &&
-            candidate.gapRatio < GAP_BANDS.상향하한
+            candidate.gapRatio < GAP_BANDS.소신하한
         ).length,
         tooLow: candidates.filter(
           (candidate) =>
@@ -1576,7 +1797,7 @@ export const analyzeJeongsi = async (
     ineligiblePlans,
     advantageousPlans,
     recommendations: {
-      상향: picked.상향.map((candidate) => candidate.evaluation),
+      소신: picked.소신.map((candidate) => candidate.evaluation),
       적정: picked.적정.map((candidate) => candidate.evaluation),
       안정: picked.안정.map((candidate) => candidate.evaluation),
     },

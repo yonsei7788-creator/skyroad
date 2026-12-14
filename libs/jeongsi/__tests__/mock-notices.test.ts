@@ -181,7 +181,7 @@ describe("mock-data 의 notices 는 생성 함수 출력과 일치해야 한다"
    * 전부 걸러져 밴드가 비는데, 목록이 비면 생성 함수는 확대·대체 안내를
    * 내보내지 않으므로 notices 가 [] 로 끝난다(아래 테스트가 이를 고정한다).
    *
-   * 반면 목이 그리려는 화면은 "상향·적정에 항목이 있고, 긴 안내 문구가 2건
+   * 반면 목이 그리려는 화면은 "소신·적정에 항목이 있고, 긴 안내 문구가 2건
    * 붙은" 상태다. 그래서 그 상황을 명시적으로 세운 뒤 문구를 다시 만들어
    * 비교한다. 문구 템플릿이 바뀌면 여기서 걸린다.
    */
@@ -222,7 +222,7 @@ describe("mock-data 의 notices 는 생성 함수 출력과 일치해야 한다"
       );
 
       const total =
-        analysis.recommendations.상향.length +
+        analysis.recommendations.소신.length +
         analysis.recommendations.적정.length +
         analysis.recommendations.안정.length;
 

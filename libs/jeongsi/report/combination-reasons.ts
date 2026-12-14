@@ -18,6 +18,7 @@ import {
   isSmallQuota,
 } from "../engine/classify.ts";
 import { RISK_TIER_MATRIX } from "../engine/combination.ts";
+import { NEUTRAL_GROUP, findFieldGroup } from "../engine/field-groups.ts";
 import type {
   AdmissionGroup,
   GroupCombination,
@@ -30,22 +31,27 @@ import { formatSignedGap, gapValueOf } from "./cut-format.ts";
 import { composeFactors } from "./explanations.ts";
 import { describePastGroups, describeSafeCapReasons } from "./safe-cap.ts";
 
-type SlotTier = "상향" | "적정" | "안정" | "소신";
+type SlotTier = "소신" | "적정" | "안정" | "상향";
 
 const GROUPS: AdmissionGroup[] = ["가", "나", "다"];
 
 /** 구분이 원서 세 장 안에서 맡는 역할 */
-const TIER_ROLE: Record<"상향" | "적정" | "안정" | "소신", string> = {
-  상향: "한 단계 위를 노리는 상향 원서",
+const TIER_ROLE: Record<"소신" | "적정" | "안정" | "상향", string> = {
+  소신: "한 단계 위를 노리는 소신 원서",
   적정: "합격을 목표로 하는 적정 원서",
   안정: "합격을 받쳐 주는 안정 원서",
-  소신: "추천 범위 바로 아래에서 도전하는 소신 원서",
+  상향: "추천 범위 바로 아래에서 도전하는 상향 원서",
 };
 
-const fitPhrase = (fit: number): string => {
+const fitPhrase = (fit: number, category: string): string => {
+  if (findFieldGroup(category) === NEUTRAL_GROUP) {
+    return "입학 뒤 전공을 고르는 자유전공 모집단위";
+  }
   if (fit >= FIT_EXACT) return "희망 학과와 같은 학과";
   if (fit >= FIT_SAME_CATEGORY) return "희망 학과와 같은 분야";
   if (fit >= FIT_PARTIAL) return "희망 학과명이 들어간 모집단위";
+  // 대학 우선은 관심 분야 밖도 담는다(적합도 0). 그곳을 같은 계열이라 부르지 않는다
+  if (fit <= 0) return "희망 학과 밖의 모집단위";
   return "희망 학과와 같은 계열의 모집단위";
 };
 
@@ -93,13 +99,21 @@ const describePlacement = (slot: PlanEvaluation, tier: SlotTier): string => {
       ? `${slot.tier} 구간이라`
       : (() => {
           const rounded = Math.round(gap.points * 10) / 10;
+          // 백분위 입결 대학은 평균 백분위로 견준다(환산점수와 섞지 않는다)
+          const scoreName =
+            slot.referenceCut?.metric === "percentile"
+              ? "내 평균 백분위가"
+              : "내 환산점수가";
           const head =
             rounded === 0
-              ? "내 환산점수가 기준컷과 같은 수준이고"
-              : `내 환산점수가 기준컷보다 ${fmt(Math.abs(gap.points))}점 ${rounded > 0 ? "높" : "낮"}${rounded > 0 && (tier === "상향" || tier === "소신") ? "지만" : "고"}`;
+              ? `${scoreName} 기준컷과 같은 수준이고`
+              : `${scoreName} 기준컷보다 ${fmt(Math.abs(gap.points))}점 ${rounded > 0 ? "높" : "낮"}${rounded > 0 && (tier === "소신" || tier === "상향") ? "지만" : "고"}`;
+          if (slot.belowLatestCut && slot.latestAdmitCuts) {
+            return `${head} ${slot.latestAdmitCuts.year} 70%컷보다는 낮아`;
+          }
           return rate === null || rate === undefined
-            ? `${head} ${formatSignedGap(gap)} 격차라`
-            : `${head} 과거 유사 모집단위의 70%컷 초과 비율이 ${Math.round(rate * 100)}%라`;
+            ? `${head} 판정 기준상 ${slot.tier} 구간이라`
+            : `${head} 과거 비슷한 격차의 다음 해 70%컷 통과 비율이 ${Math.round(rate * 100)}%라`;
         })();
   // 안정 구간인데 근거가 부족해 적정으로 둔 곳은 그 이유를 같은 문장에 밝힌다
   const capReason = slot.safeCapped ? describeSafeCapReasons(slot) : null;
@@ -107,7 +121,7 @@ const describePlacement = (slot: PlanEvaluation, tier: SlotTier): string => {
     const measured =
       rate === null || rate === undefined
         ? ""
-        : ` 과거 유사 모집단위의 70%컷 초과 비율은 ${Math.round(rate * 100)}%였습니다.`;
+        : ` 과거 비슷한 격차의 다음 해 70%컷 통과 비율은 ${Math.round(rate * 100)}%였습니다.`;
     return `${subject} 내 환산점수가 기준컷보다 ${fmt(Math.abs(gap.points))}점 높아 격차만 보면 안정 구간이지만, ${capReason}이라 ${TIER_ROLE[tier]}로 배치했습니다.${measured}`;
   }
   return `${subject} ${position} ${TIER_ROLE[tier]}로 배치했습니다.`;
@@ -142,7 +156,7 @@ const describeKeyVariables = (slot: PlanEvaluation): string[] => {
     slot.safeCapped && slot.safeCapReasons.includes(reason);
   if (isSmallQuota(plan.quota) && !statedInCap("소수 모집")) {
     variables.push(
-      `${plan.department} 모집인원이 ${plan.quota}명이라 컷이 해마다 크게 움직일 수 있습니다.`
+      `${plan.university} ${plan.department} 모집인원이 ${plan.quota}명이라 컷이 해마다 크게 움직일 수 있습니다.`
     );
   }
   const regrouped = describePastGroups(slot.pastGroups);
@@ -186,7 +200,7 @@ const describeKeyVariables = (slot: PlanEvaluation): string[] => {
   if (quota && Math.abs(quota.cutAdjustment) >= 0.05) {
     const more = quota.currentQuota > quota.pastAverageQuota;
     variables.push(
-      `2027 모집인원 ${quota.currentQuota}명이 입결 학년도 평균(${fmtTrim(quota.pastAverageQuota)}명)보다 ${more ? "많아" : "적어"} 기준컷을 ${fmt(Math.abs(quota.cutAdjustment))}점 ${more ? "낮춰" : "높여"} 잡았습니다.`
+      `2027 최초 모집인원 ${quota.currentQuota}명이 입결 학년도 최초 인원 평균(${fmtTrim(quota.pastAverageQuota)}명)보다 ${more ? "많아" : "적어"} 기준컷을 ${fmt(Math.abs(quota.cutAdjustment))}점 ${more ? "낮춰" : "높여"} 잡았습니다.`
     );
   }
   return variables.slice(0, SLOT_VARIABLE_COUNT);
@@ -199,7 +213,14 @@ const describeKeyVariables = (slot: PlanEvaluation): string[] => {
 const describeUnfavorable = (text: string, slot: PlanEvaluation): string => {
   // 원서마다 같은 손실이면 문장이 겹치므로 어느 대학 이야기인지 밝힌다
   const lead = `다만 ${slot.plan.university}에서는 ${text}`;
-  if (text.includes("이 차이가 없었다면") || slot.gapPoints === null) {
+  if (text.includes("이 차이가 없었다면")) {
+    // 두 원서가 같은 구간으로 바뀌면 끝 문장이 같아지므로 대학 이름을 넣는다
+    return lead.replace(
+      "이 차이가 없었다면 ",
+      `이 차이가 없었다면 ${slot.plan.university}는 `
+    );
+  }
+  if (slot.gapPoints === null) {
     return lead;
   }
   const rounded = Math.round(slot.gapPoints * 10) / 10;
@@ -250,7 +271,7 @@ const composeSlotReason = (
     describeAboveHigherCut(slot, tier),
     unfavorable ? describeUnfavorable(unfavorable.text, slot) : null,
     ...describeKeyVariables(slot),
-    `${slot.plan.university}는 ${fitPhrase(fit)}이며, ${comparePosition(slot, recommended)}.`,
+    `${slot.plan.university}는 ${fitPhrase(fit, slot.plan.category)}이며, ${comparePosition(slot, recommended)}.`,
   ]
     .filter((sentence): sentence is string => sentence !== null)
     .join(" ");
@@ -262,7 +283,7 @@ export const composeRecommendedSlotReasons = (
   analysis: JeongsiAnalysis
 ): { group: AdmissionGroup; reason: string }[] => {
   if (!combination.recommended) return [];
-  const recommended = (["상향", "적정", "안정"] as const).flatMap(
+  const recommended = (["소신", "적정", "안정"] as const).flatMap(
     (tier) => analysis.recommendations[tier]
   );
   return GROUPS.flatMap((group) => {
@@ -292,11 +313,13 @@ export const composeRecommendedCombinationNote = (
   }
   const rule = `${risk} 성향의 기본 배분(${RISK_TIER_MATRIX[risk].tiers.join(", ")})`;
   if (combination.matchesRiskAllocation) {
-    return `${rule}을 지키는 조합 중 세 원서가 희망 학과에 가장 가깝고, 같으면 안정 원서의 여유가 큰 조합을 대표로 골랐습니다.`;
+    const { tiers } = RISK_TIER_MATRIX[risk];
+    return `${rule}을 지키는 조합 중 원서가 희망 학과에 가장 가까운 조합을 대표로 골랐습니다.${tiers.includes("안정") ? " 같으면 안정 원서의 여유가 큰 조합을 골랐습니다." : ""}`;
   }
-  const capped = GROUPS.map((group) => combination[group]).some(
-    (slot) => slot?.safeCapped
-  );
+  // 기본 배분에 안정이 있을 때만 "안정 자리에 넣었다"고 쓴다(공격 배분에는 안정이 없다)
+  const capped =
+    RISK_TIER_MATRIX[risk].tiers.includes("안정") &&
+    GROUPS.map((group) => combination[group]).some((slot) => slot?.safeCapped);
   return capped
     ? `${rule}을 그대로 채울 안정 후보가 없어, 기준컷 대비 여유는 안정 구간이지만 근거가 부족해 적정으로 표시한 곳을 안정 원서 자리에 넣었습니다. 그 가운데 희망 학과에 가장 가까운 조합을 대표로 골랐습니다.`
     : `${rule}을 모두 지키는 조합이 없어, 원서를 가장 많이 채운 조합 중 구분 구성이 기본 배분에 가장 가깝고, 그다음 희망 학과에 가장 가까운 조합을 대표로 골랐습니다.`;

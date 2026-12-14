@@ -20,8 +20,8 @@ import type {
 const CHANCE: Record<AdmissionTier, PlanEvaluation["chance"]> = {
   안정: "높음",
   적정: "보통",
-  상향: "낮음",
-  소신: "매우낮음",
+  소신: "낮음",
+  상향: "매우낮음",
   지원불가: "매우낮음",
 };
 
@@ -43,10 +43,10 @@ const unit = (
     gapPoints: gap * 10,
   });
 
-const reach = unit("가대학교", "가", "상향", 1);
+const reach = unit("가대학교", "가", "소신", 1);
 const match = unit("나대학교", "나", "적정", 2.5);
 const safe = unit("다대학교", "다", "안정", 5);
-const otherReach = unit("라대학교", "나", "상향", 0.5);
+const otherReach = unit("라대학교", "나", "소신", 0.5);
 
 const combinationOf = (recommended: boolean): GroupCombination => ({
   id: "c1",
@@ -75,7 +75,7 @@ const analysisOf = (combination: GroupCombination): JeongsiAnalysis => ({
   ineligiblePlans: [],
   advantageousPlans: [],
   recommendations: {
-    상향: [reach, otherReach],
+    소신: [reach, otherReach],
     적정: [match],
     안정: [safe],
   },
@@ -106,7 +106,7 @@ describe("composeCombinationOutlook", () => {
 
     // Assert
     expect(outlook?.summary).toBe(
-      "상향 1장, 적정 1장, 안정 1장입니다. 적정 이상 원서가 2장이라, 위를 노리는 원서가 어렵더라도 적정 이상 원서로 합격을 노립니다."
+      "소신 1장, 적정 1장, 안정 1장입니다. 적정 이상 원서가 2장이라, 위를 노리는 원서가 어렵더라도 적정 이상 원서로 합격을 노립니다."
     );
   });
 
@@ -126,7 +126,7 @@ describe("composeCombinationOutlook", () => {
     );
   });
 
-  it("상향 원서의 위험은 받쳐 주는 원서로, 적정 원서는 여유가 사라지는 컷 상승 폭으로 쓴다", () => {
+  it("소신 원서의 위험은 받쳐 주는 원서로, 적정 원서는 여유가 사라지는 컷 상승 폭으로 쓴다", () => {
     // Arrange
     const combination = combinationOf(true);
 
@@ -140,7 +140,7 @@ describe("composeCombinationOutlook", () => {
     const riskOf = (group: AdmissionGroup) =>
       outlook?.slots.find((slot) => slot.group === group)?.risk;
     expect(riskOf("가")).toBe(
-      "기준컷 근처의 상향 원서라, 이 원서가 어렵게 되면 다군 다대학교(안정)가 받쳐 줍니다."
+      "기준컷 근처의 소신 원서라, 이 원서가 어렵게 되면 다군 다대학교(안정)가 받쳐 줍니다."
     );
     expect(riskOf("나")).toBe(
       "2027 70%컷이 기준컷보다 25.0점 넘게 오르면 내 점수가 70%컷 아래가 됩니다."
@@ -162,7 +162,7 @@ describe("composeCombinationOutlook", () => {
     expect(swap?.options).toHaveLength(1);
     expect(swap?.options[0].university).toBe("라대학교");
     expect(swap?.options[0].text).toBe(
-      "바꾸면 상향 2장, 안정 1장이 됩니다. 나군 원서의 기준컷 대비 여유가 줄어 더 어려운 곳을 노리게 되고, 적정 이상 원서가 2장에서 1장으로 줄어듭니다."
+      "바꾸면 소신 2장, 안정 1장이 됩니다. 나군 원서의 기준컷 대비 여유가 줄어 더 어려운 곳을 노리게 되고, 적정 이상 원서가 2장에서 1장으로 줄어듭니다."
     );
     const empty = outlook?.swaps.find((entry) => entry.group === "다");
     expect(empty?.note).toBe(
@@ -172,10 +172,10 @@ describe("composeCombinationOutlook", () => {
 });
 
 describe("describeComposition", () => {
-  it("0장인 구분은 빼고 상향, 적정, 안정, 소신 순으로 쓴다", () => {
+  it("0장인 구분은 빼고 소신, 적정, 안정, 상향 순으로 쓴다", () => {
     // Arrange & Act & Assert
-    expect(describeComposition(["소신", "적정", "적정"])).toBe(
-      "적정 2장, 소신 1장"
+    expect(describeComposition(["상향", "적정", "적정"])).toBe(
+      "적정 2장, 상향 1장"
     );
   });
 });

@@ -454,10 +454,9 @@ const PERCENTILE_FACT: JudgedFact = {
   sentence:
     "반영방식에서 따로 짚을 유불리가 없어, 이 대학은 기준컷과의 격차를 중심으로 판단합니다.",
   alternate: {
-    meaning:
-      "이 대학은 반영방식보다 기준컷과의 격차를 보고 판단하는 편이 합리적입니다.",
+    meaning: "이 대학은 반영방식보다 기준컷과의 격차를 보고 판단하시면 됩니다.",
     sentence:
-      "이 대학은 반영방식보다 기준컷과의 격차를 보고 판단하는 편이 합리적입니다.",
+      "이 대학은 반영방식보다 기준컷과의 격차를 보고 판단하시면 됩니다.",
   },
 };
 
@@ -848,7 +847,7 @@ const metricFactOf = (
 // ─── PART 5 원서 운용 조언 ───
 
 export interface DetailAdviceInput {
-  tier: "상향" | "적정" | "안정" | "소신";
+  tier: "소신" | "적정" | "안정" | "상향";
   chance: string;
   group: "가" | "나" | "다";
 }
@@ -866,44 +865,44 @@ const detailAdviceSentences = ({
   group,
 }: DetailAdviceInput): string[] => {
   const others = OTHER_GROUPS[group];
-  if (tier === "소신") {
+  if (tier === "상향") {
     return [
-      `${group}군 소신 원서는 합격을 기대하기보다 예상외 결과를 노리는 시도이므로, ${others} 원서로 결과를 받쳐 두어야 합니다.`,
-      `${group}군에 쓴다면 원서 한 장을 걸고 시도하는 카드이므로, ${others}에는 적정이나 안정 원서를 두는 편이 합리적입니다.`,
-      `${group}군 소신 카드로만 검토하고, 원서 접수 직전의 최종 모집인원과 경쟁률을 확인한 뒤 결정하는 편이 좋습니다.`,
+      `${group}군 상향 원서는 합격을 기대하기보다 예상외 결과를 노리는 시도이므로, ${others}에는 합격 여유가 있는 원서를 두셔야 합니다.`,
+      `${group}군에 쓴다면 원서 한 장을 걸고 시도하는 카드이므로, ${others}에는 합격 여유가 있는 원서를 두시길 권합니다.`,
+      `${group}군 상향 카드로만 검토하고, 원서 접수 직전의 최종 모집인원과 경쟁률을 확인한 뒤 결정하는 편이 좋습니다.`,
     ];
   }
-  if (tier === "상향") {
+  if (tier === "소신") {
     return chance === "매우낮음"
       ? [
           `${group}군에 둔다면 사실상 도전 원서이므로, 나머지 ${others}은 합격 여유가 있는 곳으로 채워야 합니다.`,
-          `${group}군 도전 카드로만 검토하고, ${others} 원서로 결과를 받쳐 두는 편이 합리적입니다.`,
-          `${group}군에 쓰더라도 결과를 기대하기보다 도전의 의미가 크므로, ${others}에는 결과를 받쳐 줄 원서를 먼저 두어야 합니다.`,
+          `${group}군 도전 카드로만 검토하고, ${others} 원서로 결과를 받쳐 두시길 권합니다.`,
+          `${group}군에 쓰더라도 결과를 기대하기보다 도전의 의미가 크므로, ${others}에는 합격 여유가 있는 원서를 먼저 두어야 합니다.`,
         ]
       : [
-          `${group}군 상향 원서로 둔다면, 나머지 ${others}에는 적정이나 안정 원서를 두어 결과를 받쳐야 합니다.`,
-          `${group}군에서 도전해 볼 만한 원서로, ${others}은 합격 여유가 있는 곳으로 고르는 편이 합리적입니다.`,
-          `${group}군 상향 카드로 검토할 수 있으며, 이때 ${others} 중 한 곳 이상은 안정 원서로 두는 편이 합리적입니다.`,
+          `${group}군 소신 원서로 둔다면, 나머지 ${others}에는 기준컷보다 여유가 있는 원서를 두어 균형을 맞추셔야 합니다.`,
+          `${group}군에서 도전해 볼 만한 원서로, ${others}은 합격 여유가 있는 곳으로 고르시는 게 낫습니다.`,
+          `${group}군 소신 카드로 검토할 수 있으며, 이때 ${others} 중 한 곳 이상은 합격 여유가 큰 원서로 두시길 권합니다.`,
         ];
   }
   if (tier === "적정") {
     return chance === "높음"
       ? [
           `${group}군의 주력 원서로 검토할 만한 위치입니다.`,
-          `${group}군에서 결과를 받쳐 주는 축으로 둘 만한 원서입니다.`,
+          `${group}군에서 세 장의 중심으로 둘 만한 원서입니다.`,
           `${group}군 원서로 두면 원서 세 장의 중심을 잡아 주는 역할을 합니다.`,
         ]
       : [
           `${group}군 적정 원서로 두되, 같은 군의 다른 후보와 기준컷 여유를 비교해 고르는 편이 좋습니다.`,
-          `${group}군에 둘 수 있는 원서지만 결과가 당해 경쟁에 따라 갈릴 수 있어, ${others}에 안정 원서를 함께 두는 편이 좋습니다.`,
+          `${group}군에 둘 수 있는 원서지만 결과가 당해 경쟁에 따라 갈릴 수 있어, ${others}에 이보다 여유가 큰 원서를 함께 두는 편이 좋습니다.`,
           `${group}군 적정 후보로 검토하되, 원서 접수 직전의 경쟁률 흐름을 함께 보고 확정하는 편이 좋습니다.`,
         ];
   }
   return [
-    `${group}군 안정 원서로 두면, ${others}에서 상향을 시도할 여지가 생깁니다.`,
+    `${group}군 안정 원서로 두면, ${others}에서 소신을 시도할 여지가 생깁니다.`,
     `${group}군에서 결과를 받쳐 주는 원서로, 세 장 중 한 장을 안정적으로 두고 싶을 때 적합합니다.`,
     `${group}군 안정 카드로 쓰면 원서 전체의 위험을 낮춰 줍니다.`,
-    `${group}군에 두면 다른 군 원서를 과감하게 고를 수 있게 받쳐 주는 원서입니다.`,
+    `${group}군에 두면 다른 군 원서를 과감하게 고를 수 있게 해 주는 원서입니다.`,
     `${group}군 안정 후보 중 하나로, 같은 군의 다른 안정 후보와 희망 학과와 대학 선호를 비교해 고르면 됩니다.`,
   ];
 };
@@ -966,12 +965,12 @@ const MATCH_VERDICT_SENTENCES: Record<MatchVerdict, string[]> = {
     "이 학생의 성적 구조와 잘 맞는 반영방식이라, 지원 후보로 적극 검토할 만합니다.",
   ],
   주의: [
-    "약점이 상대적으로 크게 반영되는 구조라, 기준컷 여유가 충분할 때 원서로 검토하는 편이 합리적입니다.",
+    "약점이 상대적으로 크게 반영되는 구조라, 기준컷 여유가 충분할 때 원서로 검토하시는 게 안전합니다.",
     "반영방식에서 손실이 생길 수 있어, 합격선이 비슷한 다른 대학과 비교해 신중히 고를 대학입니다.",
   ],
   중립: [
     "반영방식에서 생기는 유불리는 크지 않아, 기준컷과의 격차를 보고 판단할 대학입니다.",
-    "반영 구조의 차이가 작아, 기준컷 대비 격차를 기준으로 원서 여부를 정하는 편이 합리적입니다.",
+    "반영 구조의 차이가 작아, 기준컷 대비 격차를 기준으로 원서 여부를 정해 두시는 게 좋습니다.",
     "반영방식보다는 기준컷 여유와 모집군 배치를 함께 보고 고를 대학입니다.",
     "반영방식이 결과를 크게 바꾸지 않는 대학이라, 다른 원서와의 군 배치를 먼저 따져 볼 대학입니다.",
   ],
@@ -1090,8 +1089,8 @@ export const assignMatchFacts = (
     `${first.value}|${second.value}`;
   const choiceBetween = (twin: string, condition: string): JudgedFact => ({
     value: `${twin}와 같은 ${condition}`,
-    meaning: `${twin}와 ${condition}이 같아, 둘 중에서는 모집군과 기준컷 대비 격차로 원서를 고르는 편이 합리적입니다.`,
-    sentence: `${twin}와 ${condition}이 같아, 둘 중에서는 모집군과 기준컷 대비 격차로 원서를 고르는 편이 합리적입니다.`,
+    meaning: `${twin}와 ${condition}이 같아, 둘 중에서는 모집군과 기준컷 대비 격차로 원서를 고르시는 게 낫습니다.`,
+    sentence: `${twin}와 ${condition}이 같아, 둘 중에서는 모집군과 기준컷 대비 격차로 원서를 고르시는 게 낫습니다.`,
   });
   const nearestBefore = (
     index: number,
@@ -1186,7 +1185,8 @@ export const judgeScoreOverall = (
   const lowest = lowestPercentile(context.score);
   const englishGrade = context.score.english.grade;
 
-  const levelMeaning = `국어, 수학, 탐구 백분위가 모두 ${formatNumber(lowest)} 이상이며, 영어는 ${englishGrade}등급입니다.`;
+  // 영어는 백분위가 없어 강약점 비교에서 빠진다. 3등급부터는 잃는 점수를 함께 밝힌다(검수 2026-12-15)
+  const levelMeaning = `국어, 수학, 탐구 백분위가 모두 ${formatNumber(lowest)} 이상이며, 영어는 ${englishGrade}등급${englishGrade >= 3 ? "이라 영어 반영 대학에서 점수를 잃습니다" : "입니다"}.`;
   const first: JudgedFact = {
     value: averageValue,
     meaning: levelMeaning,
@@ -1194,7 +1194,7 @@ export const judgeScoreOverall = (
   };
   const spreadMeaning = wide
     ? "강점과 약점이 뚜렷한 구조입니다."
-    : "강점과 약점의 차이가 크지 않은 고른 구조입니다.";
+    : "국어, 수학, 탐구 사이의 차이는 크지 않습니다.";
   if (!strength || !weakness || strength === weakness) {
     return [
       first,
@@ -1206,9 +1206,9 @@ export const judgeScoreOverall = (
       {
         value: "기준컷 대비 격차",
         meaning:
-          "특정 영역에 기대지 않는 성적이라, 원서 후보는 반영방식보다 기준컷과의 격차를 기준으로 먼저 좁히는 편이 합리적입니다.",
+          "특정 영역에 기대지 않는 성적이라, 원서 후보는 반영방식보다 기준컷과의 격차를 기준으로 먼저 좁혀 보시길 권합니다.",
         sentence:
-          "특정 영역에 기대지 않는 성적이라, 원서 후보는 반영방식보다 기준컷과의 격차를 기준으로 먼저 좁히는 편이 합리적입니다.",
+          "특정 영역에 기대지 않는 성적이라, 원서 후보는 반영방식보다 기준컷과의 격차를 기준으로 먼저 좁혀 보시길 권합니다.",
       },
     ];
   }
@@ -1225,13 +1225,13 @@ export const judgeScoreOverall = (
       ? {
           value: `${AREA_LABEL[strength]} 비중이 높고 ${AREA_LABEL[weakness]} 비중이 낮은 대학`,
           meaning:
-            "이런 대학에서 같은 성적이 더 높게 환산되므로, 원서 후보를 이 기준으로 먼저 좁히는 편이 합리적입니다.",
-          sentence: `${AREA_LABEL[strength]} 비중이 높고 ${AREA_LABEL[weakness]} 비중이 낮은 대학일수록 같은 성적이 더 높게 환산되므로, 원서 후보를 이 기준으로 먼저 좁히는 편이 합리적입니다.`,
+            "이런 대학에서 같은 성적이 더 높게 환산되므로, 원서 후보를 이 기준으로 먼저 좁혀 보시길 권합니다.",
+          sentence: `${AREA_LABEL[strength]} 비중이 높고 ${AREA_LABEL[weakness]} 비중이 낮은 대학일수록 같은 성적이 더 높게 환산되므로, 원서 후보를 이 기준으로 먼저 좁혀 보시길 권합니다.`,
         }
       : {
           value: "기준컷 대비 격차",
-          meaning: `반영방식보다 기준컷과의 격차가 지원 판단을 좌우하므로, 원서 후보는 격차로 먼저 좁히고 ${AREA_LABEL[strength]} 비중은 비슷한 후보 사이에서 고르는 기준으로 쓰는 편이 합리적입니다.`,
-          sentence: `반영방식보다 기준컷과의 격차가 지원 판단을 좌우하므로, 원서 후보는 격차로 먼저 좁히고 ${AREA_LABEL[strength]} 비중은 비슷한 후보 사이에서 고르는 기준으로 쓰는 편이 합리적입니다.`,
+          meaning: `반영방식보다 기준컷과의 격차가 지원 판단을 좌우하므로, 원서 후보는 격차로 먼저 좁히고 ${AREA_LABEL[strength]} 비중은 비슷한 후보 사이에서 고르는 기준으로 쓰시면 됩니다.`,
+          sentence: `반영방식보다 기준컷과의 격차가 지원 판단을 좌우하므로, 원서 후보는 격차로 먼저 좁히고 ${AREA_LABEL[strength]} 비중은 비슷한 후보 사이에서 고르는 기준으로 쓰시면 됩니다.`,
         },
   ];
 };
@@ -1241,24 +1241,24 @@ export const judgeScoreOverall = (
 const RISK_ALLOCATION_MEANING: Record<RiskAppetite, string> = {
   안정: "결과를 받쳐 줄 원서를 두 장 이상 두어, 한 곳의 결과에 덜 흔들리는 구조를 만드는 배분입니다.",
   균형: "세 장의 성격을 군마다 다르게 두어, 도전과 안정 사이의 균형을 잡는 배분입니다.",
-  공격: "적정 한 장이 상향 두 장의 결과를 받쳐 주는 구조라, 적정 원서를 어느 군에 두느냐가 핵심입니다.",
+  공격: "적정 한 장이 소신 두 장의 결과를 받쳐 주는 구조라, 적정 원서를 어느 군에 두느냐가 핵심입니다.",
 };
 
 export interface RecommendationOverallInput {
   /** 최종 목록 크기. "10개 대학, 12개 모집단위". 없으면 구분별 곳 수만 쓴다 */
   listSize?: string;
-  /** "상향 1곳, 적정 3곳, 안정 3곳" */
+  /** "소신 1곳, 적정 3곳, 안정 3곳" */
   tierCounts: string;
   /** 구분별 곳 수 */
-  counts: { 상향: number; 적정: number; 안정: number };
-  /** "상향 -1.3백분위점, 적정 …" (없으면 빈 문자열) */
+  counts: { 소신: number; 적정: number; 안정: number };
+  /** "소신 -1.3백분위점, 적정 …" (없으면 빈 문자열) */
   gapRanges: string;
-  /** "상향 1장, 적정 1장, 안정 1장" */
+  /** "소신 1장, 적정 1장, 안정 1장" */
   allocation: string;
   /**
    * PART 4 조합 중 기본 배분을 그대로 채운 조합이 있는지(engine matchesRiskAllocation).
    * 없으면 PART 3 도 "배분대로 둘 수 있다"고 쓰지 않는다 — 앞뒤가 달라진다
-   * (2026-11-15 3차 생성 실측: 경영 학생 PART 3 "상향 2장 … 배치할 경우" vs PART 4 "같은 조합 없음").
+   * (2026-11-15 3차 생성 실측: 경영 학생 PART 3 "소신 2장 … 배치할 경우" vs PART 4 "같은 조합 없음").
    */
   allocationAvailable: boolean;
   risk: RiskAppetite;
@@ -1271,7 +1271,7 @@ export interface RecommendationOverallInput {
 export const judgeRecommendationOverall = (
   input: RecommendationOverallInput
 ): JudgedFact[] => {
-  const tiers = (["상향", "적정", "안정"] as const).map((tier) => ({
+  const tiers = (["소신", "적정", "안정"] as const).map((tier) => ({
     tier,
     count: input.counts[tier],
   }));
@@ -1295,13 +1295,16 @@ export const judgeRecommendationOverall = (
       : input.cautions.join(", ");
 
   const noCautionMeaning =
-    "목록의 모든 대학이 기준컷 이상이라, 배분 안에서 희망 학과와 대학 선호로 고르는 편이 합리적입니다.";
+    "목록의 모든 대학이 기준컷 이상이라, 배분 안에서 희망 학과와 대학 선호로 고르시는 게 낫습니다.";
   const cautionMeaning =
-    "과거 유사 모집단위의 70%컷 초과 비율이 40% 미만인 곳이라, 원서로 둘 때는 나머지 두 장으로 결과를 받쳐 두는 편이 합리적입니다.";
+    "소신이나 상향으로 본 곳, 또는 기준컷에 못 미치는 곳이라, 원서로 둘 때는 나머지 두 장을 합격 여유가 있는 곳으로 두시길 권합니다.";
   return [
     {
-      value: input.gapRanges
-        ? `${input.tierCounts} (기준컷 대비 격차 ${input.gapRanges})`
+      // 구분별 격차 범위는 싣지 않는다. 값만 120자라 "그대로 옮기라"는 지시와 글자 수
+      // 상한을 함께 지킬 수 없었고, 5건 중 4건이 코드 문장으로 바뀌었다(실측 2026-12-13).
+      // 범위는 PART 2 표에 있다.
+      value: input.listSize
+        ? `${input.listSize}(${input.tierCounts})`
         : input.tierCounts,
       meaning: spreadMeaning,
       sentence: input.listSize
@@ -1317,7 +1320,7 @@ export const judgeRecommendationOverall = (
     },
     input.cautions.length === 0
       ? {
-          value: "상향 또는 소신 0곳",
+          value: "소신 또는 상향 0곳",
           meaning: noCautionMeaning,
           sentence: noCautionMeaning,
         }
@@ -1336,7 +1339,7 @@ export interface CombinationAllocationInput {
   tiers: string[];
 }
 
-const ALLOCATION_TIERS = ["상향", "적정", "안정", "소신"] as const;
+const ALLOCATION_TIERS = ["소신", "적정", "안정", "상향"] as const;
 
 /** "(다군 지원처 없음)" 같은 꼬리를 뗀 조합 라벨 */
 export const coreCombinationLabel = (label: string): string =>
@@ -1376,7 +1379,7 @@ export const judgeCombinationAllocation = (
     return { value: `모든 조합이 ${allocation}`, meaning, sentence: meaning };
   }
   if (matches.length > 0) {
-    const meaning = `기본 배분(${allocation})과 같은 조합은 ${matches.join(", ")}이라, 성향을 그대로 따르려면 이 조합부터 살피는 편이 합리적입니다.`;
+    const meaning = `기본 배분(${allocation})과 같은 조합은 ${matches.join(", ")}이라, 성향을 그대로 따르려면 이 조합부터 살펴보시면 좋겠습니다.`;
     return {
       value: `${allocation}과 같은 조합: ${matches.join(", ")}`,
       meaning,
@@ -1397,7 +1400,7 @@ export const judgeCombinationAllocation = (
   const meaning =
     patterns.length === 1 && patterns[0]
       ? `기본 배분(${allocation})과 같은 조합은 없고 모든 조합이 ${patterns[0]} 원서로 구성되어, 성향보다 지원 가능한 원서 안에서 고르는 구성입니다.`
-      : `기본 배분(${allocation})과 같은 조합은 없어, 조합마다 구분 구성이 다른 점을 보고 고르는 편이 합리적입니다.`;
+      : `기본 배분(${allocation})과 같은 조합은 없어, 조합마다 구분 구성이 다른 점을 보고 고르시는 게 낫습니다.`;
   return {
     value: `${allocation}과 같은 조합 없음`,
     meaning,

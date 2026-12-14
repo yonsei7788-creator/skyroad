@@ -64,7 +64,7 @@ const analysisOf = (englishGrade: 1 | 2 = 1): JeongsiAnalysis => ({
   },
   ineligiblePlans: [],
   advantageousPlans: [],
-  recommendations: { 상향: [], 적정: [], 안정: [] },
+  recommendations: { 소신: [], 적정: [], 안정: [] },
   sniping: [],
   combinations: [],
 });
@@ -102,10 +102,10 @@ describe("composeUnitExplanation — 왜 이 구분인가", () => {
     );
   });
 
-  it("기준컷보다 높은데 상향이면 그 이유와 전년도 컷과의 차이를 쓴다", () => {
+  it("기준컷보다 높은데 소신이면 그 이유와 전년도 컷과의 차이를 쓴다", () => {
     // Arrange — 기준컷 880, 내 점수 890, 2026 70%컷 875
     const evaluation = makeEvaluation({
-      tier: "상향",
+      tier: "소신",
       chance: "낮음",
       convertedScore: 890,
       gapRatio: 1,
@@ -119,7 +119,7 @@ describe("composeUnitExplanation — 왜 이 구분인가", () => {
 
     // Assert
     expect(text).toContain(
-      "기준컷보다 높아도 상향인 것은 컷이 해마다 움직이기 때문입니다."
+      "기준컷보다 높아도 소신인 것은 컷이 해마다 움직이기 때문입니다."
     );
     expect(text).toContain("비율은 30%였습니다.");
     expect(text).toContain("2026 70%컷 875.0점보다는 15.0점 높지만");
@@ -150,7 +150,7 @@ describe("composeUnitExplanation — 왜 이 구분인가", () => {
   it("아주 작은 격차는 둘째 자리까지 써서 0으로 보이지 않게 한다", () => {
     // Arrange
     const evaluation = makeEvaluation({
-      tier: "상향",
+      tier: "소신",
       gapRatio: 0.03,
       gapPoints: 0.3,
       convertedScore: 880.3,
@@ -168,7 +168,7 @@ describe("composeUnitExplanation — 유리, 불리 요인", () => {
   it("영어 등급 손실을 점수로 쓰고, 손실이 없으면 한 단계 위였는지 밝힌다", () => {
     // Arrange — 영어 2등급 감점 5점 = 만점 대비 0.5%, 격차 1.6 + 0.5 = 2.1 (적정)
     const evaluation = makeEvaluation({
-      tier: "상향",
+      tier: "소신",
       gapRatio: 1.6,
       gapPoints: 16,
     });
@@ -249,7 +249,7 @@ describe("composeUnitExplanation — 조건과 변수", () => {
       "비교할 2025 입결이 없어(아래 반영방식 변경), 이 모집단위의 컷 변동 폭은 견줄 수 없습니다."
     );
     expect(variables).toContain(
-      "2027 반영방식이 2025 학년도와 달라, 그해 입결은 기준컷에 쓰지 않았습니다."
+      "2027 반영방식이 2025 학년도와 달라, 그해 환산점수 입결은 기준컷에 쓰지 않았습니다."
     );
   });
 
@@ -326,7 +326,7 @@ describe("describeNotListedReason", () => {
 
     // Assert
     expect(reason).toBe(
-      `기준컷보다 만점 대비 2.4% 높은 적정 구간이지만, 적정 목록은 ${RECOMMENDATION_SIZE}곳까지 담고 희망 학과에 더 가까운 곳, 적정 구간 가운데에 더 가까운 곳을 먼저 골라 들지 않았습니다.`
+      `기준컷보다 만점 대비 2.4% 높은 적정 구간이지만, 적정 목록은 ${RECOMMENDATION_SIZE}곳까지라 희망 학과에 더 가까운 곳과 적정 구간 가운데에 더 가까운 곳을 먼저 고르면서 빠졌습니다.`
     );
   });
 });

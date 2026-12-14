@@ -9,7 +9,11 @@
 // 원문 입결만 쓰고 추정값을 만들지 않는다. 판정 구간(GAP_BANDS)도 이 분포에서 정했다.
 // ============================================================
 
-import { isSmallQuota, quotaAdjustmentInGap } from "./classify";
+import {
+  CONDITIONAL_SUNEUNG_WEIGHT,
+  isSmallQuota,
+  quotaAdjustmentInGap,
+} from "./classify";
 import { scoringRange } from "./convert-score";
 
 import type { JeongsiAdmissionPlan, JeongsiResultEntry } from "../types";
@@ -29,7 +33,7 @@ export const buildCutMovement = (
   plans: JeongsiAdmissionPlan[],
   resultsOf: (plan: JeongsiAdmissionPlan) => JeongsiResultEntry[],
   /**
-   * 표본 범위. smallQuota 는 다음 해(2026) 모집인원이 SMALL_QUOTA_MAX 이하인 곳만,
+   * 표본 범위. smallQuota 는 다음 해(2026) 최초 모집인원이 SMALL_QUOTA_MAX 이하인 곳만,
    * regularQuota 는 그 밖만 잰다. 판정하는 해(2027)의 모집인원으로 고르는 것과 같은 기준이다.
    */
   scope: "all" | "smallQuota" | "regularQuota" = "all"
@@ -39,8 +43,10 @@ export const buildCutMovement = (
     const from = results.find((entry) => entry.admissionYear === FROM_YEAR);
     const to = results.find((entry) => entry.admissionYear === TO_YEAR);
     if (!from?.cut70 || !to?.cut70) return [];
-    if (scope === "smallQuota" && !isSmallQuota(to.quota)) return [];
-    if (scope === "regularQuota" && isSmallQuota(to.quota)) return [];
+    // 판정에 쓰는 2027 인원이 수시 이월 전 최초 인원이라 같은 최초 인원으로 고른다
+    const toInitialQuota = to.initialQuota ?? 0;
+    if (scope === "smallQuota" && !isSmallQuota(toInitialQuota)) return [];
+    if (scope === "regularQuota" && isSmallQuota(toInitialQuota)) return [];
     if (from.cut70.metric !== to.cut70.metric) return [];
     // 백분위 입결은 두 해를 비교할 수 있는 곳이 16곳뿐이라 따로 잴 수 없고,
     // 환산점수와 섞으면 환산점수 모집단위의 비율이 흐려진다.
@@ -48,6 +54,16 @@ export const buildCutMovement = (
     // 모집군이 바뀐 해의 컷 이동은 군 변경 효과가 섞여 같은 분포로 볼 수 없다.
     if (from.group !== to.group || to.group !== plan.group) return [];
     if (from.cut70.value <= 0 || to.cut70.value <= 0) return [];
+    // 가산점 환산식과 수능 외 요소가 큰 전형은 표본에서 뺀다. 판정 구간(GAP_BANDS)을
+    // 그런 조건이 없는 모집단위의 분포에서 정했기 때문이다. 실측(2026-12-13)으로
+    // 가산점 환산식 255곳은 컷이 덜 움직여(적정 하한 통과율 66%, 나머지 578곳은 42%)
+    // 같은 구간 비율을 쓰면 실제보다 낮게, 즉 보수적으로 안내하게 된다.
+    if (plan.formula.bonus !== undefined) return [];
+    if ((plan.suneungWeight ?? 100) < CONDITIONAL_SUNEUNG_WEIGHT) return [];
+    // 탐구를 과목별 전국 최고점으로 나누는 환산식도 같은 이유로 뺀다. 실측(2026-12-14)으로
+    // 전남대 58곳은 컷이 거의 움직이지 않아(적정 하한 통과율 93%) 섞으면 나머지
+    // 모집단위의 비율이 실제보다 높게 안내된다. 이 대학들은 보수적으로 안내된다.
+    if (plan.formula.inquiryBaseMaxBySubject !== undefined) return [];
 
     const unitPerGap = scoringRange(plan.formula) / 100;
     const reference =

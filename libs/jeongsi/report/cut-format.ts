@@ -70,7 +70,7 @@ const MAX_GAP_DIGITS = 6;
 /**
  * 부호 있는 판정 격차. 소수 첫째 자리로 적되, 반올림하면 다른 구간으로 보이는
  * 경계 값은 구간 차이가 드러나는 자릿수까지 적는다.
- * 예) 1.496 → "+1.496" (적정 하한 1.5 미만이라 상향), 1.5 → "+1.5", 2.34 → "+2.3"
+ * 예) 1.496 → "+1.496" (적정 하한 1.5 미만이라 소신), 1.5 → "+1.5", 2.34 → "+2.3"
  */
 export const formatSignedGapRatio = (gap: number): string => {
   let digits = 1;
@@ -122,6 +122,10 @@ export const formatSignedGap = (gap: GapValue): string => {
     ? `평균 백분위 ${sign}${magnitude}점`
     : `환산점수 ${sign}${magnitude}점`;
 };
+
+/** 격차가 0으로 보이면 "±0.0점" 대신 "기준컷과 같은 점수" */
+export const isSameAsCut = (gap: GapValue): boolean =>
+  roundGapForDisplay(gap.points) === 0;
 
 /** 판정 격차 단위 이름 */
 export const GAP_RATIO_UNIT: Record<ResultMetric, string> = {

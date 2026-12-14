@@ -63,19 +63,20 @@ describe("buildCutMovement", () => {
 });
 
 describe("buildCutMovement 표본 범위", () => {
-  it("소수 모집 범위는 다음 해 모집인원이 5명 이하인 곳만 잰다", () => {
-    // Arrange
+  it("소수 모집 범위는 다음 해 최초 모집인원이 5명 이하인 곳만 잰다", () => {
+    // Arrange — 최종 인원(이월 포함)은 커도 최초 인원으로 고른다
     const small = makePlan({ id: "소수-가" });
     const regular = makePlan({ id: "일반-가" });
     const resultsOf = (quota: number) => [
       makeResult({
         admissionYear: 2025,
-        quota,
+        quota: quota + 10,
         cut70: { metric: "convertedScore", value: 880 },
       }),
       makeResult({
         admissionYear: 2026,
-        quota,
+        quota: quota + 10,
+        initialQuota: quota,
         cut70: { metric: "convertedScore", value: 900 },
       }),
     ];
@@ -125,7 +126,7 @@ describe("판정 구간 — 실데이터 실측 대조", () => {
     });
   });
 
-  it("소신 하한의 실측 통과율이 안내하는 비율과 맞는다", async () => {
+  it("상향 하한의 실측 통과율이 안내하는 비율과 맞는다", async () => {
     // Arrange
     const [plans, index] = await Promise.all([
       loadAdmissionPlans(),

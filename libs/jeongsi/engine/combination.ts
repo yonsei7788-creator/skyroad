@@ -6,26 +6,28 @@
 // 군은 대칭이 아니다 — 다군 모집단위는 전체의 11.5% 뿐이고
 // 서울대·연고대·서성한은 다군 모집이 아예 없다(specs/013 §4.1).
 //
-// 🔴 폴백은 안정 방향으로만 1단계. 상향 방향 완화는 금지한다.
-//    빈 슬롯을 채우려고 적정 자리에 상향을 넣으면 사용자가 고른
+// 🔴 폴백은 안정 방향으로만 1단계. 소신 방향 완화는 금지한다.
+//    빈 슬롯을 채우려고 적정 자리에 소신을 넣으면 사용자가 고른
 //    성향보다 위험한 조합이 된다. 비우는 것이 정직하다(§4.4).
 // ============================================================
 
 import type {
   AdmissionGroup,
   AdmissionTier,
+  ApplyPriority,
   CombinationAxisKey,
   CombinationRank,
   CombinationStanding,
   GroupCombination,
   PassChance,
   PlanEvaluation,
+  PreferredRegion,
   RiskAppetite,
 } from "../types";
 
 /** 추천 가능한 분류 (지원불가 제외) */
 /** 추천 목록(PART 3)의 세 구분. 스나이핑은 별도 목록이다 */
-export type RecommendableTier = Exclude<AdmissionTier, "지원불가" | "소신">;
+export type RecommendableTier = Exclude<AdmissionTier, "지원불가" | "상향">;
 
 /**
  * 생성 조합 수. 정시 리포트 템플릿(입시_분석_기능_정보/report_template.png)
@@ -38,11 +40,11 @@ export const MAX_COMBINATIONS = 5;
 const GROUPS: readonly AdmissionGroup[] = ["가", "나", "다"];
 
 /** tier 배정 우선순위. 가장 올라가고 싶은 카드부터 희망 학과를 배치 */
-const TIER_PRIORITY: RecommendableTier[] = ["상향", "적정", "안정"];
+const TIER_PRIORITY: RecommendableTier[] = ["소신", "적정", "안정"];
 
-/** 안정 방향으로 1단계 완화. 상향 방향 완화는 없다 */
+/** 안정 방향으로 1단계 완화. 소신 방향 완화는 없다 */
 const RELAXED_TIER: Partial<Record<RecommendableTier, RecommendableTier>> = {
-  상향: "적정",
+  소신: "적정",
   적정: "안정",
 };
 
@@ -89,15 +91,15 @@ export const RISK_TIER_MATRIX: Record<RiskAppetite, RiskPlan> = {
   },
   // 정시 지원의 교과서적 배분.
   균형: {
-    tiers: ["상향", "적정", "안정"],
-    slotFilter: { 상향: chanceIn("높음", "보통", "낮음") },
+    tiers: ["소신", "적정", "안정"],
+    slotFilter: { 소신: chanceIn("높음", "보통", "낮음") },
   },
   // 안전판 없는 공격은 전원 불합격 확률이 10%를 넘는다.
   // 합격 가능성은 구분을 따르므로(적정 = 보통) 적정 칸에 가능성 조건을 두지 않는다.
   // 예전 "적정 중 높음만" 조건은 가능성이 구분과 같아진 뒤(2026-11-14) 채울 수 없어
   // 공격 성향 조합의 적정 칸이 늘 비었다(2026-11-15 검수에서 발견).
   공격: {
-    tiers: ["상향", "상향", "적정"],
+    tiers: ["소신", "소신", "적정"],
     slotFilter: {},
   },
 };
@@ -108,7 +110,7 @@ interface CombinationAxis {
   compare: (a: CombinationCandidate, b: CombinationCandidate) => number;
   /**
    * 이 유형이 앞세우는 값. 구분 구성을 정한 뒤 이 값의 합이 가장 큰 채움으로 바꾼다.
-   * 구분 순서대로 하나씩 고르면 앞 칸이 군을 막아, "대학 선호도 우선형"의 선호도 합이
+   * 구분 순서대로 하나씩 고르면 앞 칸이 군을 막아, "대학 우선형"의 선호도 합이
    * 세 조합 중 가장 낮게 나왔다(실측 2026-12-13: 기계공학 희망, 균형).
    */
   metric?: (candidate: CombinationCandidate) => number;
@@ -153,37 +155,76 @@ const chain =
   };
 
 /**
- * 합격 가능성 확보형은 성향보다 한 단계 안전한 구성을 쓴다. 같은 배분 안에서 순서만
+ * 합격 우선형은 성향보다 한 단계 안전한 구성을 쓴다. 같은 배분 안에서 순서만
  * 바꾸면 후보가 적은 학생은 세 조합이 거의 같아졌다(컨설턴트 피드백 2026-12-13).
  * 모든 성향에서 기본 배분과 달라야 한다 — 안정 성향을 기본 배분 그대로 두었더니
  * 다른 조합과 같아져 이 유형이 빠지고, 더 위험한 대안 조합이 대신 나갔다
  * (실측 2026-12-13: 간호 희망, 안정 성향).
  */
 const SAFER_ALLOCATION: Record<RiskAppetite, RecommendableTier[]> = {
-  공격: ["상향", "적정", "안정"],
+  공격: ["소신", "적정", "안정"],
   균형: ["적정", "적정", "안정"],
   안정: ["적정", "안정", "안정"],
 };
 
-/** 조합 유형 세 가지 (컨설턴트 요청 2026-12-13). 반영방식 우선형은 뺐다 */
-const COMBINATION_AXES: CombinationAxis[] = [
-  {
-    label: "희망 전공 우선형",
-    compare: chain(byFit, byAdvantage, byId),
-    metric: (candidate) => candidate.fit,
-  },
-  {
-    label: "대학 선호도 우선형",
-    compare: chain(byPrestige, byFit, byId),
-    metric: (candidate) => candidate.prestige,
-  },
-  {
-    label: "합격 가능성 확보형",
-    // 정렬은 대안 조합을 만들 때만 쓰인다. 조합 자체는 assignSafest 가 고른다
-    compare: chain(bySafety, byFit, byId),
-    allocation: SAFER_ALLOCATION,
-  },
-];
+const MAJOR_AXIS: CombinationAxis = {
+  label: "관심 전공형",
+  compare: chain(byFit, byAdvantage, byId),
+  metric: (candidate) => candidate.fit,
+};
+const UNIVERSITY_AXIS: CombinationAxis = {
+  label: "대학 우선형",
+  compare: chain(byPrestige, byFit, byId),
+  metric: (candidate) => candidate.prestige,
+};
+const SAFETY_AXIS: CombinationAxis = {
+  label: "합격 우선형",
+  // 정렬은 대안 조합을 만들 때만 쓰인다. 조합 자체는 assignSafest 가 고른다
+  compare: chain(bySafety, byFit, byId),
+  allocation: SAFER_ALLOCATION,
+};
+
+/** 선호 지역 안에 있는 정도. 서울 선호는 서울 2, 수도권 1. 수도권 선호는 서울·수도권 1 */
+const regionScoreOf =
+  (region: "서울" | "수도권") =>
+  (candidate: CombinationCandidate): number => {
+    const planRegion = candidate.evaluation.plan.region;
+    if (region === "서울") {
+      return planRegion === "서울" ? 2 : planRegion === "수도권" ? 1 : 0;
+    }
+    return planRegion === "서울" || planRegion === "수도권" ? 1 : 0;
+  };
+
+/** 조합을 만들 때 쓰는 학생 선호 (없으면 학과 우선, 전국) */
+export interface CombinationPreference {
+  priority?: ApplyPriority;
+  region?: PreferredRegion;
+}
+
+/**
+ * 조합 유형 (고객사 최종본 2026-12-14): 대학 우선형, ○○ 우선형(선호 지역), 관심 전공형,
+ * 합격 우선형. 지원 기준에 맞는 유형을 맨 앞에 둔다. 선호 지역이 전국이면 지역 유형은 없다.
+ */
+const combinationAxesFor = (
+  preference: CombinationPreference
+): CombinationAxis[] => {
+  const { region } = preference;
+  const regionAxis: CombinationAxis[] =
+    region === "서울" || region === "수도권"
+      ? [
+          {
+            label: `${region} 우선형`,
+            compare: (a, b) =>
+              regionScoreOf(region)(b) - regionScoreOf(region)(a) ||
+              chain(byPrestige, byFit, byId)(a, b),
+            metric: regionScoreOf(region),
+          },
+        ]
+      : [];
+  return preference.priority === "university"
+    ? [UNIVERSITY_AXIS, ...regionAxis, MAJOR_AXIS, SAFETY_AXIS]
+    : [MAJOR_AXIS, UNIVERSITY_AXIS, ...regionAxis, SAFETY_AXIS];
+};
 
 const isSelectable = (candidate: CombinationCandidate): boolean =>
   candidate.evaluation.eligible && candidate.evaluation.tier !== "지원불가";
@@ -220,7 +261,7 @@ const byNearestTier =
 /**
  * 한 축으로 조합 하나를 만든다.
  *
- * 상향 → 적정 → 안정 순으로, 적합도 최상위 모집단위를 고르고 그
+ * 소신 → 적정 → 안정 순으로, 적합도 최상위 모집단위를 고르고 그
  * 모집단위의 군을 해당 슬롯의 군으로 확정한다. 남은 군에 나머지
  * tier 를 배정한다.
  */
@@ -247,7 +288,7 @@ const assign = (
 
   // 남은 구분을 남은 군·대학으로 정확히 채울 수 있는지. 앞 칸을 축 순서대로만 고르면
   // 뒤 구분이 들어갈 군을 막아 배분을 채울 수 있는데도 못 채웠다
-  // (2026-12-13 검수: 상향 두 장이 가·다군을 써서 적정이 들어갈 군이 없었음).
+  // (2026-12-13 검수: 소신 두 장이 가·다군을 써서 적정이 들어갈 군이 없었음).
   const canComplete = (
     tiers: RecommendableTier[],
     groups: Set<AdmissionGroup>,
@@ -349,7 +390,7 @@ const assign = (
   // (사용자 결정 2026-12-13: 중복을 이유로 군을 비우지 않는다).
   const [fillTarget = "적정"] = unfilledTiers;
   // 성향 배분으로 한 칸도 못 채웠으면 채우지 않는다 — 배분과 무관한 후보만으로
-  // 조합을 새로 만들면 성향보다 위험한 조합이 된다(예: 안정 성향에 상향뿐).
+  // 조합을 새로 만들면 성향보다 위험한 조합이 된다(예: 안정 성향에 소신뿐).
   const fillsEmptyGroups = GROUPS.some((group) => slots[group] !== null);
   for (const group of GROUPS) {
     if (!fillsEmptyGroups || slots[group] !== null) {
@@ -366,7 +407,7 @@ const assign = (
               slots[other]?.plan.university ===
               candidate.evaluation.plan.university
           ) &&
-          // 그 구분 칸에 성향이 거는 조건(예: 균형 상향은 매우낮음 제외)도 지킨다
+          // 그 구분 칸에 성향이 거는 조건(예: 균형 소신은 매우낮음 제외)도 지킨다
           (
             plan.slotFilter[candidate.evaluation.tier as RecommendableTier] ??
             (() => true)
@@ -399,7 +440,7 @@ const assign = (
 };
 
 /**
- * 조합의 구분 구성(몇 장이 상향, 적정, 안정인지)은 그대로 두고, 유형이 앞세우는 값의
+ * 조합의 구분 구성(몇 장이 소신, 적정, 안정인지)은 그대로 두고, 유형이 앞세우는 값의
  * 합이 가장 큰 채움을 찾는다. 더 큰 채움이 없으면 원래 조합을 돌려준다.
  * 안정 칸을 대신한 1개년 입결 적정(safeCapped)의 수도 줄이지 않는다.
  * 후보는 추천 목록(구분마다 최대 4곳)이라 경우의 수가 작다.
@@ -506,11 +547,11 @@ const improveOnMetric = (
 };
 
 /**
- * 합격 가능성 확보형 조합. 군마다 한 곳씩 고르는 모든 경우를 견주어, 원서를 가장 많이
+ * 합격 우선형 조합. 군마다 한 곳씩 고르는 모든 경우를 견주어, 원서를 가장 많이
  * 채우면서 구분 구성이 한 단계 안전한 배분(SAFER_ALLOCATION)에 가장 가깝고, 같으면
  * 더 안전한 구분, 그다음 기준컷 대비 여유의 합이 큰 조합을 고른다.
  *
- * 구분을 하나씩 순서대로 고르면 후보가 한 곳뿐인 군(예: 나군 상향 하나)이 마지막에
+ * 구분을 하나씩 순서대로 고르면 후보가 한 곳뿐인 군(예: 나군 소신 하나)이 마지막에
  * 강제로 들어가, 다른 조합과 같은 구성이 됐다(2026-12-13 64f68de5 실측).
  * 후보는 추천 목록(구분마다 최대 4곳)이라 경우의 수가 작다.
  */
@@ -520,7 +561,7 @@ const assignSafest = (
   axis: CombinationAxis
 ): Assignment => {
   const tiers = axis.allocation?.[risk] ?? RISK_TIER_MATRIX[risk].tiers;
-  // 상향 칸의 조건은 가장 조심스러운 기준(균형 성향)을 쓴다
+  // 소신 칸의 조건은 가장 조심스러운 기준(균형 성향)을 쓴다
   const { slotFilter } = RISK_TIER_MATRIX.균형;
   const tierIndex = (candidate: CombinationCandidate): number =>
     TIER_PRIORITY.indexOf(candidate.evaluation.tier as RecommendableTier);
@@ -573,7 +614,7 @@ const assignSafest = (
           chosen.map((pick) => pick.evaluation.plan.university)
         );
         // 같은 대학은 한 번만. 배분보다 위험한 구분뿐인 조합은 만들지 않는다
-        // (안정 성향 학생에게 상향뿐인 조합을 주지 않는다)
+        // (안정 성향 학생에게 소신뿐인 조합을 주지 않는다)
         if (
           universities.size !== chosen.length ||
           !chosen.some((pick) => tierIndex(pick) >= riskiestWanted)
@@ -647,8 +688,10 @@ const labelFor = (axis: CombinationAxis, assignment: Assignment): string => {
  */
 export const buildCombinations = (
   candidates: CombinationCandidate[],
-  risk: RiskAppetite
+  risk: RiskAppetite,
+  preference: CombinationPreference = {}
 ): GroupCombination[] => {
+  const axes = combinationAxesFor(preference);
   const seenKeys = new Set<string>();
   const accepted: { assignment: Assignment; label: string }[] = [];
 
@@ -667,7 +710,7 @@ export const buildCombinations = (
     return true;
   };
 
-  for (const axis of COMBINATION_AXES) {
+  for (const axis of axes) {
     if (accepted.length >= MAX_COMBINATIONS) {
       break;
     }
@@ -683,7 +726,7 @@ export const buildCombinations = (
 
   // 축이 서로 같은 결과를 내면 조합이 3개보다 적을 수 있다. 그때는 앞선
   // 조합에 쓰인 대학을 빼고 다시 만들어 비교할 대안을 제시한다.
-  const [primaryAxis] = COMBINATION_AXES;
+  const [primaryAxis] = axes;
   while (accepted.length < MIN_COMBINATIONS) {
     const usedUniversities = new Set(
       accepted.flatMap(({ assignment }) =>
@@ -713,7 +756,8 @@ export const buildCombinations = (
 };
 
 /** 구분 한 단계가 격차 합보다 항상 앞서도록 주는 무게 (격차는 만점 대비 % 라 100 미만) */
-const SAFETY_TIER_WEIGHT = 1000;
+/** 희망 학과와 같은 분류로 보는 적합도 하한 (analyze.ts FIT_SAME_CATEGORY, 순환 import 를 피해 둔다) */
+const EXACT_FIT_FLOOR = 2;
 const roundValue = (value: number): number => Math.round(value * 1e6) / 1e6;
 
 /** 조합의 세 칸이 성향의 기본 배분과 정확히 같은지 */
@@ -732,7 +776,7 @@ const matchesAllocation = (
 
 /**
  * 조합의 구분 구성이 성향 배분에서 얼마나 먼지. 두 구성을 안전한 순으로 줄 세워
- * 같은 자리끼리 구분 단계 차이(상향↔적정 1, 상향↔안정 2)를 더한다.
+ * 같은 자리끼리 구분 단계 차이(소신↔적정 1, 소신↔안정 2)를 더한다.
  * 칸 수가 다르면 비교하지 않는다(대표 조합 후보는 칸 수가 같은 것끼리다).
  */
 const allocationDistance = (
@@ -766,7 +810,8 @@ const allocationDistance = (
 export const markRecommendedCombination = (
   combinations: GroupCombination[],
   candidates: CombinationCandidate[],
-  risk: RiskAppetite
+  risk: RiskAppetite,
+  region?: PreferredRegion
 ): GroupCombination[] => {
   if (combinations.length === 0) {
     return combinations;
@@ -783,6 +828,14 @@ export const markRecommendedCombination = (
       (total, slot) => total + (fitOf.get(slot.plan.id) ?? 0),
       0
     );
+  const regionCount = (combination: GroupCombination): number =>
+    slotsOf(combination).filter((slot) =>
+      region === "서울"
+        ? slot.plan.region === "서울"
+        : region === "수도권"
+          ? slot.plan.region !== "지방"
+          : true
+    ).length;
   const safeMargin = (combination: GroupCombination): number =>
     Math.max(
       -Infinity,
@@ -803,11 +856,13 @@ export const markRecommendedCombination = (
             Math.max(...combinations.map((item) => slotsOf(item).length))
         );
   // 배분을 지키는 조합이 없으면 구분 구성이 배분에 가장 가까운 조합을 먼저 본다.
-  // 희망 일치만 보면 안정 성향 학생에게 상향 3장 조합이 대표가 됐다
-  // (2026-11-15 검수: 약학 희망 · 안정 → 동덕여대·전북대·제주대 약학 상향 3장).
+  // 희망 일치만 보면 안정 성향 학생에게 소신 3장 조합이 대표가 됐다
+  // (2026-11-15 검수: 약학 희망 · 안정 → 동덕여대·전북대·제주대 약학 소신 3장).
   const [best] = [...pool].sort(
     (a, b) =>
       allocationDistance(a, risk) - allocationDistance(b, risk) ||
+      // 1순위 조합은 선호 지역 안의 원서가 많은 쪽 (사용자 결정 2026-12-15)
+      regionCount(b) - regionCount(a) ||
       fitSum(b) - fitSum(a) ||
       safeMargin(b) - safeMargin(a) ||
       combinations.indexOf(a) - combinations.indexOf(b)
@@ -828,19 +883,21 @@ export const markRecommendedCombination = (
     CombinationAxisKey,
     (combination: GroupCombination) => number
   > = {
-    fit: fitSum,
+    // 리포트가 쓰는 말(직접 일치, 그 밖)로 센다. 적합도 3과 2를 나누면 모두 희망 학과인
+    // 조합에 "일치도가 가장 낮다"고 쓰게 된다(검수 2026-12-15)
+    fit: (combination) =>
+      slotsOf(combination).reduce((total, slot) => {
+        const fit = fitOf.get(slot.plan.id) ?? 0;
+        return total + (fit >= EXACT_FIT_FLOOR ? 2 : fit > 0 ? 1 : 0);
+      }, 0),
     prestige: (combination) =>
       slotsOf(combination).reduce(
         (total, slot) => total + (prestigeOf.get(slot.plan.id) ?? 0),
         0
       ),
-    // 구분 구성이 먼저, 같으면 기준컷 대비 여유의 합
+    // 구분 구성만 본다. 여유의 합까지 넣으면 구성이 같은 조합끼리 "가장 낮다"가 갈린다
     safety: (combination) =>
-      slotsOf(combination).reduce(
-        (total, slot) =>
-          total + tierSafety(slot) * SAFETY_TIER_WEIGHT + (slot.gapRatio ?? 0),
-        0
-      ),
+      slotsOf(combination).reduce((total, slot) => total + tierSafety(slot), 0),
   };
   const standingOf = (combination: GroupCombination): CombinationStanding => {
     const rankOn = (axis: CombinationAxisKey): CombinationRank => {
@@ -869,11 +926,11 @@ export const markRecommendedCombination = (
   }));
 };
 
-/** 공격 성향에서 상향 한 칸을 스나이핑으로 바꾼 조합의 라벨 */
-export const SNIPING_COMBINATION_LABEL = "소신 포함형";
+/** 공격 성향에서 소신 한 칸을 스나이핑으로 바꾼 조합의 라벨 */
+export const SNIPING_COMBINATION_LABEL = "상향 포함형";
 
 /**
- * 공격 성향이면 대표 조합(없으면 첫 조합)의 상향 칸 하나를 스나이핑 후보로 바꾼
+ * 공격 성향이면 대표 조합(없으면 첫 조합)의 소신 칸 하나를 스나이핑 후보로 바꾼
  * 조합을 하나 더 붙인다(사용자 결정 2026-11-15, specs/014 마지막 피드백).
  *
  * 적정(안전판) 칸은 바꾸지 않는다. 그 군 칸이 비어 있으면 채운다. 같은 대학이
@@ -893,7 +950,7 @@ export const addSnipingCombination = (
   for (const target of sniping) {
     const { group, university } = target.plan;
     const current = base[group];
-    if (current && current.tier !== "상향") {
+    if (current && current.tier !== "소신") {
       continue;
     }
     const duplicated = GROUPS.some(
@@ -902,8 +959,17 @@ export const addSnipingCombination = (
     if (duplicated) {
       continue;
     }
+    // 상향 포함형은 늘 합격 여유가 가장 낮다. 다른 조합에 "가장 낮다"를 남기지 않는다
+    const adjusted = combinations.map((combination) =>
+      combination.standing?.safety === "lowest"
+        ? {
+            ...combination,
+            standing: { ...combination.standing, safety: "middle" as const },
+          }
+        : combination
+    );
     return [
-      ...combinations,
+      ...adjusted,
       {
         ...base,
         [group]: target,
@@ -911,7 +977,7 @@ export const addSnipingCombination = (
         label: SNIPING_COMBINATION_LABEL,
         recommended: false,
         matchesRiskAllocation: false,
-        // 소신 후보는 견준 값이 없다. 대표 조합의 위치를 물려받지 않는다
+        // 상향 후보는 견준 값이 없다. 대표 조합의 위치를 물려받지 않는다
         standing: undefined,
       },
     ];
