@@ -8,6 +8,7 @@ import {
   composeFullyDistinctSentence,
   composeOverlapSentence,
   composeRecommendationComment,
+  composeStandingTradeoff,
   composeTrendLead,
   isFullyDistinct,
   buildRecommendationPrompt,
@@ -897,6 +898,36 @@ describe("composeOverlapSentence", () => {
     // Assert
     expect(sentence).toBe(
       "합격 우선형과 비교하면 다군(B대학교 전자공학과) 칸만 다르고, 나머지 칸은 같습니다."
+    );
+  });
+});
+
+describe("composeStandingTradeoff", () => {
+  it("자기 기준 축이 가장 낮으면 구분 배분 때문임을 밝힌다", () => {
+    // Act
+    const sentence = composeStandingTradeoff("대학 우선형", {
+      fit: "same",
+      prestige: "lowest",
+      safety: "lowest",
+    });
+
+    // Assert
+    expect(sentence).toBe(
+      "조합들 가운데 대학 선호도는 구분 배분을 먼저 맞추느라 가장 낮고, 희망 전공과의 일치도는 다른 조합과 같으며 합격 여유는 가장 낮은 선택입니다."
+    );
+  });
+
+  it("합격 우선형은 순위만 밝힌다", () => {
+    // Act
+    const sentence = composeStandingTradeoff("합격 우선형", {
+      fit: "lowest",
+      prestige: "middle",
+      safety: "middle",
+    });
+
+    // Assert
+    expect(sentence).toBe(
+      "조합들 가운데 합격 여유는 중간이고, 희망 전공과의 일치도는 가장 낮으며 대학 선호도는 중간인 선택입니다."
     );
   });
 });

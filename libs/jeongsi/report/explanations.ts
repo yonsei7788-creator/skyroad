@@ -412,7 +412,7 @@ const describeVariables = (evaluation: PlanEvaluation): string[] => {
 
   if (isSmallQuota(plan.quota)) {
     variables.push(
-      `2027 최초 모집인원 ${plan.quota}명: 최초 인원 ${SMALL_QUOTA_MAX}명 이하 모집단위는 다음 해 컷이 더 크게 움직였습니다. 과거에 이만큼 여유가 있던 경우 다음 해 70%컷을 넘은 비율이 ${percent(SMALL_QUOTA_SAFE_PASS_RATES.smallQuota)}로, 6명 이상(${percent(SMALL_QUOTA_SAFE_PASS_RATES.others)})보다 낮았습니다.`
+      `2027 최초 모집인원 ${plan.quota}명: 최초 인원 ${SMALL_QUOTA_MAX}명 이하 모집단위는 다음 해 컷이 더 크게 움직였습니다. 과거에 안정 구간에 들 만큼 여유가 있던 곳도 다음 해 70%컷을 넘은 비율이 ${percent(SMALL_QUOTA_SAFE_PASS_RATES.smallQuota)}로, 6명 이상(${percent(SMALL_QUOTA_SAFE_PASS_RATES.others)})보다 낮았습니다.`
     );
   }
 

@@ -154,6 +154,9 @@ const PLAIN_TERMS: readonly (readonly [string, string])[] = [
   ["근거가 부족해", "과거 자료만으로 확신하기 어려워"],
 ];
 
+/** 바꾼 뒤 조사를 다시 맞춰야 하는 명사 (원래 용어와 받침이 다르다) */
+const PLAIN_NOUNS = ["공개된 합격 점수", "과거 통과 비율", "대학 공개 자료"];
+
 export const toPlainTerms = (text: string): string =>
   PLAIN_TERMS.reduce((result, [from, to]) => result.split(from).join(to), text);
 
@@ -170,9 +173,12 @@ export const fixNameParticlesInContent = (
       (result, [name, tidy]) => result.split(name).join(tidy),
       text
     );
-  const names = collectNames(content).map((name) =>
-    tidyName(name, collectNames(content))
-  );
+  const names = [
+    ...collectNames(content).map((name) =>
+      tidyName(name, collectNames(content))
+    ),
+    ...PLAIN_NOUNS,
+  ];
   const visit = (value: unknown, key?: string): unknown => {
     if (typeof value === "string") {
       const renamed = toPlainTerms(rename(value));

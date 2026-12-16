@@ -209,6 +209,7 @@ import {
   RECOMMENDATION_SIZE,
   calcDepartmentFit,
   fitKindOf,
+  isInPreferredRegion,
 } from "../engine/analyze.ts";
 import type { ChanceBasis } from "./commentary-validation.ts";
 import { formatSignedGapRatio, gapValueOf } from "./cut-format.ts";
@@ -1249,7 +1250,17 @@ export const buildRecommendationNotices = (
   // 선호 지역 안에서 채우지 못한 구분은 지역 밖 대학을 담았다고 밝힌다
   const { region } = analysis.input.preference;
   const outsideTiers = selection.outsideRegionTiers ?? [];
-  if ((region === "서울" || region === "수도권") && outsideTiers.length > 0) {
+  const noneInRegion = !flattened.some(({ evaluation }) =>
+    isInPreferredRegion(region)(evaluation.plan)
+  );
+  if ((region === "서울" || region === "수도권") && noneInRegion) {
+    notices.push(
+      `선호 지역(${region}) 안에는 성적 구간에 드는 대학이 없어, 목록을 모두 다른 지역 대학으로 채웠습니다.`
+    );
+  } else if (
+    (region === "서울" || region === "수도권") &&
+    outsideTiers.length > 0
+  ) {
     notices.push(
       `선호 지역(${region}) 안의 대학을 먼저 담았고, ${outsideTiers.join(", ")} 구분은 ${region} 안에서 ${RECOMMENDATION_SIZE}곳을 채우지 못해 다른 지역 대학을 함께 실었습니다.`
     );

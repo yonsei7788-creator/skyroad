@@ -107,4 +107,22 @@ describe("fixNameParticlesInContent", () => {
       comment: "가대학교 본캠퍼스는 적정입니다.",
     });
   });
+
+  it("쉬운 말로 바꾼 용어 뒤 조사를 받침에 맞춘다", () => {
+    // Arrange
+    const content = {
+      sections: [
+        { comment: "공개 입결은 2026학년도 자료이고, 공개 입결이 없다." },
+      ],
+    } as unknown as JeongsiReportContent;
+
+    // Act
+    const result = fixNameParticlesInContent(content);
+
+    // Assert
+    expect(result.sections[0]).toEqual({
+      comment:
+        "공개된 합격 점수는 2026학년도 자료이고, 공개된 합격 점수가 없다.",
+    });
+  });
 });

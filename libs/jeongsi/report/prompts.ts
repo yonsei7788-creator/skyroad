@@ -808,11 +808,18 @@ const RANK_PHRASE: Record<CombinationRank, [string, string]> = {
   lowest: ["가장 낮으며", "가장 낮은"],
   same: ["다른 조합과 같으며", "다른 조합과 같은"],
 };
+/** 자기 기준 축이 1위가 아니면 이유(구분 배분을 먼저 정함)를 붙인다. 선정 기준 문장과 어긋나 보이지 않게 */
 const OWN_PHRASE: Record<CombinationRank, string> = {
   highest: "가 가장 높고",
+  middle: "는 구분 배분을 먼저 맞추느라 중간이고",
+  lowest: "는 구분 배분을 먼저 맞추느라 가장 낮고",
+  same: "는 다른 조합과 같고",
+};
+
+const PLAIN_OWN_PHRASE: Record<CombinationRank, string> = {
+  ...OWN_PHRASE,
   middle: "는 중간이고",
   lowest: "는 가장 낮고",
-  same: "는 다른 조합과 같고",
 };
 
 /** 모델에 넘기는 견준 결과 한 줄. 예) "희망 전공과의 일치도 가장 높음, …" */
@@ -838,7 +845,12 @@ export const composeStandingTradeoff = (
 ): string => {
   const own = AXIS_OF_LABEL[stripLabelNote(label)] ?? "fit";
   const [second, third] = AXIS_ORDER.filter((axis) => axis !== own);
-  return `조합들 가운데 ${AXIS_NAME[own]}${OWN_PHRASE[standing[own]]}, ${AXIS_NAME[second]}는 ${RANK_PHRASE[standing[second]][0]} ${AXIS_NAME[third]}는 ${RANK_PHRASE[standing[third]][1]} 선택입니다.`;
+  // 합격 우선형은 배분 자체가 안전 쪽이라 "배분을 맞추느라"가 이유가 되지 않는다
+  const ownPhrase =
+    own === "safety"
+      ? PLAIN_OWN_PHRASE[standing[own]]
+      : OWN_PHRASE[standing[own]];
+  return `조합들 가운데 ${AXIS_NAME[own]}${ownPhrase}, ${AXIS_NAME[second]}는 ${RANK_PHRASE[standing[second]][0]} ${AXIS_NAME[third]}는 ${RANK_PHRASE[standing[third]][1]} 선택입니다.`;
 };
 
 const findLabelSentences = (label: string, standing?: CombinationStanding) => {
